@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 300000,
+    "url": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/2.5_day.geojson"
+  },
+  "description": "Magnitude 2.5+ earthquakes worldwide in the latest day from USGS, including magnitude, depth, tsunami flag, significance, and exact epicenter.",
+  "format": "declarative",
+  "id": "earth.usgs-m25-earthquakes-day",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "USGS M2.5+ Earthquakes Day",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Global seismic risk",
+    "anchorLatitude": 20.0,
+    "anchorLongitude": 0.0,
+    "assetClass": "risk-intelligence",
+    "correlationKeywords": [
+      "earthquakes",
+      "seismic-risk",
+      "supply-chain",
+      "insurance"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://earthquake.usgs.gov/",
+    "license": "public/open data",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.usgs-earthquakes-latest-hour",
+      "earth.nasa-eonet-events"
+    ],
+    "theme": "physical-hazards",
+    "updateStrategy": "poll"
+  }
+}

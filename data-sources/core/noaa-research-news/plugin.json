@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://www.noaa.gov/news-release/rss.xml"
+  },
+  "description": "NOAA research and science announcements covering climate, oceans, weather, fisheries, atmospheric risk, and environment-sensitive commodity and insurance catalysts.",
+  "format": "declarative",
+  "id": "earth.noaa-research-news",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "NOAA Research News",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "NOAA Washington DC",
+    "anchorLatitude": 38.895,
+    "anchorLongitude": -77.036,
+    "assetClass": "commodities",
+    "correlationKeywords": [
+      "NOAA",
+      "climate",
+      "oceans",
+      "weather",
+      "fisheries",
+      "atmospheric-risk"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.noaa.gov",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.noaa-nws-active-alerts",
+      "earth.noaa-ndbc-buoys",
+      "earth.gdacs-alerts"
+    ],
+    "theme": "climate-environment",
+    "updateStrategy": "poll"
+  }
+}

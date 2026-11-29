@@ -1,0 +1,59 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://www.koreaherald.com/rss/kh_Business"
+  },
+  "description": "Korea Herald business, market, technology, trade, and macro headlines for South Korea and Asia-Pacific trading correlation.",
+  "format": "declarative",
+  "id": "earth.korea-herald-business-news",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Korea Herald Business News",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Seoul financial center",
+    "anchorLatitude": 37.566,
+    "anchorLongitude": 126.978,
+    "assetClass": "asia-pacific-equities",
+    "correlationKeywords": [
+      "South-Korea",
+      "business",
+      "markets",
+      "technology",
+      "trade"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.koreaherald.com",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.google-news-asia-pacific-markets",
+      "earth.scmp-china-news"
+    ],
+    "theme": "korean-market-news",
+    "updateStrategy": "poll"
+  }
+}

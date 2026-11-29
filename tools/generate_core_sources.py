@@ -69,6 +69,21 @@ def manifest(id_, name, description, category, url, fmt, poll_ms, color, max_ent
     return result
 
 
+def eonet_category_source(slug, title, color, keywords, related_layers):
+    source=manifest(
+        f"earth.nasa-eonet-{slug}", f"NASA EONET {title}",
+        f"Open NASA EONET {title.lower()} events with live event locations, timestamps and category-specific natural-hazard market-risk correlation.",
+        "natural-disaster",
+        f"https://eonet.gsfc.nasa.gov/api/v3/events/geojson?status=open&category={slug}",
+        "geojson", 1800000, color, 500, homepage="https://eonet.gsfc.nasa.gov/")
+    source["x-wwv-source"].update({
+        "theme":"natural-hazard-market-risk", "assetClass":"multi-asset",
+        "correlationKeywords":keywords,
+        "relatedLayers":related_layers,
+    })
+    return source
+
+
 def mapping(id_, lat, lon, label=None, timestamp=None, altitude=None, heading=None, speed=None):
     result = {"id": id_, "latitude": lat, "longitude": lon, "properties": {}}
     if label: result["label"] = label
@@ -81,6 +96,20 @@ def mapping(id_, lat, lon, label=None, timestamp=None, altitude=None, heading=No
 
 SOURCES = [
  manifest("earth.nasa-eonet-events", "NASA EONET Natural Events", "Open natural events tracked by NASA's Earth Observatory Natural Event Tracker.", "natural-disaster", "https://eonet.gsfc.nasa.gov/api/v3/events/geojson?status=open", "geojson", 1800000, "#ef4444", 1000, homepage="https://eonet.gsfc.nasa.gov/"),
+
+    eonet_category_source("wildfires", "Wildfires", "#ef4444", ["wildfire","fire-weather","insurance","agriculture","power"], ["earth.gdacs-alerts","earth.noaa-nws-active-alerts","earth.google-news-climate-commodity-risk"]),
+    eonet_category_source("severeStorms", "Severe Storms", "#f97316", ["storms","hurricane","shipping","insurance","energy-demand"], ["earth.gdacs-alerts","earth.noaa-nws-active-alerts","earth.marinelink-shipping-news"]),
+    eonet_category_source("volcanoes", "Volcanoes", "#b91c1c", ["volcano","aviation","tourism","supply-chain"], ["earth.smithsonian-volcanic-activity","earth.gdacs-alerts","earth.faa-active-airport-events"]),
+    eonet_category_source("floods", "Floods", "#2563eb", ["flood","insurance","agriculture","infrastructure","supply-chain"], ["earth.gdacs-alerts","earth.noaa-nws-active-alerts","earth.google-news-climate-commodity-risk"]),
+    eonet_category_source("drought", "Drought", "#a16207", ["drought","agriculture","water","energy","food-inflation"], ["earth.gdacs-alerts","earth.google-news-climate-commodity-risk"]),
+    eonet_category_source("landslides", "Landslides", "#78350f", ["landslide","mining","infrastructure","supply-chain"], ["earth.gdacs-alerts","earth.usgs-mrds-mineral-sites"]),
+    eonet_category_source("earthquakes", "Earthquakes", "#7f1d1d", ["earthquake","infrastructure","insurance","supply-chain"], ["earth.gdacs-alerts","earth.usgs-m45-earthquakes-week"]),
+    eonet_category_source("snow", "Snow and Ice Storms", "#93c5fd", ["snow","energy-demand","transport","agriculture"], ["earth.noaa-nws-active-alerts","earth.gdacs-alerts"]),
+    eonet_category_source("tempExtremes", "Temperature Extremes", "#dc2626", ["heat","freeze","energy-demand","crops","labor"], ["earth.noaa-nws-active-alerts","earth.google-news-climate-commodity-risk"]),
+    eonet_category_source("seaLakeIce", "Sea and Lake Ice", "#67e8f9", ["sea-ice","shipping","arctic","energy"], ["earth.gdacs-alerts","earth.marinelink-shipping-news"]),
+    eonet_category_source("dustHaze", "Dust and Haze", "#d6b656", ["dust","air-quality","aviation","health","solar-generation"], ["earth.gdacs-alerts","earth.noaa-nws-active-alerts"]),
+    eonet_category_source("waterColor", "Water Color Events", "#14b8a6", ["algal-bloom","water-quality","fisheries","ports"], ["earth.gdacs-alerts","earth.noaa-nws-active-alerts"]),
+    eonet_category_source("manmade", "Manmade Hazards", "#6b7280", ["industrial-accident","infrastructure","supply-chain","insurance"], ["earth.gdacs-alerts","earth.google-news-geopolitical-risk"]),
  manifest("earth.noaa-nws-active-alerts", "NOAA NWS Active Weather Alerts", "Active United States National Weather Service weather, hydrologic, and marine alerts.", "natural-disaster", "https://api.weather.gov/alerts/active?status=actual&message_type=alert", "geojson", 120000, "#f97316", 2000, homepage="https://www.weather.gov/documentation/services-web-api"),
  manifest("earth.gdacs-alerts", "GDACS Global Disaster Alerts", "Global Disaster Alert and Coordination System earthquake, cyclone, flood, volcano, drought, and tsunami alerts.", "natural-disaster", "https://www.gdacs.org/xml/rss.xml", "gdacs-rss", 600000, "#dc2626", 500, homepage="https://www.gdacs.org/"),
  manifest("earth.noaa-aurora-ovation", "NOAA Aurora Ovation", "NOAA SWPC OVATION auroral oval probability/intensity grid sampled as point entities.", "space", "https://services.swpc.noaa.gov/json/ovation_aurora_latest.json", "json", 300000, "#22c55e", 2500, homepage="https://www.swpc.noaa.gov/products/aurora-30-minute-forecast"),
@@ -99,6 +128,33 @@ SOURCES = [
  manifest("earth.adsb-dubai-cargo-traffic", "Dubai Air Cargo Hub Traffic", "Live aircraft within 200 nautical miles of Dubai's air cargo hub from the public ADSB.lol aggregator.", "aviation", "https://api.adsb.lol/v2/point/25.2532/55.3657/200", "json-mapped", 30000, "#22d3ee", 1000, mapping=mapping("hex", "lat", "lon", label="flight", altitude="alt_geom", heading="track", speed="gs"), array_path="ac", homepage="https://adsb.lol/"),
  manifest("earth.adsb-hongkong-cargo-traffic", "Hong Kong Air Cargo Hub Traffic", "Live aircraft within 200 nautical miles of Hong Kong International Airport's cargo hub from the public ADSB.lol aggregator.", "aviation", "https://api.adsb.lol/v2/point/22.3080/113.9185/200", "json-mapped", 30000, "#22d3ee", 1000, mapping=mapping("hex", "lat", "lon", label="flight", altitude="alt_geom", heading="track", speed="gs"), array_path="ac", homepage="https://adsb.lol/"),
  manifest("earth.adsb-singapore-cargo-traffic", "Singapore Air Cargo Hub Traffic", "Live aircraft within 200 nautical miles of Singapore Changi's cargo hub from the public ADSB.lol aggregator.", "aviation", "https://api.adsb.lol/v2/point/1.3644/103.9915/200", "json-mapped", 30000, "#22d3ee", 1000, mapping=mapping("hex", "lat", "lon", label="flight", altitude="alt_geom", heading="track", speed="gs"), array_path="ac", homepage="https://adsb.lol/"),
+ manifest("earth.adsb-chicago-ord-cargo-traffic", "Chicago ORD Air Cargo Traffic", "Live aircraft within 200 nautical miles of Chicago O’Hare air cargo and passenger traffic from the public ADSB.lol aggregator.", "aviation", "https://api.adsb.lol/v2/point/41.9742/-87.9073/200", "json-mapped", 30000, "#22d3ee", 1000, mapping=mapping("hex", "lat", "lon", label="flight", altitude="alt_geom", heading="track", speed="gs"), array_path="ac", homepage="https://adsb.lol/"),
+ manifest("earth.adsb-losangeles-lax-cargo-traffic", "Los Angeles LAX Air Cargo Traffic", "Live aircraft within 200 nautical miles of Los Angeles International transpacific air cargo traffic from the public ADSB.lol aggregator.", "aviation", "https://api.adsb.lol/v2/point/33.9416/-118.4085/200", "json-mapped", 30000, "#22d3ee", 1000, mapping=mapping("hex", "lat", "lon", label="flight", altitude="alt_geom", heading="track", speed="gs"), array_path="ac", homepage="https://adsb.lol/"),
+ manifest("earth.adsb-newyork-jfk-cargo-traffic", "New York JFK Air Cargo Traffic", "Live aircraft within 200 nautical miles of New York JFK transatlantic air cargo traffic from the public ADSB.lol aggregator.", "aviation", "https://api.adsb.lol/v2/point/40.6413/-73.7781/200", "json-mapped", 30000, "#22d3ee", 1000, mapping=mapping("hex", "lat", "lon", label="flight", altitude="alt_geom", heading="track", speed="gs"), array_path="ac", homepage="https://adsb.lol/"),
+ manifest("earth.adsb-miami-cargo-traffic", "Miami Air Cargo Traffic", "Live aircraft within 200 nautical miles of Miami Latin America air cargo traffic from the public ADSB.lol aggregator.", "aviation", "https://api.adsb.lol/v2/point/25.7959/-80.287/200", "json-mapped", 30000, "#22d3ee", 1000, mapping=mapping("hex", "lat", "lon", label="flight", altitude="alt_geom", heading="track", speed="gs"), array_path="ac", homepage="https://adsb.lol/"),
+ manifest("earth.adsb-atlanta-cargo-traffic", "Atlanta Air Cargo Traffic", "Live aircraft within 200 nautical miles of Atlanta air cargo and logistics traffic from the public ADSB.lol aggregator.", "aviation", "https://api.adsb.lol/v2/point/33.6407/-84.4277/200", "json-mapped", 30000, "#22d3ee", 1000, mapping=mapping("hex", "lat", "lon", label="flight", altitude="alt_geom", heading="track", speed="gs"), array_path="ac", homepage="https://adsb.lol/"),
+ manifest("earth.adsb-cincinnati-cargo-traffic", "Cincinnati Air Cargo Traffic", "Live aircraft within 200 nautical miles of Cincinnati/Northern Kentucky DHL and Amazon air cargo traffic from the public ADSB.lol aggregator.", "aviation", "https://api.adsb.lol/v2/point/39.0469/-84.6628/200", "json-mapped", 30000, "#22d3ee", 1000, mapping=mapping("hex", "lat", "lon", label="flight", altitude="alt_geom", heading="track", speed="gs"), array_path="ac", homepage="https://adsb.lol/"),
+ manifest("earth.adsb-ontario-ca-cargo-traffic", "Ontario California Air Cargo Traffic", "Live aircraft within 200 nautical miles of Ontario California e-commerce and transpacific air cargo traffic from the public ADSB.lol aggregator.", "aviation", "https://api.adsb.lol/v2/point/34.056/-117.6012/200", "json-mapped", 30000, "#22d3ee", 1000, mapping=mapping("hex", "lat", "lon", label="flight", altitude="alt_geom", heading="track", speed="gs"), array_path="ac", homepage="https://adsb.lol/"),
+ manifest("earth.adsb-dallas-dfw-cargo-traffic", "Dallas Fort Worth Air Cargo Traffic", "Live aircraft within 200 nautical miles of Dallas/Fort Worth air cargo and logistics traffic from the public ADSB.lol aggregator.", "aviation", "https://api.adsb.lol/v2/point/32.8998/-97.0403/200", "json-mapped", 30000, "#22d3ee", 1000, mapping=mapping("hex", "lat", "lon", label="flight", altitude="alt_geom", heading="track", speed="gs"), array_path="ac", homepage="https://adsb.lol/"),
+ manifest("earth.adsb-amsterdam-cargo-traffic", "Amsterdam Air Cargo Traffic", "Live aircraft within 200 nautical miles of Amsterdam Schiphol European air cargo traffic from the public ADSB.lol aggregator.", "aviation", "https://api.adsb.lol/v2/point/52.3105/4.7683/200", "json-mapped", 30000, "#22d3ee", 1000, mapping=mapping("hex", "lat", "lon", label="flight", altitude="alt_geom", heading="track", speed="gs"), array_path="ac", homepage="https://adsb.lol/"),
+ manifest("earth.adsb-paris-cdg-cargo-traffic", "Paris CDG Air Cargo Traffic", "Live aircraft within 200 nautical miles of Paris Charles de Gaulle European air cargo traffic from the public ADSB.lol aggregator.", "aviation", "https://api.adsb.lol/v2/point/49.0097/2.5479/200", "json-mapped", 30000, "#22d3ee", 1000, mapping=mapping("hex", "lat", "lon", label="flight", altitude="alt_geom", heading="track", speed="gs"), array_path="ac", homepage="https://adsb.lol/"),
+ manifest("earth.adsb-incheon-cargo-traffic", "Incheon Air Cargo Traffic", "Live aircraft within 200 nautical miles of Incheon Northeast Asia air cargo traffic from the public ADSB.lol aggregator.", "aviation", "https://api.adsb.lol/v2/point/37.4602/126.4407/200", "json-mapped", 30000, "#22d3ee", 1000, mapping=mapping("hex", "lat", "lon", label="flight", altitude="alt_geom", heading="track", speed="gs"), array_path="ac", homepage="https://adsb.lol/"),
+ manifest("earth.adsb-shanghai-pudong-cargo-traffic", "Shanghai Pudong Air Cargo Traffic", "Live aircraft within 200 nautical miles of Shanghai Pudong China export air cargo traffic from the public ADSB.lol aggregator.", "aviation", "https://api.adsb.lol/v2/point/31.1443/121.8083/200", "json-mapped", 30000, "#22d3ee", 1000, mapping=mapping("hex", "lat", "lon", label="flight", altitude="alt_geom", heading="track", speed="gs"), array_path="ac", homepage="https://adsb.lol/"),
+ manifest("earth.adsb-tokyo-narita-cargo-traffic", "Tokyo Narita Air Cargo Traffic", "Live aircraft within 200 nautical miles of Tokyo Narita transpacific air cargo traffic from the public ADSB.lol aggregator.", "aviation", "https://api.adsb.lol/v2/point/35.772/140.3929/200", "json-mapped", 30000, "#22d3ee", 1000, mapping=mapping("hex", "lat", "lon", label="flight", altitude="alt_geom", heading="track", speed="gs"), array_path="ac", homepage="https://adsb.lol/"),
+ manifest("earth.adsb-mexico-city-cargo-traffic", "Mexico City Air Cargo Traffic", "Live aircraft within 200 nautical miles of Mexico City Latin America air cargo traffic from the public ADSB.lol aggregator.", "aviation", "https://api.adsb.lol/v2/point/19.4363/-99.0721/200", "json-mapped", 60000, "#22d3ee", 1000, mapping=mapping("hex", "lat", "lon", label="flight", altitude="alt_geom", heading="track", speed="gs"), array_path="ac", homepage="https://adsb.lol/"),
+ manifest("earth.adsb-saopaulo-gru-cargo-traffic", "São Paulo GRU Air Cargo Traffic", "Live aircraft within 200 nautical miles of São Paulo South America air cargo traffic from the public ADSB.lol aggregator.", "aviation", "https://api.adsb.lol/v2/point/-23.4356/-46.4731/200", "json-mapped", 60000, "#22d3ee", 1000, mapping=mapping("hex", "lat", "lon", label="flight", altitude="alt_geom", heading="track", speed="gs"), array_path="ac", homepage="https://adsb.lol/"),
+ manifest("earth.adsb-santiago-cargo-traffic", "Santiago Air Cargo Traffic", "Live aircraft within 200 nautical miles of Santiago Chile South America air cargo traffic from the public ADSB.lol aggregator.", "aviation", "https://api.adsb.lol/v2/point/-33.393/-70.785/200", "json-mapped", 60000, "#22d3ee", 1000, mapping=mapping("hex", "lat", "lon", label="flight", altitude="alt_geom", heading="track", speed="gs"), array_path="ac", homepage="https://adsb.lol/"),
+ manifest("earth.adsb-johannesburg-cargo-traffic", "Johannesburg Air Cargo Traffic", "Live aircraft within 200 nautical miles of Johannesburg Southern Africa air cargo traffic from the public ADSB.lol aggregator.", "aviation", "https://api.adsb.lol/v2/point/-26.1367/28.2411/200", "json-mapped", 60000, "#22d3ee", 1000, mapping=mapping("hex", "lat", "lon", label="flight", altitude="alt_geom", heading="track", speed="gs"), array_path="ac", homepage="https://adsb.lol/"),
+ manifest("earth.adsb-lagos-cargo-traffic", "Lagos Air Cargo Traffic", "Live aircraft within 200 nautical miles of Lagos West Africa air cargo traffic from the public ADSB.lol aggregator.", "aviation", "https://api.adsb.lol/v2/point/6.5774/3.3212/200", "json-mapped", 60000, "#22d3ee", 1000, mapping=mapping("hex", "lat", "lon", label="flight", altitude="alt_geom", heading="track", speed="gs"), array_path="ac", homepage="https://adsb.lol/"),
+ manifest("earth.adsb-nairobi-cargo-traffic", "Nairobi Air Cargo Traffic", "Live aircraft within 200 nautical miles of Nairobi East Africa air cargo traffic from the public ADSB.lol aggregator.", "aviation", "https://api.adsb.lol/v2/point/-1.3192/36.9278/200", "json-mapped", 60000, "#22d3ee", 1000, mapping=mapping("hex", "lat", "lon", label="flight", altitude="alt_geom", heading="track", speed="gs"), array_path="ac", homepage="https://adsb.lol/"),
+ manifest("earth.adsb-doha-cargo-traffic", "Doha Air Cargo Traffic", "Live aircraft within 200 nautical miles of Doha Gulf and Europe-Asia transfer air cargo traffic from the public ADSB.lol aggregator.", "aviation", "https://api.adsb.lol/v2/point/25.2731/51.6081/200", "json-mapped", 60000, "#22d3ee", 1000, mapping=mapping("hex", "lat", "lon", label="flight", altitude="alt_geom", heading="track", speed="gs"), array_path="ac", homepage="https://adsb.lol/"),
+ manifest("earth.adsb-riyadh-cargo-traffic", "Riyadh Air Cargo Traffic", "Live aircraft within 200 nautical miles of Riyadh Gulf air cargo traffic from the public ADSB.lol aggregator.", "aviation", "https://api.adsb.lol/v2/point/24.9576/46.6988/200", "json-mapped", 60000, "#22d3ee", 1000, mapping=mapping("hex", "lat", "lon", label="flight", altitude="alt_geom", heading="track", speed="gs"), array_path="ac", homepage="https://adsb.lol/"),
+ manifest("earth.adsb-mumbai-cargo-traffic", "Mumbai Air Cargo Traffic", "Live aircraft within 200 nautical miles of Mumbai India trade and pharmaceutical air cargo traffic from the public ADSB.lol aggregator.", "aviation", "https://api.adsb.lol/v2/point/19.0896/72.8656/200", "json-mapped", 60000, "#22d3ee", 1000, mapping=mapping("hex", "lat", "lon", label="flight", altitude="alt_geom", heading="track", speed="gs"), array_path="ac", homepage="https://adsb.lol/"),
+ manifest("earth.adsb-delhi-cargo-traffic", "Delhi Air Cargo Traffic", "Live aircraft within 200 nautical miles of Delhi North India air cargo traffic from the public ADSB.lol aggregator.", "aviation", "https://api.adsb.lol/v2/point/28.5562/77.1/200", "json-mapped", 60000, "#22d3ee", 1000, mapping=mapping("hex", "lat", "lon", label="flight", altitude="alt_geom", heading="track", speed="gs"), array_path="ac", homepage="https://adsb.lol/"),
+ manifest("earth.adsb-bangkok-cargo-traffic", "Bangkok Air Cargo Traffic", "Live aircraft within 200 nautical miles of Bangkok Southeast Asia air cargo traffic from the public ADSB.lol aggregator.", "aviation", "https://api.adsb.lol/v2/point/13.69/100.7501/200", "json-mapped", 60000, "#22d3ee", 1000, mapping=mapping("hex", "lat", "lon", label="flight", altitude="alt_geom", heading="track", speed="gs"), array_path="ac", homepage="https://adsb.lol/"),
+ manifest("earth.adsb-kualalumpur-cargo-traffic", "Kuala Lumpur Air Cargo Traffic", "Live aircraft within 200 nautical miles of Kuala Lumpur Southeast Asia air cargo traffic from the public ADSB.lol aggregator.", "aviation", "https://api.adsb.lol/v2/point/2.7456/101.7099/200", "json-mapped", 60000, "#22d3ee", 1000, mapping=mapping("hex", "lat", "lon", label="flight", altitude="alt_geom", heading="track", speed="gs"), array_path="ac", homepage="https://adsb.lol/"),
+ manifest("earth.adsb-sydney-cargo-traffic", "Sydney Air Cargo Traffic", "Live aircraft within 200 nautical miles of Sydney Oceania air cargo traffic from the public ADSB.lol aggregator.", "aviation", "https://api.adsb.lol/v2/point/-33.9399/151.1753/200", "json-mapped", 60000, "#22d3ee", 1000, mapping=mapping("hex", "lat", "lon", label="flight", altitude="alt_geom", heading="track", speed="gs"), array_path="ac", homepage="https://adsb.lol/"),
+ manifest("earth.adsb-auckland-cargo-traffic", "Auckland Air Cargo Traffic", "Live aircraft within 200 nautical miles of Auckland New Zealand and South Pacific air cargo traffic from the public ADSB.lol aggregator.", "aviation", "https://api.adsb.lol/v2/point/-37.0082/174.785/200", "json-mapped", 60000, "#22d3ee", 1000, mapping=mapping("hex", "lat", "lon", label="flight", altitude="alt_geom", heading="track", speed="gs"), array_path="ac", homepage="https://adsb.lol/"),
  manifest("earth.digitraffic-road-traffic-messages", "Finland Live Road Logistics Disruptions", "Live Finnish road-traffic messages, incidents, restrictions, roadworks, and disruptions from Digitraffic; line geometries are represented by their first coordinate for logistics-risk alerting.", "infrastructure", "https://tie.digitraffic.fi/api/traffic-message/v1/messages", "geojson", 120000, "#f97316", 2000, homepage="https://www.digitraffic.fi/en/road-traffic/"),
  manifest("earth.digitraffic-road-weather-stations", "Finland Road Weather Stations", "Finnish road-weather station locations relevant to freight routing and winter logistics disruption monitoring.", "infrastructure", "https://tie.digitraffic.fi/api/weather/v1/stations", "geojson", 300000, "#38bdf8", 2000, homepage="https://www.digitraffic.fi/en/road-traffic/"),
  manifest("earth.digitraffic-navigation-aid-faults", "Baltic Navigation Aid Faults", "Live and recent faults affecting Baltic aids to navigation, including unlit or otherwise degraded maritime navigation infrastructure.", "maritime", "https://meri.digitraffic.fi/api/aton/v1/faults", "geojson", 300000, "#f97316", 1000, homepage="https://www.digitraffic.fi/en/marine-traffic/"),
@@ -281,6 +337,40 @@ def rss_news_source(id_, name, description, url, category, anchor_label, latitud
         anchor_label, latitude, longitude, theme, asset_class, keywords, related_layers,
     )
 
+
+
+def worldbank_news_source(id_, name, description, content_type, anchor_label, latitude,
+                          longitude, keywords, related_layers, color="#38bdf8"):
+    encoded = content_type.replace(" ", "%20")
+    url = ("https://search.worldbank.org/api/v2/news?format=json&rows=100&"
+           "fct=displayconttype_exact,topic_exact,lang_exact,count_exact,admreg_exact&"
+           f"src=cq55&apilang=en&lang_exact=English&displayconttype_exact={encoded}&os=0")
+    source = rss_news_source(
+        id_, name, description, url, "economic", anchor_label, latitude, longitude,
+        "development-macro", "macro-political-risk", keywords, related_layers, color=color,
+    )
+    source["dataSource"]["format"] = "worldbank-news"
+    source["dataSource"]["pollInterval"] = 3600000
+    source["x-wwv-source"]["license"] = "World Bank public search API; content rights remain with the World Bank"
+    return source
+
+
+def worldbank_indicator_source(id_, name, description, indicator_code, indicator_name,
+                               unit, keywords, related_layers, color="#facc15"):
+    url = (f"https://api.worldbank.org/v2/country/all/indicator/{indicator_code}"
+           "?format=json&per_page=2000&date=2019:2026")
+    source = rss_news_source(
+        id_, name, description, url, "economic", "World Bank Washington DC", 38.897, -77.036,
+        "development-macro", "macro-political-risk", keywords, related_layers, color=color,
+    )
+    source["dataSource"]["format"] = "worldbank-indicator"
+    source["dataSource"]["pollInterval"] = 86400000
+    source["dataSource"]["license"] = "World Bank public API; CC-BY-4.0 data terms"
+    source["rendering"]["maxEntities"] = 300
+    source["x-wwv-source"]["indicatorCode"] = indicator_code
+    source["x-wwv-source"]["indicatorName"] = indicator_name
+    source["x-wwv-source"]["indicatorUnit"] = unit
+    return source
 
 
 def exclude_terms(source, terms):
@@ -859,7 +949,7 @@ def aemo_predispatch_source():
         ),
         "AEMO National Electricity Market", -33.8688, 151.2093, "power-markets", "energy",
         ["power", "electricity", "australia", "nem", "predispatch", "forward-prices", "renewables", "storage", "energy-trading"],
-        ["earth.aemo-nem-power-market", "earth.aemo-nem-dispatch-balance", "earth.ieso-day-ahead-power-prices", "earth.eia-weekly-natural-gas-storage"],
+        ["earth.aemo-nem-power-market", "earth.aemo-nem-dispatch-balance", "earth.ieso-dayahead-zonal-power-price", "earth.eia-weekly-natural-gas-storage"],
     )
 
 
@@ -1531,6 +1621,83 @@ CHART_LEVEL_SPECS = [
     ("earth.keylevels-amd", "AMD Key Levels", "AMD", "single-stock", "New York financial center", 40.706, -74.011, ['AMD', 'semiconductors', 'key-levels'], ['earth.options-amd', 'earth.keylevels-semiconductor-smh']),
     ("earth.keylevels-jpmorgan", "JPM Key Levels", "JPM", "single-stock", "New York financial center", 40.706, -74.011, ['JPMorgan', 'banks', 'credit', 'key-levels'], ['earth.options-jpmorgan', 'earth.cftc-sp-financial-positioning']),
     ("earth.keylevels-exxon", "XOM Key Levels", "XOM", "single-stock", "New York financial center", 40.706, -74.011, ['Exxon', 'oil', 'energy', 'key-levels'], ['earth.options-exxon', 'earth.keylevels-wti-crude']),
+    ("earth.keylevels-energy-xle", "XLE Energy Sector Key Levels", "XLE", "energy-equity", "New York financial center", 40.706, -74.011, ['energy-stocks','oil','key-levels'], ['earth.options-energy-xle','earth.keylevels-sp500']),
+    ("earth.keylevels-financial-xlf", "XLF Financial Sector Key Levels", "XLF", "financial-equity", "New York financial center", 40.706, -74.011, ['banks','rates','credit','key-levels'], ['earth.options-financial-xlf','earth.keylevels-sp500']),
+    ("earth.keylevels-technology-xlk", "XLK Technology Sector Key Levels", "XLK", "technology-equity", "New York financial center", 40.706, -74.011, ['technology','semiconductors','AI','key-levels'], ['earth.options-technology-xlk','earth.keylevels-sp500']),
+    ("earth.keylevels-broadcom", "AVGO Broadcom Key Levels", "AVGO", "single-stock", "Palo Alto technology center", 37.441, -122.143, ['Broadcom','semiconductors','AI','networking','key-levels'], ['earth.options-broadcom','earth.keylevels-sp500']),
+    ("earth.keylevels-chevron", "CVX Chevron Key Levels", "CVX", "single-stock", "Houston energy center", 29.760, -95.369, ['Chevron','oil','energy','key-levels'], ['earth.options-chevron','earth.keylevels-sp500']),
+    ("earth.keylevels-coinbase", "COIN Coinbase Key Levels", "COIN", "single-stock", "San Francisco financial center", 37.774, -122.419, ['Coinbase','crypto','Bitcoin','key-levels'], ['earth.options-coinbase','earth.keylevels-sp500']),
+    ("earth.keylevels-microstrategy", "MSTR MicroStrategy Key Levels", "MSTR", "single-stock", "Tysons technology center", 38.918, -77.231, ['MicroStrategy','Bitcoin','crypto','key-levels'], ['earth.options-microstrategy','earth.keylevels-sp500']),
+    ("earth.keylevels-industrials-xli", "XLI Industrial Sector Key Levels", "XLI", "industrial-equity", "New York financial center", 40.706, -74.011, ['industrials','infrastructure','manufacturing','key-levels'], ['earth.options-industrials-xli']),
+    ("earth.keylevels-discretionary-xly", "XLY Consumer Discretionary Key Levels", "XLY", "consumer-equity", "New York financial center", 40.706, -74.011, ['consumer-discretionary','retail','consumer-demand','key-levels'], ['earth.options-discretionary-xly']),
+    ("earth.keylevels-communication-xlc", "XLC Communication Services Key Levels", "XLC", "technology-equity", "New York financial center", 40.706, -74.011, ['communication-services','advertising','media','key-levels'], ['earth.options-communication-xlc']),
+    ("earth.keylevels-materials-xlb", "XLB Materials Sector Key Levels", "XLB", "materials-equity", "New York financial center", 40.706, -74.011, ['materials','chemicals','metals','construction','key-levels'], ['earth.options-materials-xlb']),
+    ("earth.keylevels-realestate-xlre", "XLRE Real Estate Sector Key Levels", "XLRE", "realestate-equity", "New York financial center", 40.706, -74.011, ['real-estate','REITs','rates','property','key-levels'], ['earth.options-realestate-xlre']),
+    ("earth.keylevels-goldminers-gdx", "GDX Gold Miners Key Levels", "GDX", "metals-equity", "New York financial center", 40.706, -74.011, ['gold-miners','gold','mining','key-levels'], ['earth.options-goldminers-gdx']),
+    ("earth.keylevels-silverminers-sil", "SIL Silver Miners Key Levels", "SIL", "metals-equity", "New York financial center", 40.706, -74.011, ['silver-miners','silver','mining','key-levels'], ['earth.options-silverminers-sil']),
+    ("earth.keylevels-uranium-ura", "URA Uranium Key Levels", "URA", "energy-equity", "New York financial center", 40.706, -74.011, ['uranium','nuclear','energy-security','mining','key-levels'], ['earth.options-uranium-ura']),
+    ("earth.keylevels-copperminers-copx", "COPX Copper Miners Key Levels", "COPX", "metals-equity", "New York financial center", 40.706, -74.011, ['copper-miners','copper','mining','electrification','key-levels'], ['earth.options-copperminers-copx']),
+    ("earth.keylevels-bitcoin-ibit", "IBIT Bitcoin ETF Key Levels", "IBIT", "crypto", "New York financial center", 40.706, -74.011, ['Bitcoin','crypto-ETF','liquidity','key-levels'], ['earth.options-bitcoin-ibit']),
+    ("earth.keylevels-ethereum-etha", "ETHA Ethereum ETF Key Levels", "ETHA", "crypto", "New York financial center", 40.706, -74.011, ['Ethereum','crypto-ETF','liquidity','key-levels'], ['earth.options-ethereum-etha']),
+    ("earth.keylevels-euro-fxe", "FXE Euro Currency Key Levels", "FXE", "fx", "New York financial center", 40.706, -74.011, ['euro','dollar','currency-ETF','key-levels'], ['earth.options-euro-fxe']),
+    ("earth.keylevels-yen-fxy", "FXY Japanese Yen Currency Key Levels", "FXY", "fx", "New York financial center", 40.706, -74.011, ['yen','dollar','currency-ETF','key-levels'], ['earth.options-yen-fxy']),
+    ("earth.keylevels-palantir", "PLTR Palantir Key Levels", "PLTR", "single-stock", "Denver technology center", 39.739, -104.990, ['Palantir','AI','defense-technology','software','key-levels'], ['earth.options-palantir']),
+    ("earth.keylevels-netflix", "NFLX Netflix Key Levels", "NFLX", "single-stock", "Los Gatos technology center", 37.235, -121.962, ['Netflix','streaming','advertising','consumer','key-levels'], ['earth.options-netflix']),
+    ("earth.keylevels-oracle", "ORCL Oracle Key Levels", "ORCL", "single-stock", "Austin technology center", 30.267, -97.743, ['Oracle','cloud','enterprise-software','AI','key-levels'], ['earth.options-oracle']),
+    ("earth.keylevels-micron", "MU Micron Key Levels", "MU", "single-stock", "Boise technology center", 43.615, -116.202, ['Micron','memory','semiconductors','AI','key-levels'], ['earth.options-micron']),
+    ("earth.keylevels-robinhood", "HOOD Robinhood Key Levels", "HOOD", "single-stock", "Menlo Park technology center", 37.453, -122.181, ['Robinhood','retail-trading','crypto','brokerage','key-levels'], ['earth.options-robinhood']),
+    ("earth.keylevels-dowjones", "Dow Jones Industrial Average Key Levels", "^DJI", "equity-index", "New York financial center", 40.706, -74.011, ['Dow', 'stocks', 'blue-chips', 'key-levels'], ['earth.keylevels-sp500', 'earth.options-dow-dia']),
+    ("earth.keylevels-russell2000", "Russell 2000 Key Levels", "^RUT", "equity-index", "New York financial center", 40.706, -74.011, ['small-caps', 'stocks', 'risk-sentiment', 'key-levels'], ['earth.keylevels-sp500', 'earth.options-russell-iwm']),
+    ("earth.keylevels-nasdaq100", "Nasdaq 100 Key Levels", "^NDX", "equity-index", "New York financial center", 40.706, -74.011, ['technology', 'stocks', 'semiconductors', 'key-levels'], ['earth.keylevels-nasdaq', 'earth.options-nasdaq-qqq']),
+    ("earth.keylevels-semiconductor-index", "PHLX Semiconductor Index Key Levels", "^SOX", "equity-index", "Philadelphia exchange center", 39.952, -75.165, ['semiconductors', 'technology', 'AI', 'key-levels'], ['earth.keylevels-semiconductor-smh', 'earth.options-semiconductor-soxx']),
+    ("earth.keylevels-ftse100", "FTSE 100 Key Levels", "^FTSE", "equity-index", "London financial center", 51.507, -0.128, ['UK', 'stocks', 'Europe', 'key-levels'], ['earth.cityam-uk-markets', 'earth.keylevels-developed-efa']),
+    ("earth.keylevels-dax", "German DAX Key Levels", "^GDAXI", "equity-index", "Frankfurt financial center", 50.110, 8.682, ['Germany', 'stocks', 'Europe', 'industrial-policy', 'key-levels'], ['earth.economist-europe-news', 'earth.keylevels-developed-efa']),
+    ("earth.keylevels-nikkei225", "Nikkei 225 Key Levels", "^N225", "equity-index", "Tokyo financial center", 35.682, 139.769, ['Japan', 'stocks', 'yen', 'key-levels'], ['earth.nikkei-business-news', 'earth.keylevels-dollar-yen']),
+    ("earth.keylevels-hangseng", "Hang Seng Index Key Levels", "^HSI", "equity-index", "Hong Kong financial center", 22.319, 114.169, ['Hong-Kong', 'China', 'stocks', 'key-levels'], ['earth.scmp-business-news', 'earth.keylevels-china-fxi']),
+    ("earth.keylevels-eurostoxx50", "Euro Stoxx 50 Key Levels", "^STOXX50E", "equity-index", "Frankfurt financial center", 50.110, 8.682, ['Europe', 'stocks', 'euro', 'key-levels'], ['earth.economist-europe-news', 'earth.keylevels-euro-usd']),
+    ("earth.keylevels-asx200", "Australia ASX 200 Key Levels", "^AXJO", "equity-index", "Sydney financial center", -33.868, 151.209, ['Australia', 'stocks', 'mining', 'key-levels'], ['earth.abc-australia-business', 'earth.rba-media-releases']),
+    ("earth.keylevels-gbpusd", "British Pound/US Dollar Key Levels", "GBPUSD=X", "fx", "London foreign-exchange market", 51.507, -0.128, ['sterling', 'dollar', 'Bank-of-England', 'key-levels'], ['earth.boe-statistics', 'earth.keylevels-euro-usd']),
+    ("earth.keylevels-audusd", "Australian Dollar/US Dollar Key Levels", "AUDUSD=X", "fx", "Sydney foreign-exchange market", -33.868, 151.209, ['Australian-dollar', 'dollar', 'commodities', 'key-levels'], ['earth.rba-media-releases', 'earth.abc-australia-business']),
+    ("earth.keylevels-usdcad", "US Dollar/Canadian Dollar Key Levels", "USDCAD=X", "fx", "Toronto foreign-exchange market", 43.653, -79.383, ['Canadian-dollar', 'dollar', 'oil', 'key-levels'], ['earth.bank-of-canada-press', 'earth.cbc-canada-business']),
+    ("earth.keylevels-usdchf", "US Dollar/Swiss Franc Key Levels", "USDCHF=X", "fx", "Zurich foreign-exchange market", 47.376, 8.541, ['Swiss-franc', 'dollar', 'safe-haven', 'key-levels'], ['earth.snb-interest-rates', 'earth.keylevels-euro-usd']),
+    ("earth.keylevels-eurjpy", "Euro/Japanese Yen Key Levels", "EURJPY=X", "fx", "Tokyo foreign-exchange market", 35.682, 139.769, ['euro', 'yen', 'rates', 'key-levels'], ['earth.bank-of-japan-japanese-news', 'earth.keylevels-euro-usd']),
+    ("earth.keylevels-usdinr", "US Dollar/Indian Rupee Key Levels", "USDINR=X", "fx", "Mumbai foreign-exchange market", 19.076, 72.877, ['rupee', 'dollar', 'India', 'key-levels'], ['earth.livemint-economy-news', 'earth.economictimes-markets-news']),
+    ("earth.keylevels-usdbrl", "US Dollar/Brazilian Real Key Levels", "USDBRL=X", "fx", "São Paulo foreign-exchange market", -23.550, -46.633, ['Brazilian-real', 'dollar', 'commodities', 'key-levels'], ['earth.infomoney-brazil-markets', 'earth.keylevels-brazil-ewz']),
+    ("earth.keylevels-usdmxn", "US Dollar/Mexican Peso Key Levels", "USDMXN=X", "fx", "Mexico City foreign-exchange market", 19.432, -99.133, ['Mexican-peso', 'dollar', 'nearshoring', 'key-levels'], ['earth.elfinanciero-mexico-markets', 'earth.keylevels-emerging-eem']),
+    ("earth.keylevels-usdzar", "US Dollar/South African Rand Key Levels", "USDZAR=X", "fx", "Johannesburg foreign-exchange market", -26.204, 28.047, ['rand', 'dollar', 'metals', 'emerging-markets', 'key-levels'], ['earth.moneyweb-southafrica-markets', 'earth.keylevels-emerging-eem']),
+    ("earth.keylevels-usdkrw", "US Dollar/Korean Won Key Levels", "USDKRW=X", "fx", "Seoul foreign-exchange market", 37.566, 126.978, ['won', 'dollar', 'Korea', 'semiconductors', 'key-levels'], ['earth.hankyung-finance-news', 'earth.keylevels-nasdaq100']),
+    ("earth.keylevels-usdcny", "US Dollar/Chinese Yuan Key Levels", "USDCNY=X", "fx", "Shanghai foreign-exchange market", 31.230, 121.474, ['yuan', 'dollar', 'China', 'trade', 'key-levels'], ['earth.scmp-china-economy-news', 'earth.keylevels-china-fxi']),
+    ("earth.keylevels-heatingoil", "Heating Oil Key Levels", "HO=F", "energy-commodity", "New York Mercantile Exchange", 40.706, -74.011, ['heating-oil', 'refined-products', 'energy', 'key-levels'], ['earth.keylevels-wti-crude', 'earth.oilprice-energy-news']),
+    ("earth.keylevels-gasoline", "RBOB Gasoline Key Levels", "RB=F", "energy-commodity", "New York Mercantile Exchange", 40.706, -74.011, ['gasoline', 'refined-products', 'energy', 'key-levels'], ['earth.keylevels-wti-crude', 'earth.oilprice-energy-news']),
+    ("earth.keylevels-soybeanoil", "Soybean Oil Key Levels", "ZL=F", "agricultural-commodity", "Chicago Board of Trade", 41.878, -87.632, ['soybean-oil', 'oilseeds', 'biofuels', 'key-levels'], ['earth.keylevels-soybeans', 'earth.usda-nass-news']),
+    ("earth.keylevels-soybeanmeal", "Soybean Meal Key Levels", "ZM=F", "agricultural-commodity", "Chicago Board of Trade", 41.878, -87.632, ['soybean-meal', 'oilseeds', 'feed-grains', 'key-levels'], ['earth.keylevels-soybeans', 'earth.feedstuffs-livestock-news']),
+    ("earth.keylevels-coffee", "Coffee Key Levels", "KC=F", "agricultural-commodity", "New York soft commodity market", 40.706, -74.011, ['coffee', 'soft-commodities', 'Brazil', 'key-levels'], ['earth.worldbank-exports-gdp', 'earth.producer-agriculture-news']),
+    ("earth.keylevels-cotton", "Cotton Key Levels", "CT=F", "agricultural-commodity", "New York soft commodity market", 40.706, -74.011, ['cotton', 'soft-commodities', 'textiles', 'key-levels'], ['earth.usda-nass-news', 'earth.worldbank-exports-gdp']),
+    ("earth.keylevels-sugar", "Sugar Key Levels", "SB=F", "agricultural-commodity", "New York soft commodity market", 40.706, -74.011, ['sugar', 'soft-commodities', 'Brazil', 'biofuels', 'key-levels'], ['earth.worldbank-exports-gdp', 'earth.producer-agriculture-news']),
+    ("earth.keylevels-cocoa", "Cocoa Key Levels", "CC=F", "agricultural-commodity", "New York soft commodity market", 40.706, -74.011, ['cocoa', 'soft-commodities', 'West-Africa', 'key-levels'], ['earth.myjoyonline-ghana-business', 'earth.worldbank-exports-gdp']),
+    ("earth.keylevels-livecattle", "Live Cattle Key Levels", "LE=F", "agricultural-commodity", "Chicago Mercantile Exchange", 41.878, -87.632, ['live-cattle', 'livestock', 'protein', 'key-levels'], ['earth.beefcentral-livestock-news', 'earth.feedstuffs-livestock-news']),
+    ("earth.keylevels-leanhogs", "Lean Hogs Key Levels", "HE=F", "agricultural-commodity", "Chicago Mercantile Exchange", 41.878, -87.632, ['lean-hogs', 'livestock', 'protein', 'key-levels'], ['earth.feedstuffs-livestock-news', 'earth.keylevels-livecattle']),
+    ("earth.keylevels-feedercattle", "Feeder Cattle Key Levels", "GF=F", "agricultural-commodity", "Chicago Mercantile Exchange", 41.878, -87.632, ['feeder-cattle', 'livestock', 'protein', 'key-levels'], ['earth.beefcentral-livestock-news', 'earth.keylevels-livecattle']),
+    ("earth.keylevels-lumber", "Lumber Key Levels", "LBR=F", "materials-commodity", "Chicago Mercantile Exchange", 41.878, -87.632, ['lumber', 'housing', 'construction', 'key-levels'], ['earth.constructconnect-canada-construction', 'earth.keylevels-realestate-xlre']),
+
+    ("earth.keylevels-etf-spy", "SPY S&P 500 ETF Key Levels", "SPY", "equity-index", "New York financial center", 40.706, -74.011, ['SPY', 'stocks', 'risk-sentiment', 'key-levels'], ["earth.options-sp500-spy", "earth.keylevels-sp500"]),
+    ("earth.keylevels-etf-qqq", "QQQ Nasdaq 100 ETF Key Levels", "QQQ", "equity-index", "New York financial center", 40.706, -74.011, ['QQQ', 'technology', 'stocks', 'key-levels'], ["earth.options-nasdaq-qqq", "earth.keylevels-nasdaq100"]),
+    ("earth.keylevels-etf-iwm", "IWM Russell 2000 ETF Key Levels", "IWM", "equity-index", "New York financial center", 40.706, -74.011, ['IWM', 'small-caps', 'stocks', 'key-levels'], ["earth.options-russell-iwm", "earth.keylevels-russell2000"]),
+    ("earth.keylevels-etf-dia", "DIA Dow Jones ETF Key Levels", "DIA", "equity-index", "New York financial center", 40.706, -74.011, ['DIA', 'Dow', 'blue-chips', 'key-levels'], ["earth.options-dow-dia", "earth.keylevels-dowjones"]),
+    ("earth.keylevels-etf-gld", "GLD Gold ETF Key Levels", "GLD", "metals-commodity", "New York financial center", 40.706, -74.011, ['GLD', 'gold', 'metals', 'key-levels'], ["earth.options-gold-gld", "earth.keylevels-gold"]),
+    ("earth.keylevels-etf-slv", "SLV Silver ETF Key Levels", "SLV", "metals-commodity", "New York financial center", 40.706, -74.011, ['SLV', 'silver', 'metals', 'key-levels'], ["earth.options-silver-slv", "earth.keylevels-silver"]),
+    ("earth.keylevels-etf-uso", "USO Crude Oil ETF Key Levels", "USO", "energy-commodity", "New York financial center", 40.706, -74.011, ['USO', 'crude-oil', 'energy', 'key-levels'], ["earth.options-crude-uso", "earth.keylevels-wti-crude"]),
+    ("earth.keylevels-etf-ung", "UNG Natural Gas ETF Key Levels", "UNG", "energy-commodity", "New York financial center", 40.706, -74.011, ['UNG', 'natural-gas', 'energy', 'key-levels'], ["earth.options-natural-gas-ung", "earth.keylevels-natural-gas"]),
+    ("earth.keylevels-etf-xbi", "XBI Biotech ETF Key Levels", "XBI", "healthcare-equity", "New York financial center", 40.706, -74.011, ['XBI', 'biotech', 'healthcare', 'key-levels'], ["earth.options-biotech-xbi", "earth.keylevels-biotech-xbi"]),
+    ("earth.keylevels-etf-soxx", "SOXX Semiconductor ETF Key Levels", "SOXX", "technology-equity", "New York financial center", 40.706, -74.011, ['SOXX', 'semiconductors', 'technology', 'key-levels'], ["earth.options-semiconductor-soxx", "earth.keylevels-semiconductor-index"]),
+    ("earth.keylevels-etf-ewz", "EWZ Brazil ETF Key Levels", "EWZ", "equity-index", "New York financial center", 40.706, -74.011, ['EWZ', 'Brazil', 'emerging-markets', 'key-levels'], ["earth.options-brazil-ewz", "earth.keylevels-brazil-ewz"]),
+    ("earth.keylevels-etf-ewj", "EWJ Japan ETF Key Levels", "EWJ", "equity-index", "New York financial center", 40.706, -74.011, ['EWJ', 'Japan', 'yen', 'key-levels'], ["earth.options-japan-ewj", "earth.keylevels-japan-ewj"]),
+    ("earth.keylevels-etf-fxi", "FXI China Large-Cap ETF Key Levels", "FXI", "equity-index", "New York financial center", 40.706, -74.011, ['FXI', 'China', 'stocks', 'key-levels'], ["earth.options-china-fxi", "earth.keylevels-china-fxi"]),
+    ("earth.keylevels-etf-eem", "EEM Emerging Markets ETF Key Levels", "EEM", "equity-index", "New York financial center", 40.706, -74.011, ['EEM', 'emerging-markets', 'stocks', 'key-levels'], ["earth.options-emerging-eem", "earth.keylevels-emerging-eem"]),
+    ("earth.keylevels-etf-efa", "EFA Developed Markets ETF Key Levels", "EFA", "equity-index", "New York financial center", 40.706, -74.011, ['EFA', 'developed-markets', 'stocks', 'key-levels'], ["earth.options-developed-efa", "earth.keylevels-developed-efa"]),
+    ("earth.keylevels-etf-lqd", "LQD Investment-Grade Corporate Bond ETF Key Levels", "LQD", "credit", "New York financial center", 40.706, -74.011, ['LQD', 'investment-grade', 'credit', 'key-levels'], ["earth.options-corporate-lqd", "earth.keylevels-corporate-lqd"]),
+    ("earth.keylevels-etf-hyg", "HYG High-Yield Bond ETF Key Levels", "HYG", "credit", "New York financial center", 40.706, -74.011, ['HYG', 'high-yield', 'credit', 'key-levels'], ["earth.options-highyield-hyg", "earth.keylevels-highyield-hyg"]),
+
 ]
 
 OPTIONS_SPECS = [
@@ -1577,6 +1744,24 @@ OPTIONS_SPECS = [
     ("earth.options-chevron", "CVX Options Positioning", "CVX", "single-stock", "Houston energy center", 29.760, -95.369, ["Chevron","oil","energy","volatility"], ["earth.options-energy-xle","earth.keylevels-wti-crude"], "#a3e635"),
     ("earth.options-coinbase", "COIN Options Positioning", "COIN", "single-stock", "San Francisco financial center", 37.774, -122.419, ["Coinbase","crypto","Bitcoin","volatility"], ["earth.keylevels-bitcoin","earth.deribit-bitcoin-options"], "#a3e635"),
     ("earth.options-microstrategy", "MSTR Options Positioning", "MSTR", "single-stock", "Tysons technology center", 38.918, -77.231, ["MicroStrategy","Bitcoin","crypto","volatility"], ["earth.keylevels-bitcoin","earth.deribit-bitcoin-options"], "#a3e635"),
+    ("earth.options-industrials-xli", "XLI Options Positioning", "XLI", "industrial-equity", "New York financial center", 40.706, -74.011, ['industrials','infrastructure','manufacturing','volatility'], ["earth.keylevels-industrials-xli", "earth.options-sp500-spy"], "#a3e635"),
+    ("earth.options-discretionary-xly", "XLY Options Positioning", "XLY", "consumer-equity", "New York financial center", 40.706, -74.011, ['consumer-discretionary','retail','consumer-demand','volatility'], ["earth.keylevels-discretionary-xly", "earth.options-sp500-spy"], "#a3e635"),
+    ("earth.options-communication-xlc", "XLC Options Positioning", "XLC", "technology-equity", "New York financial center", 40.706, -74.011, ['communication-services','advertising','media','volatility'], ["earth.keylevels-communication-xlc", "earth.options-sp500-spy"], "#a3e635"),
+    ("earth.options-materials-xlb", "XLB Options Positioning", "XLB", "materials-equity", "New York financial center", 40.706, -74.011, ['materials','chemicals','metals','construction','volatility'], ["earth.keylevels-materials-xlb", "earth.options-sp500-spy"], "#a3e635"),
+    ("earth.options-realestate-xlre", "XLRE Options Positioning", "XLRE", "realestate-equity", "New York financial center", 40.706, -74.011, ['real-estate','REITs','rates','property','volatility'], ["earth.keylevels-realestate-xlre", "earth.options-sp500-spy"], "#a3e635"),
+    ("earth.options-goldminers-gdx", "GDX Options Positioning", "GDX", "metals-equity", "New York financial center", 40.706, -74.011, ['gold-miners','gold','mining','volatility'], ["earth.keylevels-goldminers-gdx", "earth.options-sp500-spy"], "#a3e635"),
+    ("earth.options-silverminers-sil", "SIL Options Positioning", "SIL", "metals-equity", "New York financial center", 40.706, -74.011, ['silver-miners','silver','mining','volatility'], ["earth.keylevels-silverminers-sil", "earth.options-sp500-spy"], "#a3e635"),
+    ("earth.options-uranium-ura", "URA Options Positioning", "URA", "energy-equity", "New York financial center", 40.706, -74.011, ['uranium','nuclear','energy-security','mining','volatility'], ["earth.keylevels-uranium-ura", "earth.options-sp500-spy"], "#a3e635"),
+    ("earth.options-copperminers-copx", "COPX Options Positioning", "COPX", "metals-equity", "New York financial center", 40.706, -74.011, ['copper-miners','copper','mining','electrification','volatility'], ["earth.keylevels-copperminers-copx", "earth.options-sp500-spy"], "#a3e635"),
+    ("earth.options-bitcoin-ibit", "IBIT Options Positioning", "IBIT", "crypto", "New York financial center", 40.706, -74.011, ['Bitcoin','crypto-ETF','liquidity','volatility'], ["earth.keylevels-bitcoin-ibit", "earth.options-sp500-spy"], "#a3e635"),
+    ("earth.options-ethereum-etha", "ETHA Options Positioning", "ETHA", "crypto", "New York financial center", 40.706, -74.011, ['Ethereum','crypto-ETF','liquidity','volatility'], ["earth.keylevels-ethereum-etha", "earth.options-sp500-spy"], "#a3e635"),
+    ("earth.options-euro-fxe", "FXE Options Positioning", "FXE", "fx", "New York financial center", 40.706, -74.011, ['euro','dollar','currency-ETF','volatility'], ["earth.keylevels-euro-fxe", "earth.options-sp500-spy"], "#a3e635"),
+    ("earth.options-yen-fxy", "FXY Options Positioning", "FXY", "fx", "New York financial center", 40.706, -74.011, ['yen','dollar','currency-ETF','volatility'], ["earth.keylevels-yen-fxy", "earth.options-sp500-spy"], "#a3e635"),
+    ("earth.options-palantir", "PLTR Options Positioning", "PLTR", "single-stock", "Denver technology center", 39.739, -104.990, ['Palantir','AI','defense-technology','software','volatility'], ["earth.keylevels-palantir", "earth.options-sp500-spy"], "#a3e635"),
+    ("earth.options-netflix", "NFLX Options Positioning", "NFLX", "single-stock", "Los Gatos technology center", 37.235, -121.962, ['Netflix','streaming','advertising','consumer','volatility'], ["earth.keylevels-netflix", "earth.options-sp500-spy"], "#a3e635"),
+    ("earth.options-oracle", "ORCL Options Positioning", "ORCL", "single-stock", "Austin technology center", 30.267, -97.743, ['Oracle','cloud','enterprise-software','AI','volatility'], ["earth.keylevels-oracle", "earth.options-sp500-spy"], "#a3e635"),
+    ("earth.options-micron", "MU Options Positioning", "MU", "single-stock", "Boise technology center", 43.615, -116.202, ['Micron','memory','semiconductors','AI','volatility'], ["earth.keylevels-micron", "earth.options-sp500-spy"], "#a3e635"),
+    ("earth.options-robinhood", "HOOD Options Positioning", "HOOD", "single-stock", "Menlo Park technology center", 37.453, -122.181, ['Robinhood','retail-trading','crypto','brokerage','volatility'], ["earth.keylevels-robinhood", "earth.options-sp500-spy"], "#a3e635"),
 ]
 
 NEWS_AND_TRADING_SOURCES.extend(YAHOO_NEWS_SOURCES)
@@ -1719,6 +1904,9 @@ CFTC_SPECS = [
 
 EXTRA_RSS_SOURCES = [
     rss_news_source("earth.cnbc-markets-news", "CNBC Markets Headlines", "CNBC market, macro, commodity, earnings, and trading headlines geocoded when explicit places are mentioned.", "https://www.cnbc.com/id/100003114/device/rss/rss.html", "economic", "New York financial center", 40.706, -74.011, "markets", "multi-asset", ["markets", "earnings", "macro"], ["earth.google-news-world-markets", "earth.keylevels-sp500"]),
+    rss_news_source("earth.cnbc-economy-news", "CNBC Economy News", "CNBC economy coverage of inflation, labor, growth, central banks, fiscal policy, and consumer conditions for US macro and rates correlation.", "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=10001147", "economic", "New York financial center", 40.706, -74.011, "macro-news", "multi-asset", ["economy", "inflation", "labor", "central-banks", "United-States"], ["earth.federal-reserve-press", "earth.treasury-yield-curve", "earth.cnbc-markets-news"], color="#facc15"),
+    rss_news_source("earth.cnbc-finance-news", "CNBC Finance News", "CNBC finance coverage of banking, insurers, asset managers, credit, fintech, and financial-market institutions for financial-sector correlation.", "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=10000664", "economic", "New York financial center", 40.706, -74.011, "financial-sector-news", "financial-equities", ["finance", "banking", "credit", "asset-management", "fintech"], ["earth.options-financial-xlf", "earth.keylevels-sp500", "earth.cnbc-markets-news"], color="#facc15"),
+    rss_news_source("earth.cnbc-investing-news", "CNBC Investing News", "CNBC investing coverage of equities, ETFs, bonds, commodities, portfolio strategy, and market-moving company news for cross-asset trading correlation.", "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=15839135", "economic", "New York financial center", 40.706, -74.011, "markets-news", "multi-asset", ["investing", "equities", "ETFs", "bonds", "commodities"], ["earth.cnbc-markets-news", "earth.keylevels-sp500", "earth.options-sp500-spy"], color="#facc15"),
     rss_news_source("earth.marketwatch-topstories-news", "MarketWatch Top Stories", "MarketWatch market-moving top stories correlated with key levels, options positioning, central banks, and sector news.", "https://feeds.marketwatch.com/marketwatch/topstories/", "economic", "New York financial center", 40.706, -74.011, "markets", "multi-asset", ["markets", "stocks", "personal-finance"], ["earth.google-news-world-markets", "earth.options-sp500-spy"]),
     rss_news_source("earth.aljazeera-world-news", "Al Jazeera World News", "Al Jazeera world headlines with explicit-place geocoding for geopolitical, conflict, energy, and supply-chain risk correlation.", "https://www.aljazeera.com/xml/rss/all.xml", "intelligence", "Doha media center", 25.285, 51.531, "world-news", "macro-political-risk", ["geopolitics", "conflict", "energy-security"], ["earth.gdelt-global-news-events", "earth.google-news-geopolitical-risk"]),
 ]
@@ -1775,7 +1963,7 @@ MICROSTRUCTURE_SOURCES = [
     microstructure_source("earth.kucoin-futures-positioning", "KuCoin Futures Positioning", "Live KuCoin USDT-perpetual funding, mark/index basis, contract-multiplier open interest, exact quote turnover, 24h ranges, key levels, MSA, and cross-exchange derivatives positioning across high-turnover crypto markets.", "https://api-futures.kucoin.com/api/v1/contracts/active", "kucoin-futures-positioning", "CRYPTO", "kucoin", "KuCoin Seychelles crypto derivatives market", -4.679, 55.492, ["crypto", "funding-rate", "open-interest", "perpetual-futures"], ["earth.mexc-futures-positioning", "earth.gateio-futures-positioning", "earth.okx-crypto-swap-liquidity"], color="#24ae8f", poll_ms=30000),
     microstructure_source("earth.mexc-futures-positioning", "MEXC Futures Positioning", "Live MEXC USDT-perpetual funding, fair-price basis, open interest, exact quote turnover, spreads, 24h ranges, key levels, MSA, and cross-exchange derivatives positioning across high-turnover crypto markets.", "https://contract.mexc.com/api/v1/contract/ticker", "mexc-futures-positioning", "CRYPTO", "mexc", "MEXC Seychelles crypto derivatives market", -4.619, 55.451, ["crypto", "funding-rate", "open-interest", "perpetual-futures"], ["earth.gateio-futures-positioning", "earth.okx-crypto-swap-liquidity", "earth.edge-crypto-liquidations"], color="#3b82f6", poll_ms=30000),
     microstructure_source("earth.crypto-sentiment-positioning", "Crypto Sentiment Liquidity", "Live global crypto market capitalization, turnover liquidity, Bitcoin/Ethereum dominance, breadth, and Bitcoin-specific fear/greed sentiment with key levels, MSA, and cross-market trading correlations.", "https://api.coingecko.com/api/v3/global", "crypto-sentiment-positioning", "CRYPTO", "coingecko-alternativeme", "CoinGecko Singapore and Alternative.me global crypto aggregation", 1.352, 103.819, ["crypto", "market-sentiment", "liquidity", "dominance"], ["earth.coingecko-derivatives-positioning", "earth.edge-crypto-liquidations", "earth.deribit-bitcoin-dvol-volatility", "earth.deribit-ethereum-dvol-volatility", "earth.coindesk-crypto-news"], color="#a855f7", poll_ms=300000),
-    microstructure_source("earth.coingecko-derivatives-positioning", "Crypto Derivatives Positioning", "Live CoinGecko cross-exchange crypto perpetual positioning, estimated open interest, turnover, basis, spread, venue funding context, key levels, and MSA across high-turnover derivatives markets.", "https://api.coingecko.com/api/v3/derivatives", "coingecko-derivatives-positioning", "CRYPTO", "coingecko", "CoinGecko Singapore crypto derivatives aggregation", 1.352, 103.819, ["crypto", "open-interest", "perpetual-futures", "cross-exchange-positioning"], ["earth.htx-futures-positioning", "earth.bitget-futures-positioning", "earth.edge-crypto-liquidations", "earth.deribit-dvol-index"], color="#8dc63f", poll_ms=900000),
+    microstructure_source("earth.coingecko-derivatives-positioning", "Crypto Derivatives Positioning", "Live CoinGecko cross-exchange crypto perpetual positioning, estimated open interest, turnover, basis, spread, venue funding context, key levels, and MSA across high-turnover derivatives markets.", "https://api.coingecko.com/api/v3/derivatives", "coingecko-derivatives-positioning", "CRYPTO", "coingecko", "CoinGecko Singapore crypto derivatives aggregation", 1.352, 103.819, ["crypto", "open-interest", "perpetual-futures", "cross-exchange-positioning"], ["earth.htx-futures-positioning", "earth.bitget-futures-positioning", "earth.edge-crypto-liquidations", "earth.deribit-bitcoin-dvol-volatility"], color="#8dc63f", poll_ms=900000),
     microstructure_source("earth.okx-bitcoin-options-greeks", "OKX Bitcoin Options Greeks", "Live OKX Bitcoin option volatility surface and high gamma/vega contract Greeks: ATM volatility, put/call skew, forward key levels, strike levels, delta, gamma, vega, theta, MSA, and crypto derivatives correlations.", "https://www.okx.com/api/v5/public/opt-summary?instType=OPTION&uly=BTC-USD", "okx-options-greeks", "BTC", "okx", "Seychelles crypto derivatives market", -4.6796, 55.492, ["Bitcoin", "options", "Greeks", "volatility", "key-levels"], ["earth.deribit-bitcoin-options", "earth.deribit-bitcoin-orderbook-depth", "earth.okx-crypto-swap-liquidity"], color="#a855f7", poll_ms=30000),
     microstructure_source("earth.okx-ethereum-options-greeks", "OKX Ethereum Options Greeks", "Live OKX Ethereum option volatility surface and high gamma/vega contract Greeks: ATM volatility, put/call skew, forward key levels, strike levels, delta, gamma, vega, theta, MSA, and crypto derivatives correlations.", "https://www.okx.com/api/v5/public/opt-summary?instType=OPTION&uly=ETH-USD", "okx-options-greeks", "ETH", "okx", "Seychelles crypto derivatives market", -4.6796, 55.492, ["Ethereum", "options", "Greeks", "volatility", "key-levels"], ["earth.deribit-ethereum-options", "earth.deribit-ethereum-orderbook-depth", "earth.okx-crypto-swap-liquidity"], color="#a855f7", poll_ms=30000),
     microstructure_source("earth.ecb-euro-fx-reference", "ECB Euro FX Reference Rates", "Official European Central Bank daily euro foreign-exchange reference rates for major currencies, anchored to Frankfurt and correlated with FX key levels and central-bank news.", "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml", "ecb-fx", "EUR", "ecb", "European Central Bank Frankfurt", 50.110, 8.682, ["euro", "ECB", "foreign-exchange", "central-banks"], ["earth.keylevels-euro-usd", "earth.keylevels-dollar-yen", "earth.google-news-central-banks-rates"], color="#3b82f6", poll_ms=21600000),
@@ -1824,19 +2012,171 @@ GLOBAL_MARKET_NEWS_SOURCES = [
     rss_news_source("earth.rba-media-releases", "Reserve Bank of Australia Media Releases", "Reserve Bank of Australia monetary-policy and operational media releases for Asia-Pacific rates and commodity-market correlation.", "https://www.rba.gov.au/rss/rss-cb-media-releases.xml", "economic", "Reserve Bank of Australia Sydney", -33.868, 151.209, "central-banks", "rates", ["RBA", "Australia", "interest-rates", "commodities"], ["earth.google-news-central-banks-rates", "earth.keylevels-copper", "earth.cftc-copper-positioning"], color="#facc15"),
     rss_news_source("earth.rba-speeches", "Reserve Bank of Australia Speeches", "Reserve Bank of Australia speeches and policy context for rates, currency, and commodity-market analysis.", "https://www.rba.gov.au/rss/rss-cb-speeches.xml", "economic", "Reserve Bank of Australia Sydney", -33.868, 151.209, "central-banks", "rates", ["RBA", "Australia", "interest-rates", "AUD"], ["earth.rba-media-releases", "earth.keylevels-us-10y"], color="#facc15"),
     rss_news_source("earth.bank-of-japan-news", "Bank of Japan Official Updates", "Bank of Japan policy materials, speeches, market operations, research, and payment-system updates for yen, Japan equity, and global rates correlation.", "https://www.boj.or.jp/en/rss/whatsnew.xml", "economic", "Bank of Japan Tokyo", 35.686, 139.765, "central-banks", "rates", ["Bank-of-Japan", "yen", "Japan", "interest-rates"], ["earth.keylevels-dollar-yen", "earth.cftc-yen-positioning", "earth.keylevels-japan-ewj"], color="#facc15"),
-    rss_news_source("earth.riksbank-press-releases", "Riksbank Policy Releases", "Sveriges Riksbank monetary-policy decisions, minutes, balance-sheet operations, and financial-stability announcements for Swedish rates, krona, and European macro correlation.", "https://www.riksbank.se/en-gb/rss/press-releases/", "economic", "Sveriges Riksbank Stockholm", 59.329, 18.068, "central-banks", "rates", ["Riksbank", "Sweden", "krona", "interest-rates"], ["earth.ecb-press", "earth.keylevels-euro-usd", "earth.google-news-central-banks-rates"], color="#facc15"),
+    rss_news_source("earth.riksbank-press-releases-releases", "Riksbank Policy Releases", "Sveriges Riksbank monetary-policy decisions, minutes, balance-sheet operations, and financial-stability announcements for Swedish rates, krona, and European macro correlation.", "https://www.riksbank.se/en-gb/rss/press-releases/", "economic", "Sveriges Riksbank Stockholm", 59.329, 18.068, "central-banks", "rates", ["Riksbank", "Sweden", "krona", "interest-rates"], ["earth.ecb-press", "earth.keylevels-euro-usd", "earth.google-news-central-banks-rates"], color="#facc15"),
     rss_news_source("earth.hkma-press-releases", "Hong Kong Monetary Authority Releases", "Hong Kong Monetary Authority press releases covering currency-board operations, Exchange Fund bills, banking regulation, digital assets, and Hong Kong financial-system liquidity.", "https://www.hkma.gov.hk/eng/other-information/rss/rss_press-release.xml", "economic", "Hong Kong Monetary Authority", 22.281, 114.158, "central-banks", "rates", ["HKMA", "Hong-Kong-dollar", "banking", "China", "liquidity"], ["earth.scmp-china-news", "earth.keylevels-dollar-yen", "earth.google-news-asia-pacific-markets"], color="#facc15"),
     rss_news_source("earth.rbi-speeches", "Reserve Bank of India Speeches", "Reserve Bank of India governor and deputy-governor speeches covering monetary policy, inflation, banking, payments, and financial-market development for India macro correlation.", "https://rbi.org.in/speeches_rss.xml", "economic", "Reserve Bank of India Mumbai", 19.076, 72.877, "central-banks", "rates", ["RBI", "India", "rupee", "interest-rates", "inflation"], ["earth.times-of-india-business-news", "earth.hindu-business-news", "earth.google-news-asia-pacific-markets"], color="#facc15", headers={"user-agent":"Mozilla/5.0","accept":"application/rss+xml,application/xml,text/xml,*/*"}),
     rss_news_source("earth.snb-press-releases", "Swiss National Bank Policy Releases", "Swiss National Bank press releases, monetary-policy decisions, financial-ledger work, and official announcements for Swiss-franc and European rates correlation.", "https://www.snb.ch/public/rss/en/pressrel", "economic", "Swiss National Bank Zurich", 47.376, 8.541, "central-banks", "rates", ["SNB", "Swiss-franc", "Switzerland", "interest-rates"], ["earth.cftc-swiss-franc-positioning", "earth.ecb-press", "earth.keylevels-euro-usd"], color="#facc15"),
     rss_news_source("earth.snb-statistical-publications", "SNB Monetary Statistics", "Swiss National Bank statistical publications covering monetary-policy data, banking statistics, balance sheets, and Swiss financial-system liquidity.", "https://www.snb.ch/public/rss/en/statistics", "economic", "Swiss National Bank Zurich", 47.376, 8.541, "central-banks", "rates", ["SNB", "statistics", "Swiss-franc", "liquidity", "banking"], ["earth.snb-press-releases", "earth.cftc-swiss-franc-positioning", "earth.ecb-statistical-releases"], color="#facc15"),
     rss_news_source("earth.snb-exchange-rates", "SNB Reference Exchange Rates", "Swiss National Bank daily reference exchange rates, including euro/Swiss-franc and major currency observations for FX key-level correlation.", "https://www.snb.ch/public/rss/en/exchangeRates", "economic", "Swiss National Bank Zurich", 47.376, 8.541, "fx-reference", "fx", ["SNB", "Swiss-franc", "exchange-rates", "EURCHF"], ["earth.cftc-swiss-franc-positioning", "earth.keylevels-euro-usd", "earth.ecb-euro-fx-reference"], color="#facc15"),
     rss_news_source("earth.snb-interest-rates", "SNB Swiss Interest Rates", "Swiss National Bank Swiss Confederation bond-yield and reference-interest-rate observations for rates curves, duration, and Swiss-franc macro correlation.", "https://www.snb.ch/public/rss/en/interestRates", "economic", "Swiss National Bank Zurich", 47.376, 8.541, "rates-reference", "rates", ["SNB", "Swiss-rates", "bond-yields", "interest-rates"], ["earth.snb-exchange-rates", "earth.ecb-euro-fx-reference", "earth.treasury-yield-curve"], color="#facc15"),
-    rss_news_source("earth.norges-bank-press-releases", "Norges Bank Policy Releases", "Norges Bank press releases covering monetary policy, financial stability, balance-sheet operations, and Norwegian financial-system decisions for krone and energy-market correlation.", "https://www.norges-bank.no/en/rss-feeds/Press-releases---Norges-Bank/", "economic", "Norges Bank Oslo", 59.913, 10.752, "central-banks", "rates", ["Norges-Bank", "Norway", "krone", "interest-rates", "energy"], ["earth.cftc-wti-crude-positioning", "earth.ecb-press", "earth.google-news-energy-commodities"], color="#facc15"),
-    rss_news_source("earth.norges-bank-speeches", "Norges Bank Speeches", "Norges Bank speeches and policy remarks covering monetary policy, payment systems, financial stability, petroleum wealth, and Norwegian macro conditions.", "https://www.norges-bank.no/en/rss-feeds/Speeches---Norges-Bank/", "economic", "Norges Bank Oslo", 59.913, 10.752, "central-banks", "rates", ["Norges-Bank", "Norway", "krone", "speeches", "interest-rates"], ["earth.norges-bank-press-releases", "earth.google-news-central-banks-rates"], color="#facc15"),
+    rss_news_source("earth.norges-bank-press-releases-releases", "Norges Bank Policy Releases", "Norges Bank press releases covering monetary policy, financial stability, balance-sheet operations, and Norwegian financial-system decisions for krone and energy-market correlation.", "https://www.norges-bank.no/en/rss-feeds/Press-releases---Norges-Bank/", "economic", "Norges Bank Oslo", 59.913, 10.752, "central-banks", "rates", ["Norges-Bank", "Norway", "krone", "interest-rates", "energy"], ["earth.cftc-wti-crude-positioning", "earth.ecb-press", "earth.google-news-energy-commodities"], color="#facc15"),
+    rss_news_source("earth.norges-bank-speeches", "Norges Bank Speeches", "Norges Bank speeches and policy remarks covering monetary policy, payment systems, financial stability, petroleum wealth, and Norwegian macro conditions.", "https://www.norges-bank.no/en/rss-feeds/Speeches---Norges-Bank/", "economic", "Norges Bank Oslo", 59.913, 10.752, "central-banks", "rates", ["Norges-Bank", "Norway", "krone", "speeches", "interest-rates"], ["earth.norges-bank-press-releases-releases", "earth.google-news-central-banks-rates"], color="#facc15"),
     rss_news_source("earth.bis-media-releases", "BIS Global Banking Releases", "Bank for International Settlements media releases covering Basel Committee standards, central-bank cooperation, payments, financial-market infrastructure, and global banking regulation.", "https://www.bis.org/doclist/all_pressrels.rss", "economic", "Bank for International Settlements Basel", 47.559, 7.588, "central-banks", "bank-equities", ["BIS", "Basel-Committee", "banking-regulation", "payments", "financial-stability"], ["earth.options-financial-xlf", "earth.ecb-press", "earth.federal-reserve-press"], color="#facc15"),
     rss_news_source("earth.bis-fsi-publications", "BIS Research and FSI Publications", "Bank for International Settlements research and Financial Stability Institute publications spanning banking supervision, capital, liquidity, monetary policy, payments, climate, technology, and international macrofinance.", "https://www.bis.org/doclist/bis_fsi_publs.rss", "economic", "Bank for International Settlements Basel", 47.559, 7.588, "central-bank-research", "rates", ["BIS", "FSI", "central-bank-research", "monetary-policy", "international-macrofinance"], ["earth.bis-media-releases", "earth.ecb-statistical-releases", "earth.keylevels-us-10y"], color="#facc15"),
     rss_news_source("earth.bis-management-speeches", "BIS Management Speeches", "Bank for International Settlements management speeches covering global macrofinance, central banking, payments, digital money, financial stability, and international monetary-system risks.", "https://www.bis.org/doclist/mgmtspeeches.rss", "economic", "Bank for International Settlements Basel", 47.559, 7.588, "central-banks", "rates", ["BIS", "central-banks", "payments", "digital-money", "financial-stability"], ["earth.ecb-press", "earth.federal-reserve-speeches", "earth.keylevels-euro-usd"], color="#facc15"),
     rss_news_source("earth.bis-central-bank-speeches", "BIS Central Bank Speeches", "Central-bank governor and official speeches republished by the Bank for International Settlements covering monetary policy, inflation, financial stability, payments, and global rates.", "https://www.bis.org/doclist/cbspeeches.rss", "economic", "Bank for International Settlements Basel", 47.559, 7.588, "central-banks", "rates", ["central-banks", "speeches", "monetary-policy", "inflation", "interest-rates"], ["earth.google-news-central-banks-rates", "earth.keylevels-us-10y", "earth.cftc-fedfunds-positioning"], color="#facc15"),
+    rss_news_source("earth.boe-publications", "Bank of England Publications", "Bank of England publications covering monetary analysis, financial stability, banking, markets, and UK macroeconomic research for sterling and rates correlation.", "https://www.bankofengland.co.uk/rss/publications", "economic", "Bank of England London", 51.514, -0.089, "central-banks", "rates", ["Bank-of-England", "publications", "sterling", "UK-rates"], ["earth.bank-of-england-news", "earth.keylevels-euro-usd", "earth.google-news-central-banks-rates"], color="#facc15"),
+    rss_news_source("earth.boe-speeches", "Bank of England Speeches", "Bank of England speeches covering monetary policy, inflation, banking, financial stability, payments, and UK market conditions.", "https://www.bankofengland.co.uk/rss/speeches", "economic", "Bank of England London", 51.514, -0.089, "central-banks", "rates", ["Bank-of-England", "speeches", "sterling", "interest-rates"], ["earth.boe-publications", "earth.bank-of-england-news", "earth.ecb-press"], color="#facc15"),
+    rss_news_source("earth.boe-statistics", "Bank of England Statistics", "Bank of England statistical releases covering money, credit, banking, interest rates, financial markets, and UK macro-financial conditions.", "https://www.bankofengland.co.uk/rss/statistics", "economic", "Bank of England London", 51.514, -0.089, "central-banks", "rates", ["Bank-of-England", "statistics", "UK-rates", "credit", "banking"], ["earth.boe-publications", "earth.bank-of-england-news", "earth.ecb-statistical-releases"], color="#facc15"),
+    rss_news_source("earth.fed-bank-regulation", "Federal Reserve Bank Regulation", "Federal Reserve bank-regulation and supervision announcements covering capital, liquidity, stress tests, bank oversight, and financial-system risk.", "https://www.federalreserve.gov/feeds/press_bcreg.xml", "economic", "Federal Reserve Washington DC", 38.895, -77.036, "banking-regulation", "bank-equities", ["Federal-Reserve", "bank-regulation", "capital", "liquidity", "stress-tests"], ["earth.options-financial-xlf", "earth.fdic-press-releases", "earth.federal-reserve-press"], color="#facc15"),
+    rss_news_source("earth.fed-enforcement-actions", "Federal Reserve Enforcement Actions", "Federal Reserve enforcement announcements covering bank supervision failures, penalties, cease-and-desist orders, and financial-institution risk events.", "https://www.federalreserve.gov/feeds/press_enforcement.xml", "economic", "Federal Reserve Washington DC", 38.895, -77.036, "banking-regulation", "bank-equities", ["Federal-Reserve", "enforcement", "banking", "penalties", "supervision"], ["earth.fed-bank-regulation", "earth.occ-news-releases", "earth.options-financial-xlf"], color="#facc15"),
+    rss_news_source("earth.fed-monetary-policy", "Federal Reserve Monetary Policy", "Federal Reserve monetary-policy implementation announcements covering FOMC operations, rates, balance-sheet policy, liquidity facilities, and money-market operations.", "https://www.federalreserve.gov/feeds/press_monetary.xml", "economic", "Federal Reserve Washington DC", 38.895, -77.036, "central-banks", "rates", ["Federal-Reserve", "FOMC", "monetary-policy", "interest-rates", "liquidity"], ["earth.federal-reserve-press", "earth.treasury-yield-curve", "earth.cftc-fedfunds-positioning"], color="#facc15"),
+    rss_news_source("earth.fed-h10-fx-rates", "Fed H.10 Foreign Exchange Rates", "Federal Reserve H.10 foreign-exchange rate release covering dollar exchange rates, major currency values, and FX macro correlation.", "https://www.federalreserve.gov/feeds/h10.xml", "economic", "Federal Reserve Washington DC", 38.895, -77.036, "fx-reference", "fx", ["Federal-Reserve", "H10", "dollar", "exchange-rates", "FX"], ["earth.ecb-euro-fx-reference", "earth.snb-exchange-rates", "earth.keylevels-euro-usd"], color="#facc15"),
+    rss_news_source("earth.fed-h15-interest-rates", "Fed H.15 Selected Interest Rates", "Federal Reserve H.15 selected-interest-rate release covering Treasury yields, commercial paper, corporate bonds, and money-market reference rates.", "https://www.federalreserve.gov/feeds/h15.xml", "economic", "Federal Reserve Washington DC", 38.895, -77.036, "rates-reference", "rates", ["Federal-Reserve", "H15", "Treasury-yields", "interest-rates", "money-markets"], ["earth.treasury-yield-curve", "earth.nyfed-reference-rates", "earth.keylevels-us-10y"], color="#facc15"),
+    rss_news_source("earth.cointelegraph-bitcoin-news", "Cointelegraph Bitcoin News", "Cointelegraph Bitcoin-specific market, adoption, mining, derivatives, regulation, and institutional-flow headlines for BTC trading correlation.", "https://cointelegraph.com/rss/tag/bitcoin", "economic", "New York crypto media center", 40.706, -74.011, "crypto-news", "crypto", ["Bitcoin", "BTC", "crypto", "mining", "institutional-flows"], ["earth.keylevels-bitcoin", "earth.deribit-bitcoin-options", "earth.coingecko-derivatives-positioning"], color="#f7931a"),
+    rss_news_source("earth.cointelegraph-ethereum-news", "Cointelegraph Ethereum News", "Cointelegraph Ethereum-specific protocol, staking, scaling, DeFi, derivatives, regulation, and institutional-flow headlines for ETH trading correlation.", "https://cointelegraph.com/rss/tag/ethereum", "economic", "New York crypto media center", 40.706, -74.011, "crypto-news", "crypto", ["Ethereum", "ETH", "staking", "DeFi", "crypto"], ["earth.deribit-ethereum-perpetual", "earth.deribit-ethereum-options", "earth.coingecko-derivatives-positioning"], color="#627eea"),
+    rss_news_source("earth.cointelegraph-defi-news", "Cointelegraph DeFi News", "Cointelegraph decentralized-finance, exchange, lending, liquidity, tokenization, stablecoin, and smart-contract headlines for crypto-market risk correlation.", "https://cointelegraph.com/rss/tag/defi", "economic", "New York crypto media center", 40.706, -74.011, "defi-news", "crypto", ["DeFi", "DEX", "lending", "stablecoins", "tokenization"], ["earth.edge-crypto-liquidations", "earth.edge-funding-arbitrage", "earth.deribit-ethereum-perpetual"], color="#8b5cf6"),
+    rss_news_source("earth.cointelegraph-regulation-news", "Cointelegraph Regulation News", "Cointelegraph crypto regulation, enforcement, legislation, taxation, central-bank, and policy headlines for digital-asset market correlation.", "https://cointelegraph.com/rss/tag/regulation", "economic", "Washington DC policy center", 38.895, -77.036, "crypto-regulation", "crypto", ["crypto-regulation", "enforcement", "legislation", "taxation", "policy"], ["earth.sec-press-releases", "earth.sec-speeches-statements", "earth.keylevels-bitcoin"], color="#93c5fd"),
+    rss_news_source("earth.bitcoin-magazine-news", "Bitcoin Magazine News", "Bitcoin Magazine coverage of Bitcoin markets, mining, treasury adoption, Lightning, custody, macro, and policy developments for BTC trading correlation.", "https://bitcoinmagazine.com/feed", "economic", "Nashville Bitcoin media center", 36.162, -86.781, "crypto-news", "crypto", ["Bitcoin", "BTC", "mining", "Lightning", "treasury-adoption"], ["earth.keylevels-bitcoin", "earth.cointelegraph-bitcoin-news", "earth.deribit-bitcoin-dvol-volatility"], color="#f7931a"),
+    rss_news_source("earth.ft-alphaville-markets", "FT Alphaville Markets", "Financial Times Alphaville market-structure, macro, credit, banking, crypto, and finance-analysis posts for institutional trading correlation.", "https://ftav.substack.com/feed", "economic", "London financial center", 51.507, -0.128, "market-analysis", "multi-asset", ["markets", "market-structure", "credit", "banking", "macro"], ["earth.bloomberg-markets-news", "earth.treasury-yield-curve", "earth.keylevels-sp500"], color="#facc15"),
+    rss_news_source("earth.forbes-business-news", "Forbes Business News", "Forbes business, corporate-strategy, markets, entrepreneurship, energy, technology, and wealth headlines for cross-asset context.", "https://www.forbes.com/business/feed/", "economic", "New York business media center", 40.706, -74.011, "business-news", "multi-asset", ["business", "corporates", "markets", "entrepreneurship", "wealth"], ["earth.cnbc-finance-news", "earth.bloomberg-markets-news", "earth.keylevels-sp500"]),
+    rss_news_source("earth.forbes-innovation-news", "Forbes Innovation News", "Forbes innovation, technology, AI, science, transportation, and industrial-transformation headlines for growth-equity and thematic-market correlation.", "https://www.forbes.com/innovation/feed/", "economic", "New York business media center", 40.706, -74.011, "innovation-news", "technology-equities", ["innovation", "technology", "AI", "science", "transportation"], ["earth.forbes-business-news", "earth.options-technology-xlk", "earth.keylevels-nasdaq"]),
+    rss_news_source("earth.scmp-business-news", "SCMP Business News", "South China Morning Post business, corporate, finance, trade, technology, and China-market headlines for Asia-Pacific trading correlation.", "https://www.scmp.com/rss/92/feed", "economic", "Hong Kong financial center", 22.319, 114.169, "china-business-news", "asia-pacific-equities", ["China", "Hong-Kong", "business", "finance", "trade"], ["earth.scmp-china-news", "earth.google-news-asia-pacific-markets", "earth.nbs-china-statistical-releases"], color="#ef4444"),
+    rss_news_source("earth.scmp-economy-news", "SCMP Economy News", "South China Morning Post China and global economy coverage of growth, trade, property, inflation, policy, and financial-system risk.", "https://www.scmp.com/rss/328461/feed", "economic", "Hong Kong financial center", 22.319, 114.169, "china-macro-news", "china-macro", ["China", "economy", "trade", "property", "inflation", "policy"], ["earth.nbs-china-statistical-releases", "earth.scmp-business-news", "earth.google-news-asia-pacific-markets"], color="#ef4444"),
+    rss_news_source("earth.sec-edgar-latest-filings", "SEC EDGAR Latest Filings", "Official SEC EDGAR latest corporate filing stream covering material events, periodic reports, registrations, ownership forms, and offering documents for event-driven trading correlation.", "https://www.sec.gov/cgi-bin/browse-edgar?action=getcurrent&type=&dateb=&owner=include&count=40&search_text=&action=getcurrent&output=atom", "economic", "US Securities and Exchange Commission Washington DC", 38.897, -77.029, "corporate-filings", "equities", ["SEC", "EDGAR", "corporate-filings", "8-K", "10-K", "offerings"], ["earth.sec-press-releases", "earth.sec-speeches-statements", "earth.keylevels-sp500"], color="#93c5fd", headers={"user-agent": "WorldWideView data integration contact@worldwideview.dev"}),
+    rss_news_source("earth.investing-market-news", "Investing.com Market News", "Investing.com cross-asset market headlines covering equities, macro, commodities, currencies, and trading catalysts.", "https://www.investing.com/rss/news.rss", "economic", "New York financial center", 40.706, -74.011, "markets-news", "multi-asset", ["markets", "equities", "macro", "commodities", "currencies"], ["earth.keylevels-sp500", "earth.cnbc-markets-news", "earth.bloomberg-markets-news"], color="#facc15"),
+    rss_news_source("earth.investing-commodities-news", "Investing.com Commodities News", "Investing.com commodity and futures headlines covering energy, metals, agriculture, shipping, inflation, and supply shocks.", "https://www.investing.com/rss/news_11.rss", "economic", "New York commodity media center", 40.706, -74.011, "commodities-news", "commodity-complex", ["commodities", "energy", "metals", "agriculture", "futures"], ["earth.cftc-gold-positioning", "earth.cftc-wti-crude-positioning", "earth.ft-commodities-news"], color="#f97316"),
+    rss_news_source("earth.investing-economy-news", "Investing.com Economy News", "Investing.com global macro, central-bank, inflation, labor, growth, fiscal, and geopolitical economy headlines for rates and cross-asset correlation.", "https://www.investing.com/rss/news_14.rss", "economic", "New York financial center", 40.706, -74.011, "macro-news", "multi-asset", ["economy", "central-banks", "inflation", "labor", "growth"], ["earth.federal-reserve-press", "earth.treasury-yield-curve", "earth.cnbc-economy-news"], color="#facc15"),
+    rss_news_source("earth.investing-forex-news", "Investing.com Forex News", "Investing.com foreign-exchange headlines covering dollar, euro, yen, yuan, emerging-market currencies, rates, and central-bank catalysts.", "https://www.investing.com/rss/news_1.rss", "economic", "New York FX media center", 40.706, -74.011, "fx-news", "fx", ["forex", "currencies", "dollar", "yen", "euro", "central-banks"], ["earth.keylevels-dollar-yen", "earth.keylevels-euro-usd", "earth.fed-h10-fx-rates"], color="#38bdf8"),
+    rss_news_source("earth.investing-stock-news", "Investing.com Stock Market News", "Investing.com equity-market headlines covering index moves, earnings, sectors, IPOs, analyst calls, and corporate catalysts.", "https://www.investing.com/rss/news_25.rss", "economic", "New York financial center", 40.706, -74.011, "equities-news", "equities", ["stocks", "equities", "earnings", "IPOs", "analyst-calls"], ["earth.keylevels-sp500", "earth.options-sp500-spy", "earth.investing-market-news"], color="#facc15"),
+    rss_news_source("earth.fsa-japan-en-news", "Japan FSA English Notices", "Japan Financial Services Agency English notices covering financial regulation, securities, banking, crypto-assets, market supervision, and policy for Japan-market correlation.", "https://www.fsa.go.jp/fsaEnNewsList_rss2.xml", "economic", "Japan Financial Services Agency Tokyo", 35.676, 139.650, "financial-regulation", "japan-equities", ["Japan", "FSA", "financial-regulation", "securities", "banking", "crypto-assets"], ["earth.bank-of-japan-news", "earth.keylevels-dollar-yen", "earth.options-japan-ewj"], color="#ef4444"),
+    rss_news_source("earth.fsa-japan-news", "Japan FSA Notices", "Japan Financial Services Agency Japanese notices covering financial regulation, securities, banking, insurance, crypto-assets, enforcement, and market supervision.", "https://www.fsa.go.jp/fsaNewsListAll_rss2.xml", "economic", "Japan Financial Services Agency Tokyo", 35.676, 139.650, "financial-regulation", "japan-equities", ["Japan", "FSA", "financial-regulation", "securities", "banking", "crypto-assets"], ["earth.fsa-japan-en-news", "earth.bank-of-japan-news", "earth.nikkei-asia-news"], color="#ef4444"),
+    rss_news_source("earth.japan-mof-news", "Japan Ministry of Finance News", "Japan Ministry of Finance official news covering debt management, JGB issuance, fiscal policy, foreign-exchange operations, customs, taxation, and international finance.", "https://www.mof.go.jp/english/news.rss", "economic", "Japan Ministry of Finance Tokyo", 35.676, 139.650, "sovereign-fiscal-policy", "japan-rates", ["Japan", "MOF", "JGBs", "fiscal-policy", "foreign-exchange", "taxation"], ["earth.bank-of-japan-news", "earth.keylevels-dollar-yen", "earth.fsa-japan-en-news"], color="#ef4444"),
+    rss_news_source("earth.hankyung-it-news", "Hankyung IT News", "Korea Economic Daily IT coverage of semiconductors, electronics, platforms, artificial intelligence, telecommunications, and Korean technology-sector catalysts.", "https://www.hankyung.com/feed/it", "economic", "Seoul technology center", 37.566, 126.978, "korean-technology-news", "technology-equities", ["South-Korea", "technology", "semiconductors", "electronics", "AI", "telecommunications"], ["earth.hankyung-finance-news", "earth.itworld-korea-technology-news", "earth.zdnet-korea-technology-news"], color="#38bdf8"),
+    rss_news_source("earth.hankyung-real-estate-news", "Hankyung Real Estate News", "Korea Economic Daily real-estate coverage of housing, construction, mortgage credit, property policy, developers, and Korean macro-financial risk.", "https://www.hankyung.com/feed/realestate", "economic", "Seoul financial center", 37.566, 126.978, "real-estate-news", "asia-pacific-rates", ["South-Korea", "real-estate", "housing", "construction", "mortgage-credit", "property-policy"], ["earth.hankyung-economy-news", "earth.asiae-economy-news"], color="#38bdf8"),
+    rss_news_source("earth.korea-herald-national-news", "Korea Herald National News", "Korea Herald national political, policy, social, infrastructure, and economic headlines for South Korea macro and geopolitical risk correlation.", "https://www.koreaherald.com/rss/kh_National", "intelligence", "Seoul media center", 37.566, 126.978, "korean-national-news", "macro-political-risk", ["South-Korea", "politics", "policy", "infrastructure", "society"], ["earth.korea-herald-business-news", "earth.korea-herald-world-news"], color="#38bdf8"),
+    rss_news_source("earth.sec-public-announcements", "SEC Public Announcements", "US Securities and Exchange Commission structured public announcements covering meetings, deadlines, investor alerts, operational notices, and market-regulation updates.", "https://www.sec.gov/structureddata/article/announcement.rss", "economic", "US Securities and Exchange Commission Washington DC", 38.897, -77.029, "regulation", "equities", ["SEC", "regulation", "announcements", "investor-alerts", "market-structure"], ["earth.sec-press-releases", "earth.sec-edgar-latest-filings", "earth.finra-regulatory-notices"], color="#93c5fd", headers={"user-agent": "WorldWideView data integration contact@worldwideview.dev"}),
+    rss_news_source("earth.bis-statistical-release-calendar", "BIS Statistical Release Calendar", "Bank for International Settlements statistical release calendar covering exchange rates, credit, banking, debt securities, derivatives, property, and international macro-financial datasets.", "https://data.bis.org/feed.xml", "economic", "Bank for International Settlements Basel", 47.559, 7.588, "central-bank-statistics", "rates", ["BIS", "statistics", "exchange-rates", "credit", "banking", "debt-securities"], ["earth.bis-fsi-publications", "earth.bis-media-releases", "earth.fed-h10-fx-rates"], color="#facc15"),
+    rss_news_source("earth.bank-of-japan-japanese-news", "Bank of Japan Japanese Notices", "Bank of Japan Japanese notices covering monetary policy, market operations, statistics, payments, speeches, and financial-system developments.", "https://www.boj.or.jp/rss/whatsnew.xml", "economic", "Bank of Japan Tokyo", 35.686, 139.769, "central-banks", "japan-rates", ["Bank-of-Japan", "monetary-policy", "JGBs", "yen", "market-operations"], ["earth.bank-of-japan-news", "earth.japan-mof-news", "earth.keylevels-dollar-yen"], color="#ef4444"),
+    rss_news_source("earth.bank-of-canada-press", "Bank of Canada Press Releases", "Bank of Canada press releases covering monetary policy, balance-sheet operations, financial-system infrastructure, market facilities, governance, and Canadian rates correlation.", "https://www.bankofcanada.ca/content_type/press/feed/", "economic", "Bank of Canada Ottawa", 45.421, -75.697, "central-banks", "rates", ["Bank-of-Canada", "monetary-policy", "Canadian-rates", "market-operations", "financial-system"], ["earth.bank-of-canada-news", "earth.cftc-canadian-dollar-positioning", "earth.treasury-yield-curve"], color="#facc15"),
+    worldbank_news_source("earth.worldbank-press-releases", "World Bank Press Releases", "World Bank press releases covering development finance, growth, debt, poverty, infrastructure, climate, and country macro risk.", "Press Release", "World Bank Washington DC", 38.897, -77.036, ["World-Bank", "development-finance", "growth", "debt", "poverty", "infrastructure"], ["earth.un-news", "earth.reliefweb-humanitarian-updates", "earth.google-news-central-banks-rates"], color="#38bdf8"),
+    worldbank_news_source("earth.worldbank-feature-stories", "World Bank Feature Stories", "World Bank feature stories covering country development, energy, infrastructure, food security, jobs, climate adaptation, and logistic disruption.", "Feature Story", "World Bank Washington DC", 38.897, -77.036, ["World-Bank", "development", "infrastructure", "energy", "food-security", "jobs"], ["earth.worldbank-press-releases", "earth.reliefweb-humanitarian-updates", "earth.gdacs-alerts"], color="#38bdf8"),
+    worldbank_news_source("earth.worldbank-publications", "World Bank Publications", "World Bank publications covering country economic updates, development research, trade, poverty, debt, infrastructure, and macro-policy analysis.", "Publication", "World Bank Washington DC", 38.897, -77.036, ["World-Bank", "publications", "economic-updates", "trade", "debt", "macro-policy"], ["earth.worldbank-press-releases", "earth.bis-fsi-publications", "earth.google-news-central-banks-rates"], color="#38bdf8"),
+    worldbank_news_source("earth.worldbank-statements", "World Bank Statements", "World Bank official statements and speeches covering global development policy, financing, debt sustainability, crisis response, and institutional governance.", "Statement", "World Bank Washington DC", 38.897, -77.036, ["World-Bank", "statements", "development-policy", "debt-sustainability", "crisis-response"], ["earth.worldbank-press-releases", "earth.un-news", "earth.bis-media-releases"], color="#38bdf8"),
+    worldbank_indicator_source("earth.worldbank-gdp-growth", "World Bank GDP Growth", "Annual GDP growth observations across World Bank economies for country macro momentum, capital-flow, commodity-demand, and sovereign-risk correlation.", "NY.GDP.MKTP.KD.ZG", "GDP growth (annual %)", "percent", ["World-Bank", "GDP", "growth", "macro-momentum", "country-risk"], ["earth.worldbank-publications", "earth.google-news-central-banks-rates", "earth.fred-gdpc1"]),
+    worldbank_indicator_source("earth.worldbank-inflation-cpi", "World Bank Consumer Inflation", "Annual consumer-price inflation observations across World Bank economies for inflation-regime, rates, FX, commodity, and sovereign-risk correlation.", "FP.CPI.TOTL.ZG", "Inflation, consumer prices (annual %)", "percent", ["World-Bank", "inflation", "CPI", "rates", "FX", "country-risk"], ["earth.fred-cpilfesl", "earth.google-news-central-banks-rates", "earth.worldbank-publications"]),
+    worldbank_indicator_source("earth.worldbank-unemployment", "World Bank Unemployment", "Annual unemployment observations across World Bank economies for labor-market stress, consumer demand, political risk, and macro-cycle correlation.", "SL.UEM.TOTL.ZS", "Unemployment, total (% of labor force)", "percent", ["World-Bank", "unemployment", "labor-market", "consumer-demand", "political-risk"], ["earth.fred-unrate", "earth.worldbank-publications", "earth.google-news-central-banks-rates"]),
+    worldbank_indicator_source("earth.worldbank-current-account", "World Bank Current Account Balance", "Current-account balance as a share of GDP across World Bank economies for external imbalance, FX, sovereign-credit, and capital-flow correlation.", "BN.CAB.XOKA.GD.ZS", "Current account balance (% of GDP)", "percent", ["World-Bank", "current-account", "external-balance", "FX", "sovereign-risk"], ["earth.worldbank-publications", "earth.google-news-central-banks-rates", "earth.ecb-euro-fx-reference"]),
+    worldbank_indicator_source("earth.worldbank-fdi-inflows", "World Bank FDI Inflows", "Foreign direct investment net inflows as a share of GDP across World Bank economies for capital-flow, growth, geopolitical-risk, and emerging-market correlation.", "BX.KLT.DINV.WD.GD.ZS", "Foreign direct investment, net inflows (% of GDP)", "percent", ["World-Bank", "FDI", "capital-flows", "emerging-markets", "growth"], ["earth.worldbank-publications", "earth.worldbank-gdp-growth", "earth.google-news-central-banks-rates"]),
+    worldbank_indicator_source("earth.worldbank-government-debt", "World Bank Government Debt", "Central government debt as a share of GDP across World Bank economies for fiscal-sustainability, sovereign-credit, rates, and crisis-risk correlation.", "GC.DOD.TOTL.GD.ZS", "Central government debt, total (% of GDP)", "percent", ["World-Bank", "government-debt", "fiscal-risk", "sovereign-credit", "rates"], ["earth.worldbank-current-account", "earth.google-news-central-banks-rates", "earth.bis-media-releases"]),
+    worldbank_indicator_source("earth.worldbank-exports-gdp", "World Bank Exports Share of GDP", "Exports of goods and services as a share of GDP across World Bank economies for trade exposure, commodity demand, tariff shock, and supply-chain correlation.", "NE.EXP.GNFS.ZS", "Exports of goods and services (% of GDP)", "percent", ["World-Bank", "exports", "trade-exposure", "supply-chain", "tariffs"], ["earth.ustr-trade-releases", "earth.worldbank-publications", "earth.gdacs-alerts"]),
+    worldbank_indicator_source("earth.worldbank-imports-gdp", "World Bank Imports Share of GDP", "Imports of goods and services as a share of GDP across World Bank economies for demand exposure, input-cost, energy, food-security, and supply-chain correlation.", "NE.IMP.GNFS.ZS", "Imports of goods and services (% of GDP)", "percent", ["World-Bank", "imports", "trade-exposure", "supply-chain", "energy", "food-security"], ["earth.ustr-trade-releases", "earth.worldbank-publications", "earth.reliefweb-humanitarian-updates"]),
+    rss_news_source("earth.wsj-markets-news", "Wall Street Journal Markets News", "Wall Street Journal markets coverage of equities, rates, commodities, FX, volatility, earnings, and cross-asset trading catalysts.", "https://feeds.a.dj.com/rss/RSSMarketsMain.xml", "economic", "New York Financial District", 40.707, -74.011, "global-markets", "multi-asset", ["markets", "equities", "rates", "commodities", "FX", "volatility"], ["earth.cnbc-investing-news", "earth.ft-alphaville-markets", "earth.investing-market-news", "earth.deribit-bitcoin-dvol-volatility"], color="#111827"),
+    rss_news_source("earth.wsj-world-news", "Wall Street Journal World News", "Wall Street Journal world coverage of geopolitics, policy, conflict, sanctions, trade, energy security, and macro-sensitive global events.", "https://feeds.a.dj.com/rss/RSSWorldNews.xml", "intelligence", "New York Financial District", 40.707, -74.011, "global-markets", "geopolitical-risk", ["geopolitics", "policy", "conflict", "sanctions", "trade", "energy-security"], ["earth.aljazeera-world-news", "earth.ft-alphaville-markets", "earth.reliefweb-humanitarian-updates"], color="#111827"),
+    rss_news_source("earth.wsj-us-business-news", "Wall Street Journal US Business News", "Wall Street Journal US business coverage of corporate earnings, industrial strategy, labor, consumer demand, regulation, and sector-level trading catalysts.", "https://feeds.a.dj.com/rss/WSJcomUSBusiness.xml", "economic", "New York Financial District", 40.707, -74.011, "global-markets", "equities", ["business", "earnings", "labor", "consumer-demand", "regulation"], ["earth.cnbc-investing-news", "earth.nasdaq-current-headlines", "earth.sec-edgar-latest-filings"], color="#111827"),
+    rss_news_source("earth.wsj-technology-news", "Wall Street Journal Technology News", "Wall Street Journal technology coverage of AI, semiconductors, platform competition, cybersecurity, venture capital, and technology-equity catalysts.", "https://feeds.a.dj.com/rss/RSSWSJD.xml", "cyber", "San Francisco Technology Hub", 37.7749, -122.4194, "technology-equities", "equities", ["technology", "AI", "semiconductors", "cybersecurity", "venture-capital"], ["earth.cnbc-investing-news", "earth.nasdaq-current-headlines", "earth.deribit-bitcoin-dvol-volatility"], color="#111827"),
+    rss_news_source("earth.marketwatch-marketpulse-news", "MarketWatch Market Pulse News", "MarketWatch market pulse coverage of intraday equities, rates, commodities, currencies, earnings, and US trading sentiment.", "https://feeds.marketwatch.com/marketwatch/marketpulse/", "economic", "New York Financial District", 40.707, -74.011, "global-markets", "multi-asset", ["MarketWatch", "market-pulse", "equities", "rates", "commodities", "currencies"], ["earth.marketwatch-topstories-news", "earth.cnbc-investing-news", "earth.investing-market-news"], color="#10b981"),
+    rss_news_source("earth.axios-global-news", "Axios Global News", "Axios coverage of fast-moving business, policy, technology, energy, geopolitical, and macro-sensitive developments.", "https://www.axios.com/feeds/feed.rss", "intelligence", "Washington DC", 38.907, -77.037, "global-markets", "multi-asset", ["business", "policy", "technology", "energy", "geopolitics", "macro"], ["earth.wsj-world-news", "earth.cnbc-investing-news", "earth.reliefweb-humanitarian-updates"], color="#2563eb"),
+    rss_news_source("earth.fortune-business-news", "Fortune Business News", "Fortune coverage of global companies, leadership, finance, technology, labor, macroeconomic trends, and corporate trading catalysts.", "https://fortune.com/feed/", "economic", "New York Financial District", 40.707, -74.011, "global-markets", "equities", ["business", "finance", "technology", "labor", "macroeconomics", "corporate-catalysts"], ["earth.wsj-us-business-news", "earth.forbes-business-news", "earth.nasdaq-current-headlines"], color="#f59e0b"),
+    rss_news_source("earth.businessinsider-markets-news", "Business Insider Markets News", "Business Insider markets coverage of equities, crypto, commodities, rates, volatility, positioning, and investor sentiment.", "https://markets.businessinsider.com/rss/news", "economic", "New York Financial District", 40.707, -74.011, "global-markets", "multi-asset", ["markets", "equities", "crypto", "commodities", "rates", "investor-sentiment"], ["earth.investing-market-news", "earth.cnbc-investing-news", "earth.deribit-bitcoin-dvol-volatility"], color="#ef4444"),
+    rss_news_source("earth.economist-finance-economics", "Economist Finance and Economics", "Economist finance and economics analysis of macro regimes, inflation, rates, currencies, fiscal policy, banking, trade, and global market structure.", "https://www.economist.com/finance-and-economics/rss.xml", "economic", "London Financial District", 51.5136, -0.098, "global-macro", "macro-political-risk", ["finance", "economics", "inflation", "rates", "currencies", "fiscal-policy", "banking"], ["earth.ft-alphaville-markets", "earth.worldbank-publications", "earth.bis-media-releases"], color="#dc2626"),
+    rss_news_source("earth.economist-international-news", "Economist International News", "Economist international analysis of geopolitics, conflict, energy security, sanctions, elections, trade, and macro-political transmission into markets.", "https://www.economist.com/international/rss.xml", "intelligence", "London Financial District", 51.5136, -0.098, "geopolitical-risk", "macro-political-risk", ["geopolitics", "conflict", "energy-security", "sanctions", "elections", "trade"], ["earth.economist-finance-economics", "earth.reliefweb-humanitarian-updates", "earth.ustr-trade-releases"], color="#dc2626"),
+    rss_news_source("earth.economist-business-news", "Economist Business News", "Economist business analysis of corporate strategy, industrial policy, technology, labor, supply chains, competition, and sector-level market catalysts.", "https://www.economist.com/business/rss.xml", "economic", "London Financial District", 51.5136, -0.098, "global-markets", "equities", ["business", "corporate-strategy", "industrial-policy", "technology", "supply-chain", "competition"], ["earth.wsj-us-business-news", "earth.economist-finance-economics", "earth.nasdaq-current-headlines"], color="#dc2626"),
+    rss_news_source("earth.seekingalpha-market-currents", "Seeking Alpha Market Currents", "Seeking Alpha market currents covering rapid equities, macro, earnings, commodities, rates, crypto, and positioning catalysts.", "https://seekingalpha.com/market_currents.xml", "economic", "New York Financial District", 40.707, -74.011, "global-markets", "multi-asset", ["markets", "equities", "earnings", "commodities", "rates", "crypto"], ["earth.cnbc-investing-news", "earth.investing-market-news", "earth.deribit-bitcoin-dvol-volatility"], color="#f97316"),
+    rss_news_source("earth.seekingalpha-analysis-news", "Seeking Alpha Analysis News", "Seeking Alpha analysis and contributor research covering equities, sectors, macro, commodities, earnings, valuation, and positioning themes.", "https://seekingalpha.com/feed.xml", "economic", "New York Financial District", 40.707, -74.011, "global-markets", "equities", ["analysis", "equities", "sectors", "macro", "commodities", "valuation"], ["earth.seekingalpha-market-currents", "earth.cnbc-investing-news", "earth.nasdaq-current-headlines"], color="#f97316"),
+    rss_news_source("earth.zerohedge-market-news", "ZeroHedge Market News", "ZeroHedge coverage of market positioning, macro liquidity, rates, commodities, geopolitics, credit stress, volatility, and contrarian trading catalysts.", "https://cms.zerohedge.com/fullrss2.xml", "economic", "New York Financial District", 40.707, -74.011, "global-markets", "multi-asset", ["market-positioning", "macro-liquidity", "rates", "commodities", "geopolitics", "credit-stress"], ["earth.ft-alphaville-markets", "earth.ft-alphaville-markets", "earth.deribit-bitcoin-dvol-volatility"], color="#facc15"),
+    rss_news_source("earth.oilprice-energy-news", "OilPrice Energy News", "OilPrice coverage of crude oil, natural gas, refined products, OPEC, energy security, sanctions, shale, renewables, and commodity-market catalysts.", "https://oilprice.com/rss/main", "economic", "Houston Energy Hub", 29.7604, -95.3698, "energy-commodities", "commodities", ["oil", "natural-gas", "OPEC", "energy-security", "sanctions", "refined-products"], ["earth.google-news-energy-commodities", "earth.gdacs-alerts", "earth.worldbank-imports-gdp"], color="#f59e0b"),
+    rss_news_source("earth.freightwaves-logistics-news", "FreightWaves Logistics News", "FreightWaves coverage of trucking, ocean freight, rail, air cargo, warehousing, freight rates, supply chains, and logistics-capacity shocks.", "https://www.freightwaves.com/feed", "infrastructure", "Chattanooga Freight Hub", 35.0456, -85.3097, "supply-chain-logistics", "commodities", ["freight", "trucking", "ocean-shipping", "rail", "air-cargo", "supply-chain"], ["earth.google-news-energy-commodities", "earth.naturalearth-ports", "earth.worldbank-exports-gdp"], color="#06b6d4"),
+    rss_news_source("earth.gcaptain-maritime-news", "gCaptain Maritime News", "gCaptain maritime coverage of shipping casualties, port disruption, vessel operations, maritime security, offshore energy, sanctions, and global trade routes.", "https://gcaptain.com/feed/", "maritime", "New York Harbor", 40.6892, -74.0445, "maritime-logistics", "commodities", ["maritime", "shipping", "ports", "vessel-casualties", "offshore-energy", "trade-routes"], ["earth.freightwaves-logistics-news", "earth.gdacs-alerts", "earth.naturalearth-ports"], color="#0284c7"),
+    rss_news_source("earth.hellenic-shipping-news", "Hellenic Shipping News", "Hellenic Shipping News coverage of dry bulk, tankers, containers, freight rates, shipbuilding, marine fuels, commodities, and maritime trade.", "https://www.hellenicshippingnews.com/feed/", "maritime", "Piraeus Port", 37.947, 23.637, "maritime-logistics", "commodities", ["dry-bulk", "tankers", "containers", "freight-rates", "shipbuilding", "marine-fuels"], ["earth.gcaptain-maritime-news", "earth.freightwaves-logistics-news", "earth.oilprice-energy-news"], color="#0ea5e9"),
+    rss_news_source("earth.splash247-shipping-news", "Splash247 Shipping News", "Splash247 coverage of global shipping, containers, tankers, dry bulk, ports, decarbonization, sanctions, freight markets, and maritime supply chains.", "https://splash247.com/feed/", "maritime", "Singapore Port", 1.2644, 103.84, "maritime-logistics", "commodities", ["shipping", "containers", "tankers", "dry-bulk", "ports", "freight-markets"], ["earth.hellenic-shipping-news", "earth.freightwaves-logistics-news", "earth.adsb-singapore-cargo-traffic"], color="#2563eb"),
+    rss_news_source("earth.noaa-research-news", "NOAA Research News", "NOAA research and science announcements covering climate, oceans, weather, fisheries, atmospheric risk, and environment-sensitive commodity and insurance catalysts.", "https://www.noaa.gov/news-release/rss.xml", "intelligence", "NOAA Washington DC", 38.895, -77.036, "climate-environment", "commodities", ["NOAA", "climate", "oceans", "weather", "fisheries", "atmospheric-risk"], ["earth.noaa-nws-active-alerts", "earth.noaa-ndbc-buoys", "earth.gdacs-alerts"], color="#0ea5e9"),
+    rss_news_source("earth.doe-energy-news", "Department of Energy News", "US Department of Energy general news covering energy security, grid infrastructure, nuclear, critical minerals, hydrogen, batteries, renewables, and industrial-policy catalysts.", "https://www.energy.gov/rss/news.xml", "infrastructure", "US Department of Energy Washington DC", 38.886, -77.022, "energy-commodities", "commodities", ["energy-security", "grid", "nuclear", "critical-minerals", "hydrogen", "batteries", "renewables"], ["earth.doe-press-releases", "earth.eia-today-energy", "earth.worldbank-imports-gdp"], color="#f59e0b"),
+    rss_news_source("earth.usda-nass-news", "USDA NASS Agricultural Statistics News", "USDA National Agricultural Statistics Service releases covering crop production, grain stocks, livestock, acreage, yields, prices, and agricultural commodity supply catalysts.", "https://www.nass.usda.gov/rss/news.xml", "economic", "USDA Washington DC", 38.888, -77.031, "agricultural-commodities", "commodities", ["USDA", "NASS", "crop-production", "grain-stocks", "livestock", "acreage", "yields"], ["earth.google-news-energy-commodities", "earth.noaa-research-news", "earth.worldbank-imports-gdp"], color="#84cc16"),
+    rss_news_source("earth.agfunder-foodtech-news", "AgFunder FoodTech News", "AgFunder coverage of agricultural technology, food systems, alternative proteins, farm robotics, agtech investment, and agricultural supply-chain innovation.", "https://agfundernews.com/feed", "economic", "San Francisco Technology Hub", 37.7749, -122.4194, "agricultural-commodities", "equities", ["agtech", "foodtech", "alternative-proteins", "farm-robotics", "investment", "supply-chain"], ["earth.usda-nass-news", "earth.wsj-technology-news", "earth.worldbank-imports-gdp"], color="#22c55e"),
+    rss_news_source("earth.beefcentral-livestock-news", "Beef Central Livestock News", "Beef Central coverage of cattle markets, livestock supply, meat processing, grazing conditions, exports, biosecurity, and protein commodity catalysts.", "https://www.beefcentral.com/feed/", "economic", "Brisbane Agricultural Markets", -27.4698, 153.0251, "agricultural-commodities", "commodities", ["cattle", "livestock", "meat-processing", "grazing", "exports", "biosecurity"], ["earth.usda-nass-news", "earth.reliefweb-humanitarian-updates", "earth.worldbank-exports-gdp"], color="#a16207"),
+    rss_news_source("earth.graincentral-grain-news", "Grain Central Grain News", "Grain Central coverage of wheat, barley, canola, pulses, grain prices, harvests, storage, logistics, exports, and Australian agricultural commodity markets.", "https://www.graincentral.com/feed/", "economic", "Sydney Agricultural Markets", -33.8688, 151.2093, "agricultural-commodities", "commodities", ["wheat", "barley", "canola", "pulses", "grain-prices", "harvest", "exports"], ["earth.usda-nass-news", "earth.freightwaves-logistics-news", "earth.worldbank-exports-gdp"], color="#eab308"),
+    rss_news_source("earth.feedstuffs-livestock-news", "Feedstuffs Livestock News", "Feedstuffs coverage of animal agriculture, feed grains, livestock health, meat processing, input costs, exports, and protein supply-chain catalysts.", "https://www.feedstuffs.com/rss.xml", "economic", "Iowa Agricultural Markets", 41.5868, -93.625, "agricultural-commodities", "commodities", ["animal-agriculture", "feed-grains", "livestock-health", "meat-processing", "input-costs", "exports"], ["earth.usda-nass-news", "earth.beefcentral-livestock-news", "earth.graincentral-grain-news"], color="#65a30d"),
+    rss_news_source("earth.producer-agriculture-news", "Western Producer Agriculture News", "Western Producer coverage of Canadian grain, oilseeds, livestock, farm policy, crop conditions, rail logistics, exports, and North American agricultural commodity markets.", "https://www.producer.com/feed/", "economic", "Saskatoon Agricultural Markets", 52.1579, -106.6702, "agricultural-commodities", "commodities", ["Canadian-grain", "oilseeds", "livestock", "farm-policy", "crop-conditions", "rail-logistics"], ["earth.usda-nass-news", "earth.graincentral-grain-news", "earth.freightwaves-logistics-news"], color="#16a34a"),
+    rss_news_source("earth.economictimes-markets-news", "Economic Times Markets News", "Economic Times markets coverage of Indian equities, rates, currencies, commodities, earnings, IPOs, derivatives, and institutional trading catalysts.", "https://economictimes.indiatimes.com/markets/rssfeeds/1977021501.cms", "economic", "Mumbai Financial District", 19.076, 72.877, "india-markets", "equities", ["India", "equities", "rates", "currencies", "commodities", "IPOs", "derivatives"], ["earth.google-news-central-banks-rates", "earth.nikkei-business-news", "earth.investing-market-news"], color="#f97316"),
+    rss_news_source("earth.moneycontrol-market-reports", "Moneycontrol Market Reports", "Moneycontrol market reports covering Indian equities, derivatives, commodities, currencies, institutional flows, corporate catalysts, and trading sentiment.", "https://www.moneycontrol.com/rss/marketreports.xml", "economic", "Mumbai Financial District", 19.076, 72.877, "india-markets", "multi-asset", ["India", "equities", "derivatives", "commodities", "currencies", "institutional-flows"], ["earth.google-news-central-banks-rates", "earth.nikkei-business-news", "earth.investing-market-news"], color="#dc2626"),
+    rss_news_source("earth.moneycontrol-business-news", "Moneycontrol Business News", "Moneycontrol business coverage of Indian companies, policy, banking, infrastructure, consumption, technology, and sector-level equity catalysts.", "https://www.moneycontrol.com/rss/business.xml", "economic", "Mumbai Financial District", 19.076, 72.877, "india-markets", "equities", ["India", "business", "policy", "banking", "infrastructure", "consumption", "technology"], ["earth.google-news-central-banks-rates", "earth.nikkei-business-news", "earth.investing-market-news"], color="#dc2626"),
+    rss_news_source("earth.business-standard-markets-news", "Business Standard Markets News", "Business Standard markets coverage of Indian equities, macro policy, banking, commodities, IPOs, currencies, earnings, and market structure.", "https://www.business-standard.com/rss/markets-106.rss", "economic", "Mumbai Financial District", 19.076, 72.877, "india-markets", "equities", ["India", "equities", "macro-policy", "banking", "commodities", "IPOs", "currencies"], ["earth.google-news-central-banks-rates", "earth.nikkei-business-news", "earth.investing-market-news"], color="#2563eb"),
+    rss_news_source("earth.livemint-markets-news", "Mint Markets News", "Mint markets coverage of Indian equities, bonds, currencies, commodities, earnings, IPOs, derivatives, and cross-asset trading catalysts.", "https://www.livemint.com/rss/markets", "economic", "Mumbai Financial District", 19.076, 72.877, "india-markets", "multi-asset", ["India", "equities", "bonds", "currencies", "commodities", "earnings", "derivatives"], ["earth.google-news-central-banks-rates", "earth.nikkei-business-news", "earth.investing-market-news"], color="#059669"),
+    rss_news_source("earth.livemint-economy-news", "Mint Economy News", "Mint economy coverage of Indian growth, inflation, fiscal policy, monetary policy, trade, consumption, infrastructure, and macro-financial transmission.", "https://www.livemint.com/rss/economy", "economic", "Mumbai Financial District", 19.076, 72.877, "india-macro", "macro-political-risk", ["India", "growth", "inflation", "fiscal-policy", "monetary-policy", "trade", "consumption"], ["earth.google-news-central-banks-rates", "earth.nikkei-business-news", "earth.investing-market-news"], color="#059669"),
+    rss_news_source("earth.timesofindia-business-news", "Times of India Business News", "Times of India business coverage of Indian corporate activity, macro policy, consumption, infrastructure, banking, technology, and market-sensitive developments.", "https://timesofindia.indiatimes.com/rssfeeds/1898055.cms", "economic", "Mumbai Financial District", 19.076, 72.877, "india-markets", "equities", ["India", "corporate", "macro-policy", "consumption", "infrastructure", "banking", "technology"], ["earth.google-news-central-banks-rates", "earth.nikkei-business-news", "earth.investing-market-news"], color="#f59e0b"),
+    rss_news_source("earth.hindubusinessline-markets-news", "Hindu BusinessLine Markets News", "Hindu BusinessLine markets coverage of Indian equities, commodities, agriculture, currencies, rates, corporate earnings, policy, and trading catalysts.", "https://www.thehindubusinessline.com/markets/feeder/default.rss", "economic", "Mumbai Financial District", 19.076, 72.877, "india-markets", "multi-asset", ["India", "equities", "commodities", "agriculture", "currencies", "rates", "earnings"], ["earth.google-news-central-banks-rates", "earth.nikkei-business-news", "earth.investing-market-news"], color="#7c3aed"),
+    rss_news_source("earth.infomoney-brazil-markets", "InfoMoney Brazil Markets News", "InfoMoney coverage of Brazilian equities, rates, currencies, commodities, corporate earnings, fiscal policy, and investor positioning.", "https://www.infomoney.com.br/feed/", "economic", "São Paulo Financial District", -23.5505, -46.6333, "latam-markets", "multi-asset", ["Brazil", "equities", "rates", "currencies", "commodities", "earnings", "fiscal-policy"], ["earth.google-news-central-banks-rates", "earth.investing-market-news", "earth.worldbank-gdp-growth"], color="#22c55e"),
+    rss_news_source("earth.moneytimes-brazil-markets", "Money Times Brazil Markets News", "Money Times coverage of Brazilian markets, companies, crypto, commodities, consumption, fiscal risk, and trading catalysts.", "https://www.moneytimes.com.br/feed/", "economic", "São Paulo Financial District", -23.5505, -46.6333, "latam-markets", "multi-asset", ["Brazil", "markets", "companies", "crypto", "commodities", "consumption", "fiscal-risk"], ["earth.google-news-central-banks-rates", "earth.investing-market-news", "earth.worldbank-gdp-growth"], color="#16a34a"),
+    rss_news_source("earth.suno-brazil-investment-news", "Suno Brazil Investment News", "Suno coverage of Brazilian equities, dividends, listed companies, funds, macro policy, interest rates, and investor positioning.", "https://www.suno.com.br/feed/", "economic", "São Paulo Financial District", -23.5505, -46.6333, "latam-markets", "multi-asset", ["Brazil", "equities", "dividends", "funds", "macro-policy", "interest-rates"], ["earth.google-news-central-banks-rates", "earth.investing-market-news", "earth.worldbank-gdp-growth"], color="#84cc16"),
+    rss_news_source("earth.elfinanciero-mexico-markets", "El Financiero Mexico Markets News", "El Financiero coverage of Mexican markets, banking, peso rates, corporate activity, energy, trade, fiscal policy, and North American supply chains.", "https://www.elfinanciero.com.mx/arc/outboundfeeds/rss/category/economia?outputType=xml", "economic", "Mexico City Financial District", 19.4326, -99.1332, "latam-markets", "multi-asset", ["Mexico", "markets", "banking", "peso", "corporate", "energy", "trade", "supply-chain"], ["earth.google-news-central-banks-rates", "earth.investing-market-news", "earth.worldbank-gdp-growth"], color="#dc2626"),
+    rss_news_source("earth.ambito-argentina-markets", "Ambito Argentina Markets News", "Ambito coverage of Argentine markets, peso instability, inflation, rates, sovereign risk, commodities, agricultural exports, and political-economy catalysts.", "https://www.ambito.com/rss/pages/economia.xml", "economic", "Buenos Aires Financial District", -34.6037, -58.3816, "latam-markets", "multi-asset", ["Argentina", "peso", "inflation", "rates", "sovereign-risk", "commodities", "agricultural-exports"], ["earth.google-news-central-banks-rates", "earth.investing-market-news", "earth.worldbank-gdp-growth"], color="#38bdf8"),
+    rss_news_source("earth.larepublica-colombia-business", "La República Colombia Business News", "La República coverage of Colombian business, finance, infrastructure, energy, trade, consumption, fiscal policy, and regional market catalysts.", "https://www.larepublica.co/rss/economia", "economic", "Bogotá Financial District", 4.711, -74.0721, "latam-markets", "multi-asset", ["Colombia", "business", "finance", "infrastructure", "energy", "trade", "fiscal-policy"], ["earth.google-news-central-banks-rates", "earth.investing-market-news", "earth.worldbank-gdp-growth"], color="#f59e0b"),
+    rss_news_source("earth.businessday-nigeria-markets", "BusinessDay Nigeria Markets News", "BusinessDay Nigeria coverage of equities, banking, naira rates, energy, inflation, fiscal policy, agriculture, and West African market catalysts.", "https://businessday.ng/feed/", "economic", "Lagos Financial District", 6.5244, 3.3792, "africa-mena-markets", "multi-asset", ["Nigeria", "equities", "banking", "naira", "energy", "inflation", "agriculture"], ["earth.worldbank-gdp-growth", "earth.reliefweb-humanitarian-updates", "earth.investing-market-news"], color="#22c55e"),
+    rss_news_source("earth.moneyweb-southafrica-markets", "Moneyweb South Africa Markets News", "Moneyweb coverage of South African equities, rand rates, banking, mining, energy, fiscal policy, listed companies, and investor positioning.", "https://www.moneyweb.co.za/feed/", "economic", "Johannesburg Financial District", -26.2041, 28.0473, "africa-mena-markets", "multi-asset", ["South-Africa", "equities", "rand", "banking", "mining", "energy", "fiscal-policy"], ["earth.worldbank-gdp-growth", "earth.reliefweb-humanitarian-updates", "earth.investing-market-news"], color="#f59e0b"),
+    rss_news_source("earth.businessdailyafrica-markets", "Business Daily Africa Markets News", "Business Daily Africa coverage of East African equities, banking, currencies, infrastructure, trade, agriculture, energy, and regional corporate catalysts.", "https://www.businessdailyafrica.com/bd/rss.xml", "economic", "Nairobi Financial District", -1.2864, 36.8172, "africa-mena-markets", "multi-asset", ["East-Africa", "equities", "banking", "currencies", "infrastructure", "trade", "agriculture"], ["earth.worldbank-gdp-growth", "earth.reliefweb-humanitarian-updates", "earth.investing-market-news"], color="#059669"),
+    rss_news_source("earth.myjoyonline-ghana-business", "JoyBusiness Ghana Business News", "JoyBusiness coverage of Ghanaian business, cedi rates, banking, cocoa, gold, energy, inflation, fiscal policy, and West African market catalysts.", "https://www.myjoyonline.com/business/rss", "economic", "Accra Financial District", 5.6037, -0.187, "africa-mena-markets", "multi-asset", ["Ghana", "business", "cedi", "banking", "cocoa", "gold", "energy", "inflation"], ["earth.worldbank-gdp-growth", "earth.reliefweb-humanitarian-updates", "earth.investing-market-news"], color="#eab308"),
+    rss_news_source("earth.capitalethiopia-business", "Capital Ethiopia Business News", "Capital Ethiopia coverage of Ethiopian business, banking, foreign exchange, coffee, infrastructure, industrial policy, logistics, and frontier-market catalysts.", "https://capitalethiopia.com/feed/", "economic", "Addis Ababa Financial District", 9.03, 38.74, "africa-mena-markets", "frontier-markets", ["Ethiopia", "business", "banking", "foreign-exchange", "coffee", "infrastructure", "logistics"], ["earth.worldbank-gdp-growth", "earth.reliefweb-humanitarian-updates", "earth.investing-market-news"], color="#84cc16"),
+    rss_news_source("earth.dailynewsegypt-business", "Daily News Egypt Business News", "Daily News Egypt coverage of Egyptian business, inflation, currency pressure, energy, infrastructure, tourism, agriculture, and macro-financial catalysts.", "https://www.dailynewsegypt.com/feed/", "economic", "Cairo Financial District", 30.0444, 31.2357, "africa-mena-markets", "multi-asset", ["Egypt", "business", "inflation", "currency-pressure", "energy", "infrastructure", "tourism"], ["earth.worldbank-gdp-growth", "earth.reliefweb-humanitarian-updates", "earth.investing-market-news"], color="#f97316"),
+    rss_news_source("earth.theafricareport-business", "The Africa Report Business News", "The Africa Report coverage of African business, finance, commodities, infrastructure, politics, development finance, and cross-border investment catalysts.", "https://www.theafricareport.com/feed/", "economic", "Johannesburg Financial District", -26.2041, 28.0473, "africa-mena-markets", "frontier-markets", ["Africa", "business", "finance", "commodities", "infrastructure", "development-finance", "investment"], ["earth.worldbank-gdp-growth", "earth.reliefweb-humanitarian-updates", "earth.investing-market-news"], color="#10b981"),
+    rss_news_source("earth.middleeastmonitor-geopolitics", "Middle East Monitor Geopolitics News", "Middle East Monitor coverage of regional conflict, diplomacy, sanctions, energy security, shipping risk, political instability, and geopolitical market catalysts.", "https://www.middleeastmonitor.com/feed/", "intelligence", "Istanbul Regional Hub", 41.0082, 28.9784, "geopolitical-risk", "macro-political-risk", ["Middle-East", "conflict", "diplomacy", "sanctions", "energy-security", "shipping-risk", "political-instability"], ["earth.worldbank-gdp-growth", "earth.reliefweb-humanitarian-updates", "earth.investing-market-news"], color="#dc2626"),
+    rss_news_source("earth.miningcom-global-news", "MINING.com Global Mining News", "MINING.com coverage of global mining companies, exploration, project development, permitting, metals markets, supply disruption, and critical-minerals catalysts.", "https://www.mining.com/feed/", "economic", "Toronto Mining Finance Hub", 43.6532, -79.3832, "mining-commodities", "commodities", ["mining", "metals", "exploration", "permitting", "supply-disruption", "critical-minerals"], ["earth.worldbank-exports-gdp", "earth.investing-commodities-news", "earth.oilprice-energy-news"], color="#f59e0b", headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131 Safari/537.36"}),
+    rss_news_source("earth.miningcom-battery-metals-news", "MINING.com Battery Metals News", "MINING.com battery-metals coverage of lithium, nickel, cobalt, graphite, manganese, rare earths, project supply, processing bottlenecks, and EV-chain catalysts.", "https://www.mining.com/category/battery-metals/feed/", "economic", "Toronto Mining Finance Hub", 43.6532, -79.3832, "mining-commodities", "commodities", ["battery-metals", "lithium", "nickel", "cobalt", "graphite", "rare-earths", "EV-supply-chain"], ["earth.worldbank-exports-gdp", "earth.investing-commodities-news", "earth.oilprice-energy-news"], color="#84cc16", headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131 Safari/537.36"}),
+    rss_news_source("earth.miningcom-energy-news", "MINING.com Energy Minerals News", "MINING.com energy-minerals coverage of uranium, coal, oil sands, gas-linked mining, power fuels, permitting, production, and energy-security catalysts.", "https://www.mining.com/category/energy/feed/", "economic", "Toronto Mining Finance Hub", 43.6532, -79.3832, "mining-commodities", "commodities", ["uranium", "coal", "oil-sands", "power-fuels", "permitting", "energy-security"], ["earth.worldbank-exports-gdp", "earth.investing-commodities-news", "earth.oilprice-energy-news"], color="#f97316", headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131 Safari/537.36"}),
+    rss_news_source("earth.miningcom-markets-news", "MINING.com Metals Markets News", "MINING.com markets coverage of copper, gold, silver, iron ore, battery metals, mining equities, commodity positioning, price shocks, and supply-demand catalysts.", "https://www.mining.com/category/markets/feed/", "economic", "Toronto Mining Finance Hub", 43.6532, -79.3832, "mining-commodities", "commodities", ["copper", "gold", "silver", "iron-ore", "battery-metals", "mining-equities", "commodity-positioning"], ["earth.worldbank-exports-gdp", "earth.investing-commodities-news", "earth.oilprice-energy-news"], color="#dc2626", headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131 Safari/537.36"}),
+    rss_news_source("earth.expansion-spain-markets", "Expansión Spain Markets News", "Expansión coverage of Spanish and European markets, banking, energy, corporate earnings, real estate, regulation, and Iberian trading catalysts.", "https://e00-expansion.uecdn.es/rss/portada.xml", "economic", "Madrid Financial District", 40.4168, -3.7038, "europe-markets", "multi-asset", ["Spain", "Europe", "markets", "banking", "energy", "earnings", "real-estate"], ["earth.ft-alphaville-markets", "earth.economist-finance-economics", "earth.investing-market-news"], color="#f97316"),
+    rss_news_source("earth.ilsole24ore-economy-news", "Il Sole 24 Ore Economy News", "Il Sole 24 Ore coverage of Italian and European economics, finance, banking, industrial policy, taxation, regulation, and market catalysts.", "https://www.ilsole24ore.com/rss/economia.xml", "economic", "Milan Financial District", 45.4642, 9.19, "europe-markets", "multi-asset", ["Italy", "Europe", "economics", "finance", "banking", "industrial-policy", "taxation"], ["earth.ft-alphaville-markets", "earth.economist-finance-economics", "earth.investing-market-news"], color="#2563eb"),
+    rss_news_source("earth.euobserver-europe-policy", "EUobserver Europe Policy News", "EUobserver coverage of European Union policy, regulation, fiscal coordination, sanctions, energy security, migration, competition, and macro-political catalysts.", "https://euobserver.com/rss", "intelligence", "Brussels EU District", 50.8503, 4.3517, "europe-markets", "multi-asset", ["EU", "policy", "regulation", "fiscal-coordination", "sanctions", "energy-security", "competition"], ["earth.ft-alphaville-markets", "earth.economist-finance-economics", "earth.investing-market-news"], color="#dc2626"),
+    rss_news_source("earth.cityam-uk-markets", "City A.M. UK Markets News", "City A.M. coverage of London markets, banking, fintech, equities, rates, real estate, transport, regulation, and UK corporate catalysts.", "https://www.cityam.com/feed/", "economic", "London Financial District", 51.5136, -0.098, "europe-markets", "multi-asset", ["UK", "London", "markets", "banking", "fintech", "equities", "rates", "real-estate"], ["earth.ft-alphaville-markets", "earth.economist-finance-economics", "earth.investing-market-news"], color="#7c3aed"),
+    rss_news_source("earth.independent-ireland-business", "Irish Independent Business News", "Irish Independent business coverage of Irish and European companies, finance, technology, agriculture, property, taxation, and market-sensitive policy.", "https://www.independent.ie/business/rss/", "economic", "Dublin Financial District", 53.3498, -6.2603, "europe-markets", "multi-asset", ["Ireland", "Europe", "companies", "finance", "technology", "agriculture", "property", "taxation"], ["earth.ft-alphaville-markets", "earth.economist-finance-economics", "earth.investing-market-news"], color="#059669"),
+    rss_news_source("earth.trends-belgium-business", "Trends Belgium Business News", "Trends coverage of Belgian and European business, finance, industrial policy, energy, logistics, technology, and corporate market catalysts.", "https://www.trends.be/feed/", "economic", "Brussels EU District", 50.8503, 4.3517, "europe-markets", "multi-asset", ["Belgium", "Europe", "business", "finance", "industrial-policy", "energy", "logistics", "technology"], ["earth.ft-alphaville-markets", "earth.economist-finance-economics", "earth.investing-market-news"], color="#f59e0b"),
+    rss_news_source("earth.economist-europe-news", "Economist Europe News", "Economist Europe analysis of regional politics, security, fiscal policy, migration, energy, industrial competitiveness, and macro-financial transmission.", "https://www.economist.com/europe/rss.xml", "intelligence", "London Financial District", 51.5136, -0.098, "europe-markets", "multi-asset", ["Europe", "politics", "security", "fiscal-policy", "migration", "energy", "industrial-competitiveness"], ["earth.ft-alphaville-markets", "earth.economist-finance-economics", "earth.investing-market-news"], color="#dc2626"),
+    rss_news_source("earth.cna-singapore-business", "CNA Singapore Business News", "Channel NewsAsia business coverage of Singapore and Southeast Asian markets, banking, technology, property, trade, energy, and regional corporate catalysts.", "https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml&category=6511", "economic", "Singapore Financial District", 1.3521, 103.8198, "southeast-asia-markets", "multi-asset", ["Singapore", "Southeast-Asia", "business", "banking", "technology", "property", "trade"], ["earth.scmp-business-news", "earth.nikkei-asia-news", "earth.investing-market-news"], color="#dc2626"),
+    rss_news_source("earth.philstar-philippines-business", "Philstar Philippines Business News", "Philippine Star business coverage of Philippine markets, banking, consumption, infrastructure, energy, overseas remittances, and corporate catalysts.", "https://www.philstar.com/rss/business", "economic", "Manila Financial District", 14.5995, 120.9842, "southeast-asia-markets", "multi-asset", ["Philippines", "markets", "banking", "consumption", "infrastructure", "energy", "remittances"], ["earth.scmp-business-news", "earth.nikkei-asia-news", "earth.investing-market-news"], color="#2563eb"),
+    rss_news_source("earth.bangkokpost-thailand-business", "Bangkok Post Thailand Business News", "Bangkok Post business coverage of Thai markets, tourism, banking, manufacturing, energy, exports, infrastructure, and regional trading catalysts.", "https://www.bangkokpost.com/rss/data/business.xml", "economic", "Bangkok Financial District", 13.7563, 100.5018, "southeast-asia-markets", "multi-asset", ["Thailand", "markets", "tourism", "banking", "manufacturing", "energy", "exports"], ["earth.scmp-business-news", "earth.nikkei-asia-news", "earth.investing-market-news"], color="#7c3aed"),
+    rss_news_source("earth.vnexpress-vietnam-business", "VnExpress Vietnam Business News", "VnExpress business coverage of Vietnamese manufacturing, exports, foreign investment, banking, property, technology, infrastructure, and supply-chain catalysts.", "https://e.vnexpress.net/rss/business.rss", "economic", "Hanoi Financial District", 21.0278, 105.8342, "southeast-asia-markets", "multi-asset", ["Vietnam", "manufacturing", "exports", "foreign-investment", "banking", "property", "supply-chain"], ["earth.scmp-business-news", "earth.nikkei-asia-news", "earth.investing-market-news"], color="#dc2626"),
+    rss_news_source("earth.fmt-malaysia-business", "Free Malaysia Today Business News", "Free Malaysia Today business coverage of Malaysian markets, ringgit, banking, energy, plantations, technology, infrastructure, and policy catalysts.", "https://www.freemalaysiatoday.com/category/business/feed", "economic", "Kuala Lumpur Financial District", 3.139, 101.6869, "southeast-asia-markets", "multi-asset", ["Malaysia", "markets", "ringgit", "banking", "energy", "plantations", "technology", "infrastructure"], ["earth.scmp-business-news", "earth.nikkei-asia-news", "earth.investing-market-news"], color="#f59e0b"),
+    rss_news_source("earth.scmp-top-news", "SCMP Top News", "South China Morning Post top coverage of China, Hong Kong, Asia geopolitics, policy, security, trade, technology, and macro-sensitive regional developments.", "https://www.scmp.com/rss/91/feed", "intelligence", "Hong Kong financial center", 22.319, 114.169, "china-macro-news", "multi-asset", ["China", "Hong-Kong", "Asia", "geopolitics", "policy", "security", "trade", "technology"], ["earth.scmp-business-news", "earth.nikkei-asia-news", "earth.investing-market-news"], color="#ef4444"),
+    rss_news_source("earth.scmp-china-economy-news", "SCMP China Economy News", "South China Morning Post China economy coverage of growth, trade, manufacturing, property, inflation, employment, industrial policy, and financial-system risk.", "https://www.scmp.com/rss/318421/feed", "economic", "Hong Kong financial center", 22.319, 114.169, "china-macro-news", "multi-asset", ["China", "economy", "growth", "trade", "manufacturing", "property", "inflation", "industrial-policy"], ["earth.scmp-business-news", "earth.nikkei-asia-news", "earth.investing-market-news"], color="#ef4444"),
+    rss_news_source("earth.abc-australia-business", "ABC Australia Business News", "ABC business coverage of Australian markets, banking, energy, mining, housing, consumer demand, regulation, and macro-financial catalysts.", "https://www.abc.net.au/news/feed/51120/rss.xml", "economic", "Sydney Financial District", -33.8688, 151.2093, "oceania-markets", "multi-asset", ["Australia", "markets", "banking", "energy", "mining", "housing", "consumer-demand"], ["earth.rba-media-releases", "earth.nikkei-asia-news", "earth.worldbank-exports-gdp"], color="#2563eb"),
+    rss_news_source("earth.smh-australia-business", "SMH Australia Business News", "Sydney Morning Herald business coverage of Australian equities, banking, retail, property, mining, energy, regulation, and corporate catalysts.", "https://www.smh.com.au/rss/business.xml", "economic", "Sydney Financial District", -33.8688, 151.2093, "oceania-markets", "multi-asset", ["Australia", "equities", "banking", "retail", "property", "mining", "energy", "regulation"], ["earth.rba-media-releases", "earth.nikkei-asia-news", "earth.worldbank-exports-gdp"], color="#7c3aed"),
+    rss_news_source("earth.nzherald-business", "New Zealand Herald Business News", "New Zealand Herald business coverage of New Zealand markets, dairy, property, banking, tourism, energy, trade, and corporate catalysts.", "https://www.nzherald.co.nz/arc/outboundfeeds/rss/section/business/?outputType=xml", "economic", "Auckland Financial District", -36.8509, 174.7645, "oceania-markets", "multi-asset", ["New-Zealand", "markets", "dairy", "property", "banking", "tourism", "energy", "trade"], ["earth.rba-media-releases", "earth.nikkei-asia-news", "earth.worldbank-exports-gdp"], color="#059669"),
+    rss_news_source("earth.rnz-newzealand-business", "RNZ New Zealand Business News", "Radio New Zealand business coverage of New Zealand macro policy, agriculture, housing, infrastructure, energy, trade, and market-sensitive developments.", "https://www.rnz.co.nz/rss/business.xml", "economic", "Wellington Financial District", -41.2865, 174.7762, "oceania-markets", "multi-asset", ["New-Zealand", "macro-policy", "agriculture", "housing", "infrastructure", "energy", "trade"], ["earth.rba-media-releases", "earth.nikkei-asia-news", "earth.worldbank-exports-gdp"], color="#dc2626"),
+    rss_news_source("earth.smallcaps-australia-markets", "Small Caps Australia Markets News", "Small Caps coverage of Australian small-cap equities, mining exploration, battery metals, biotechnology, capital raises, and speculative market catalysts.", "https://smallcaps.com.au/feed/", "economic", "Sydney Financial District", -33.8688, 151.2093, "oceania-markets", "multi-asset", ["Australia", "small-caps", "equities", "mining-exploration", "battery-metals", "biotechnology", "capital-raises"], ["earth.rba-media-releases", "earth.nikkei-asia-news", "earth.worldbank-exports-gdp"], color="#f59e0b"),
+    rss_news_source("earth.postcourier-png-business", "Post-Courier Papua New Guinea News", "Post-Courier coverage of Papua New Guinea business, mining, LNG, agriculture, infrastructure, politics, and frontier-market catalysts.", "https://www.postcourier.com.pg/feed/", "economic", "Port Moresby Commercial Center", -9.4438, 147.1803, "oceania-frontier-markets", "multi-asset", ["Papua-New-Guinea", "business", "mining", "LNG", "agriculture", "infrastructure", "frontier-markets"], ["earth.rba-media-releases", "earth.nikkei-asia-news", "earth.worldbank-exports-gdp"], color="#84cc16"),
+    rss_news_source("earth.devpolicy-pacific-development", "DevPolicy Pacific Development News", "Development Policy Centre coverage of Pacific development finance, labor mobility, infrastructure, climate adaptation, aid flows, and regional macro-political risk.", "https://devpolicy.org/feed/", "intelligence", "Canberra Policy Center", -35.2809, 149.13, "pacific-development", "multi-asset", ["Pacific", "development-finance", "labor-mobility", "infrastructure", "climate-adaptation", "aid-flows"], ["earth.rba-media-releases", "earth.nikkei-asia-news", "earth.worldbank-exports-gdp"], color="#06b6d4"),
+    rss_news_source("earth.cbc-canada-business", "CBC Canada Business News", "CBC business coverage of Canadian markets, banking, energy, housing, consumer demand, labor, trade, regulation, and macro-financial catalysts.", "https://www.cbc.ca/webfeed/rss/rss-business", "economic", "Toronto Financial District", 43.6532, -79.3832, "canada-markets", "multi-asset", ["Canada", "markets", "banking", "energy", "housing", "consumer-demand", "labor", "trade"], ["earth.bank-of-canada-press", "earth.producer-agriculture-news", "earth.investing-market-news"], color="#dc2626"),
+    rss_news_source("earth.constructconnect-canada-construction", "ConstructConnect Canada Construction News", "Journal of Commerce coverage of Canadian construction, infrastructure, labor, procurement, industrial projects, housing, and construction-cost catalysts.", "https://canada.constructconnect.com/joc/feed", "economic", "Vancouver Commercial Center", 49.2827, -123.1207, "canada-markets", "multi-asset", ["Canada", "construction", "infrastructure", "labor", "procurement", "industrial-projects", "housing"], ["earth.bank-of-canada-press", "earth.producer-agriculture-news", "earth.investing-market-news"], color="#f59e0b"),
+    rss_news_source("earth.canadianminingjournal-news", "Canadian Mining Journal News", "Canadian Mining Journal coverage of Canadian mining projects, critical minerals, exploration, mine operations, permitting, processing, and commodity supply catalysts.", "https://www.canadianminingjournal.com/feed/", "economic", "Toronto Mining Finance Hub", 43.6532, -79.3832, "canada-markets", "multi-asset", ["Canada", "mining", "critical-minerals", "exploration", "mine-operations", "permitting", "commodity-supply"], ["earth.bank-of-canada-press", "earth.producer-agriculture-news", "earth.investing-market-news"], color="#a16207"),
+    rss_news_source("earth.canadianmanufacturing-industry", "Canadian Manufacturing Industry News", "Canadian Manufacturing coverage of industrial production, automation, supply chains, energy costs, labor, factory investment, and manufacturing-sector catalysts.", "https://www.canadianmanufacturing.com/feed/", "economic", "Toronto Financial District", 43.6532, -79.3832, "canada-markets", "multi-asset", ["Canada", "manufacturing", "industrial-production", "automation", "supply-chain", "energy-costs", "factory-investment"], ["earth.bank-of-canada-press", "earth.producer-agriculture-news", "earth.investing-market-news"], color="#2563eb"),
+    rss_news_source("earth.biv-britishcolumbia-business", "Business in Vancouver News", "Business in Vancouver coverage of British Columbia companies, real estate, ports, energy, technology, film, forestry, trade, and regional market catalysts.", "https://biv.com/rss", "economic", "Vancouver Commercial Center", 49.2827, -123.1207, "canada-markets", "multi-asset", ["British-Columbia", "companies", "real-estate", "ports", "energy", "technology", "forestry", "trade"], ["earth.bank-of-canada-press", "earth.producer-agriculture-news", "earth.investing-market-news"], color="#059669"),
+    rss_news_source("earth.northernminer-canada-mining", "Northern Miner Canada Mining News", "Northern Miner coverage of Canadian and global mining finance, exploration, gold, copper, critical minerals, capital raises, permitting, and resource-equity catalysts.", "https://www.northernminer.com/feed/", "economic", "Toronto Mining Finance Hub", 43.6532, -79.3832, "canada-markets", "multi-asset", ["Canada", "mining-finance", "exploration", "gold", "copper", "critical-minerals", "capital-raises"], ["earth.bank-of-canada-press", "earth.producer-agriculture-news", "earth.investing-market-news"], color="#eab308"),
+    rss_news_source("earth.insurancebusiness-canada", "Insurance Business Canada News", "Insurance Business Canada coverage of insurance markets, climate loss, catastrophe exposure, rates, regulation, underwriting, and financial-risk transfer catalysts.", "https://www.insurancebusinessmag.com/ca/rss/", "intelligence", "Toronto Financial District", 43.6532, -79.3832, "canada-markets", "multi-asset", ["Canada", "insurance", "climate-loss", "catastrophe-exposure", "rates", "regulation", "underwriting"], ["earth.bank-of-canada-press", "earth.producer-agriculture-news", "earth.investing-market-news"], color="#7c3aed"),
+    rss_news_source("earth.aviationweek-aerospace-news", "Aviation Week Aerospace News", "Aviation Week coverage of airlines, aircraft manufacturing, defense aerospace, supply chains, safety, space, and aviation-sector market catalysts.", "https://aviationweek.com/rss.xml", "aviation", "Washington DC Aviation Hub", 38.907, -77.037, "aerospace-logistics", "commodities", ["aviation", "airlines", "aircraft-manufacturing", "defense-aerospace", "supply-chain", "space"], ["earth.freightwaves-logistics-news", "earth.gcaptain-maritime-news", "earth.adsb-hongkong-cargo-traffic"], color="#2563eb"),
+    rss_news_source("earth.flightglobal-aviation-news", "FlightGlobal Aviation News", "FlightGlobal coverage of airlines, aircraft orders, airports, aerospace manufacturing, safety, defense aviation, and global air-transport market catalysts.", "https://www.flightglobal.com/rss", "aviation", "London Heathrow", 51.47, -0.4543, "aerospace-logistics", "commodities", ["aviation", "airlines", "aircraft-orders", "airports", "aerospace-manufacturing", "air-transport"], ["earth.freightwaves-logistics-news", "earth.gcaptain-maritime-news", "earth.adsb-hongkong-cargo-traffic"], color="#0284c7"),
+    rss_news_source("earth.aircargonews-cargo-news", "Air Cargo News", "Air Cargo News coverage of air freight rates, cargo capacity, airport logistics, ecommerce shipping, freighter operations, and time-critical supply-chain catalysts.", "https://www.aircargonews.net/feed/", "aviation", "London Heathrow", 51.47, -0.4543, "air-cargo-logistics", "commodities", ["air-freight", "cargo-capacity", "airport-logistics", "ecommerce-shipping", "freighters", "supply-chain"], ["earth.freightwaves-logistics-news", "earth.gcaptain-maritime-news", "earth.adsb-hongkong-cargo-traffic"], color="#7c3aed"),
+    rss_news_source("earth.railwaygazette-rail-news", "Railway Gazette Rail News", "Railway Gazette coverage of rail infrastructure, freight rail, rolling stock, signaling, cross-border corridors, public investment, and logistics-capacity catalysts.", "https://www.railwaygazette.com/rss", "infrastructure", "London Rail Hub", 51.507, -0.1276, "rail-logistics", "commodities", ["rail", "freight-rail", "rolling-stock", "signaling", "cross-border-corridors", "logistics-capacity"], ["earth.freightwaves-logistics-news", "earth.gcaptain-maritime-news", "earth.adsb-hongkong-cargo-traffic"], color="#059669"),
+    rss_news_source("earth.seatrade-maritime-news", "Seatrade Maritime News", "Seatrade Maritime coverage of shipping markets, ports, containers, tankers, dry bulk, maritime security, decarbonization, and ocean freight catalysts.", "https://www.seatrade-maritime.com/rss.xml", "maritime", "Singapore Port", 1.2644, 103.84, "maritime-logistics", "commodities", ["shipping", "ports", "containers", "tankers", "dry-bulk", "maritime-security", "ocean-freight"], ["earth.freightwaves-logistics-news", "earth.gcaptain-maritime-news", "earth.adsb-hongkong-cargo-traffic"], color="#06b6d4"),
+    rss_news_source("earth.containernews-shipping", "Container News Shipping News", "Container News coverage of container shipping, port congestion, terminal capacity, liner schedules, freight rates, equipment shortages, and supply-chain disruption.", "https://container-news.com/feed/", "maritime", "Rotterdam Port", 51.9555, 4.4652, "container-logistics", "commodities", ["container-shipping", "port-congestion", "terminal-capacity", "liner-schedules", "freight-rates", "equipment-shortages"], ["earth.freightwaves-logistics-news", "earth.gcaptain-maritime-news", "earth.adsb-hongkong-cargo-traffic"], color="#0ea5e9"),
+    rss_news_source("earth.logisticsmanager-supplychain", "Logistics Manager Supply Chain News", "Logistics Manager coverage of warehousing, distribution, freight forwarding, inventory strategy, transport costs, supply-chain technology, and logistics disruption.", "https://www.logisticsmanager.com/feed/", "infrastructure", "London Logistics Hub", 51.507, -0.1276, "supply-chain-logistics", "commodities", ["warehousing", "distribution", "freight-forwarding", "inventory-strategy", "transport-costs", "logistics-disruption"], ["earth.freightwaves-logistics-news", "earth.gcaptain-maritime-news", "earth.adsb-hongkong-cargo-traffic"], color="#f59e0b"),
+    rss_news_source("earth.supplychaindive-logistics", "Supply Chain Dive Logistics News", "Supply Chain Dive coverage of freight, procurement, manufacturing supply chains, inventory, tariffs, logistics technology, retail distribution, and disruption risk.", "https://www.supplychaindive.com/feeds/news/", "infrastructure", "Washington DC Logistics Hub", 38.907, -77.037, "supply-chain-logistics", "commodities", ["freight", "procurement", "manufacturing-supply-chain", "inventory", "tariffs", "retail-distribution", "disruption-risk"], ["earth.freightwaves-logistics-news", "earth.gcaptain-maritime-news", "earth.adsb-hongkong-cargo-traffic"], color="#dc2626"),
+    rss_news_source("earth.defensenews-global-defense", "Defense News Global Defense", "Defense News coverage of defense procurement, military conflict, weapons programs, defense-industrial production, alliances, and geopolitical market catalysts.", "https://www.defensenews.com/arc/outboundfeeds/rss/?outputType=xml", "intelligence", "Washington DC Defense Hub", 38.907, -77.037, "defense-security", "defense-geopolitical-risk", ["defense-procurement", "military-conflict", "weapons-programs", "defense-industrial-production", "alliances"], ["earth.middleeastmonitor-geopolitics", "earth.aviationweek-aerospace-news", "earth.reliefweb-humanitarian-updates"], color="#dc2626"),
+    rss_news_source("earth.breakingdefense-defense-news", "Breaking Defense News", "Breaking Defense coverage of defense technology, Pentagon policy, procurement, weapons production, military modernization, and defense-contractor catalysts.", "https://breakingdefense.com/feed/", "intelligence", "Washington DC Defense Hub", 38.907, -77.037, "defense-security", "defense-geopolitical-risk", ["defense-technology", "Pentagon", "procurement", "weapons-production", "military-modernization", "defense-contractors"], ["earth.middleeastmonitor-geopolitics", "earth.aviationweek-aerospace-news", "earth.reliefweb-humanitarian-updates"], color="#f97316"),
+    rss_news_source("earth.defenseone-security-news", "Defense One Security News", "Defense One coverage of national security, military operations, defense technology, cybersecurity, procurement, geopolitics, and security-policy catalysts.", "https://www.defenseone.com/rss/all/", "intelligence", "Washington DC Defense Hub", 38.907, -77.037, "defense-security", "defense-geopolitical-risk", ["national-security", "military-operations", "defense-technology", "cybersecurity", "procurement", "geopolitics"], ["earth.middleeastmonitor-geopolitics", "earth.aviationweek-aerospace-news", "earth.reliefweb-humanitarian-updates"], color="#7c3aed"),
+    rss_news_source("earth.navalnews-naval-defense", "Naval News Naval Defense News", "Naval News coverage of naval procurement, shipbuilding, maritime security, fleet deployments, sea-lane conflict, shipyards, and maritime-defense catalysts.", "https://www.navalnews.com/feed/", "intelligence", "Singapore Maritime Security Hub", 1.2644, 103.84, "naval-security", "defense-geopolitical-risk", ["naval-procurement", "shipbuilding", "maritime-security", "fleet-deployments", "sea-lane-conflict", "shipyards"], ["earth.middleeastmonitor-geopolitics", "earth.aviationweek-aerospace-news", "earth.reliefweb-humanitarian-updates"], color="#0284c7"),
+    rss_news_source("earth.spacenews-space-industry", "SpaceNews Space Industry News", "SpaceNews coverage of launch, satellites, defense space, space policy, orbital infrastructure, commercial space investment, and aerospace supply-chain catalysts.", "https://spacenews.com/feed/", "intelligence", "Washington DC Space Hub", 38.907, -77.037, "space-security", "defense-geopolitical-risk", ["launch", "satellites", "defense-space", "space-policy", "orbital-infrastructure", "commercial-space"], ["earth.middleeastmonitor-geopolitics", "earth.aviationweek-aerospace-news", "earth.reliefweb-humanitarian-updates"], color="#2563eb"),
+    rss_news_source("earth.spaceflightnow-launch-news", "Spaceflight Now Launch News", "Spaceflight Now coverage of rocket launches, spacecraft missions, launch delays, space infrastructure, crewed flight, and aerospace operational catalysts.", "https://spaceflightnow.com/feed/", "intelligence", "Cape Canaveral Spaceport", 28.3922, -80.6077, "space-security", "defense-geopolitical-risk", ["rocket-launches", "spacecraft", "launch-delays", "space-infrastructure", "crewed-flight", "aerospace-operations"], ["earth.middleeastmonitor-geopolitics", "earth.aviationweek-aerospace-news", "earth.reliefweb-humanitarian-updates"], color="#06b6d4"),
+    rss_news_source("earth.satellitetoday-space-economy", "Satellite Today Space Economy News", "Satellite Today coverage of satellite communications, Earth observation, orbital connectivity, defense space, commercial operators, spectrum, and space-economy catalysts.", "https://www.satellitetoday.com/feed/", "intelligence", "Washington DC Space Hub", 38.907, -77.037, "space-security", "defense-geopolitical-risk", ["satellite-communications", "earth-observation", "orbital-connectivity", "defense-space", "spectrum", "space-economy"], ["earth.middleeastmonitor-geopolitics", "earth.aviationweek-aerospace-news", "earth.reliefweb-humanitarian-updates"], color="#84cc16"),
+    rss_news_source("earth.theverge-technology-news", "The Verge Technology News", "The Verge coverage of consumer technology, AI platforms, semiconductors, devices, regulation, platform competition, and technology-equity catalysts.", "https://www.theverge.com/rss/index.xml", "cyber", "New York Technology Hub", 40.7128, -74.006, "technology-equities", "equities", ["consumer-technology", "AI-platforms", "semiconductors", "devices", "regulation", "platform-competition"], ["earth.wsj-technology-news", "earth.defenseone-security-news", "earth.cnbc-investing-news"], color="#7c3aed"),
+    rss_news_source("earth.arstechnica-technology-news", "Ars Technica Technology News", "Ars Technica coverage of AI, semiconductors, software, cybersecurity, science, infrastructure, regulation, and technology-sector catalysts.", "https://feeds.arstechnica.com/arstechnica/index", "cyber", "San Francisco Technology Hub", 37.7749, -122.4194, "technology-equities", "equities", ["AI", "semiconductors", "software", "cybersecurity", "science", "infrastructure", "regulation"], ["earth.wsj-technology-news", "earth.defenseone-security-news", "earth.cnbc-investing-news"], color="#f97316"),
+    rss_news_source("earth.wired-business-technology", "Wired Business Technology News", "Wired business coverage of AI, platforms, cybersecurity, digital infrastructure, regulation, labor, and technology-market catalysts.", "https://www.wired.com/feed/category/business/latest/rss", "cyber", "San Francisco Technology Hub", 37.7749, -122.4194, "technology-equities", "equities", ["AI", "platforms", "cybersecurity", "digital-infrastructure", "regulation", "technology-markets"], ["earth.wsj-technology-news", "earth.defenseone-security-news", "earth.cnbc-investing-news"], color="#111827"),
+    rss_news_source("earth.mittechreview-ai-news", "MIT Technology Review AI News", "MIT Technology Review coverage of AI, computing, biotechnology, energy technology, semiconductors, innovation policy, and technology commercialization catalysts.", "https://www.technologyreview.com/feed/", "cyber", "Cambridge Massachusetts Technology Hub", 42.3736, -71.1097, "technology-equities", "equities", ["AI", "computing", "biotechnology", "energy-technology", "semiconductors", "innovation-policy"], ["earth.wsj-technology-news", "earth.defenseone-security-news", "earth.cnbc-investing-news"], color="#dc2626"),
+    rss_news_source("earth.zdnet-enterprise-tech", "ZDNet Enterprise Technology News", "ZDNet coverage of enterprise software, cloud, AI, cybersecurity, devices, IT infrastructure, and technology-equity catalysts.", "https://www.zdnet.com/news/rss.xml", "cyber", "New York Technology Hub", 40.7128, -74.006, "technology-equities", "equities", ["enterprise-software", "cloud", "AI", "cybersecurity", "devices", "IT-infrastructure"], ["earth.wsj-technology-news", "earth.defenseone-security-news", "earth.cnbc-investing-news"], color="#2563eb"),
+    rss_news_source("earth.siliconangle-enterprise-tech", "SiliconANGLE Enterprise Technology News", "SiliconANGLE coverage of cloud infrastructure, AI, semiconductors, cybersecurity, enterprise software, startups, and technology-market catalysts.", "https://siliconangle.com/feed/", "cyber", "Palo Alto Technology Hub", 37.4419, -122.143, "technology-equities", "equities", ["cloud-infrastructure", "AI", "semiconductors", "cybersecurity", "enterprise-software", "startups"], ["earth.wsj-technology-news", "earth.defenseone-security-news", "earth.cnbc-investing-news"], color="#059669"),
+    rss_news_source("earth.therecord-cyber-news", "The Record Cybersecurity News", "The Record coverage of cyberattacks, state-backed hacking, vulnerability exploitation, critical infrastructure risk, cyber policy, and corporate security catalysts.", "https://therecord.media/feed", "cyber", "Washington DC Cybersecurity Hub", 38.907, -77.037, "cybersecurity-risk", "equities", ["cyberattacks", "state-backed-hacking", "vulnerability-exploitation", "critical-infrastructure", "cyber-policy"], ["earth.wsj-technology-news", "earth.defenseone-security-news", "earth.cnbc-investing-news"], color="#dc2626"),
+    rss_news_source("earth.darkreading-cyber-news", "Dark Reading Cybersecurity News", "Dark Reading coverage of enterprise cybersecurity, vulnerabilities, ransomware, cloud security, threat intelligence, regulation, and operational-risk catalysts.", "https://www.darkreading.com/rss.xml", "cyber", "New York Cybersecurity Hub", 40.7128, -74.006, "cybersecurity-risk", "equities", ["enterprise-cybersecurity", "vulnerabilities", "ransomware", "cloud-security", "threat-intelligence"], ["earth.wsj-technology-news", "earth.defenseone-security-news", "earth.cnbc-investing-news"], color="#7c3aed"),
+    rss_news_source("earth.cyberscoop-cyber-policy", "CyberScoop Cyber Policy News", "CyberScoop coverage of government cybersecurity, state-backed hacking, critical infrastructure defense, cyber regulation, intelligence, and security-policy catalysts.", "https://cyberscoop.com/feed/", "cyber", "Washington DC Cybersecurity Hub", 38.907, -77.037, "cybersecurity-risk", "equities", ["government-cybersecurity", "state-backed-hacking", "critical-infrastructure-defense", "cyber-regulation", "intelligence"], ["earth.wsj-technology-news", "earth.defenseone-security-news", "earth.cnbc-investing-news"], color="#2563eb"),
+    rss_news_source("earth.hackernews-cyber-threats", "The Hacker News Cyber Threats", "The Hacker News coverage of vulnerabilities, malware, ransomware, exploit chains, data breaches, enterprise exposure, and fast-moving cybersecurity catalysts.", "https://thehackernews.com/feeds/posts/default", "cyber", "Singapore Cybersecurity Hub", 1.3521, 103.8198, "cybersecurity-risk", "equities", ["vulnerabilities", "malware", "ransomware", "exploit-chains", "data-breaches", "enterprise-exposure"], ["earth.wsj-technology-news", "earth.defenseone-security-news", "earth.cnbc-investing-news"], color="#ef4444"),
     # Global outlets
     rss_news_source("earth.nyt-world-news", "New York Times World News", "New York Times world headlines geocoded from explicit place mentions for geopolitical and macro risk correlation.", "https://rss.nytimes.com/services/xml/rss/nyt/World.xml", "intelligence", "New York media center", 40.712, -74.006, "world-news", "macro-political-risk", ["world-news", "geopolitics", "United-States"], ["earth.gdelt-global-news-events", "earth.bbc-world-news"]),
     rss_news_source("earth.nyt-business-news", "New York Times Business News", "New York Times business, markets, technology, energy, labor, and trade headlines correlated with macro and market key levels.", "https://rss.nytimes.com/services/xml/rss/nyt/Business.xml", "economic", "New York financial center", 40.706, -74.011, "business-news", "multi-asset", ["business", "markets", "technology", "energy"], ["earth.google-news-world-markets", "earth.keylevels-sp500"]),
@@ -1862,6 +2202,20 @@ GLOBAL_MARKET_NEWS_SOURCES = [
     rss_news_source("earth.nhk-japan-news", "NHK Japan News", "NHK Japan headlines in Japanese with place-aware extraction where supported, adding direct Japan macro and geopolitical coverage.", "https://www.nhk.or.jp/rss/news/cat0.xml", "intelligence", "Tokyo media center", 35.676, 139.650, "world-news", "macro-political-risk", ["Japan", "Asia-Pacific", "geopolitics"], ["earth.keylevels-dollar-yen", "earth.gdelt-global-news-events"]),
     rss_news_source("earth.japan-times-news", "Japan Times News", "Japan Times national, world, and business headlines geocoded from explicit place mentions for Japan and Asia-Pacific macro coverage.", "https://www.japantimes.co.jp/feed/", "intelligence", "Tokyo media center", 35.676, 139.650, "world-news", "macro-political-risk", ["Japan", "Asia-Pacific", "business"], ["earth.keylevels-dollar-yen", "earth.nhk-japan-news"]),
     rss_news_source("earth.scmp-china-news", "South China Morning Post China News", "South China Morning Post China and Asia headlines geocoded from explicit place mentions for Chinese macro, trade, and geopolitical risk coverage.", "https://www.scmp.com/rss/4/feed", "intelligence", "Hong Kong media center", 22.319, 114.169, "world-news", "macro-political-risk", ["China", "Hong-Kong", "trade", "Asia-Pacific"], ["earth.google-news-asia-pacific-markets", "earth.keylevels-bitcoin"]),
+    rss_news_source("earth.korea-herald-business-news", "Korea Herald Business News", "Korea Herald business, market, technology, trade, and macro headlines for South Korea and Asia-Pacific trading correlation.", "https://www.koreaherald.com/rss/kh_Business", "economic", "Seoul financial center", 37.566, 126.978, "korean-market-news", "asia-pacific-equities", ["South-Korea", "business", "markets", "technology", "trade"], ["earth.google-news-asia-pacific-markets", "earth.scmp-china-news"], color="#38bdf8"),
+    rss_news_source("earth.korea-herald-world-news", "Korea Herald World News", "Korea Herald world and geopolitical headlines geocoded from explicit place mentions for Asia-Pacific macro risk correlation.", "https://www.koreaherald.com/rss/kh_World", "intelligence", "Seoul media center", 37.566, 126.978, "world-news", "macro-political-risk", ["South-Korea", "world-news", "geopolitics", "Asia-Pacific"], ["earth.gdelt-global-news-events", "earth.google-news-asia-pacific-markets"], color="#38bdf8"),
+    rss_news_source("earth.asiae-stock-news", "Asia Economy Stock News", "Asia Economy Korean stock-market, listed-company, sector, and investor headlines for Korean equity and Asia-Pacific risk correlation.", "https://view.asiae.co.kr/rss/stock.htm", "economic", "Seoul financial center", 37.566, 126.978, "korean-equities-news", "asia-pacific-equities", ["South-Korea", "stocks", "equities", "listed-companies"], ["earth.korea-herald-business-news", "earth.google-news-asia-pacific-markets"], color="#38bdf8"),
+    rss_news_source("earth.asiae-economy-news", "Asia Economy Macro News", "Asia Economy Korean macroeconomic, policy, property, household, and financial-system headlines for Korean rates and Asia-Pacific macro correlation.", "https://view.asiae.co.kr/rss/economy.htm", "economic", "Seoul financial center", 37.566, 126.978, "korean-macro-news", "asia-pacific-rates", ["South-Korea", "economy", "policy", "rates", "property"], ["earth.asiae-stock-news", "earth.google-news-asia-pacific-markets"], color="#38bdf8"),
+    rss_news_source("earth.asiae-world-news", "Asia Economy World News", "Asia Economy international and geopolitical headlines geocoded from explicit place mentions for Korean and Asia-Pacific risk correlation.", "https://view.asiae.co.kr/rss/world.htm", "intelligence", "Seoul media center", 37.566, 126.978, "world-news", "macro-political-risk", ["South-Korea", "world-news", "geopolitics", "Asia-Pacific"], ["earth.korea-herald-world-news", "earth.gdelt-global-news-events"], color="#38bdf8"),
+    rss_news_source("earth.hankyung-economy-news", "Hankyung Economy News", "Korea Economic Daily macroeconomic, policy, industrial, labor, property, and trade headlines for Korean market and Asia-Pacific macro correlation.", "https://www.hankyung.com/feed/economy", "economic", "Seoul financial center", 37.566, 126.978, "korean-macro-news", "asia-pacific-rates", ["South-Korea", "economy", "policy", "trade", "industry"], ["earth.asiae-economy-news", "earth.google-news-asia-pacific-markets"], color="#38bdf8"),
+    rss_news_source("earth.hankyung-finance-news", "Hankyung Finance News", "Korea Economic Daily finance, banking, securities, insurance, and market headlines for Korean financial-sector and Asia-Pacific trading correlation.", "https://www.hankyung.com/feed/finance", "economic", "Seoul financial center", 37.566, 126.978, "korean-financial-news", "asia-pacific-equities", ["South-Korea", "finance", "banking", "securities", "markets"], ["earth.hankyung-economy-news", "earth.asiae-stock-news"], color="#38bdf8"),
+    rss_news_source("earth.nikkei-asia-news", "Nikkei Asia News", "Nikkei Asia business, markets, technology, geopolitics, and regional macro headlines for Japan and Asia-Pacific trading correlation.", "https://asia.nikkei.com/rss/feed/nar", "economic", "Tokyo financial center", 35.676, 139.650, "asia-pacific-market-news", "asia-pacific-equities", ["Japan", "Asia-Pacific", "markets", "technology", "geopolitics"], ["earth.bank-of-japan-news", "earth.keylevels-dollar-yen", "earth.google-news-asia-pacific-markets"], color="#ef4444"),
+    rss_news_source("earth.nikkei-business-news", "Nikkei Business News", "Nikkei Business Japanese corporate, technology, industrial, market, and management headlines for Japan equity and yen correlation.", "https://business.nikkei.com/rss/sns/nb.rdf", "economic", "Tokyo financial center", 35.676, 139.650, "japan-business-news", "japan-equities", ["Japan", "business", "corporates", "technology", "industry"], ["earth.nikkei-asia-news", "earth.keylevels-japan-ewj", "earth.keylevels-dollar-yen"], color="#ef4444"),
+    rss_news_source("earth.fnnews-korea-news", "Financial News Korea", "Financial News Korea broad market, economic, policy, corporate, and financial headlines for South Korea trading and macro correlation.", "https://www.fnnews.com/rss/r20/fn_realnews_all.xml", "economic", "Seoul financial center", 37.566, 126.978, "korean-market-news", "asia-pacific-equities", ["South-Korea", "markets", "economy", "corporates", "policy"], ["earth.hankyung-finance-news", "earth.asiae-stock-news"], color="#38bdf8"),
+    rss_news_source("earth.nbs-china-statistical-releases", "NBS China Statistical Releases", "China National Bureau of Statistics official releases covering industrial production, retail sales, fixed-asset investment, GDP, inflation, property, and macro data for China, commodity, and Asia-Pacific trading correlation.", "https://www.stats.gov.cn/english/PressRelease/rss.xml", "economic", "National Bureau of Statistics Beijing", 39.904, 116.407, "china-macro-statistics", "china-macro", ["China", "NBS", "GDP", "inflation", "industrial-production", "retail-sales", "property"], ["earth.scmp-china-news", "earth.google-news-asia-pacific-markets", "earth.cftc-copper-positioning"], color="#ef4444"),
+    rss_news_source("earth.itworld-korea-technology-news", "ITWorld Korea Technology News", "ITWorld Korea enterprise-technology, semiconductor, artificial-intelligence, cybersecurity, software, cloud, and IT-industry headlines for Korean technology-equity correlation.", "https://www.itworld.co.kr/rss", "economic", "Seoul technology center", 37.566, 126.978, "korean-technology-news", "technology-equities", ["South-Korea", "technology", "semiconductors", "AI", "cybersecurity", "software"], ["earth.hankyung-finance-news", "earth.asiae-stock-news"], color="#38bdf8"),
+    rss_news_source("earth.zdnet-korea-technology-news", "ZDNet Korea Technology News", "ZDNet Korea technology-industry, semiconductor, artificial-intelligence, platform, cybersecurity, and digital-policy headlines for Korean technology-equity and Asia-Pacific correlation.", "http://feeds.feedburner.com/zdkorea", "economic", "Seoul technology center", 37.566, 126.978, "korean-technology-news", "technology-equities", ["South-Korea", "technology", "semiconductors", "AI", "platforms", "cybersecurity"], ["earth.itworld-korea-technology-news", "earth.hankyung-finance-news"], color="#38bdf8"),
+    rss_news_source("earth.etoday-korea-news", "eToday Korea Market News", "eToday Korea broad financial, market, corporate, policy, and economic headlines for South Korean trading and Asia-Pacific macro correlation.", "https://rss.etoday.co.kr/eto/etoday_news_all.xml", "economic", "Seoul financial center", 37.566, 126.978, "korean-market-news", "asia-pacific-equities", ["South-Korea", "markets", "finance", "corporates", "economy"], ["earth.fnnews-korea-news", "earth.hankyung-finance-news"], color="#38bdf8"),
     # India and South Asia coverage
     rss_news_source("earth.times-of-india-world-news", "Times of India World News", "Times of India world headlines geocoded from explicit place mentions for India and global geopolitical risk coverage.", "https://timesofindia.indiatimes.com/rssfeeds/296589292.cms", "intelligence", "Mumbai media center", 19.076, 72.877, "world-news", "macro-political-risk", ["India", "world-news", "geopolitics"], ["earth.google-news-asia-pacific-markets", "earth.gdelt-global-news-events"]),
     rss_news_source("earth.times-of-india-business-news", "Times of India Business News", "Times of India business, markets, energy, infrastructure, and trade headlines correlated with India and commodity-market exposure.", "https://timesofindia.indiatimes.com/rssfeeds/1898055.cms", "economic", "Mumbai financial center", 19.076, 72.877, "business-news", "multi-asset", ["India", "business", "markets", "energy"], ["earth.google-news-energy-commodities", "earth.hindu-business-news"]),
@@ -1957,6 +2311,200 @@ FRED_SERIES_SPECS = [
     ("DCOILWTICO", "FRED WTI Crude Oil Price", "energy", "energy-commodity", ["oil","WTI","energy","commodities"], ["earth.keylevels-wti-crude","earth.oilprice-energy-news"], "New York Mercantile Exchange", 40.706, -74.011, "#f97316"),
     ("DCOILBRENTEU", "FRED Brent Crude Oil Price", "energy", "energy-commodity", ["oil","Brent","energy","commodities"], ["earth.keylevels-brent-crude","earth.oilprice-energy-news"], "London energy market", 51.507, -0.128, "#f97316"),
     ("DHHNGSP", "FRED Henry Hub Natural Gas Price", "energy", "energy-commodity", ["natural-gas","Henry-Hub","energy","commodities"], ["earth.keylevels-natural-gas","earth.oilprice-energy-news"], "Henry Hub Louisiana", 30.037, -91.887, "#f97316"),
+    ("DGS1", "FRED 1-Year Treasury Yield", "treasuries", "rates", ['Treasuries', 'interest-rates', 'yield-curve'], ['earth.treasury-yield-curve', 'earth.fred-dgs2']),
+    ("DGS3", "FRED 3-Year Treasury Yield", "treasuries", "rates", ['Treasuries', 'interest-rates', 'yield-curve'], ['earth.treasury-yield-curve', 'earth.fred-dgs2']),
+    ("DGS5", "FRED 5-Year Treasury Yield", "treasuries", "rates", ['Treasuries', 'interest-rates', 'yield-curve'], ['earth.treasury-yield-curve', 'earth.fred-t5yie']),
+    ("DGS7", "FRED 7-Year Treasury Yield", "treasuries", "rates", ['Treasuries', 'interest-rates', 'yield-curve'], ['earth.treasury-yield-curve', 'earth.fred-dgs10']),
+    ("DGS20", "FRED 20-Year Treasury Yield", "treasuries", "rates", ['Treasuries', 'interest-rates', 'yield-curve'], ['earth.treasury-yield-curve', 'earth.fred-dgs30']),
+    ("T5YIE", "FRED 5-Year Breakeven Inflation", "inflation-expectations", "rates", ['inflation-expectations', 'TIPS', 'breakevens'], ['earth.fred-cpiaucsl', 'earth.fred-dgs5']),
+    ("T10YIE", "FRED 10-Year Breakeven Inflation", "inflation-expectations", "rates", ['inflation-expectations', 'TIPS', 'breakevens'], ['earth.fred-cpiaucsl', 'earth.fred-dgs10']),
+    ("T5YIFR", "FRED 5-Year Forward Inflation Expectation", "inflation-expectations", "rates", ['inflation-expectations', 'TIPS', 'forward-rates'], ['earth.fred-t5yie', 'earth.fred-t10yie']),
+    ("DFII10", "FRED 10-Year TIPS Real Yield", "real-rates", "rates", ['real-yields', 'TIPS', 'interest-rates'], ['earth.fred-dgs10', 'earth.fred-t10yie']),
+    ("DFII5", "FRED 5-Year TIPS Real Yield", "real-rates", "rates", ['real-yields', 'TIPS', 'interest-rates'], ['earth.fred-dgs5', 'earth.fred-t5yie']),
+    ("WALCL", "FRED Federal Reserve Balance Sheet", "central-bank-liquidity", "macro", ['Fed-balance-sheet', 'liquidity', 'QT'], ['earth.fred-wtregen', 'earth.fred-sofr']),
+    ("RRPONTSYD", "FRED Overnight Reverse Repo Balance", "money-markets", "rates", ['reverse-repo', 'liquidity', 'money-markets'], ['earth.fred-sofr', 'earth.fred-walcl']),
+    ("WTREGEN", "FRED Treasury General Account Balance", "money-markets", "rates", ['Treasury-General-Account', 'liquidity', 'fiscal'], ['earth.treasury-tga-cash-flows', 'earth.fred-walcl']),
+    ("SOFR30DAYAVG", "FRED 30-Day Average SOFR", "money-markets", "rates", ['SOFR', 'funding', 'interest-rates'], ['earth.fred-sofr', 'earth.fred-sofr90dayavg']),
+    ("SOFR90DAYAVG", "FRED 90-Day Average SOFR", "money-markets", "rates", ['SOFR', 'funding', 'interest-rates'], ['earth.fred-sofr', 'earth.fred-sofr30dayavg']),
+    ("EFFR", "FRED Effective Federal Funds Rate Daily", "money-markets", "rates", ['federal-funds', 'funding', 'interest-rates'], ['earth.fred-fedfunds', 'earth.fred-sofr']),
+    ("MORTGAGE30US", "FRED 30-Year Fixed Mortgage Rate", "housing", "credit", ['mortgage-rates', 'housing', 'interest-rates'], ['earth.fred-houst', 'earth.keylevels-us-10y']),
+    ("CSUSHPINSA", "FRED Case-Shiller US Home Price Index", "housing", "macro", ['housing', 'home-prices', 'real-estate'], ['earth.fred-mortgage30us', 'earth.fred-mspus']),
+    ("MSPUS", "FRED US Median New Home Price", "housing", "macro", ['housing', 'home-prices', 'construction'], ['earth.fred-csushpinsa', 'earth.fred-houst']),
+    ("DGORDER", "FRED US Durable Goods Orders", "manufacturing", "macro", ['durable-goods', 'manufacturing', 'growth'], ['earth.fred-indpro', 'earth.fred-gdpc1']),
+    ("CFNAI", "FRED Chicago Fed National Activity Index", "growth", "macro", ['growth', 'economic-activity', 'recession'], ['earth.fred-gdpc1', 'earth.fred-recprousm156n']),
+    ("RECPROUSM156N", "FRED US Recession Probability", "growth", "macro", ['recession-probability', 'growth', 'macro-risk'], ['earth.fred-cfnai', 'earth.keylevels-sp500']),
+    ("CES0500000003", "FRED US Average Hourly Earnings", "labor", "macro", ['wages', 'labor', 'inflation'], ['earth.fred-cpiaucsl', 'earth.fred-payems']),
+    ("U6RATE", "FRED US U-6 Underemployment Rate", "labor", "macro", ['labor', 'underemployment', 'employment'], ['earth.fred-unrate', 'earth.fred-payems']),
+    ("CIVPART", "FRED US Labor Force Participation Rate", "labor", "macro", ['labor-force', 'employment', 'participation'], ['earth.fred-unrate', 'earth.fred-payems']),
+    ("ECIALLCIV", "FRED Employment Cost Index", "labor", "macro", ['employment-cost', 'wages', 'inflation'], ['earth.fred-ces0500000003', 'earth.fred-cpiaucsl']),
+    ("PPIACO", "FRED Producer Price Index All Commodities", "inflation", "macro", ['PPI', 'producer-prices', 'inflation'], ['earth.fred-cpiaucsl', 'earth.fred-indpro']),
+    ("PPIFIS", "FRED Producer Price Index Finished Goods", "inflation", "macro", ['PPI', 'producer-prices', 'inflation'], ['earth.fred-ppiaco', 'earth.fred-cpiaucsl']),
+    ("SP500", "FRED S&P 500 Index", "equities", "equity-index", ['stocks', 'SP500', 'risk-appetite'], ['earth.keylevels-sp500', 'earth.options-sp500-spy']),
+    ("PALLFNFINDEXM", "FRED Global All-Commodity Price Index", "commodities", "commodity-index", ['commodities', 'inflation', 'global-growth'], ['earth.keylevels-wti-crude', 'earth.keylevels-gold']),
+    ("DEXKOUS", "FRED South Korean Won per US Dollar", "currencies", "fx", ['USDKRW', 'dollar', 'won', 'Korea'], ['earth.fred-dtwexbgs', 'earth.korea-herald-business-news'], "Seoul financial center", 37.566, 126.978),
+    ("DEXCAUS", "FRED Canadian Dollar per US Dollar", "currencies", "fx", ['USDCAD', 'dollar', 'Canadian-dollar'], ['earth.fred-dtwexbgs', 'earth.cbc-canada-business'], "Toronto financial center", 43.653, -79.383),
+    ("DEXSZUS", "FRED Swiss Franc per US Dollar", "currencies", "fx", ['USDCHF', 'dollar', 'Swiss-franc'], ['earth.fred-dtwexbgs', 'earth.snb-press-releases'], "Zurich financial center", 47.376, 8.541),
+    ("DEXINUS", "FRED Indian Rupee per US Dollar", "currencies", "fx", ['USDINR', 'dollar', 'rupee', 'India'], ['earth.keylevels-usdinr', 'earth.timesofindia-business-news'], "Mumbai financial center", 19.076, 72.877),
+    ("DEXNOUS", "FRED Norwegian Krone per US Dollar", "currencies", "fx", ['USDNOK', 'dollar', 'krone', 'Norway'], ['earth.fred-dtwexbgs', 'earth.norges-bank-press-releases'], "Oslo financial center", 59.913, 10.752),
+    ("DEXSDUS", "FRED Swedish Krona per US Dollar", "currencies", "fx", ['USDSEK', 'dollar', 'krona', 'Sweden'], ['earth.fred-dtwexbgs', 'earth.riksbank-press-releases'], "Stockholm financial center", 59.329, 18.069),
+    ("DEXDNUS", "FRED Danish Krone per US Dollar", "currencies", "fx", ['USDDKK', 'dollar', 'krone', 'Denmark'], ['earth.fred-dtwexbgs', 'earth.fred-dexuseu'], "Copenhagen financial center", 55.676, 12.568),
+    ("DEXSFUS", "FRED South African Rand per US Dollar", "currencies", "fx", ['USDZAR', 'dollar', 'rand', 'South-Africa'], ['earth.fred-dtwexbgs', 'earth.moneyweb-southafrica-markets'], "Johannesburg financial center", -26.204, 28.047),
+    ("DGS6MO", "FRED 6-Month Treasury Yield", "treasuries", "rates", ['Treasuries', 'interest-rates', 'yield-curve'], ['earth.treasury-yield-curve', 'earth.fred-dgs1']),
+    ("POILWTIUSDM", "FRED IMF WTI Crude Oil Monthly Price", "energy", "energy-commodity", ['oil', 'WTI', 'inflation', 'commodities'], ['earth.keylevels-wti-crude', 'earth.nws-gulf-energy-weather'], "New York Mercantile Exchange", 40.706, -74.011, "#f97316"),
+    ("POILBREUSDM", "FRED IMF Brent Crude Oil Monthly Price", "energy", "energy-commodity", ['oil', 'Brent', 'inflation', 'commodities'], ['earth.keylevels-brent-crude', 'earth.hormuz-daily-oil-exports'], "London energy market", 51.507, -0.128, "#f97316"),
+    ("PNGASEUUSDM", "FRED IMF European Natural Gas Monthly Price", "energy", "energy-commodity", ['natural-gas', 'Europe', 'LNG', 'energy'], ['earth.keylevels-natural-gas', 'earth.metno-germany-power-weather'], "European gas market hub", 52.37, 4.9, "#60a5fa"),
+    ("PNGASJPUSDM", "FRED IMF Japan LNG Import Monthly Price", "energy", "energy-commodity", ['LNG', 'Japan', 'natural-gas', 'imports'], ['earth.metno-japan-energy-weather', 'earth.inventory-japan-crude-jodi'], "Tokyo LNG import market", 35.676, 139.65, "#fb923c"),
+    ("PCOPPUSDM", "FRED IMF Copper Monthly Price", "metals", "metals-commodity", ['copper', 'metals', 'electrification', 'China'], ['earth.keylevels-copper', 'earth.metno-chile-copper-weather'], "London Metal Exchange", 51.513, -0.09, "#fb923c"),
+    ("PALUMUSDM", "FRED IMF Aluminum Monthly Price", "metals", "metals-commodity", ['aluminum', 'metals', 'manufacturing', 'energy'], ['earth.keylevels-copper', 'earth.metno-china-power-weather'], "London Metal Exchange", 51.513, -0.09, "#94a3b8"),
+    ("PIORECRUSDM", "FRED IMF Iron Ore Monthly Price", "metals", "metals-commodity", ['iron-ore', 'steel', 'China', 'construction'], ['earth.miningcom-global-news', 'earth.metno-china-power-weather'], "Singapore iron ore market", 1.352, 103.82, "#78716c"),
+    ("PMAIZMTUSDM", "FRED IMF Corn Monthly Price", "agriculture", "agricultural-commodity", ['corn', 'grains', 'food-inflation', 'biofuels'], ['earth.keylevels-corn', 'earth.nws-iowa-corn-weather'], "Chicago grain market", 41.878, -87.63, "#84cc16"),
+    ("PWHEAMTUSDM", "FRED IMF Wheat Monthly Price", "agriculture", "agricultural-commodity", ['wheat', 'grains', 'food-inflation', 'exports'], ['earth.keylevels-wheat', 'earth.nws-kansas-wheat-weather'], "Chicago grain market", 41.878, -87.63, "#facc15"),
+    ("PSOYBUSDQ", "FRED IMF Soybean Quarterly Price", "agriculture", "agricultural-commodity", ['soybeans', 'oilseeds', 'food-inflation', 'exports'], ['earth.keylevels-soybeans', 'earth.metno-brazil-soy-weather'], "Chicago grain market", 41.878, -87.63, "#84cc16"),
+    ("PCOFFOTMUSDM", "FRED IMF Coffee Monthly Price", "agriculture", "agricultural-commodity", ['coffee', 'soft-commodities', 'food-inflation', 'Brazil'], ['earth.google-news-latin-america-commodities', 'earth.metno-brazil-soy-weather'], "New York soft commodities market", 40.706, -74.011, "#a16207"),
+    ("PSUGAISAUSDM", "FRED IMF Sugar Monthly Price", "agriculture", "agricultural-commodity", ['sugar', 'soft-commodities', 'food-inflation', 'biofuels'], ['earth.metno-thailand-rice-weather', 'earth.google-news-latin-america-commodities'], "New York soft commodities market", 40.706, -74.011, "#f472b6"),
+    ("PNICKUSDM", "FRED IMF Nickel Monthly Price", "metals", "metals-commodity", ['nickel', 'battery-metals', 'metals', 'EVs'], ['earth.miningcom-battery-metals-news', 'earth.options-copperminers-copx'], "London Metal Exchange", 51.513, -0.09, "#94a3b8"),
+    ("PTINUSDM", "FRED IMF Tin Monthly Price", "metals", "metals-commodity", ['tin', 'metals', 'electronics', 'supply-chain'], ['earth.miningcom-global-news', 'earth.google-news-semiconductor-technology'], "London Metal Exchange", 51.513, -0.09, "#94a3b8"),
+    ("PLEADUSDM", "FRED IMF Lead Monthly Price", "metals", "metals-commodity", ['lead', 'metals', 'batteries', 'mining'], ['earth.miningcom-global-news', 'earth.fred-pnickusdm'], "London Metal Exchange", 51.513, -0.09, "#94a3b8"),
+    ("PZINCUSDM", "FRED IMF Zinc Monthly Price", "metals", "metals-commodity", ['zinc', 'metals', 'construction', 'mining'], ['earth.miningcom-global-news', 'earth.fred-pleadusdm'], "London Metal Exchange", 51.513, -0.09, "#94a3b8"),
+    ("PURANUSDM", "FRED IMF Uranium Monthly Price", "energy", "energy-commodity", ['uranium', 'nuclear', 'energy-security', 'mining'], ['earth.keylevels-uranium-ura', 'earth.options-uranium-ura'], "Saskatoon uranium market", 52.133, -106.67, "#a3e635"),
+    ("DRCCLACBS", "FRED Credit Card Loan Delinquency Rate", "credit", "credit", ['consumer-credit', 'delinquencies', 'banks', 'credit-risk'], ['earth.options-financial-xlf', 'earth.fred-tdsp']),
+    ("DRALACBN", "FRED Business Loan Delinquency Rate", "credit", "credit", ['business-credit', 'delinquencies', 'banks', 'credit-risk'], ['earth.options-financial-xlf', 'earth.fred-bamlc0a0cm']),
+    ("TDSP", "FRED Household Debt Service Ratio", "credit", "credit", ['household-debt', 'consumer-credit', 'credit-risk'], ['earth.fred-drcclacbs', 'earth.fred-rsafs']),
+    ("DEXHKUS", "FRED Hong Kong Dollar per US Dollar", "currencies", "fx", ['USDHKD', 'dollar', 'Hong-Kong'], ['earth.fred-dtwexbgs', 'earth.hkma-press-releases'], "Hong Kong financial center", 22.319, 114.169),
+    ("DEXSIUS", "FRED Singapore Dollar per US Dollar", "currencies", "fx", ['USDSGD', 'dollar', 'Singapore'], ['earth.fred-dtwexbgs', 'earth.google-news-asia-pacific-markets'], "Singapore financial center", 1.352, 103.82),
+    ("DEXTAUS", "FRED Taiwan Dollar per US Dollar", "currencies", "fx", ['USDTWD', 'dollar', 'Taiwan', 'semiconductors'], ['earth.fred-dtwexbgs', 'earth.google-news-semiconductor-technology'], "Taipei financial center", 25.033, 121.565),
+    ("DEXMAUS", "FRED Malaysian Ringgit per US Dollar", "currencies", "fx", ['USDMYR', 'dollar', 'Malaysia'], ['earth.fred-dtwexbgs', 'earth.fmt-malaysia-business'], "Kuala Lumpur financial center", 3.139, 101.687),
+    ("DEXTHUS", "FRED Thai Baht per US Dollar", "currencies", "fx", ['USDTHB', 'dollar', 'Thailand'], ['earth.fred-dtwexbgs', 'earth.bangkokpost-thailand-business'], "Bangkok financial center", 13.756, 100.502),
+    ("M2SL", "FRED US M2 Money Stock", "money-supply", "macro", ['M2', 'money-supply', 'liquidity'], ['earth.fred-walcl', 'earth.fred-m1sl']),
+    ("M1SL", "FRED US M1 Money Stock", "money-supply", "macro", ['M1', 'money-supply', 'liquidity'], ['earth.fred-m2sl', 'earth.fred-walcl']),
+    ("BOGMBASE", "FRED US Monetary Base", "money-supply", "macro", ['monetary-base', 'liquidity', 'Fed'], ['earth.fred-walcl', 'earth.fred-m2sl']),
+    ("M2V", "FRED Velocity of M2 Money Stock", "money-supply", "macro", ['money-velocity', 'inflation', 'growth'], ['earth.fred-m2sl', 'earth.fred-cpiaucsl']),
+    ("PSAVERT", "FRED US Personal Saving Rate", "consumption", "macro", ['savings', 'consumption', 'households'], ['earth.fred-rsafs', 'earth.fred-tdsp']),
+    ("MICH", "FRED Michigan 1-Year Inflation Expectations", "inflation-expectations", "macro", ['inflation-expectations', 'consumer', 'Michigan'], ['earth.fred-t5yie', 'earth.fred-cpiaucsl']),
+    ("EXPINF1YR", "FRED Cleveland Fed 1-Year Inflation Expectations", "inflation-expectations", "macro", ['inflation-expectations', 'Cleveland-Fed', 'rates'], ['earth.fred-mich', 'earth.fred-t10yie']),
+    ("TOTBKCR", "FRED US Commercial Bank Credit", "bank-credit", "credit", ['bank-credit', 'lending', 'liquidity'], ['earth.fred-loans', 'earth.fred-walcl']),
+    ("LOANS", "FRED US Bank Loans and Leases", "bank-credit", "credit", ['bank-loans', 'lending', 'credit'], ['earth.fred-totbkcr', 'earth.fred-dralacbn']),
+    ("AAA", "FRED Moodys Aaa Corporate Bond Yield", "credit", "credit", ['corporate-bonds', 'credit', 'rates'], ['earth.fred-baa', 'earth.fred-bamlc0a0cm']),
+    ("BAA", "FRED Moodys Baa Corporate Bond Yield", "credit", "credit", ['corporate-bonds', 'credit-spreads', 'rates'], ['earth.fred-aaa', 'earth.fred-bamlh0a0hym2']),
+    ("AAA10Y", "FRED Aaa Corporate Bond Treasury Spread", "credit", "credit", ['corporate-spreads', 'credit', 'rates'], ['earth.fred-bamlc0a0cm', 'earth.fred-dgs10']),
+    ("MORTGAGE15US", "FRED 15-Year Fixed Mortgage Rate", "housing", "credit", ['mortgage-rates', 'housing', 'interest-rates'], ['earth.fred-mortgage30us', 'earth.fred-houst']),
+    ("RHORUSQ156N", "FRED US Homeownership Rate", "housing", "macro", ['housing', 'homeownership', 'real-estate'], ['earth.fred-csushpinsa', 'earth.fred-mortgage30us']),
+    ("RRVRUSQ156N", "FRED US Rental Vacancy Rate", "housing", "macro", ['housing', 'rental-vacancy', 'real-estate'], ['earth.fred-rhorusq156n', 'earth.fred-mspus']),
+    ("RSAHORUSQ156S", "FRED US Homeownership Rate Seasonally Adjusted", "housing", "macro", ['housing', 'homeownership', 'real-estate'], ['earth.fred-rhorusq156n', 'earth.fred-csushpinsa']),
+    ("PRS85006092", "FRED US Nonfarm Business Unit Labor Costs", "labor", "macro", ['unit-labor-costs', 'productivity', 'inflation'], ['earth.fred-eciallciv', 'earth.fred-cpiaucsl']),
+    ("CE16OV", "FRED US Employment Level", "labor", "macro", ['employment', 'labor', 'growth'], ['earth.fred-clf16ov', 'earth.fred-payems']),
+    ("CLF16OV", "FRED US Civilian Labor Force Level", "labor", "macro", ['labor-force', 'employment', 'participation'], ['earth.fred-ce16ov', 'earth.fred-civpart']),
+    ("WLEMUINDXD", "FRED World Uncertainty Index", "uncertainty", "macro-political-risk", ['uncertainty', 'geopolitics', 'risk-appetite'], ['earth.fred-gepucurrent', 'earth.gdelt-global-news-events']),
+    ("GEPUCURRENT", "FRED Global Economic Policy Uncertainty", "uncertainty", "macro-political-risk", ['policy-uncertainty', 'geopolitics', 'risk-appetite'], ['earth.fred-wlemuindxd', 'earth.gdelt-global-news-events']),
+    ("EMVTRADEPOLEMV", "FRED Trade Policy Equity Market Volatility", "uncertainty", "macro-political-risk", ['trade-policy', 'tariffs', 'volatility'], ['earth.fred-gepucurrent', 'earth.ustr-trade-releases']),
+    ("EMVMACROBUS", "FRED Macroeconomic Business Equity Market Volatility", "uncertainty", "macro-political-risk", ['macro-uncertainty', 'business', 'volatility'], ['earth.fred-gepucurrent', 'earth.keylevels-sp500']),
+    ("VXNCLS", "FRED Nasdaq 100 Volatility Index", "volatility", "equity-index", ['VXN', 'Nasdaq', 'volatility', 'options'], ['earth.keylevels-nasdaq', 'earth.options-nasdaq-qqq']),
+    ("RVXCLS", "FRED Russell 2000 Volatility Index", "volatility", "equity-index", ['RVX', 'Russell', 'small-caps', 'volatility'], ['earth.options-russell-iwm', 'earth.keylevels-sp500']),
+    ("OVXCLS", "FRED Crude Oil Volatility Index", "volatility", "energy-commodity", ['OVX', 'oil', 'volatility', 'options'], ['earth.keylevels-wti-crude', 'earth.options-crude-uso']),
+    ("GVZCLS", "FRED Gold Volatility Index", "volatility", "metals-commodity", ['GVZ', 'gold', 'volatility', 'options'], ['earth.keylevels-gold', 'earth.options-gold-gld']),
+    ("BAMLH0A0HYM2EY", "FRED ICE BofA High-Yield Effective Yield", "credit", "credit", ['high-yield', 'effective-yield', 'credit-risk'], ['earth.fred-bamlh0a0hym2', 'earth.options-highyield-hyg']),
+    ("BAMLC0A0CMEY", "FRED ICE BofA Corporate Effective Yield", "credit", "credit", ['investment-grade', 'effective-yield', 'credit-risk'], ['earth.fred-bamlc0a0cm', 'earth.options-corporate-lqd']),
+    ("BAMLC0A1CAAAEY", "FRED ICE BofA AAA Corporate Effective Yield", "credit", "credit", ['AAA', 'corporate-bonds', 'credit-risk'], ['earth.fred-aaa', 'earth.fred-bamlc0a0cmey']),
+    ("BAMLC0A1CAAA", "FRED ICE BofA AAA Corporate Spread", "credit", "credit", ['AAA', 'corporate-spreads', 'credit-risk'], ['earth.fred-aaa10y', 'earth.fred-bamlc0a0cm']),
+    ("BAMLC0A2CAA", "FRED ICE BofA AA Corporate Spread", "credit", "credit", ['AA', 'corporate-spreads', 'credit-risk'], ['earth.fred-bamlc0a1caaa', 'earth.fred-bamlc0a0cm']),
+    ("BAMLC0A3CA", "FRED ICE BofA A Corporate Spread", "credit", "credit", ['A', 'corporate-spreads', 'credit-risk'], ['earth.fred-bamlc0a2caa', 'earth.fred-bamlc0a0cm']),
+    ("NFCILEVERAGE", "FRED Financial Conditions Leverage Subindex", "financial-conditions", "credit", ['financial-conditions', 'leverage', 'credit'], ['earth.fred-nfci', 'earth.fred-bamlh0a0hym2']),
+    ("NFCICREDIT", "FRED Financial Conditions Credit Subindex", "financial-conditions", "credit", ['financial-conditions', 'credit', 'liquidity'], ['earth.fred-nfci', 'earth.fred-totbkcr']),
+    ("NFCIRISK", "FRED Financial Conditions Risk Subindex", "financial-conditions", "credit", ['financial-conditions', 'risk', 'volatility'], ['earth.fred-nfci', 'earth.keylevels-vix']),
+    ("TCU", "FRED US Industrial Capacity Utilization", "manufacturing", "macro", ['capacity-utilization', 'manufacturing', 'growth'], ['earth.fred-indpro', 'earth.fred-dgorder']),
+    ("OPHNFB", "FRED US Nonfarm Business Productivity", "labor", "macro", ['productivity', 'labor', 'growth'], ['earth.fred-prs85006092', 'earth.fred-gdpc1']),
+    ("PRS85006173", "FRED US Nonfarm Business Output per Hour", "labor", "macro", ['productivity', 'output-per-hour', 'growth'], ['earth.fred-ophnfb', 'earth.fred-prs85006092']),
+    ("PCECC96", "FRED US Real Personal Consumption Expenditures", "consumption", "macro", ['consumption', 'PCE', 'growth'], ['earth.fred-pcepi', 'earth.fred-rsafs']),
+    ("PCEC96", "FRED US Real PCE Current Dollars", "consumption", "macro", ['consumption', 'PCE', 'growth'], ['earth.fred-pcecc96', 'earth.fred-dspic96']),
+    ("DPIC96", "FRED US Real Disposable Personal Income", "consumption", "macro", ['income', 'consumption', 'households'], ['earth.fred-dspic96', 'earth.fred-psavert']),
+    ("DSPIC96", "FRED US Disposable Personal Income", "consumption", "macro", ['income', 'consumption', 'households'], ['earth.fred-dpic96', 'earth.fred-rsafs']),
+    ("RRSFS", "FRED US Advance Retail Sales ex Food Services", "consumption", "macro", ['retail-sales', 'consumption', 'growth'], ['earth.fred-rsafs', 'earth.fred-rsxfs']),
+    ("RSXFS", "FRED US Retail Sales ex Motor Vehicles", "consumption", "macro", ['retail-sales', 'consumption', 'growth'], ['earth.fred-rrsfs', 'earth.fred-rsafs']),
+    ("EXPGS", "FRED US Exports of Goods and Services", "trade", "macro", ['exports', 'trade', 'growth'], ['earth.fred-impgs', 'earth.fred-netexp']),
+    ("IMPGS", "FRED US Imports of Goods and Services", "trade", "macro", ['imports', 'trade', 'growth'], ['earth.fred-expgs', 'earth.fred-netexp']),
+    ("NETEXP", "FRED US Net Exports of Goods and Services", "trade", "macro", ['trade-deficit', 'exports', 'imports'], ['earth.fred-expgs', 'earth.fred-impgs']),
+    ("IR14270", "FRED OECD US Consumer Confidence Indicator", "consumption", "macro", ['consumer-confidence', 'consumption', 'growth'], ['earth.fred-umcsent', 'earth.fred-rsafs']),
+    ("IR3TIB01USM156N", "FRED US 3-Month Interbank Rate Monthly", "money-markets", "rates", ['interbank-rates', 'money-markets', 'interest-rates'], ['earth.fred-sofr', 'earth.fred-ir3tib01usq156n']),
+    ("IR3TIB01USQ156N", "FRED US 3-Month Interbank Rate Quarterly", "money-markets", "rates", ['interbank-rates', 'money-markets', 'interest-rates'], ['earth.fred-ir3tib01usm156n', 'earth.fred-sofr']),
+    ("GCE", "FRED US Government Consumption and Investment", "fiscal", "macro", ['government-spending', 'fiscal', 'growth'], ['earth.fred-fgexpnd', 'earth.fred-gdpc1']),
+    ("FGEXPND", "FRED US Federal Government Expenditures", "fiscal", "macro", ['federal-spending', 'fiscal', 'growth'], ['earth.fred-gce', 'earth.fred-fgdef']),
+    ("FGDEF", "FRED US Federal Government Deficit", "fiscal", "macro", ['federal-deficit', 'fiscal', 'debt'], ['earth.fred-fgexpnd', 'earth.fred-gfdebtn']),
+    ("GFDEGDQ188S", "FRED Federal Debt to GDP", "fiscal", "macro", ['federal-debt', 'debt-to-GDP', 'fiscal-risk'], ['earth.fred-gfdebtn', 'earth.fred-gdpc1']),
+    ("GFDEBTN", "FRED US Federal Debt Total", "fiscal", "macro", ['federal-debt', 'Treasuries', 'fiscal-risk'], ['earth.fred-gfdegdq188s', 'earth.treasury-debt-to-penny']),
+    ("A019RE1Q156NBEA", "FRED Net Government Saving Share GDP", "fiscal", "macro", ['government-saving', 'fiscal', 'deficit'], ['earth.fred-fgdef', 'earth.fred-gfdegdq188s']),
+    ("PERMIT1", "FRED 1-Unit Building Permits", "housing", "macro", ["building-permits", "single-family", "housing", "construction"], ["earth.fred-houst", "earth.fred-mortgage30us"]),
+    ("PERMIT5", "FRED 5+ Unit Building Permits", "housing", "macro", ["building-permits", "multifamily", "housing", "construction"], ["earth.fred-permit1", "earth.fred-houst"]),
+    ("HOUST1F", "FRED Single-Family Housing Starts", "housing", "macro", ["housing-starts", "single-family", "construction"], ["earth.fred-houst", "earth.fred-permit1"]),
+    ("HOUST5F", "FRED Multifamily Housing Starts", "housing", "macro", ["housing-starts", "multifamily", "construction"], ["earth.fred-houst1f", "earth.fred-permit5"]),
+    ("COMPUTSA", "FRED Housing Completions", "housing", "macro", ["housing-completions", "construction", "supply"], ["earth.fred-houst", "earth.fred-houst1f"]),
+    ("HSN1F", "FRED New Single-Family Home Sales", "housing", "macro", ["new-home-sales", "housing", "construction"], ["earth.fred-computsa", "earth.fred-mspus"]),
+    ("TOTALSL", "FRED Total Consumer Credit", "consumer-credit", "credit", ["consumer-credit", "household-credit", "credit-risk"], ["earth.fred-revolsl", "earth.fred-consumer"]),
+    ("EMRATIO", "FRED US Employment Population Ratio", "labor", "macro", ["employment-population-ratio", "labor", "growth"], ["earth.fred-payems", "earth.fred-unrate"]),
+    ("JTSHIR", "FRED JOLTS Hires Rate", "labor", "macro", ["JOLTS", "hires", "labor-turnover"], ["earth.fred-jtsjol", "earth.fred-payems"]),
+    ("JTSQUR", "FRED JOLTS Quits Rate", "labor", "macro", ["JOLTS", "quits", "wage-pressure"], ["earth.fred-jtshir", "earth.fred-eciallciv"]),
+    ("JTSLDL", "FRED JOLTS Layoffs and Discharges", "labor", "macro", ["JOLTS", "layoffs", "labor-market"], ["earth.fred-icsa", "earth.fred-unrate"]),
+    ("JTSJOR", "FRED JOLTS Job Openings Rate", "labor", "macro", ["JOLTS", "job-openings", "labor-demand"], ["earth.fred-jtsjol", "earth.fred-unrate"]),
+    ("CPIUFDSL", "FRED US Food CPI", "inflation", "macro", ["food-inflation", "CPI", "consumer-prices"], ["earth.fred-cpiaucsl", "earth.google-news-agriculture-food"]),
+    ("CPIENGSL", "FRED US Energy CPI", "inflation", "macro", ["energy-inflation", "CPI", "gasoline"], ["earth.fred-cpiaucsl", "earth.eia-weekly-petroleum-balance"]),
+    ("CUSR0000SAH1", "FRED US Shelter CPI", "inflation", "macro", ["shelter-inflation", "housing", "CPI"], ["earth.fred-cpiaucsl", "earth.fred-houst"]),
+    ("CUUR0000SEHA", "FRED US Rent of Primary Residence CPI", "inflation", "macro", ["rent-inflation", "housing", "CPI"], ["earth.fred-cusr0000sah1", "earth.fred-cpiaucsl"]),
+    ("BUSLOANS", "FRED US Commercial and Industrial Loans", "bank-credit", "credit", ["business-loans", "bank-credit", "lending"], ["earth.fred-loans", "earth.fred-dralacbn"]),
+    ("CONSUMER", "FRED US Consumer Loans", "bank-credit", "credit", ["consumer-loans", "bank-credit", "credit-risk"], ["earth.fred-revolsl", "earth.fred-drcclacbs"]),
+    ("REVOLSL", "FRED US Revolving Consumer Credit", "consumer-credit", "credit", ["revolving-credit", "credit-cards", "consumer"], ["earth.fred-consumer", "earth.fred-drcclacbs"]),
+    ("BAMLC0A4CBBB", "FRED ICE BofA BBB Corporate Spread", "credit", "credit", ["BBB", "corporate-spreads", "credit-risk"], ["earth.fred-bamlc0a0cm", "earth.options-corporate-lqd"]),
+    ("BAMLC0A4CBBBEY", "FRED ICE BofA BBB Corporate Effective Yield", "credit", "credit", ["BBB", "corporate-bonds", "effective-yield"], ["earth.fred-bamlc0a4cbbb", "earth.fred-bamlc0a0cmey"]),
+    ("BAMLH0A1HYBB", "FRED ICE BofA BB High-Yield Spread", "credit", "credit", ["BB", "high-yield", "credit-spreads"], ["earth.fred-bamlh0a0hym2", "earth.options-highyield-hyg"]),
+    ("BAMLH0A2HYB", "FRED ICE BofA B High-Yield Spread", "credit", "credit", ["B-rated", "high-yield", "credit-spreads"], ["earth.fred-bamlh0a1hybb", "earth.fred-bamlh0a0hym2"]),
+    ("BAMLH0A3HYC", "FRED ICE BofA CCC High-Yield Spread", "credit", "credit", ["CCC", "high-yield", "distress", "credit-spreads"], ["earth.fred-bamlh0a2hyb", "earth.fred-bamlh0a0hym2"]),
+    ("PPICMM", "FRED PPI Crude Materials", "producer-prices", "commodities", ["PPI", "crude-materials", "input-costs", "commodities"], ["earth.fred-ppiaco", "earth.google-news-energy-commodities"]),
+    ("PPILFE", "FRED PPI Final Demand Less Foods and Energy", "producer-prices", "macro", ["core-PPI", "producer-prices", "inflation"], ["earth.fred-ppifis", "earth.fred-cpilfesl"]),
+    ("CORESTICKM159SFRBATL", "FRED Sticky CPI", "inflation", "macro", ["sticky-inflation", "CPI", "inflation-persistence"], ["earth.fred-cpiaucsl", "earth.fred-medcpim158sfrbcle"]),
+    ("MEDCPIM158SFRBCLE", "FRED Median CPI", "inflation", "macro", ["median-CPI", "inflation", "prices"], ["earth.fred-cpiaucsl", "earth.fred-corestickm159sfrbatl"]),
+    ("GDI", "FRED Gross Domestic Income", "growth", "macro", ["GDI", "income", "growth"], ["earth.fred-gdpc1", "earth.fred-dspic96"]),
+    ("GDPPOT", "FRED Real Potential GDP", "growth", "macro", ["potential-GDP", "output-gap", "growth"], ["earth.fred-gdpc1", "earth.fred-cfnai"]),
+    ("POPTHM", "FRED US Population", "demographics", "macro", ["population", "demographics", "labor-force"], ["earth.fred-clf16ov", "earth.fred-gdpc1"]),
+    ("MEPAINUSA672N", "FRED US Per Capita Personal Income", "income", "macro", ["personal-income", "households", "consumption"], ["earth.fred-dspic96", "earth.fred-psavert"]),
+    ("USSTHPI", "FRED US All-Transactions House Price Index", "housing", "macro", ["house-prices", "housing", "real-estate"], ["earth.fred-csushpinsa", "earth.fred-mspus"]),
+    ("HDTGPDUSQ163N", "FRED Household Debt to GDP", "credit", "credit", ["household-debt", "debt-to-GDP", "credit-risk"], ["earth.fred-tdsp", "earth.fred-totalsl"]),
+    ("CPIEDUSL", "FRED US Education CPI", "inflation", "macro", ["education-inflation", "CPI", "services"], ["earth.fred-cpiaucsl", "earth.fred-cpilfesl"]),
+    ("CPIHOSSL", "FRED US Housing CPI", "inflation", "macro", ["housing-inflation", "CPI", "shelter"], ["earth.fred-cusr0000sah1", "earth.fred-cpiaucsl"]),
+    ("CPIMEDSL", "FRED US Medical Care CPI", "inflation", "macro", ["medical-inflation", "healthcare", "CPI"], ["earth.healthcaredive-healthcare-news", "earth.fred-cpiaucsl"]),
+    ("CPITRNSL", "FRED US Transportation CPI", "inflation", "macro", ["transportation-inflation", "vehicles", "CPI"], ["earth.fred-cpiengsl", "earth.fred-cpiaucsl"]),
+    ("CPIRECSL", "FRED US Recreation CPI", "inflation", "macro", ["recreation-inflation", "services", "CPI"], ["earth.fred-cpiaucsl", "earth.hoteldive-travel-news"]),
+    ("DRSFRMACBS", "FRED Single-Family Mortgage Delinquency Rate", "credit", "credit", ["mortgage-delinquencies", "housing-credit", "banks"], ["earth.fred-mortgage30us", "earth.fred-ussthpi"]),
+    ("CORCCACBS", "FRED Credit Card Charge-Off Rate", "credit", "credit", ["credit-card-chargeoffs", "consumer-credit", "bank-losses"], ["earth.fred-drcclacbs", "earth.fred-revolsl"]),
+    ("CORALACBN", "FRED Agricultural Loan Charge-Off Rate", "credit", "credit", ["agricultural-loans", "chargeoffs", "farm-credit"], ["earth.fertilizerdaily-fertilizer-news", "earth.fred-pmaizmtusdm"]),
+    ("CORBLACBS", "FRED Business Loan Charge-Off Rate", "credit", "credit", ["business-loan-chargeoffs", "commercial-credit", "bank-losses"], ["earth.fred-dralacbn", "earth.fred-busloans"]),
+    ("CREACBW027SBOG", "FRED Commercial Real Estate Loans", "credit", "credit", ["commercial-real-estate", "bank-credit", "property-finance"], ["earth.commercialobserver-real-estate-news", "earth.fred-bamlc0a0cm"]),
+    ("REALLN", "FRED Real Estate Loans", "credit", "credit", ["real-estate-loans", "bank-credit", "housing"], ["earth.fred-creacbw027sbog", "earth.fred-ussthpi"]),
+    ("CMDEBT", "FRED Commercial Bank Total Debt Securities", "credit", "credit", ["bank-securities", "credit", "financial-system"], ["earth.fred-totbkcr", "earth.fred-walcl"]),
+    ("DEXUSUK", "FRED US Dollar per British Pound", "currencies", "fx", ["GBPUSD", "sterling", "dollar"], ["earth.fred-dtwexbgs", "earth.bank-of-england-news"], "London financial center", 51.507, -0.128),
+    ("DEXUSNZ", "FRED US Dollar per New Zealand Dollar", "currencies", "fx", ["NZDUSD", "dollar", "New-Zealand"], ["earth.fred-dtwexbgs", "earth.rnz-newzealand-business"], "Wellington financial center", -41.286, 174.776),
+    ("DEXVZUS", "FRED Venezuelan Bolivar per US Dollar", "currencies", "fx", ["USDVES", "Venezuela", "dollar", "crisis"], ["earth.fred-dtwexbgs", "earth.google-news-latin-america-commodities"], "Caracas financial center", 10.481, -66.904),
+    ("AMTMNO", "FRED Manufacturers New Orders", "manufacturing", "macro", ["manufacturing-orders", "industrial-demand", "growth"], ["earth.fred-dgorder", "earth.fred-indpro"]),
+    ("NEWORDER", "FRED Durable Goods New Orders ex Defense", "manufacturing", "macro", ["durable-goods", "new-orders", "capital-goods"], ["earth.fred-dgorder", "earth.fred-amtmno"]),
+    ("INVCMRMT", "FRED Manufacturing and Trade Inventories", "manufacturing", "macro", ["inventories", "supply-chain", "manufacturing"], ["earth.fred-isratio", "earth.fred-indpro"]),
+    ("ISRATIO", "FRED Manufacturing and Trade Inventory Sales Ratio", "manufacturing", "macro", ["inventory-sales-ratio", "supply-chain", "recession"], ["earth.fred-invcmrmt", "earth.fred-amtmno"]),
+    ("IPMAN", "FRED Manufacturing Industrial Production", "manufacturing", "macro", ["manufacturing-production", "industrial-output", "growth"], ["earth.fred-indpro", "earth.fred-tcu"]),
+    ("IPMINE", "FRED Mining Industrial Production", "commodities", "commodities", ["mining-production", "energy-production", "metals"], ["earth.fred-indpro", "earth.miningcom-global-news"]),
+    ("IPUTIL", "FRED Utilities Industrial Production", "utilities", "utilities", ["utility-production", "power-demand", "energy"], ["earth.utilitydive-power-news", "earth.fred-indpro"]),
+    ("IPN213111N", "FRED Oil and Gas Extraction Production", "energy", "energy-commodity", ["oil-production", "gas-production", "energy-output"], ["earth.eia-weekly-petroleum-balance", "earth.rigzone-oilgas-news"], "Houston energy market", 29.76, -95.37),
+    ("IPG3361T3S", "FRED Motor Vehicle and Parts Production", "manufacturing", "industrials", ["vehicle-production", "autos", "manufacturing"], ["earth.electrek-ev-energy-news", "earth.fred-ipman"]),
+    ("BOPGSTB", "FRED US Goods and Services Trade Balance", "trade", "macro", ["trade-balance", "exports", "imports", "dollar"], ["earth.fred-expgs", "earth.fred-impgs"]),
+    ("BOPGTB", "FRED US Goods Trade Balance", "trade", "macro", ["goods-trade", "trade-deficit", "manufacturing"], ["earth.fred-bopgstb", "earth.fred-invcmrmt"]),
+    ("IEABC", "FRED US Current Account Balance", "trade", "macro", ["current-account", "external-balance", "dollar"], ["earth.fred-bopgstb", "earth.fred-dtwexbgs"]),
+    ("DPRIME", "FRED Bank Prime Loan Rate", "credit", "rates", ["prime-rate", "bank-lending", "interest-rates"], ["earth.fred-fedfunds", "earth.fred-busloans"]),
+    ("KCFSI", "FRED Kansas City Financial Stress Index", "financial-stress", "credit", ["financial-stress", "credit-risk", "liquidity"], ["earth.fred-nfci", "earth.fred-bamlh0a0hym2"]),
+    ("BAA10YM", "FRED Baa Corporate Treasury Spread Monthly", "credit", "credit", ["corporate-spreads", "credit-risk", "rates"], ["earth.fred-baa", "earth.fred-bamlc0a0cm"]),
+    ("DFII7", "FRED 7-Year TIPS Real Yield", "real-rates", "rates", ["TIPS", "real-yields", "inflation"], ["earth.fred-dfii10", "earth.fred-t5yie"]),
+    ("DFII20", "FRED 20-Year TIPS Real Yield", "real-rates", "rates", ["TIPS", "real-yields", "duration"], ["earth.fred-dfii10", "earth.fred-dgs20"]),
+    ("DFII30", "FRED 30-Year TIPS Real Yield", "real-rates", "rates", ["TIPS", "real-yields", "long-duration"], ["earth.fred-dfii20", "earth.fred-dgs30"]),
+    ("WRESBAL", "FRED Reserve Balances with Federal Reserve Banks", "liquidity", "rates", ["reserve-balances", "bank-liquidity", "Fed"], ["earth.fred-walcl", "earth.fred-rrpontsyd"]),
+    ("WRESCRT", "FRED Reserve Bank Credit", "liquidity", "rates", ["reserve-bank-credit", "Fed-liquidity", "balance-sheet"], ["earth.fred-walcl", "earth.fred-wresbal"]),
+    ("WREPO", "FRED Fed Repurchase Agreements", "liquidity", "rates", ["repo", "money-markets", "liquidity"], ["earth.fred-sofr", "earth.fred-wresbal"]),
+    ("WLCFLL", "FRED Fed Liquidity and Credit Facilities", "liquidity", "rates", ["liquidity-facilities", "discount-window", "financial-stress"], ["earth.fred-walcl", "earth.fred-kcfsi"]),
+    ("OBFR", "FRED Overnight Bank Funding Rate", "money-markets", "rates", ["OBFR", "bank-funding", "money-markets"], ["earth.fred-sofr", "earth.fred-effr"]),
+    ("SOFR180DAYAVG", "FRED 180-Day SOFR Average", "money-markets", "rates", ["SOFR", "term-SOFR", "money-markets"], ["earth.fred-sofr90dayavg", "earth.fred-sofr"]),
 ]
 NEWS_AND_TRADING_SOURCES.extend([
     fred_series_source(*spec[:6], **(
@@ -2110,7 +2658,7 @@ NEWS_AND_TRADING_SOURCES.append(contextualize(
     ),
     "US Securities and Exchange Commission Washington DC", 38.8977, -77.0365, "settlement-risk", "equities",
     ["SEC", "fails-to-deliver", "settlement-risk", "short-selling", "borrow-scarcity", "market-microstructure"],
-    ["earth.finra-short-sale-volume", "earth.sec-edgar-filings", "earth.cboe-options-statistics"],
+    ["earth.finra-daily-short-volume", "earth.sec-edgar-latest-filings", "earth.cboe-daily-options-market-statistics"],
 ))
 NEWS_AND_TRADING_SOURCES.append(nyfed_source(
     "earth.nyfed-reference-rates", "NY Fed Reference Rates",
@@ -2314,6 +2862,2017 @@ NEWS_AND_TRADING_SOURCES.append(contextualize(
     ["Nasdaq", "earnings", "dividends", "IPO", "economic-calendar"],
     ["earth.nasdaq-current-headlines", "earth.nasdaq-trading-halts", "earth.cboe-volatility-term-structure"],
 ))
+
+
+def polymarket_source(id_, name, description, tag_id, anchor_label, latitude, longitude,
+                      keywords, related_layers, color="#8b5cf6"):
+    url = ("https://gamma-api.polymarket.com/markets?active=true&closed=false&limit=100"
+           f"&tag_id={tag_id}")
+    source = rss_news_source(
+        id_, name, description, url, "prediction-markets", anchor_label, latitude, longitude,
+        "prediction-markets", "macro-political-risk", keywords, related_layers, color=color,
+    )
+    source["dataSource"]["format"] = "polymarket-markets"
+    source["dataSource"]["pollInterval"] = 300000
+    source["rendering"]["maxEntities"] = 100
+    source["x-wwv-source"]["license"] = "Polymarket Gamma public API; market content rights remain with Polymarket"
+    return source
+
+NEWS_AND_TRADING_SOURCES.append(polymarket_source(
+    'earth.polymarket-gdp-recession-markets', 'Polymarket GDP & Recession Prediction Markets',
+    'Live crowd probabilities, liquidity, spreads, turnover, key probability levels, and MSA for US GDP and recession prediction markets.', 370,
+    'Washington economic policy center', 38.897, -77.036,
+    ['recession', 'GDP', 'macro', 'prediction-markets'], ['earth.worldbank-gdp-growth', 'earth.fred-gdpc1'],
+))
+NEWS_AND_TRADING_SOURCES.append(polymarket_source(
+    'earth.polymarket-crypto-etf-flow-markets', 'Polymarket Crypto ETF Flow Prediction Markets',
+    'Live crowd probabilities and positioning for Bitcoin and Ethereum ETF flow outcome markets.', 833,
+    'New York digital-asset ETF center', 40.706, -74.011,
+    ['Bitcoin', 'Ethereum', 'ETF-flows', 'crypto', 'prediction-markets'], ['earth.keylevels-bitcoin-ibit', 'earth.options-bitcoin-ibit', 'earth.keylevels-ethereum-etha'],
+))
+NEWS_AND_TRADING_SOURCES.append(polymarket_source(
+    'earth.polymarket-international-affairs', 'Polymarket International Affairs Prediction Markets',
+    'Live crowd probabilities, liquidity, turnover, and MSA for geopolitical and international-affairs event risk.', 1396,
+    'Washington geopolitical policy center', 38.897, -77.036,
+    ['geopolitics', 'international-affairs', 'political-risk', 'prediction-markets'], ['earth.worldbank-statements', 'earth.gdelt-global-news-events'],
+))
+NEWS_AND_TRADING_SOURCES.append(polymarket_source(
+    'earth.polymarket-recession-watch', 'Polymarket Recession Watch',
+    'Live recession-timing prediction markets with probability key levels, spread/liquidity context, and macro correlations.', 101247,
+    'Washington recession-risk monitoring center', 38.897, -77.036,
+    ['recession', 'macro-risk', 'business-cycle', 'prediction-markets'], ['earth.worldbank-gdp-growth', 'earth.fred-unrate'],
+))
+NEWS_AND_TRADING_SOURCES.append(polymarket_source(
+    'earth.polymarket-macro-event-risks', 'Polymarket Macro Event Risks',
+    'Live macro-event prediction markets including rates, shipping chokepoints, policy shocks, and systemic risk scenarios.', 101250,
+    'Washington systemic-risk monitoring center', 38.897, -77.036,
+    ['macro-events', 'rates', 'systemic-risk', 'prediction-markets'], ['earth.google-news-central-banks-rates', 'earth.keylevels-treasury-tlt'],
+))
+NEWS_AND_TRADING_SOURCES.append(polymarket_source(
+    'earth.polymarket-ai-valuation-markets', 'Polymarket AI Valuation Prediction Markets',
+    'Live crowd probabilities and market positioning for OpenAI/AI-sector valuation and technology-event outcomes.', 537,
+    'San Francisco AI technology center', 37.774, -122.419,
+    ['OpenAI', 'AI', 'technology', 'valuation', 'prediction-markets'], ['earth.keylevels-etf-qqq', 'earth.mittechreview-ai-news'],
+))
+
+def kalshi_source(id_, name, description, series_ticker, anchor_label, latitude, longitude,
+                  keywords, related_layers, color="#14b8a6"):
+    url = ("https://api.elections.kalshi.com/trade-api/v2/markets?status=open&limit=100"
+           f"&series_ticker={series_ticker}")
+    source = rss_news_source(
+        id_, name, description, url, "prediction-markets", anchor_label, latitude, longitude,
+        "prediction-markets", "macro-political-risk", keywords, related_layers, color=color,
+    )
+    source["dataSource"]["format"] = "kalshi-markets"
+    source["dataSource"]["pollInterval"] = 300000
+    source["rendering"]["maxEntities"] = 100
+    source["x-wwv-source"]["license"] = "Kalshi public market-data API; market content rights remain with Kalshi"
+    return source
+
+NEWS_AND_TRADING_SOURCES.append(kalshi_source(
+    'earth.kalshi-fed-rate-markets', 'Kalshi Federal Reserve Rate Markets',
+    'Live CFTC-regulated probabilities, spreads, turnover, open interest, key probability levels, and MSA for federal funds rate outcomes.', 'KXFED',
+    'Washington monetary-policy center', 38.897, -77.036,
+    ['Federal-Reserve', 'interest-rates', 'monetary-policy', 'prediction-markets'], ['earth.fed-monetary-policy', 'earth.keylevels-treasury-tlt'],
+))
+NEWS_AND_TRADING_SOURCES.append(kalshi_source(
+    'earth.kalshi-us-gdp-markets', 'Kalshi US GDP Prediction Markets',
+    'Live regulated GDP growth prediction markets with probability bands, liquidity/open-interest context, and macro correlations.', 'KXGDP',
+    'Washington economic statistics center', 38.897, -77.036,
+    ['GDP', 'growth', 'macro', 'prediction-markets'], ['earth.worldbank-gdp-growth', 'earth.fred-gdpc1'],
+))
+NEWS_AND_TRADING_SOURCES.append(kalshi_source(
+    'earth.kalshi-us-cpi-markets', 'Kalshi US CPI Prediction Markets',
+    'Live regulated consumer-inflation outcome markets with yes/no pricing, open interest, key probability levels, and MSA.', 'KXCPI',
+    'Washington inflation statistics center', 38.897, -77.036,
+    ['CPI', 'inflation', 'macro', 'prediction-markets'], ['earth.worldbank-inflation-cpi', 'earth.fred-cpilfesl'],
+))
+NEWS_AND_TRADING_SOURCES.append(kalshi_source(
+    'earth.kalshi-core-inflation-markets', 'Kalshi Core Inflation Prediction Markets',
+    'Live regulated core-CPI inflation markets with probability regimes, spreads, turnover, and policy-rate correlations.', 'KXCPICOREYOY',
+    'Washington inflation statistics center', 38.897, -77.036,
+    ['core-CPI', 'inflation', 'Federal-Reserve', 'prediction-markets'], ['earth.kalshi-fed-rate-markets', 'earth.worldbank-inflation-cpi'],
+))
+NEWS_AND_TRADING_SOURCES.append(kalshi_source(
+    'earth.kalshi-sahm-recession-markets', 'Kalshi Sahm Rule Recession Markets',
+    'Live Sahm-rule recession-trigger prediction markets with probability levels, liquidity, turnover, and labor-cycle correlations.', 'KXSAHM',
+    'Washington recession-risk monitoring center', 38.897, -77.036,
+    ['recession', 'Sahm-rule', 'labor-market', 'prediction-markets'], ['earth.polymarket-recession-watch', 'earth.fred-unrate'],
+))
+NEWS_AND_TRADING_SOURCES.append(kalshi_source(
+    'earth.kalshi-treasury-cash-markets', 'Kalshi Treasury Cash Balance Markets',
+    'Live US Treasury General Account outcome markets with liquidity/open-interest positioning and fiscal-liquidity correlations.', 'KXTGAW',
+    'Washington Treasury funding center', 38.897, -77.036,
+    ['Treasury', 'TGA', 'fiscal-liquidity', 'prediction-markets'], ['earth.keylevels-treasury-tlt', 'earth.fred-gdpc1'],
+))
+NEWS_AND_TRADING_SOURCES.append(kalshi_source(
+    'earth.kalshi-bitcoin-markets', 'Kalshi Bitcoin Prediction Markets',
+    'Live regulated Bitcoin price-range prediction markets with probability key levels, spreads, turnover, and crypto correlations.', 'KXBTC',
+    'New York digital-asset market center', 40.706, -74.011,
+    ['Bitcoin', 'crypto', 'price-ranges', 'prediction-markets'], ['earth.keylevels-bitcoin', 'earth.options-bitcoin-ibit', 'earth.polymarket-crypto-etf-flow-markets'],
+))
+NEWS_AND_TRADING_SOURCES.append(kalshi_source(
+    'earth.kalshi-ethereum-markets', 'Kalshi Ethereum Prediction Markets',
+    'Live regulated Ethereum price-outcome markets with probability key levels, spreads, turnover, and crypto correlations.', 'KXETH',
+    'New York digital-asset market center', 40.706, -74.011,
+    ['Ethereum', 'crypto', 'price-outcomes', 'prediction-markets'], ['earth.keylevels-ethereum-etha', 'earth.options-ethereum-etha', 'earth.polymarket-crypto-etf-flow-markets'],
+))
+NEWS_AND_TRADING_SOURCES.append(kalshi_source(
+    'earth.kalshi-us-housing-inventory', 'Kalshi US Housing Inventory Markets',
+    'Live regulated housing-inventory prediction markets with probability levels, open interest, and real-estate/rate correlations.', 'KXUSHOMEINVENT',
+    'Washington housing-market monitoring center', 38.897, -77.036,
+    ['housing', 'real-estate', 'inventory', 'prediction-markets'], ['earth.keylevels-realestate-xlre', 'earth.options-realestate-xlre'],
+))
+NEWS_AND_TRADING_SOURCES.append(kalshi_source(
+    'earth.kalshi-southafrica-gdp', 'Kalshi South Africa GDP Markets',
+    'Live South Africa growth prediction markets with probability levels and emerging-market macro correlations.', 'KXSAGDPQOQ',
+    'Johannesburg macroeconomic center', -26.204, 28.047,
+    ['South-Africa', 'GDP', 'emerging-markets', 'prediction-markets'], ['earth.moneyweb-southafrica-markets', 'earth.worldbank-gdp-growth'],
+))
+NEWS_AND_TRADING_SOURCES.append(kalshi_source(
+    'earth.kalshi-pce-inflation-markets', 'Kalshi PCE Inflation Markets',
+    'Live regulated headline-PCE inflation markets with probability levels, spreads, turnover, and policy-rate correlations.', 'KXPCEHEAD',
+    'Washington inflation statistics center', 38.897, -77.036,
+    ['PCE', 'inflation', 'Federal-Reserve', 'prediction-markets'], ['earth.kalshi-fed-rate-markets', 'earth.worldbank-inflation-cpi'],
+))
+NEWS_AND_TRADING_SOURCES.append(kalshi_source(
+    'earth.kalshi-monthly-cpi-markets', 'Kalshi Monthly CPI Markets',
+    'Live regulated month-over-month CPI outcome markets with probability key levels, open interest, and macro correlations.', 'KXECONSTATCPI',
+    'Washington inflation statistics center', 38.897, -77.036,
+    ['CPI', 'inflation', 'monthly-data', 'prediction-markets'], ['earth.kalshi-us-cpi-markets', 'earth.kalshi-fed-rate-markets'],
+))
+NEWS_AND_TRADING_SOURCES.append(kalshi_source(
+    'earth.kalshi-monthly-core-cpi-markets', 'Kalshi Monthly Core CPI Markets',
+    'Live regulated month-over-month core-CPI markets with probability regimes, spreads, and policy-rate correlations.', 'KXECONSTATCPICORE',
+    'Washington inflation statistics center', 38.897, -77.036,
+    ['core-CPI', 'inflation', 'monthly-data', 'prediction-markets'], ['earth.kalshi-core-inflation-markets', 'earth.kalshi-fed-rate-markets'],
+))
+NEWS_AND_TRADING_SOURCES.append(kalshi_source(
+    'earth.kalshi-japan-inflation-markets', 'Kalshi Japan Inflation Markets',
+    'Live Japan annual-inflation prediction markets with probability levels, yen/rate correlations, and open-interest context.', 'KXJPNCPIYOY',
+    'Tokyo macroeconomic center', 35.682, 139.769,
+    ['Japan', 'inflation', 'yen', 'prediction-markets'], ['earth.bank-of-japan-japanese-news', 'earth.keylevels-dollar-yen'],
+))
+NEWS_AND_TRADING_SOURCES.append(kalshi_source(
+    'earth.kalshi-housing-starts-markets', 'Kalshi Housing Starts Markets',
+    'Live regulated US housing-starts prediction markets with probability levels, open interest, and real-estate/rate correlations.', 'KXHOUSINGSTART',
+    'Washington housing-market monitoring center', 38.897, -77.036,
+    ['housing-starts', 'construction', 'real-estate', 'prediction-markets'], ['earth.kalshi-us-housing-inventory', 'earth.keylevels-realestate-xlre'],
+))
+NEWS_AND_TRADING_SOURCES.append(kalshi_source(
+    'earth.kalshi-alaska-crude-markets', 'Kalshi Alaska Crude Production Markets',
+    'Live Alaska crude-oil production prediction markets with probability levels and energy-supply correlations.', 'KXAKCRUDEOIL',
+    'Alaska energy production center', 61.218, -149.9,
+    ['Alaska', 'crude-oil', 'production', 'prediction-markets'], ['earth.keylevels-wti-crude', 'earth.oilprice-energy-news'],
+))
+NEWS_AND_TRADING_SOURCES.append(kalshi_source(
+    'earth.kalshi-newmexico-crude-markets', 'Kalshi New Mexico Crude Production Markets',
+    'Live New Mexico crude-oil production prediction markets with probability levels and shale-supply correlations.', 'KXNMCOIL',
+    'New Mexico energy production center', 35.687, -105.938,
+    ['New-Mexico', 'crude-oil', 'shale', 'prediction-markets'], ['earth.keylevels-wti-crude', 'earth.oilprice-energy-news'],
+))
+NEWS_AND_TRADING_SOURCES.append(kalshi_source(
+    'earth.kalshi-newyork-gasoline-markets', 'Kalshi New York Gasoline Price Markets',
+    'Live New York gasoline-price prediction markets with probability levels, consumer-inflation correlations, and energy-risk context.', 'KXAAAGASCDNY',
+    'New York fuel-market center', 40.706, -74.011,
+    ['New-York', 'gasoline', 'fuel-prices', 'prediction-markets'], ['earth.keylevels-gasoline', 'earth.oilprice-energy-news'],
+))
+NEWS_AND_TRADING_SOURCES.append(kalshi_source(
+    'earth.kalshi-texas-gasoline-markets', 'Kalshi Texas Gasoline Price Markets',
+    'Live Texas gasoline-price prediction markets with probability levels, consumer-inflation correlations, and energy-risk context.', 'KXAAAGASMTX',
+    'Texas fuel-market center', 30.267, -97.743,
+    ['Texas', 'gasoline', 'fuel-prices', 'prediction-markets'], ['earth.keylevels-gasoline', 'earth.oilprice-energy-news'],
+))
+NEWS_AND_TRADING_SOURCES.append(polymarket_source(
+    'earth.polymarket-interest-rate-risk', 'Polymarket Interest Rate Risk Markets',
+    'Live interest-rate outcome markets with crowd probabilities, spreads, liquidity, key probability levels, MSA, and bond-market correlations.', 131,
+    'Washington rates-risk monitoring center', 38.897, -77.036,
+    ['interest-rates', 'bonds', 'central-banks', 'prediction-markets'], ['earth.kalshi-fed-rate-markets', 'earth.keylevels-treasury-tlt'],
+))
+NEWS_AND_TRADING_SOURCES.append(polymarket_source(
+    'earth.polymarket-global-recession-risk', 'Polymarket Global Recession Risk Markets',
+    'Live country and global recession-timing markets with probability levels, turnover, and macro-cycle correlations.', 100201,
+    'Washington recession-risk monitoring center', 38.897, -77.036,
+    ['recession', 'global-growth', 'business-cycle', 'prediction-markets'], ['earth.polymarket-recession-watch', 'earth.kalshi-sahm-recession-markets'],
+))
+NEWS_AND_TRADING_SOURCES.append(polymarket_source(
+    'earth.polymarket-sp500-event-risk', 'Polymarket S&P 500 Event Risk Markets',
+    'Live equity-index and cross-asset performance prediction markets tied to S&P 500 event risk, volatility, and positioning.', 102849,
+    'New York equity-index center', 40.706, -74.011,
+    ['SP500', 'equities', 'event-risk', 'prediction-markets'], ['earth.keylevels-etf-spy', 'earth.options-sp500-spy'],
+))
+NEWS_AND_TRADING_SOURCES.append(polymarket_source(
+    'earth.polymarket-gold-price-risk', 'Polymarket Gold Price Risk Markets',
+    'Live COMEX gold price prediction markets with probability key levels, spread/liquidity context, and metals correlations.', 103264,
+    'New York metals market center', 40.706, -74.011,
+    ['gold', 'COMEX', 'metals', 'prediction-markets'], ['earth.keylevels-etf-gld', 'earth.options-gold-gld'],
+))
+NEWS_AND_TRADING_SOURCES.append(polymarket_source(
+    'earth.polymarket-fed-leadership-risk', 'Polymarket Fed Leadership Risk Markets',
+    'Live Federal Reserve leadership and policy-governance prediction markets with probability levels and rates correlations.', 103339,
+    'Washington monetary-policy center', 38.897, -77.036,
+    ['Federal-Reserve', 'Fed-Chair', 'policy-risk', 'prediction-markets'], ['earth.fed-monetary-policy', 'earth.kalshi-fed-rate-markets'],
+))
+NEWS_AND_TRADING_SOURCES.append(polymarket_source(
+    'earth.polymarket-tariff-trade-risk', 'Polymarket Tariff & Trade Risk Markets',
+    'Live tariff and trade-policy outcome markets with probability levels, commodity/industrial correlations, and policy-risk context.', 101737,
+    'Washington trade-policy center', 38.897, -77.036,
+    ['tariffs', 'trade-policy', 'Section-232', 'prediction-markets'], ['earth.ustr-trade-releases', 'earth.keylevels-copper'],
+))
+NEWS_AND_TRADING_SOURCES.append(polymarket_source(
+    'earth.polymarket-world-affairs-risk', 'Polymarket World Affairs Risk Markets',
+    'Live world-leadership and geopolitical-event prediction markets with probability levels, liquidity, turnover, and sovereign-risk correlations.', 366,
+    'Washington geopolitical policy center', 38.897, -77.036,
+    ['geopolitics', 'world-affairs', 'sovereign-risk', 'prediction-markets'], ['earth.polymarket-international-affairs', 'earth.worldbank-statements'],
+))
+NEWS_AND_TRADING_SOURCES.append(polymarket_source(
+    'earth.polymarket-iran-conflict-risk', 'Polymarket Iran Conflict Risk Markets',
+    'Live Iran conflict and escalation prediction markets with probability levels, oil/chokepoint correlations, and geopolitical-risk context.', 104010,
+    'Washington geopolitical policy center', 38.897, -77.036,
+    ['Iran', 'conflict-risk', 'oil', 'prediction-markets'], ['earth.keylevels-wti-crude', 'earth.oilprice-energy-news'],
+))
+
+def treasury_fiscal_source(id_, name, description, dataset_kind, endpoint, keywords,
+                           related_layers, color="#f59e0b"):
+    url = ("https://api.fiscaldata.treasury.gov/services/api/fiscal_service/" + endpoint)
+    source = rss_news_source(
+        id_, name, description, url, "fiscal-markets", "US Treasury Washington DC", 38.897, -77.036,
+        "treasury-fiscal", "rates-sovereign-liquidity", keywords, related_layers, color=color,
+    )
+    source["dataSource"]["format"] = "treasury-fiscal"
+    source["dataSource"]["pollInterval"] = 3600000
+    source["rendering"]["maxEntities"] = 150
+    source["x-wwv-source"]["datasetKind"] = dataset_kind
+    source["x-wwv-source"]["license"] = "US Treasury Fiscal Data public API; US government work/public data terms"
+    return source
+
+NEWS_AND_TRADING_SOURCES.append(treasury_fiscal_source(
+    'earth.treasury-debt-to-penny', 'US Treasury Debt to the Penny',
+    'Daily official US public debt outstanding, debt held by the public, intragovernmental holdings, key fiscal levels, MSA, and sovereign-liquidity correlations.', 'debt', 'v2/accounting/od/debt_to_penny?sort=-record_date&page%5Bsize%5D=60',
+    ['Treasury', 'debt', 'deficit', 'sovereign-liquidity'], ['earth.worldbank-government-debt', 'earth.keylevels-treasury-tlt'],
+))
+NEWS_AND_TRADING_SOURCES.append(treasury_fiscal_source(
+    'earth.treasury-average-interest-rates', 'US Treasury Average Interest Rates',
+    'Official average interest rates across Treasury securities with rate key levels, MSA, debt-cost context, and rates correlations.', 'avg-rate', 'v2/accounting/od/avg_interest_rates?sort=-record_date&page%5Bsize%5D=100',
+    ['Treasury', 'interest-rates', 'debt-cost', 'bonds'], ['earth.kalshi-fed-rate-markets', 'earth.keylevels-treasury-tlt'],
+))
+NEWS_AND_TRADING_SOURCES.append(treasury_fiscal_source(
+    'earth.treasury-interest-expense', 'US Treasury Interest Expense',
+    'Official monthly and fiscal-year interest expense by security type with fiscal-cost levels, MSA, and sovereign-debt correlations.', 'interest-expense', 'v2/accounting/od/interest_expense?sort=-record_date&page%5Bsize%5D=100',
+    ['Treasury', 'interest-expense', 'fiscal-risk', 'debt'], ['earth.treasury-debt-to-penny', 'earth.worldbank-government-debt'],
+))
+NEWS_AND_TRADING_SOURCES.append(treasury_fiscal_source(
+    'earth.treasury-tga-cash-balance', 'Treasury TGA Operating Cash Balance',
+    'Daily Treasury General Account opening/closing balances with liquidity key levels, MSA, and rates/fiscal-flow correlations.', 'tga-balance', 'v1/accounting/dts/operating_cash_balance?sort=-record_date&page%5Bsize%5D=100',
+    ['Treasury', 'TGA', 'liquidity', 'fiscal-flows'], ['earth.kalshi-treasury-cash-markets', 'earth.keylevels-treasury-tlt'],
+))
+NEWS_AND_TRADING_SOURCES.append(treasury_fiscal_source(
+    'earth.treasury-tga-cash-flows', 'Treasury TGA Deposits & Withdrawals',
+    'Daily Treasury General Account deposit/withdrawal categories with same-day/month/fiscal-year flows, liquidity levels, MSA, and fiscal correlations.', 'tga-flow', 'v1/accounting/dts/deposits_withdrawals_operating_cash?sort=-record_date&page%5Bsize%5D=150',
+    ['Treasury', 'TGA', 'government-flows', 'liquidity'], ['earth.treasury-tga-cash-balance', 'earth.kalshi-treasury-cash-markets'],
+))
+NEWS_AND_TRADING_SOURCES.append(treasury_fiscal_source(
+    'earth.treasury-exchange-rate-references', 'Treasury Exchange Rate References',
+    'Official Treasury foreign-exchange reference rates by country/currency with key levels, MSA, and FX/macro correlations.', 'fx', 'v1/accounting/od/rates_of_exchange?sort=-record_date&page%5Bsize%5D=300',
+    ['Treasury', 'FX', 'exchange-rates', 'macro'], ['earth.keylevels-euro-usd', 'earth.keylevels-dollar-yen', 'earth.kalshi-us-cpi-markets'],
+))
+NEWS_AND_TRADING_SOURCES.append(treasury_fiscal_source(
+    'earth.treasury-upcoming-auctions', 'Treasury Upcoming Auctions',
+    'Official upcoming Treasury auction schedule with security terms, offering amounts, key financing levels, MSA, and rates-market correlations.', 'upcoming-auction', 'v1/accounting/od/upcoming_auctions?sort=-auction_date&page%5Bsize%5D=100',
+    ['Treasury', 'auctions', 'bonds', 'rates'], ['earth.keylevels-treasury-tlt', 'earth.kalshi-fed-rate-markets'],
+))
+NEWS_AND_TRADING_SOURCES.append(treasury_fiscal_source(
+    'earth.treasury-auction-results', 'Treasury Auction Results',
+    'Official Treasury auction results with bid-to-cover, accepted/tendered demand, yields/prices, key financing levels, MSA, and rates correlations.', 'auction-result', 'v1/accounting/od/auctions_query?sort=-auction_date&page%5Bsize%5D=100',
+    ['Treasury', 'auction-results', 'bond-demand', 'rates'], ['earth.treasury-upcoming-auctions', 'earth.keylevels-treasury-tlt'],
+))
+
+
+NEWS_AND_TRADING_SOURCES.append(treasury_fiscal_source(
+    'earth.openfda-drug-applications', 'FDA Drug Applications & Approvals',
+    'Official Drugs@FDA applications and latest submission actions with approval status, sponsor, product, review priority, regulatory-catalyst MSA, and healthcare correlations.', 'drug-application', 'drug/drugsfda.json?limit=100&sort=submissions.submission_status_date:desc',
+    ['FDA', 'drug-approvals', 'healthcare', 'regulatory-catalyst'], ['earth.openfda-drug-enforcement', 'earth.federal-register-fda', 'earth.fda-press-releases'],
+))
+NEWS_AND_TRADING_SOURCES[-1]['dataSource']['url']='https://api.fda.gov/drug/drugsfda.json?limit=100&sort=submissions.submission_status_date%3Adesc'
+NEWS_AND_TRADING_SOURCES[-1]['dataSource']['format']='openfda-regulatory'
+NEWS_AND_TRADING_SOURCES[-1]['x-wwv-source']['license']='openFDA public API; FDA/public government data terms'
+NEWS_AND_TRADING_SOURCES.append(treasury_fiscal_source(
+    'earth.openfda-device-510k-clearances', 'FDA Device 510(k) Clearances',
+    'Official FDA 510(k) medical-device clearance decisions with applicant, device, product code, advisory committee, regulatory-catalyst MSA, and medtech correlations.', 'device-510k', 'device/510k.json?limit=100&sort=decision_date:desc',
+    ['FDA', 'medical-devices', 'medtech', 'regulatory-catalyst'], ['earth.openfda-device-enforcement', 'earth.federal-register-fda', 'earth.fda-medwatch'],
+))
+NEWS_AND_TRADING_SOURCES[-1]['dataSource']['url']='https://api.fda.gov/device/510k.json?limit=100&sort=decision_date%3Adesc'
+NEWS_AND_TRADING_SOURCES[-1]['dataSource']['format']='openfda-regulatory'
+NEWS_AND_TRADING_SOURCES[-1]['x-wwv-source']['license']='openFDA public API; FDA/public government data terms'
+NEWS_AND_TRADING_SOURCES.append(treasury_fiscal_source(
+    'earth.openfda-device-pma-decisions', 'FDA Device PMA Decisions',
+    'Official FDA premarket-approval device decisions and supplements with applicant, trade/generic product names, review pathway, expedited flags, regulatory-catalyst MSA, and medtech correlations.', 'device-pma', 'device/pma.json?limit=100&sort=decision_date:desc',
+    ['FDA', 'PMA', 'medical-devices', 'regulatory-catalyst'], ['earth.openfda-device-510k-clearances', 'earth.openfda-device-enforcement', 'earth.federal-register-fda'],
+))
+NEWS_AND_TRADING_SOURCES[-1]['dataSource']['url']='https://api.fda.gov/device/pma.json?limit=100&sort=decision_date%3Adesc'
+NEWS_AND_TRADING_SOURCES[-1]['dataSource']['format']='openfda-regulatory'
+NEWS_AND_TRADING_SOURCES[-1]['x-wwv-source']['license']='openFDA public API; FDA/public government data terms'
+
+
+def clinicaltrials_source(id_, name, term, therapeutic_area, phase, keywords, related_layers, color="#c084fc"):
+    encoded_term=term.replace(' ','%20')
+    url=(f"https://clinicaltrials.gov/api/v2/studies?query.term={encoded_term}&filter.overallStatus=RECRUITING&"
+         f"filter.advanced=AREA%5BPhase%5D{phase}&pageSize=100&format=json")
+    source = rss_news_source(
+        id_, name,
+        f"ClinicalTrials.gov {therapeutic_area} {phase} recruiting studies with sponsor, enrollment, intervention, completion timing, FDA-regulated flags, results status, biotech-catalyst key levels, MSA, and healthcare correlations.",
+        url, "clinical-trials", "US National Library of Medicine Bethesda", 39.003, -77.101,
+        "clinicaltrials-study", "healthcare-biotech", keywords, related_layers, color=color,
+    )
+    source["dataSource"]["format"] = "clinicaltrials-study"
+    source["dataSource"]["pollInterval"] = 21600000
+    source["rendering"]["maxEntities"] = 100
+    source["x-wwv-source"]["therapeuticArea"] = therapeutic_area
+    source["x-wwv-source"]["license"] = "ClinicalTrials.gov public API; US National Library of Medicine public data terms"
+    return source
+
+NEWS_AND_TRADING_SOURCES.extend([
+    clinicaltrials_source('earth.clinicaltrials-oncology-phase3', 'ClinicalTrials Oncology Phase 3 Catalysts', 'oncology', 'oncology', 'PHASE3', ['oncology','clinical-trials','biotech'], ['earth.openfda-drug-applications','earth.openfda-drug-enforcement','earth.fda-press-releases']),
+    clinicaltrials_source('earth.clinicaltrials-oncology-phase2', 'ClinicalTrials Oncology Phase 2 Pipeline', 'oncology', 'oncology', 'PHASE2', ['oncology','clinical-trials','biotech-pipeline'], ['earth.clinicaltrials-oncology-phase3','earth.openfda-drug-applications','earth.federal-register-fda']),
+    clinicaltrials_source('earth.clinicaltrials-cardiovascular-phase3', 'ClinicalTrials Cardiovascular Phase 3 Catalysts', 'cardiovascular', 'cardiovascular disease', 'PHASE3', ['cardiovascular','clinical-trials','biotech'], ['earth.clinicaltrials-oncology-phase3','earth.openfda-drug-applications','earth.who-health-emergencies-news']),
+    clinicaltrials_source('earth.clinicaltrials-neurology-phase3', 'ClinicalTrials Neurology Phase 3 Catalysts', 'neurology', 'neurology', 'PHASE3', ['neurology','clinical-trials','biotech'], ['earth.clinicaltrials-oncology-phase3','earth.openfda-drug-applications','earth.fda-medwatch']),
+    clinicaltrials_source('earth.clinicaltrials-infectious-phase3', 'ClinicalTrials Infectious Disease Phase 3 Catalysts', 'infectious disease', 'infectious disease', 'PHASE3', ['infectious-disease','clinical-trials','vaccines'], ['earth.who-health-emergencies-news','earth.cdc-health-security-news','earth.clinicaltrials-oncology-phase3']),
+    clinicaltrials_source('earth.clinicaltrials-metabolic-phase3', 'ClinicalTrials Metabolic Phase 3 Catalysts', 'metabolic OR endocrine', 'metabolic/endocrine disease', 'PHASE3', ['metabolic','endocrine','clinical-trials'], ['earth.clinicaltrials-cardiovascular-phase3','earth.openfda-drug-applications','earth.federal-register-fda']),
+    clinicaltrials_source('earth.clinicaltrials-immunology-phase3', 'ClinicalTrials Immunology Phase 3 Catalysts', 'immunology OR autoimmune', 'immunology/autoimmune disease', 'PHASE3', ['immunology','autoimmune','clinical-trials'], ['earth.clinicaltrials-oncology-phase3','earth.openfda-drug-applications','earth.openfda-drug-enforcement']),
+    clinicaltrials_source('earth.clinicaltrials-rare-disease-phase2', 'ClinicalTrials Rare Disease Phase 2 Pipeline', 'rare disease', 'rare disease', 'PHASE2', ['rare-disease','orphan-drugs','clinical-trials'], ['earth.openfda-drug-applications','earth.clinicaltrials-oncology-phase2','earth.federal-register-fda']),
+    clinicaltrials_source('earth.clinicaltrials-gene-therapy-phase2', 'ClinicalTrials Gene Therapy Phase 2 Pipeline', 'gene therapy', 'gene/cell therapy', 'PHASE2', ['gene-therapy','cell-therapy','clinical-trials'], ['earth.clinicaltrials-rare-disease-phase2','earth.openfda-drug-applications','earth.fda-press-releases']),
+    clinicaltrials_source('earth.clinicaltrials-vaccine-phase3', 'ClinicalTrials Vaccine Phase 3 Catalysts', 'vaccine', 'vaccines', 'PHASE3', ['vaccines','immunization','clinical-trials'], ['earth.who-health-emergencies-news','earth.cdc-health-security-news','earth.openfda-drug-applications']),
+    clinicaltrials_source('earth.clinicaltrials-respiratory-phase3', 'ClinicalTrials Respiratory Phase 3 Catalysts', 'respiratory', 'respiratory disease', 'PHASE3', ['respiratory','clinical-trials','biotech'], ['earth.clinicaltrials-infectious-phase3','earth.openfda-drug-applications','earth.who-health-emergencies-news']),
+    clinicaltrials_source('earth.clinicaltrials-hematology-phase3', 'ClinicalTrials Hematology Phase 3 Catalysts', 'hematology OR blood disorder', 'hematology/blood disorders', 'PHASE3', ['hematology','blood-disorders','clinical-trials'], ['earth.clinicaltrials-oncology-phase3','earth.openfda-drug-applications','earth.federal-register-fda']),
+])
+
+def ecb_sdw_source(id_, name, description, dataflow_key, series_label, keywords,
+                   related_layers, color="#0ea5e9", unit="percent"):
+    url = ("https://data-api.ecb.europa.eu/service/data/" + dataflow_key +
+           "?format=jsondata&lastNObservations=24")
+    source = rss_news_source(
+        id_, name, description, url, "official-rates", "ECB Frankfurt", 50.110, 8.682,
+        "ecb-rates", "euro-sovereign-rates", keywords, related_layers, color=color,
+    )
+    source["dataSource"]["format"] = "ecb-sdw-series"
+    source["dataSource"]["pollInterval"] = 3600000
+    source["rendering"]["maxEntities"] = 20
+    source["x-wwv-source"]["seriesLabel"] = series_label
+    source["x-wwv-source"]["seriesUnit"] = unit
+    source["x-wwv-source"]["license"] = "ECB Statistical Data Warehouse public data API; ECB data terms apply"
+    return source
+
+NEWS_AND_TRADING_SOURCES.append(ecb_sdw_source(
+    'earth.ecb-euro-yield-1y', 'ECB Euro AAA Yield Curve 1Y',
+    'Official ECB euro-area AAA yield-curve 1-year spot rate with moving averages/MSA, momentum, support/resistance, and rates correlations.', 'YC/B.U2.EUR.4F.G_N_A.SV_C_YM.SR_1Y', 'Euro-area AAA 1Y yield',
+    ['ECB', 'euro-rates', '1Y-yield', 'yield-curve'], ['earth.keylevels-euro-usd', 'earth.polymarket-interest-rate-risk'],
+))
+NEWS_AND_TRADING_SOURCES.append(ecb_sdw_source(
+    'earth.ecb-euro-yield-2y', 'ECB Euro AAA Yield Curve 2Y',
+    'Official ECB euro-area AAA yield-curve 2-year spot rate with moving averages/MSA, momentum, support/resistance, and front-end rates correlations.', 'YC/B.U2.EUR.4F.G_N_A.SV_C_YM.SR_2Y', 'Euro-area AAA 2Y yield',
+    ['ECB', 'euro-rates', '2Y-yield', 'yield-curve'], ['earth.ecb-euro-yield-1y', 'earth.keylevels-euro-usd'],
+))
+NEWS_AND_TRADING_SOURCES.append(ecb_sdw_source(
+    'earth.ecb-euro-yield-5y', 'ECB Euro AAA Yield Curve 5Y',
+    'Official ECB euro-area AAA yield-curve 5-year spot rate with moving averages/MSA, momentum, support/resistance, and belly-curve correlations.', 'YC/B.U2.EUR.4F.G_N_A.SV_C_YM.SR_5Y', 'Euro-area AAA 5Y yield',
+    ['ECB', 'euro-rates', '5Y-yield', 'yield-curve'], ['earth.ecb-euro-yield-2y', 'earth.ecb-euro-yield-10y'],
+))
+NEWS_AND_TRADING_SOURCES.append(ecb_sdw_source(
+    'earth.ecb-euro-yield-10y', 'ECB Euro AAA Yield Curve 10Y',
+    'Official ECB euro-area AAA yield-curve 10-year spot rate with moving averages/MSA, momentum, support/resistance, and benchmark-rates correlations.', 'YC/B.U2.EUR.4F.G_N_A.SV_C_YM.SR_10Y', 'Euro-area AAA 10Y yield',
+    ['ECB', 'euro-rates', '10Y-yield', 'yield-curve'], ['earth.keylevels-euro-usd', 'earth.polymarket-interest-rate-risk'],
+))
+NEWS_AND_TRADING_SOURCES.append(ecb_sdw_source(
+    'earth.ecb-euro-yield-30y', 'ECB Euro AAA Yield Curve 30Y',
+    'Official ECB euro-area AAA yield-curve 30-year spot rate with moving averages/MSA, momentum, support/resistance, and long-end rates correlations.', 'YC/B.U2.EUR.4F.G_N_A.SV_C_YM.SR_30Y', 'Euro-area AAA 30Y yield',
+    ['ECB', 'euro-rates', '30Y-yield', 'yield-curve'], ['earth.ecb-euro-yield-10y', 'earth.keylevels-realestate-xlre'],
+))
+NEWS_AND_TRADING_SOURCES.append(ecb_sdw_source(
+    'earth.ecb-main-refinancing-rate', 'ECB Main Refinancing Rate',
+    'Official ECB main refinancing operations policy rate with moving averages/MSA, rate momentum, key levels, and euro-rates correlations.', 'FM/B.U2.EUR.4F.KR.MRR_FR.LEV', 'ECB main refinancing rate',
+    ['ECB', 'policy-rate', 'main-refinancing', 'euro-rates'], ['earth.polymarket-interest-rate-risk', 'earth.keylevels-euro-usd'], unit='percent',
+))
+NEWS_AND_TRADING_SOURCES.append(ecb_sdw_source(
+    'earth.ecb-deposit-facility-rate', 'ECB Deposit Facility Rate',
+    'Official ECB deposit facility policy rate with moving averages/MSA, rate momentum, key levels, and front-end euro-rates correlations.', 'FM/B.U2.EUR.4F.KR.DFR.LEV', 'ECB deposit facility rate',
+    ['ECB', 'policy-rate', 'deposit-facility', 'euro-rates'], ['earth.ecb-main-refinancing-rate', 'earth.ecb-euro-yield-1y'], unit='percent',
+))
+NEWS_AND_TRADING_SOURCES.append(ecb_sdw_source(
+    'earth.ecb-marginal-lending-rate', 'ECB Marginal Lending Rate',
+    'Official ECB marginal lending policy rate with moving averages/MSA, rate momentum, key levels, and bank-funding correlations.', 'FM/B.U2.EUR.4F.KR.MLFR.LEV', 'ECB marginal lending rate',
+    ['ECB', 'policy-rate', 'marginal-lending', 'bank-funding'], ['earth.ecb-main-refinancing-rate', 'earth.ecb-deposit-facility-rate'], unit='percent',
+))
+NEWS_AND_TRADING_SOURCES.append(ecb_sdw_source(
+    'earth.ecb-eurusd-reference', 'ECB EUR/USD Reference Rate',
+    'Official ECB euro/US-dollar reference-rate time series with moving averages/MSA, momentum, support/resistance, and FX correlations.', 'EXR/D.USD.EUR.SP00.A', 'ECB EUR/USD reference rate',
+    ['ECB', 'EURUSD', 'FX', 'reference-rate'], ['earth.keylevels-euro-usd', 'earth.kalshi-fed-rate-markets'], unit='USD-per-EUR',
+))
+NEWS_AND_TRADING_SOURCES.append(ecb_sdw_source(
+    'earth.ecb-eurgbp-reference', 'ECB EUR/GBP Reference Rate',
+    'Official ECB euro/sterling reference-rate time series with moving averages/MSA, momentum, support/resistance, and FX correlations.', 'EXR/D.GBP.EUR.SP00.A', 'ECB EUR/GBP reference rate',
+    ['ECB', 'EURGBP', 'sterling', 'reference-rate'], ['earth.keylevels-gbpusd', 'earth.boe-statistics'], unit='GBP-per-EUR',
+))
+NEWS_AND_TRADING_SOURCES.append(ecb_sdw_source(
+    'earth.ecb-eurjpy-reference', 'ECB EUR/JPY Reference Rate',
+    'Official ECB euro/yen reference-rate time series with moving averages/MSA, momentum, support/resistance, and FX correlations.', 'EXR/D.JPY.EUR.SP00.A', 'ECB EUR/JPY reference rate',
+    ['ECB', 'EURJPY', 'yen', 'reference-rate'], ['earth.keylevels-eurjpy', 'earth.bank-of-japan-japanese-news'], unit='JPY-per-EUR',
+))
+NEWS_AND_TRADING_SOURCES.append(ecb_sdw_source(
+    'earth.ecb-eurchf-reference', 'ECB EUR/CHF Reference Rate',
+    'Official ECB euro/Swiss-franc reference-rate time series with moving averages/MSA, momentum, support/resistance, and safe-haven FX correlations.', 'EXR/D.CHF.EUR.SP00.A', 'ECB EUR/CHF reference rate',
+    ['ECB', 'EURCHF', 'Swiss-franc', 'reference-rate'], ['earth.keylevels-usdchf', 'earth.snb-interest-rates'], unit='CHF-per-EUR',
+))
+
+def sec_company_facts_source(id_, name, description, cik, ticker, company_name,
+                             anchor_label, latitude, longitude, keywords, related_layers,
+                             color="#22c55e"):
+    url = f"https://data.sec.gov/api/xbrl/companyfacts/CIK{cik}.json"
+    source = rss_news_source(
+        id_, name, description, url, "corporate-fundamentals", anchor_label, latitude, longitude,
+        "company-fundamentals", "equities", keywords, related_layers, color=color,
+        headers={"user-agent":"WorldWideView/0.1 market-intelligence-research"},
+    )
+    source["dataSource"]["format"] = "sec-company-facts"
+    source["dataSource"]["pollInterval"] = 86400000
+    source["rendering"]["maxEntities"] = 12
+    source["x-wwv-source"]["ticker"] = ticker
+    source["x-wwv-source"]["companyName"] = company_name
+    source["x-wwv-source"]["license"] = "SEC EDGAR public companyfacts API; US government/public filing data"
+    return source
+
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-apple-fundamentals', 'Apple SEC Fundamentals',
+    'Apple SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.', '0000320193', 'AAPL', 'Apple',
+    'Apple Cupertino headquarters', 37.323, -122.032,
+    ['AAPL', 'Apple', 'fundamentals', 'mega-cap-tech'], ['earth.keylevels-apple', 'earth.options-apple'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-microsoft-fundamentals', 'Microsoft SEC Fundamentals',
+    'Microsoft SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.', '0000789019', 'MSFT', 'Microsoft',
+    'Microsoft Redmond headquarters', 47.674, -122.121,
+    ['MSFT', 'Microsoft', 'fundamentals', 'mega-cap-tech'], ['earth.keylevels-microsoft', 'earth.options-microsoft'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-nvidia-fundamentals', 'NVIDIA SEC Fundamentals',
+    'NVIDIA SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.', '0001045810', 'NVDA', 'NVIDIA',
+    'NVIDIA Santa Clara headquarters', 37.37, -121.963,
+    ['NVDA', 'NVIDIA', 'fundamentals', 'semiconductors'], ['earth.keylevels-nvidia', 'earth.options-nvidia'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-alphabet-fundamentals', 'Alphabet SEC Fundamentals',
+    'Alphabet SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.', '0001652044', 'GOOGL', 'Alphabet',
+    'Alphabet Mountain View headquarters', 37.422, -122.084,
+    ['GOOGL', 'Alphabet', 'fundamentals', 'mega-cap-tech'], ['earth.keylevels-alphabet', 'earth.options-alphabet'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-amazon-fundamentals', 'Amazon SEC Fundamentals',
+    'Amazon SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.', '0001018724', 'AMZN', 'Amazon',
+    'Amazon Seattle headquarters', 47.606, -122.332,
+    ['AMZN', 'Amazon', 'fundamentals', 'mega-cap-tech'], ['earth.keylevels-amazon', 'earth.options-amazon'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-tesla-fundamentals', 'Tesla SEC Fundamentals',
+    'Tesla SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.', '0001318605', 'TSLA', 'Tesla',
+    'Tesla Austin headquarters', 30.267, -97.743,
+    ['TSLA', 'Tesla', 'fundamentals', 'EV'], ['earth.keylevels-tesla', 'earth.options-tesla'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-jpmorgan-fundamentals', 'JPMorgan SEC Fundamentals',
+    'JPMorgan SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.', '0000019617', 'JPM', 'JPMorgan Chase',
+    'JPMorgan New York headquarters', 40.706, -74.011,
+    ['JPM', 'JPMorgan', 'fundamentals', 'banks'], ['earth.keylevels-jpmorgan', 'earth.options-jpmorgan'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-exxon-fundamentals', 'Exxon Mobil SEC Fundamentals',
+    'Exxon Mobil SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.', '0000034088', 'XOM', 'Exxon Mobil',
+    'Exxon Mobil Irving headquarters', 32.814, -96.949,
+    ['XOM', 'Exxon', 'fundamentals', 'energy'], ['earth.keylevels-exxon', 'earth.options-exxon'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-meta-fundamentals', 'Meta Platforms SEC Fundamentals',
+    'Meta SEC XBRL fundamentals with revenue/income/assets/cash/debt/equity/cash-flow key levels, MSA, and ticker correlations.', '0001326801', 'META', 'Meta Platforms',
+    'Meta Menlo Park headquarters', 37.485, -122.148,
+    ['META', 'Meta', 'fundamentals', 'mega-cap-tech'], ['earth.keylevels-meta', 'earth.options-meta'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-berkshire-fundamentals', 'Berkshire Hathaway SEC Fundamentals',
+    'Berkshire Hathaway SEC XBRL fundamentals with revenue/income/assets/cash/debt/equity/cash-flow key levels, MSA, and financial-sector correlations.', '0001067983', 'BRK-B', 'Berkshire Hathaway',
+    'Berkshire Hathaway Omaha headquarters', 41.256, -95.934,
+    ['BRK-B', 'Berkshire', 'fundamentals', 'financials'], ['earth.keylevels-financial-xlf', 'earth.options-financial-xlf'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-broadcom-fundamentals', 'Broadcom SEC Fundamentals',
+    'Broadcom SEC XBRL fundamentals with revenue/income/assets/cash/debt/equity/cash-flow key levels, MSA, and ticker correlations.', '0001730168', 'AVGO', 'Broadcom',
+    'Broadcom Palo Alto headquarters', 37.441, -122.143,
+    ['AVGO', 'Broadcom', 'fundamentals', 'semiconductors'], ['earth.keylevels-broadcom', 'earth.options-broadcom'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-amd-fundamentals', 'AMD SEC Fundamentals',
+    'AMD SEC XBRL fundamentals with revenue/income/assets/cash/debt/equity/cash-flow key levels, MSA, and ticker correlations.', '0000002488', 'AMD', 'Advanced Micro Devices',
+    'AMD Santa Clara headquarters', 37.386, -121.963,
+    ['AMD', 'semiconductors', 'fundamentals', 'AI'], ['earth.keylevels-amd', 'earth.options-amd'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-netflix-fundamentals', 'Netflix SEC Fundamentals',
+    'Netflix SEC XBRL fundamentals with revenue/income/assets/cash/debt/equity/cash-flow key levels, MSA, and ticker correlations.', '0001065280', 'NFLX', 'Netflix',
+    'Netflix Los Gatos headquarters', 37.235, -121.962,
+    ['NFLX', 'Netflix', 'fundamentals', 'streaming'], ['earth.keylevels-netflix', 'earth.options-netflix'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-palantir-fundamentals', 'Palantir SEC Fundamentals',
+    'Palantir SEC XBRL fundamentals with revenue/income/assets/cash/debt/equity/cash-flow key levels, MSA, and ticker correlations.', '0001321655', 'PLTR', 'Palantir Technologies',
+    'Palantir Denver headquarters', 39.739, -104.99,
+    ['PLTR', 'Palantir', 'fundamentals', 'AI'], ['earth.keylevels-palantir', 'earth.options-palantir'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-coinbase-fundamentals', 'Coinbase SEC Fundamentals',
+    'Coinbase SEC XBRL fundamentals with revenue/income/assets/cash/debt/equity/cash-flow key levels, MSA, crypto-market correlations, and ticker positioning.', '0001679788', 'COIN', 'Coinbase Global',
+    'Coinbase San Francisco center', 37.774, -122.419,
+    ['COIN', 'Coinbase', 'fundamentals', 'crypto'], ['earth.keylevels-coinbase', 'earth.options-coinbase'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-strategy-fundamentals', 'Strategy SEC Fundamentals',
+    'Strategy SEC XBRL fundamentals with revenue/income/assets/cash/debt/equity/cash-flow key levels, MSA, Bitcoin-treasury correlations, and ticker positioning.', '0001050446', 'MSTR', 'Strategy',
+    'Strategy Tysons headquarters', 38.918, -77.231,
+    ['MSTR', 'Strategy', 'fundamentals', 'Bitcoin-treasury'], ['earth.keylevels-microstrategy', 'earth.options-microstrategy'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-lilly-fundamentals', 'Eli Lilly SEC Fundamentals',
+    'Eli Lilly SEC XBRL fundamentals with revenue/income/assets/cash/debt/equity/cash-flow key levels, MSA, and healthcare correlations.', '0000059478', 'LLY', 'Eli Lilly',
+    'Eli Lilly Indianapolis headquarters', 39.768, -86.158,
+    ['LLY', 'Eli-Lilly', 'fundamentals', 'healthcare'], ['earth.keylevels-etf-spy', 'earth.options-sp500-spy'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-walmart-fundamentals', 'Walmart SEC Fundamentals',
+    'Walmart SEC XBRL fundamentals with revenue/income/assets/cash/debt/equity/cash-flow key levels, MSA, and consumer/retail correlations.', '0000104169', 'WMT', 'Walmart',
+    'Walmart Bentonville headquarters', 36.372, -94.208,
+    ['WMT', 'Walmart', 'fundamentals', 'consumer-retail'], ['earth.keylevels-etf-spy', 'earth.options-sp500-spy'],
+))
+NEWS_AND_TRADING_SOURCES.append(kalshi_source(
+    'earth.kalshi-gold-silver-relative-value', 'Kalshi Gold vs Silver Relative Value',
+    'Live regulated gold-versus-silver relative-performance prediction markets with probability levels, spreads, open interest, and metals correlations.', 'KXGOLDVSSILVER',
+    'New York metals market center', 40.706, -74.011,
+    ['gold', 'silver', 'relative-value', 'prediction-markets'], ['earth.keylevels-etf-gld', 'earth.keylevels-etf-slv'],
+))
+NEWS_AND_TRADING_SOURCES.append(kalshi_source(
+    'earth.kalshi-bitcoin-gold-relative-value', 'Kalshi Bitcoin vs Gold Relative Value',
+    'Live regulated Bitcoin-versus-gold performance markets with probability key levels, liquidity, turnover, and macro-asset correlations.', 'KXBTCVSGOLD',
+    'New York digital-asset market center', 40.706, -74.011,
+    ['Bitcoin', 'gold', 'relative-value', 'prediction-markets'], ['earth.keylevels-bitcoin', 'earth.keylevels-etf-gld'],
+))
+NEWS_AND_TRADING_SOURCES.append(kalshi_source(
+    'earth.kalshi-dollar-gold-relative-value', 'Kalshi Dollar vs Gold Relative Value',
+    'Live regulated dollar-index-versus-gold performance markets with probability levels and macro/FX correlations.', 'KXDXYVSGOLD',
+    'New York macro-asset market center', 40.706, -74.011,
+    ['DXY', 'gold', 'dollar', 'prediction-markets'], ['earth.keylevels-etf-gld', 'earth.keylevels-euro-usd'],
+))
+NEWS_AND_TRADING_SOURCES.append(kalshi_source(
+    'earth.kalshi-sp500-breadth-relative-value', 'Kalshi S&P 500 Breadth Relative Value',
+    'Live regulated S&P 500 cap-weight versus equal-weight performance markets with breadth/key-level and equity-structure correlations.', 'KXINXVSINXEW',
+    'New York equity-index center', 40.706, -74.011,
+    ['SP500', 'market-breadth', 'equal-weight', 'prediction-markets'], ['earth.keylevels-etf-spy', 'earth.options-sp500-spy'],
+))
+NEWS_AND_TRADING_SOURCES.append(kalshi_source(
+    'earth.kalshi-nasdaq100-direction', 'Kalshi Nasdaq-100 Direction Markets',
+    'Live regulated Nasdaq-100 positive/negative close prediction markets with probability key levels and tech-equity correlations.', 'KXNASDAQ100POS',
+    'New York equity-index center', 40.706, -74.011,
+    ['Nasdaq100', 'equities', 'direction', 'prediction-markets'], ['earth.keylevels-etf-qqq', 'earth.options-nasdaq-qqq'],
+))
+NEWS_AND_TRADING_SOURCES.append(kalshi_source(
+    'earth.kalshi-nasdaq100-drawdown', 'Kalshi Nasdaq-100 Drawdown Markets',
+    'Live regulated Nasdaq-100 monthly minimum/drawdown prediction markets with probability levels and volatility-risk correlations.', 'KXNASDAQ100MINMON',
+    'New York equity-index center', 40.706, -74.011,
+    ['Nasdaq100', 'drawdown', 'volatility', 'prediction-markets'], ['earth.keylevels-etf-qqq', 'earth.cboe-volatility-term-structure'],
+))
+NEWS_AND_TRADING_SOURCES.append(kalshi_source(
+    'earth.kalshi-treasury-30y-event-yields', 'Kalshi 30Y Treasury Yield Event Markets',
+    'Live regulated 30-year Treasury yield event prediction markets with probability levels, long-end rates correlations, and MSA.', 'KX30YRRATEEVENT',
+    'Washington rates-risk monitoring center', 38.897, -77.036,
+    ['Treasury', '30Y-yield', 'interest-rates', 'prediction-markets'], ['earth.keylevels-treasury-tlt', 'earth.treasury-auction-results'],
+))
+NEWS_AND_TRADING_SOURCES.append(kalshi_source(
+    'earth.kalshi-tesla-delivery-kpi', 'Kalshi Tesla Delivery KPI Markets',
+    'Live regulated Tesla delivery/production KPI prediction markets with probability key levels, earnings-event correlations, and positioning context.', 'KXTSLA',
+    'Tesla Austin headquarters', 30.267, -97.743,
+    ['Tesla', 'deliveries', 'earnings', 'prediction-markets'], ['earth.sec-tesla-fundamentals', 'earth.keylevels-tesla', 'earth.options-tesla'],
+))
+NEWS_AND_TRADING_SOURCES.append(kalshi_source(
+    'earth.kalshi-copper-price-markets', 'Kalshi Copper Price Markets',
+    'Live regulated daily copper-price prediction markets with probability levels, industrial-metals correlations, and open-interest context.', 'KXCOPPERD',
+    'New York metals market center', 40.706, -74.011,
+    ['copper', 'metals', 'commodities', 'prediction-markets'], ['earth.keylevels-copper', 'earth.miningcom-global-news'],
+))
+NEWS_AND_TRADING_SOURCES.append(kalshi_source(
+    'earth.kalshi-bitcoin-milestone-markets', 'Kalshi Bitcoin Milestone Markets',
+    'Live regulated Bitcoin price-milestone prediction markets with probability levels, crypto positioning, and macro-liquidity correlations.', 'KXBTC2026250',
+    'New York digital-asset market center', 40.706, -74.011,
+    ['Bitcoin', 'price-milestones', 'crypto', 'prediction-markets'], ['earth.keylevels-bitcoin', 'earth.kalshi-bitcoin-markets'],
+))
+NEWS_AND_TRADING_SOURCES.append(kalshi_source(
+    'earth.kalshi-ethereum-milestone-markets', 'Kalshi Ethereum Milestone Markets',
+    'Live regulated Ethereum price-milestone prediction markets with probability levels, crypto positioning, and macro-liquidity correlations.', 'KXETHABOVE3000BY',
+    'New York digital-asset market center', 40.706, -74.011,
+    ['Ethereum', 'price-milestones', 'crypto', 'prediction-markets'], ['earth.keylevels-ethereum-etha', 'earth.kalshi-ethereum-markets'],
+))
+NEWS_AND_TRADING_SOURCES.append(kalshi_source(
+    'earth.kalshi-hurricane-risk-markets', 'Kalshi Hurricane Risk Markets',
+    'Live regulated hurricane-count and catastrophe-risk prediction markets with probability levels, insurance/energy/agriculture correlations, and seasonal risk context.', 'KXHURRICANE',
+    'Miami hurricane-risk monitoring center', 25.761, -80.191,
+    ['hurricanes', 'catastrophe-risk', 'insurance', 'prediction-markets'], ['earth.noaa-research-news', 'earth.keylevels-gasoline'],
+))
+NEWS_AND_TRADING_SOURCES.append(polymarket_source(
+    'earth.polymarket-gaza-middleeast-risk', 'Polymarket Gaza & Abraham Accords Risk',
+    'Live Gaza/Abraham Accords geopolitical prediction markets with probability levels, regional-risk correlations, liquidity, turnover, and MSA.', 61,
+    'Washington Middle East policy center', 38.897, -77.036,
+    ['Gaza', 'Abraham-Accords', 'Middle-East', 'prediction-markets'], ['earth.middleeastmonitor-geopolitics', 'earth.polymarket-international-affairs'],
+))
+NEWS_AND_TRADING_SOURCES.append(polymarket_source(
+    'earth.polymarket-middleeast-leadership-risk', 'Polymarket Middle East Leadership Risk',
+    'Live Middle East leadership and regime-risk prediction markets with probability levels, oil/geopolitical correlations, and MSA.', 154,
+    'Washington Middle East policy center', 38.897, -77.036,
+    ['Middle-East', 'leadership-risk', 'geopolitics', 'prediction-markets'], ['earth.middleeastmonitor-geopolitics', 'earth.keylevels-wti-crude'],
+))
+NEWS_AND_TRADING_SOURCES.append(polymarket_source(
+    'earth.polymarket-iran-regime-risk', 'Polymarket Iran Regime Risk',
+    'Live Iran regime and escalation prediction markets with probability levels, oil/chokepoint correlations, liquidity, turnover, and MSA.', 78,
+    'Washington Iran policy center', 38.897, -77.036,
+    ['Iran', 'regime-risk', 'oil', 'prediction-markets'], ['earth.polymarket-iran-conflict-risk', 'earth.keylevels-wti-crude'],
+))
+NEWS_AND_TRADING_SOURCES.append(polymarket_source(
+    'earth.polymarket-ukraine-peace-risk', 'Polymarket Ukraine Peace Deal Risk',
+    'Live Ukraine peace-deal prediction markets with probability levels, European energy/grain correlations, liquidity, turnover, and MSA.', 103027,
+    'Washington Ukraine policy center', 38.897, -77.036,
+    ['Ukraine', 'Russia', 'peace-deal', 'prediction-markets'], ['earth.economist-europe-news', 'earth.keylevels-wheat'],
+))
+NEWS_AND_TRADING_SOURCES.append(polymarket_source(
+    'earth.polymarket-oil-shipping-risk', 'Polymarket Oil Shipping Risk',
+    'Live oil-tanker and shipping-disruption prediction markets with probability levels, maritime chokepoint correlations, liquidity, turnover, and MSA.', 103209,
+    'Washington maritime-risk monitoring center', 38.897, -77.036,
+    ['oil-shipping', 'tankers', 'Houthis', 'prediction-markets'], ['earth.hellenic-shipping-news', 'earth.keylevels-wti-crude'],
+))
+NEWS_AND_TRADING_SOURCES.append(polymarket_source(
+    'earth.polymarket-us-political-risk', 'Polymarket US Political Risk',
+    'Live US political-event prediction markets with probability levels, policy-risk correlations, liquidity, turnover, and MSA.', 102786,
+    'Washington political-risk center', 38.897, -77.036,
+    ['US-politics', 'policy-risk', 'elections', 'prediction-markets'], ['earth.sec-public-announcements', 'earth.polymarket-world-affairs-risk'],
+))
+NEWS_AND_TRADING_SOURCES.append(polymarket_source(
+    'earth.polymarket-us-primary-elections', 'Polymarket US Primary Election Markets',
+    'Live US primary-election prediction markets with probability levels, policy/governance correlations, liquidity, turnover, and MSA.', 902,
+    'Washington election-risk center', 38.897, -77.036,
+    ['primary-elections', 'US-politics', 'governance', 'prediction-markets'], ['earth.polymarket-us-political-risk', 'earth.google-news-central-banks-rates'],
+))
+NEWS_AND_TRADING_SOURCES.append(polymarket_source(
+    'earth.polymarket-congress-speaker-risk', 'Polymarket Congress Speaker Risk',
+    'Live congressional speaker/governance prediction markets with probability levels, fiscal-policy correlations, liquidity, turnover, and MSA.', 101616,
+    'Washington congressional-risk center', 38.897, -77.036,
+    ['Congress', 'Speaker', 'fiscal-policy', 'prediction-markets'], ['earth.treasury-debt-to-penny', 'earth.polymarket-us-political-risk'],
+))
+NEWS_AND_TRADING_SOURCES.append(polymarket_source(
+    'earth.polymarket-uk-political-risk', 'Polymarket UK Political Risk',
+    'Live UK cabinet and political-event prediction markets with probability levels, sterling/gilt correlations, liquidity, turnover, and MSA.', 100245,
+    'London political-risk center', 51.507, -0.128,
+    ['UK-politics', 'cabinet-risk', 'sterling', 'prediction-markets'], ['earth.keylevels-gbpusd', 'earth.cityam-uk-markets'],
+))
+NEWS_AND_TRADING_SOURCES.append(polymarket_source(
+    'earth.polymarket-spain-political-risk', 'Polymarket Spain Political Risk',
+    'Live Spain leadership and political-event prediction markets with probability levels, euro-area sovereign-risk correlations, liquidity, turnover, and MSA.', 1382,
+    'Madrid political-risk center', 40.416, -3.703,
+    ['Spain', 'political-risk', 'euro-area', 'prediction-markets'], ['earth.expansion-spain-markets', 'earth.ecb-euro-yield-10y'],
+))
+NEWS_AND_TRADING_SOURCES.append(kalshi_source(
+    'earth.kalshi-california-gasoline-markets', 'Kalshi California Gasoline Price Markets',
+    'Live California gasoline-price prediction markets with probability levels, consumer-inflation correlations, and energy-risk context.', 'KXAAAGASCDCA',
+    'California fuel-market center', 34.052, -118.243,
+    ['California', 'gasoline', 'fuel-prices', 'prediction-markets'], ['earth.keylevels-gasoline','earth.oilprice-energy-news'],
+))
+NEWS_AND_TRADING_SOURCES.append(kalshi_source(
+    'earth.kalshi-florida-gasoline-markets', 'Kalshi Florida Gasoline Price Markets',
+    'Live Florida gasoline-price prediction markets with probability levels, consumer-inflation correlations, and energy-risk context.', 'KXAAAGASCDFL',
+    'Florida fuel-market center', 30.332, -81.655,
+    ['Florida', 'gasoline', 'fuel-prices', 'prediction-markets'], ['earth.keylevels-gasoline','earth.oilprice-energy-news'],
+))
+NEWS_AND_TRADING_SOURCES.append(kalshi_source(
+    'earth.kalshi-pennsylvania-gasoline-markets', 'Kalshi Pennsylvania Gasoline Price Markets',
+    'Live Pennsylvania gasoline-price prediction markets with probability levels, consumer-inflation correlations, and energy-risk context.', 'KXAAAGASCDPA',
+    'Pennsylvania fuel-market center', 40.44, -79.996,
+    ['Pennsylvania', 'gasoline', 'fuel-prices', 'prediction-markets'], ['earth.keylevels-gasoline','earth.oilprice-energy-news'],
+))
+NEWS_AND_TRADING_SOURCES.append(kalshi_source(
+    'earth.kalshi-illinois-gasoline-markets', 'Kalshi Illinois Gasoline Price Markets',
+    'Live Illinois gasoline-price prediction markets with probability levels, consumer-inflation correlations, and energy-risk context.', 'KXAAAGASCDIL',
+    'Illinois fuel-market center', 41.878, -87.632,
+    ['Illinois', 'gasoline', 'fuel-prices', 'prediction-markets'], ['earth.keylevels-gasoline','earth.oilprice-energy-news'],
+))
+NEWS_AND_TRADING_SOURCES.append(kalshi_source(
+    'earth.kalshi-colorado-gasoline-markets', 'Kalshi Colorado Gasoline Price Markets',
+    'Live Colorado gasoline-price prediction markets with probability levels, consumer-inflation correlations, and energy-risk context.', 'KXAAAGASCDCO',
+    'Colorado fuel-market center', 39.739, -104.99,
+    ['Colorado', 'gasoline', 'fuel-prices', 'prediction-markets'], ['earth.keylevels-gasoline','earth.oilprice-energy-news'],
+))
+NEWS_AND_TRADING_SOURCES.append(kalshi_source(
+    'earth.kalshi-newjersey-gasoline-markets', 'Kalshi New Jersey Gasoline Price Markets',
+    'Live New Jersey gasoline-price prediction markets with probability levels, consumer-inflation correlations, and energy-risk context.', 'KXAAAGASCDNJ',
+    'New Jersey fuel-market center', 40.735, -74.172,
+    ['New-Jersey', 'gasoline', 'fuel-prices', 'prediction-markets'], ['earth.keylevels-gasoline','earth.oilprice-energy-news'],
+))
+NEWS_AND_TRADING_SOURCES.append(kalshi_source(
+    'earth.kalshi-massachusetts-gasoline-markets', 'Kalshi Massachusetts Gasoline Price Markets',
+    'Live Massachusetts gasoline-price prediction markets with probability levels, consumer-inflation correlations, and energy-risk context.', 'KXAAAGASCDMA',
+    'Massachusetts fuel-market center', 42.36, -71.059,
+    ['Massachusetts', 'gasoline', 'fuel-prices', 'prediction-markets'], ['earth.keylevels-gasoline','earth.oilprice-energy-news'],
+))
+NEWS_AND_TRADING_SOURCES.append(kalshi_source(
+    'earth.kalshi-hawaii-gasoline-markets', 'Kalshi Hawaii Gasoline Price Markets',
+    'Live Hawaii gasoline-price prediction markets with probability levels, island-logistics correlations, and energy-risk context.', 'KXAAAGASCDHI',
+    'Hawaii fuel-market center', 21.306, -157.858,
+    ['Hawaii', 'gasoline', 'fuel-prices', 'prediction-markets'], ['earth.keylevels-gasoline','earth.oilprice-energy-news'],
+))
+NEWS_AND_TRADING_SOURCES.append(kalshi_source(
+    'earth.kalshi-naturalgas-price-markets', 'Kalshi Natural Gas Price Markets',
+    'Live natural-gas close-price prediction markets with probability levels, energy correlations, liquidity, turnover, and MSA.', 'KXNATGASD',
+    'Henry Hub natural-gas center', 29.993, -92.007,
+    ['natural-gas', 'energy', 'commodities', 'prediction-markets'], ['earth.keylevels-natural-gas', 'earth.oilprice-energy-news'],
+))
+NEWS_AND_TRADING_SOURCES.append(kalshi_source(
+    'earth.kalshi-wti-price-markets', 'Kalshi WTI Crude Price Markets',
+    'Live WTI crude settlement prediction markets with probability levels, energy correlations, liquidity, turnover, and MSA.', 'KXWTI',
+    'New York energy market center', 40.706, -74.011,
+    ['WTI', 'crude-oil', 'commodities', 'prediction-markets'], ['earth.keylevels-wti-crude', 'earth.oilprice-energy-news'],
+))
+NEWS_AND_TRADING_SOURCES.append(kalshi_source(
+    'earth.kalshi-silver-price-markets', 'Kalshi Silver Price Markets',
+    'Live silver close-price prediction markets with probability levels, metals correlations, liquidity, turnover, and MSA.', 'KXSILVERD',
+    'New York metals market center', 40.706, -74.011,
+    ['silver', 'metals', 'commodities', 'prediction-markets'], ['earth.keylevels-etf-slv', 'earth.oilprice-energy-news'],
+))
+
+def hormuz_ships_source(id_, name, description, query, keywords, related_layers,
+                        color="#f97316"):
+    url = "https://hormuz.data-tracking.net/api/ships" + query
+    return contextualize(
+        manifest(
+            id_, name, description, "maritime", url, "json-mapped", 300000, color, 1000,
+            mapping=mapping("mmsi", "latitude", "longitude", label="name", timestamp="timestamp",
+                            altitude=None, heading="course", speed="speed"),
+            homepage="https://hormuz.data-tracking.net/",
+            license_name="Strait of Hormuz Ship Monitor free public JSON API; no key required",
+        ),
+        "Strait of Hormuz maritime chokepoint", 26.566, 56.250,
+        "maritime-chokepoints", "energy-logistics", keywords, related_layers,
+    )
+
+NEWS_AND_TRADING_SOURCES.append(hormuz_ships_source(
+    'earth.hormuz-strait-live-traffic', 'Strait of Hormuz Live Vessel Traffic',
+    'Live vessels inside the Strait of Hormuz tracking zone with positions, speed, course, destination, flag, ship category, and energy-chokepoint correlations.', '?zone=strait',
+    ['Strait-of-Hormuz', 'vessels', 'oil-shipping', 'maritime-chokepoint'], ['earth.polymarket-oil-shipping-risk', 'earth.keylevels-wti-crude', 'earth.hellenic-shipping-news'], color='#22d3ee',
+))
+NEWS_AND_TRADING_SOURCES.append(hormuz_ships_source(
+    'earth.hormuz-crude-oil-tankers', 'Hormuz Crude Oil Tankers',
+    'Live crude-oil tankers around the Persian Gulf, Gulf of Oman, and Strait of Hormuz with positions, speed, course, destination, flag, and energy-logistics correlations.', '?category=Crude%20Oil%20Tanker',
+    ['crude-oil', 'tankers', 'Hormuz', 'energy-logistics'], ['earth.keylevels-wti-crude', 'earth.kalshi-wti-price-markets', 'earth.oilprice-energy-news'], color='#ef4444',
+))
+NEWS_AND_TRADING_SOURCES.append(hormuz_ships_source(
+    'earth.hormuz-oil-chemical-tankers', 'Hormuz Oil/Chemical Tankers',
+    'Live oil and chemical tankers around the Strait of Hormuz with positions, course, destination, flag, and refined-products/chemical logistics correlations.', '?category=Oil%2FChemical%20Tanker',
+    ['oil-tankers', 'chemicals', 'Hormuz', 'energy-logistics'], ['earth.keylevels-wti-crude', 'earth.oilprice-energy-news'], color='#f97316',
+))
+NEWS_AND_TRADING_SOURCES.append(hormuz_ships_source(
+    'earth.hormuz-oil-products-tankers', 'Hormuz Oil Products Tankers',
+    'Live refined-oil-products tankers around the Strait of Hormuz with positions, course, destination, flag, and fuel-supply correlations.', '?category=Oil%20Products%20Tanker',
+    ['refined-products', 'tankers', 'gasoline', 'Hormuz'], ['earth.keylevels-gasoline', 'earth.kalshi-naturalgas-price-markets', 'earth.oilprice-energy-news'], color='#facc15',
+))
+NEWS_AND_TRADING_SOURCES.append(hormuz_ships_source(
+    'earth.hormuz-bulk-carriers', 'Hormuz Bulk Carriers',
+    'Live dry-bulk carriers around the Strait of Hormuz with positions, course, destination, flag, and commodity-shipping correlations.', '?category=Bulk%20Carrier',
+    ['dry-bulk', 'bulk-carriers', 'commodity-shipping', 'Hormuz'], ['earth.keylevels-copper', 'earth.hellenic-shipping-news'], color='#a16207',
+))
+NEWS_AND_TRADING_SOURCES.append(hormuz_ships_source(
+    'earth.hormuz-container-ships', 'Hormuz Container Ships',
+    'Live container ships around the Strait of Hormuz with positions, course, destination, flag, and supply-chain correlations.', '?category=Container%20Ship',
+    ['containers', 'shipping', 'supply-chain', 'Hormuz'], ['earth.freightwaves-logistics-news', 'earth.splash247-shipping-news'], color='#3b82f6',
+))
+NEWS_AND_TRADING_SOURCES.append(hormuz_ships_source(
+    'earth.hormuz-general-cargo', 'Hormuz General Cargo Ships',
+    'Live general-cargo vessels around the Strait of Hormuz with positions, course, destination, flag, and regional-trade correlations.', '?category=General%20Cargo',
+    ['general-cargo', 'shipping', 'regional-trade', 'Hormuz'], ['earth.gcaptain-maritime-news', 'earth.seatrade-maritime-news'], color='#22c55e',
+))
+
+def hormuz_crossings_source(id_, name, description, query, keywords, related_layers,
+                            color="#38bdf8"):
+    url = "https://hormuz.data-tracking.net/api/crossings" + query
+    return contextualize(
+        manifest(
+            id_, name, description, "maritime", url, "hormuz-crossings", 300000, color, 500,
+            homepage="https://hormuz.data-tracking.net/",
+            license_name="Strait of Hormuz Ship Monitor free public JSON API; no key required",
+        ),
+        "Strait of Hormuz maritime chokepoint", 26.566, 56.250,
+        "maritime-chokepoints", "energy-logistics", keywords, related_layers,
+    )
+
+NEWS_AND_TRADING_SOURCES.append(hormuz_crossings_source(
+    'earth.hormuz-transit-crossings', 'Hormuz Transit Crossings',
+    'Detected vessel transits through the Strait of Hormuz with direction, zone sequence, crossing gap, vessel class, tonnage, destination, and energy-chokepoint correlations.', '',
+    ['Hormuz', 'transit-crossings', 'oil-shipping', 'maritime-chokepoint'], ['earth.hormuz-strait-live-traffic', 'earth.hormuz-crude-oil-tankers', 'earth.polymarket-oil-shipping-risk', 'earth.keylevels-wti-crude'], color='#38bdf8',
+))
+NEWS_AND_TRADING_SOURCES.append(hormuz_crossings_source(
+    'earth.hormuz-inbound-crossings', 'Hormuz Inbound Crossings',
+    'Detected inbound vessel transits from the Gulf of Oman into the Persian Gulf with crossing gaps, vessel class, tonnage, destination, and energy-logistics correlations.', '?direction=inbound',
+    ['Hormuz', 'inbound-shipping', 'oil-shipping', 'maritime-chokepoint'], ['earth.hormuz-transit-crossings', 'earth.hormuz-crude-oil-tankers', 'earth.keylevels-wti-crude'], color='#22c55e',
+))
+NEWS_AND_TRADING_SOURCES.append(hormuz_crossings_source(
+    'earth.hormuz-outbound-crossings', 'Hormuz Outbound Crossings',
+    'Detected outbound vessel transits from the Persian Gulf toward the Gulf of Oman with crossing gaps, vessel class, tonnage, destination, and energy-logistics correlations.', '?direction=outbound',
+    ['Hormuz', 'outbound-shipping', 'oil-shipping', 'maritime-chokepoint'], ['earth.hormuz-transit-crossings', 'earth.hormuz-crude-oil-tankers', 'earth.keylevels-wti-crude'], color='#f97316',
+))
+
+def maritime_chokepoint_source(id_, name, description, path, dataset_kind, keywords,
+                               related_layers, anchor_label, latitude, longitude,
+                               color="#f97316", poll_ms=300000, max_entities=250):
+    source = contextualize(
+        manifest(
+            id_, name, description, "maritime", "https://hormuz.data-tracking.net" + path,
+            "maritime-chokepoint", poll_ms, color, max_entities,
+            homepage="https://hormuz.data-tracking.net/",
+            license_name="CC BY 4.0; UKMTO incident text under Open Government Licence v3.0",
+        ),
+        anchor_label, latitude, longitude,
+        "maritime-chokepoints", "energy-logistics", keywords, related_layers,
+    )
+    source["x-wwv-source"]["datasetKind"] = dataset_kind
+    return source
+
+
+def bab_ships_source():
+    return contextualize(
+        manifest(
+            "earth.bab-el-mandeb-live-ships", "Bab el-Mandeb Live Ships",
+            "Live AIS vessels across the Red Sea, Bab el-Mandeb, and Gulf of Aden monitoring zones with positions, speed, course, destination, flag, ship category, and Suez-route correlations.",
+            "maritime", "https://hormuz.data-tracking.net/api/bab/ships", "json-mapped", 300000,
+            "#38bdf8", 1000,
+            mapping=mapping("mmsi", "latitude", "longitude", label="name", timestamp="timestamp",
+                            altitude=None, heading="course", speed="speed"),
+            homepage="https://hormuz.data-tracking.net/bab-el-mandeb",
+            license_name="CC BY 4.0",
+        ),
+        "Bab el-Mandeb maritime chokepoint", 12.58, 43.33,
+        "maritime-chokepoints", "energy-logistics",
+        ["Bab-el-Mandeb", "Red-Sea", "Suez-route", "shipping"],
+        ["earth.hormuz-strait-live-traffic", "earth.ukmto-maritime-security-incidents", "earth.keylevels-wti-crude"],
+    )
+
+NEWS_AND_TRADING_SOURCES.append(maritime_chokepoint_source(
+    'earth.hormuz-24h-flow-summary', 'Hormuz 24h Flow Summary',
+    'Live 24-hour Hormuz oil-export barrels, crossing totals, vessel counts, and path distribution for energy-chokepoint trading intelligence.', '/api/summary?hours=24', 'hormuz-summary',
+    ['Hormuz', 'oil-flow', 'shipping', 'energy-chokepoint'], ['earth.hormuz-transit-crossings', 'earth.keylevels-wti-crude', 'earth.polymarket-oil-shipping-risk'], 'Strait of Hormuz maritime chokepoint', 26.566, 56.25,
+    color='#f97316', poll_ms=300000, max_entities=20,
+))
+NEWS_AND_TRADING_SOURCES.append(maritime_chokepoint_source(
+    'earth.hormuz-daily-oil-exports', 'Hormuz Daily Oil Exports',
+    'Daily Hormuz crude and petrochemical export barrels inferred from outbound tanker movements, with flow key levels and oil-market correlations.', '/api/oil_export/daily?days=30', 'hormuz-oil-daily',
+    ['Hormuz', 'oil-exports', 'tankers', 'crude-oil'], ['earth.hormuz-24h-flow-summary', 'earth.keylevels-wti-crude', 'earth.kalshi-wti-price-markets'], 'Strait of Hormuz maritime chokepoint', 26.566, 56.25,
+    color='#ef4444', poll_ms=3600000, max_entities=60,
+))
+NEWS_AND_TRADING_SOURCES.append(maritime_chokepoint_source(
+    'earth.hormuz-daily-gas-exports', 'Hormuz Daily LNG/LPG Exports',
+    'Daily Hormuz LNG and LPG export tonnage inferred from outbound gas-carrier movements, with gas-market correlations.', '/api/gas_export/daily?days=30', 'hormuz-gas-daily',
+    ['Hormuz', 'LNG', 'LPG', 'gas-exports'], ['earth.kalshi-naturalgas-price-markets', 'earth.keylevels-natural-gas', 'earth.hormuz-24h-flow-summary'], 'Strait of Hormuz maritime chokepoint', 26.566, 56.25,
+    color='#facc15', poll_ms=3600000, max_entities=60,
+))
+NEWS_AND_TRADING_SOURCES.append(maritime_chokepoint_source(
+    'earth.hormuz-daily-dry-cargo', 'Hormuz Daily Dry Cargo Flow',
+    'Daily dry-bulk, container, and general-cargo tonnage moving through Hormuz in both directions, with commodity and supply-chain correlations.', '/api/dry_cargo?hours=24', 'hormuz-dry-cargo-daily',
+    ['Hormuz', 'dry-bulk', 'containers', 'supply-chain'], ['earth.hormuz-bulk-carriers', 'earth.hormuz-container-ships', 'earth.freightwaves-logistics-news'], 'Strait of Hormuz maritime chokepoint', 26.566, 56.25,
+    color='#a16207', poll_ms=3600000, max_entities=60,
+))
+NEWS_AND_TRADING_SOURCES.append(maritime_chokepoint_source(
+    'earth.hormuz-daily-crossing-counts', 'Hormuz Daily Crossing Counts',
+    'Daily directional vessel-crossing counts through the Strait of Hormuz for traffic-throttling and disruption monitoring.', '/api/crossings/daily?days=30', 'hormuz-crossing-daily',
+    ['Hormuz', 'vessel-crossings', 'shipping-traffic', 'chokepoint'], ['earth.hormuz-transit-crossings', 'earth.hormuz-24h-flow-summary'], 'Strait of Hormuz maritime chokepoint', 26.566, 56.25,
+    color='#38bdf8', poll_ms=3600000, max_entities=120,
+))
+NEWS_AND_TRADING_SOURCES.append(maritime_chokepoint_source(
+    'earth.hormuz-daily-crossing-categories', 'Hormuz Daily Crossing Categories',
+    'Daily Hormuz crossing counts by vessel category and direction, separating tanker, bulk, container, cargo, and other traffic.', '/api/crossings/daily/by_cat?days=30', 'hormuz-crossing-category-daily',
+    ['Hormuz', 'vessel-crossings', 'tankers', 'shipping-mix'], ['earth.hormuz-daily-crossing-counts', 'earth.hormuz-crude-oil-tankers'], 'Strait of Hormuz maritime chokepoint', 26.566, 56.25,
+    color='#22d3ee', poll_ms=3600000, max_entities=500,
+))
+NEWS_AND_TRADING_SOURCES.append(maritime_chokepoint_source(
+    'earth.hormuz-sanctioned-vessels', 'Hormuz Sanctioned Vessels',
+    'Current sanctioned-vessel matches around Hormuz with OpenSanctions programs, confidence, vessel class, tonnage, and chokepoint presence.', '/api/sanctioned_vessels/list?hours=24', 'hormuz-sanctioned-vessels',
+    ['sanctions', 'OFAC', 'tankers', 'Hormuz'], ['earth.hormuz-crude-oil-tankers', 'earth.hormuz-24h-flow-summary', 'earth.polymarket-iran-regime-risk'], 'Strait of Hormuz maritime chokepoint', 26.566, 56.25,
+    color='#dc2626', poll_ms=300000, max_entities=200,
+))
+NEWS_AND_TRADING_SOURCES.append(maritime_chokepoint_source(
+    'earth.hormuz-sanctioned-vessel-trend', 'Hormuz Sanctioned Vessel Trend',
+    'Daily confirmed and possible sanctioned-vessel sightings around Hormuz for sanctions-evasion and dark-fleet risk monitoring.', '/api/sanctioned_vessels/daily?days=30', 'hormuz-sanctioned-daily',
+    ['sanctions', 'dark-fleet', 'tankers', 'Hormuz'], ['earth.hormuz-sanctioned-vessels', 'earth.hormuz-daily-oil-exports'], 'Strait of Hormuz maritime chokepoint', 26.566, 56.25,
+    color='#991b1b', poll_ms=3600000, max_entities=60,
+))
+NEWS_AND_TRADING_SOURCES.append(maritime_chokepoint_source(
+    'earth.fujairah-bypass-tanker-calls', 'Fujairah Bypass Tanker Calls',
+    'Live tanker calls at the Fujairah Habshan bypass terminal with exact AIS positions, estimated cargo barrels, vessel tonnage, status, and dwell time.', '/api/bypass?hours=24', 'fujairah-bypass-calls',
+    ['Fujairah', 'oil-bypass', 'tankers', 'energy-infrastructure'], ['earth.hormuz-daily-oil-exports', 'earth.keylevels-wti-crude', 'earth.hormuz-crude-oil-tankers'], 'Fujairah oil export terminal', 25.2, 56.37,
+    color='#fb923c', poll_ms=300000, max_entities=200,
+))
+NEWS_AND_TRADING_SOURCES.append(maritime_chokepoint_source(
+    'earth.global-energy-inventory-monitor', 'Global Energy Inventory Monitor',
+    'Aggregated US, European, UK, India, Japan, Korea, and Saudi crude/fuel inventory levels with latest changes and cross-region energy-market correlations.', '/api/inventories/summary', 'energy-inventory-summary',
+    ['energy-inventories', 'crude-oil', 'gasoline', 'distillate'], ['earth.eia-weekly-petroleum-balance', 'earth.keylevels-wti-crude', 'earth.keylevels-gasoline'], 'Global energy inventory hubs', 20.0, 0.0,
+    color='#84cc16', poll_ms=86400000, max_entities=50,
+))
+NEWS_AND_TRADING_SOURCES.append(maritime_chokepoint_source(
+    'earth.ukmto-maritime-security-incidents', 'UKMTO Maritime Security Incidents',
+    'Exact-location UKMTO maritime-security warnings, advisories, hijacks, suspicious activity, projectile incidents, and vessel-affecting events around the Gulf/Red Sea region.', '/api/incidents', 'ukmto-incidents',
+    ['UKMTO', 'maritime-security', 'Red-Sea', 'Hormuz'], ['earth.bab-el-mandeb-live-ships', 'earth.hormuz-strait-live-traffic', 'earth.polymarket-iran-conflict-risk'], 'Western Indian Ocean maritime security theater', 16.0, 48.0,
+    color='#dc2626', poll_ms=300000, max_entities=150,
+))
+NEWS_AND_TRADING_SOURCES.append(maritime_chokepoint_source(
+    'earth.bab-el-mandeb-24h-flow-summary', 'Bab el-Mandeb 24h Flow Summary',
+    'Live 24-hour Bab el-Mandeb oil-flow barrels, northbound/southbound crossings, vessel counts, and Suez-route traffic intelligence.', '/api/bab/summary?hours=24', 'bab-summary',
+    ['Bab-el-Mandeb', 'Red-Sea', 'oil-flow', 'Suez-route'], ['earth.bab-el-mandeb-live-ships', 'earth.ukmto-maritime-security-incidents', 'earth.keylevels-wti-crude'], 'Bab el-Mandeb maritime chokepoint', 12.58, 43.33,
+    color='#f97316', poll_ms=300000, max_entities=20,
+))
+NEWS_AND_TRADING_SOURCES.append(maritime_chokepoint_source(
+    'earth.bab-el-mandeb-daily-flows', 'Bab el-Mandeb Daily Flows',
+    'Daily Bab el-Mandeb oil barrels, gas tons, northbound/southbound crossings, vessel counts, and Suez-route traffic flow.', '/api/bab/daily?days=30', 'bab-daily',
+    ['Bab-el-Mandeb', 'Red-Sea', 'oil-flow', 'shipping-traffic'], ['earth.bab-el-mandeb-24h-flow-summary', 'earth.hormuz-daily-oil-exports'], 'Bab el-Mandeb maritime chokepoint', 12.58, 43.33,
+    color='#fb923c', poll_ms=3600000, max_entities=60,
+))
+NEWS_AND_TRADING_SOURCES.append(maritime_chokepoint_source(
+    'earth.bab-el-mandeb-crossings', 'Bab el-Mandeb Transit Crossings',
+    'Detected northbound and southbound vessel transits through Bab el-Mandeb with zone sequence, crossing gap, vessel class, tonnage, destination, and Suez-route correlations.', '/api/bab/crossings?hours=24', 'bab-crossings',
+    ['Bab-el-Mandeb', 'transit-crossings', 'Red-Sea', 'Suez-route'], ['earth.bab-el-mandeb-live-ships', 'earth.ukmto-maritime-security-incidents', 'earth.hormuz-transit-crossings'], 'Bab el-Mandeb maritime chokepoint', 12.58, 43.33,
+    color='#38bdf8', poll_ms=300000, max_entities=200,
+))
+NEWS_AND_TRADING_SOURCES.append(bab_ships_source())
+NEWS_AND_TRADING_SOURCES.append(maritime_chokepoint_source(
+    'earth.hormuz-zone-vessel-mix', 'Hormuz Zone Vessel Mix',
+    'Current vessel counts and aggregate deadweight tonnage by Hormuz monitoring zone and vessel class for congestion, convoy, and disruption analysis.', '/api/ships/by_zone', 'hormuz-zone-vessel-mix',
+    ['Hormuz', 'vessel-mix', 'shipping-congestion', 'tankers'], ['earth.hormuz-strait-live-traffic', 'earth.hormuz-24h-flow-summary'], 'Strait of Hormuz maritime chokepoint', 26.566, 56.25,
+    color='#22d3ee', poll_ms=300000, max_entities=250,
+))
+NEWS_AND_TRADING_SOURCES.append(maritime_chokepoint_source(
+    'earth.hormuz-crossing-type-mix', 'Hormuz Crossing Type Mix',
+    '24-hour directional Hormuz crossings by vessel type, count, aggregate tonnage, and average vessel size for tanker/dry-cargo flow decomposition.', '/api/crossings/by_type?hours=24', 'hormuz-crossing-type-mix',
+    ['Hormuz', 'crossing-mix', 'tankers', 'shipping-flow'], ['earth.hormuz-daily-crossing-categories', 'earth.hormuz-transit-crossings'], 'Strait of Hormuz maritime chokepoint', 26.566, 56.25,
+    color='#38bdf8', poll_ms=300000, max_entities=100,
+))
+NEWS_AND_TRADING_SOURCES.append(maritime_chokepoint_source(
+    'earth.hormuz-sanctions-exposure-summary', 'Hormuz Sanctions Exposure Summary',
+    'Current confirmed and possible sanctioned-vessel exposure around Hormuz, including 24-hour sightings, in-strait presence, and total listed entities.', '/api/sanctioned_vessels/summary?hours=24', 'hormuz-sanctions-summary',
+    ['sanctions', 'OFAC', 'dark-fleet', 'Hormuz'], ['earth.hormuz-sanctioned-vessels', 'earth.hormuz-sanctioned-vessel-trend'], 'Strait of Hormuz maritime chokepoint', 26.566, 56.25,
+    color='#991b1b', poll_ms=300000, max_entities=20,
+))
+NEWS_AND_TRADING_SOURCES.append(maritime_chokepoint_source(
+    'earth.fujairah-bypass-daily-exports', 'Fujairah Bypass Daily Exports',
+    'Daily estimated export barrels and tanker-call counts through the Fujairah bypass terminal, with oil-flow key levels and energy-market correlations.', '/api/bypass?hours=24', 'fujairah-bypass-daily',
+    ['Fujairah', 'oil-bypass', 'oil-exports', 'tankers'], ['earth.fujairah-bypass-tanker-calls', 'earth.hormuz-daily-oil-exports', 'earth.keylevels-wti-crude'], 'Fujairah oil export terminal', 25.2, 56.37,
+    color='#fb923c', poll_ms=3600000, max_entities=60,
+))
+NEWS_AND_TRADING_SOURCES.append(maritime_chokepoint_source(
+    'earth.fujairah-sts-daily-volumes', 'Fujairah STS Daily Volumes',
+    'Daily ship-to-ship transfer barrels and transfer counts around Fujairah/Khor Fakkan for dark-fleet and energy-logistics monitoring.', '/api/bypass?hours=24', 'fujairah-sts-daily',
+    ['Fujairah', 'ship-to-ship', 'STS', 'dark-fleet'], ['earth.fujairah-sts-transfers', 'earth.hormuz-sanctioned-vessels', 'earth.hormuz-daily-oil-exports'], 'Fujairah ship-to-ship transfer area', 25.14, 56.54,
+    color='#f97316', poll_ms=3600000, max_entities=60,
+))
+NEWS_AND_TRADING_SOURCES.append(maritime_chokepoint_source(
+    'earth.fujairah-sts-transfers', 'Fujairah Ship-to-Ship Transfers',
+    'Exact-location live and recent ship-to-ship transfer events around Fujairah/Khor Fakkan with vessel pairs, estimated barrels, duration, closest approach, open status, and sanctions exposure.', '/api/bypass?hours=24', 'fujairah-sts-transfers',
+    ['Fujairah', 'ship-to-ship', 'STS', 'dark-fleet'], ['earth.hormuz-sanctioned-vessels', 'earth.ukmto-maritime-security-incidents', 'earth.hormuz-crude-oil-tankers'], 'Fujairah ship-to-ship transfer area', 25.14, 56.54,
+    color='#dc2626', poll_ms=300000, max_entities=100,
+))
+NEWS_AND_TRADING_SOURCES.append(maritime_chokepoint_source(
+    'earth.inventory-us-commercial-crude', 'US Commercial Crude Inventories',
+    'Weekly US commercial crude-oil inventory history with sequential changes, regional scarcity signals, and WTI correlations.', '/api/inventories/series?key=eia/us/crude_commercial', 'energy-inventory-series',
+    ['energy-inventories', 'crude-oil', 'inventory-history'], ['earth.global-energy-inventory-monitor', 'earth.keylevels-wti-crude', 'earth.eia-weekly-crude-stocks'], 'Global energy inventory hubs', 20.0, 0.0,
+    color='#84cc16', poll_ms=86400000, max_entities=104,
+))
+NEWS_AND_TRADING_SOURCES.append(maritime_chokepoint_source(
+    'earth.inventory-us-cushing-crude', 'US Cushing Crude Inventories',
+    'Weekly Cushing crude-oil inventory history with sequential changes and WTI delivery-point scarcity correlations.', '/api/inventories/series?key=eia/us/cushing', 'energy-inventory-series',
+    ['energy-inventories', 'crude-oil', 'inventory-history'], ['earth.global-energy-inventory-monitor', 'earth.keylevels-wti-crude', 'earth.eia-weekly-crude-stocks'], 'Global energy inventory hubs', 20.0, 0.0,
+    color='#84cc16', poll_ms=86400000, max_entities=104,
+))
+NEWS_AND_TRADING_SOURCES.append(maritime_chokepoint_source(
+    'earth.inventory-us-distillate', 'US Distillate Inventories',
+    'Weekly US distillate inventory history with sequential changes and diesel/heating-oil scarcity correlations.', '/api/inventories/series?key=eia/us/distillate', 'energy-inventory-series',
+    ['energy-inventories', 'crude-oil', 'inventory-history'], ['earth.global-energy-inventory-monitor', 'earth.keylevels-wti-crude', 'earth.eia-weekly-crude-stocks'], 'Global energy inventory hubs', 20.0, 0.0,
+    color='#84cc16', poll_ms=86400000, max_entities=104,
+))
+NEWS_AND_TRADING_SOURCES.append(maritime_chokepoint_source(
+    'earth.inventory-us-gasoline', 'US Gasoline Inventories',
+    'Weekly US gasoline inventory history with sequential changes and refined-fuel scarcity correlations.', '/api/inventories/series?key=eia/us/gasoline', 'energy-inventory-series',
+    ['energy-inventories', 'crude-oil', 'inventory-history'], ['earth.global-energy-inventory-monitor', 'earth.keylevels-wti-crude', 'earth.eia-weekly-crude-stocks'], 'Global energy inventory hubs', 20.0, 0.0,
+    color='#84cc16', poll_ms=86400000, max_entities=104,
+))
+NEWS_AND_TRADING_SOURCES.append(maritime_chokepoint_source(
+    'earth.inventory-us-spr-crude', 'US Strategic Petroleum Reserve',
+    'Weekly US Strategic Petroleum Reserve inventory history with sequential changes and policy-supply correlations.', '/api/inventories/series?key=eia/us/spr', 'energy-inventory-series',
+    ['energy-inventories', 'crude-oil', 'inventory-history'], ['earth.global-energy-inventory-monitor', 'earth.keylevels-wti-crude', 'earth.eia-weekly-crude-stocks'], 'Global energy inventory hubs', 20.0, 0.0,
+    color='#84cc16', poll_ms=86400000, max_entities=104,
+))
+NEWS_AND_TRADING_SOURCES.append(maritime_chokepoint_source(
+    'earth.inventory-eu-crude', 'EU Crude Inventories',
+    'Monthly European Union crude-oil inventory history with sequential changes and regional energy-security correlations.', '/api/inventories/series?key=eurostat/eu/crude', 'energy-inventory-series',
+    ['energy-inventories', 'crude-oil', 'inventory-history'], ['earth.global-energy-inventory-monitor', 'earth.keylevels-wti-crude', 'earth.eia-weekly-crude-stocks'], 'Global energy inventory hubs', 20.0, 0.0,
+    color='#84cc16', poll_ms=86400000, max_entities=104,
+))
+NEWS_AND_TRADING_SOURCES.append(maritime_chokepoint_source(
+    'earth.inventory-eu-total-oil', 'EU Total Oil Inventories',
+    'Monthly European Union total-oil inventory history with sequential changes and regional fuel-security correlations.', '/api/inventories/series?key=eurostat/eu/oil_total', 'energy-inventory-series',
+    ['energy-inventories', 'crude-oil', 'inventory-history'], ['earth.global-energy-inventory-monitor', 'earth.keylevels-wti-crude', 'earth.eia-weekly-crude-stocks'], 'Global energy inventory hubs', 20.0, 0.0,
+    color='#84cc16', poll_ms=86400000, max_entities=104,
+))
+NEWS_AND_TRADING_SOURCES.append(maritime_chokepoint_source(
+    'earth.inventory-uk-crude', 'UK Crude Inventories',
+    'Monthly UK crude-oil inventory history with sequential changes and Brent-market correlations.', '/api/inventories/series?key=jodi/gb/crude', 'energy-inventory-series',
+    ['energy-inventories', 'crude-oil', 'inventory-history'], ['earth.global-energy-inventory-monitor', 'earth.keylevels-wti-crude', 'earth.eia-weekly-crude-stocks'], 'Global energy inventory hubs', 20.0, 0.0,
+    color='#84cc16', poll_ms=86400000, max_entities=104,
+))
+NEWS_AND_TRADING_SOURCES.append(maritime_chokepoint_source(
+    'earth.inventory-india-crude', 'India Crude Inventories',
+    'Monthly India crude-oil inventory history with sequential changes and Asian demand-security correlations.', '/api/inventories/series?key=jodi/in/crude', 'energy-inventory-series',
+    ['energy-inventories', 'crude-oil', 'inventory-history'], ['earth.global-energy-inventory-monitor', 'earth.keylevels-wti-crude', 'earth.eia-weekly-crude-stocks'], 'Global energy inventory hubs', 20.0, 0.0,
+    color='#84cc16', poll_ms=86400000, max_entities=104,
+))
+NEWS_AND_TRADING_SOURCES.append(maritime_chokepoint_source(
+    'earth.inventory-japan-crude-jodi', 'Japan Crude Inventories (JODI)',
+    'Monthly Japan crude-oil inventory history from JODI with sequential changes and Asian energy-security correlations.', '/api/inventories/series?key=jodi/jp/crude', 'energy-inventory-series',
+    ['energy-inventories', 'crude-oil', 'inventory-history'], ['earth.global-energy-inventory-monitor', 'earth.keylevels-wti-crude', 'earth.eia-weekly-crude-stocks'], 'Global energy inventory hubs', 20.0, 0.0,
+    color='#84cc16', poll_ms=86400000, max_entities=104,
+))
+NEWS_AND_TRADING_SOURCES.append(maritime_chokepoint_source(
+    'earth.inventory-south-korea-crude', 'South Korea Crude Inventories',
+    'Monthly South Korea crude-oil inventory history with sequential changes and Northeast Asia energy-security correlations.', '/api/inventories/series?key=jodi/kr/crude', 'energy-inventory-series',
+    ['energy-inventories', 'crude-oil', 'inventory-history'], ['earth.global-energy-inventory-monitor', 'earth.keylevels-wti-crude', 'earth.eia-weekly-crude-stocks'], 'Global energy inventory hubs', 20.0, 0.0,
+    color='#84cc16', poll_ms=86400000, max_entities=104,
+))
+NEWS_AND_TRADING_SOURCES.append(maritime_chokepoint_source(
+    'earth.inventory-saudi-crude', 'Saudi Arabia Crude Inventories',
+    'Monthly Saudi Arabia crude-oil inventory history with sequential changes and OPEC supply-buffer correlations.', '/api/inventories/series?key=jodi/sa/crude', 'energy-inventory-series',
+    ['energy-inventories', 'crude-oil', 'inventory-history'], ['earth.global-energy-inventory-monitor', 'earth.keylevels-wti-crude', 'earth.eia-weekly-crude-stocks'], 'Global energy inventory hubs', 20.0, 0.0,
+    color='#84cc16', poll_ms=86400000, max_entities=104,
+))
+NEWS_AND_TRADING_SOURCES.append(maritime_chokepoint_source(
+    'earth.inventory-japan-crude-paj', 'Japan Crude Inventories (PAJ)',
+    'Monthly Japan crude-oil inventory history from PAJ with sequential changes and refinery-demand correlations.', '/api/inventories/series?key=paj/jp/crude', 'energy-inventory-series',
+    ['energy-inventories', 'crude-oil', 'inventory-history'], ['earth.global-energy-inventory-monitor', 'earth.keylevels-wti-crude', 'earth.eia-weekly-crude-stocks'], 'Global energy inventory hubs', 20.0, 0.0,
+    color='#84cc16', poll_ms=86400000, max_entities=104,
+))
+
+def dwell_source(id_, name, description, series_id, keywords, related_layers,
+                 anchor_label, latitude, longitude, color="#0ea5e9",
+                 poll_ms=3600000, max_entities=180):
+    url = "https://the-dwell.com/api/v1/series/" + series_id + ".json"
+    return contextualize(
+        manifest(
+            id_, name, description, "logistics", url, "dwell-port-logistics", poll_ms,
+            color, max_entities, homepage="https://the-dwell.com/",
+            license_name="Free to use and republish with attribution; underlying figures are public records",
+        ),
+        anchor_label, latitude, longitude,
+        "port-logistics", "supply-chain", keywords, related_layers,
+    )
+
+NEWS_AND_TRADING_SOURCES.append(dwell_source(
+    'earth.us-import-friction-board', 'US Import Friction Board',
+    'Composite US import-friction board tracking ships awaiting berth, port truck planning time, container volume, and broad supply-chain congestion conditions.', 'friction/import-friction',
+    ['port-congestion', 'supply-chain', 'imports', 'shipping'], ['earth.us-ships-awaiting-berth', 'earth.freightwaves-logistics-news'], 'US container-port system', 39.8, -98.6, color='#f97316',
+))
+NEWS_AND_TRADING_SOURCES.append(dwell_source(
+    'earth.port-la-long-beach-congestion', 'LA/Long Beach Port Congestion',
+    'Composite LA/Long Beach import-friction read combining ship queues, truck planning time, loaded imports, and trailing-normal congestion context.', 'port/la-long-beach',
+    ['LA', 'Long-Beach', 'port-congestion', 'transpacific'], ['earth.la-long-beach-ships-awaiting-berth', 'earth.la-long-beach-truck-planning-index', 'earth.freightwaves-logistics-news'], 'Port of Los Angeles/Long Beach', 33.75, -118.2, color='#ef4444',
+))
+NEWS_AND_TRADING_SOURCES.append(dwell_source(
+    'earth.port-new-york-new-jersey-congestion', 'NY/NJ Port Congestion',
+    'Composite New York/New Jersey port congestion read combining truck planning time, loaded imports, and trailing-normal supply-chain context.', 'port/new-york-new-jersey',
+    ['NY-NJ', 'port-congestion', 'containers', 'trucking'], ['earth.new-york-new-jersey-truck-planning-index', 'earth.freightwaves-logistics-news'], 'Port of New York and New Jersey', 40.68, -74.02, color='#f97316',
+))
+NEWS_AND_TRADING_SOURCES.append(dwell_source(
+    'earth.port-savannah-congestion', 'Savannah Port Congestion',
+    'Composite Savannah port congestion read combining ship queues, loaded imports, and trailing-normal supply-chain context.', 'port/savannah',
+    ['Savannah', 'port-congestion', 'containers', 'shipping'], ['earth.savannah-ships-awaiting-berth', 'earth.freightwaves-logistics-news'], 'Port of Savannah', 32.08, -81.09, color='#facc15',
+))
+NEWS_AND_TRADING_SOURCES.append(dwell_source(
+    'earth.us-ships-awaiting-berth', 'US Ships Awaiting Berth',
+    'Weekly count of container ships awaiting berth across all tracked US ports, with rolling key levels and supply-chain congestion correlations.', 'waiting/all-us',
+    ['ships-at-anchor', 'port-congestion', 'supply-chain', 'containers'], ['earth.us-import-friction-board', 'earth.splash247-shipping-news'], 'US container-port system', 39.8, -98.6, color='#38bdf8',
+))
+NEWS_AND_TRADING_SOURCES.append(dwell_source(
+    'earth.la-long-beach-ships-awaiting-berth', 'LA/Long Beach Ships Awaiting Berth',
+    'Weekly count of container ships awaiting berth at LA/Long Beach, with rolling congestion key levels and transpacific supply-chain correlations.', 'waiting/la-long-beach',
+    ['LA', 'Long-Beach', 'ships-at-anchor', 'transpacific'], ['earth.port-la-long-beach-congestion', 'earth.bab-el-mandeb-live-ships'], 'Port of Los Angeles/Long Beach', 33.75, -118.2, color='#38bdf8',
+))
+NEWS_AND_TRADING_SOURCES.append(dwell_source(
+    'earth.savannah-ships-awaiting-berth', 'Savannah Ships Awaiting Berth',
+    'Weekly count of container ships awaiting berth at Savannah, with rolling congestion key levels and US East Coast supply-chain correlations.', 'waiting/savannah',
+    ['Savannah', 'ships-at-anchor', 'port-congestion', 'containers'], ['earth.port-savannah-congestion', 'earth.freightwaves-logistics-news'], 'Port of Savannah', 32.08, -81.09, color='#38bdf8',
+))
+NEWS_AND_TRADING_SOURCES.append(dwell_source(
+    'earth.us-ships-at-anchor-by-coast', 'US Ships at Anchor by Coast',
+    'Weekly ships-at-anchor counts for West, East, Gulf, and all US coasts, enabling regional congestion comparison and supply-chain risk monitoring.', 'waiting/by-coast',
+    ['ships-at-anchor', 'coastal-shipping', 'port-congestion', 'supply-chain'], ['earth.us-ships-awaiting-berth', 'earth.splash247-shipping-news'], 'US coastal container-port system', 39.8, -98.6, color='#22d3ee',
+))
+NEWS_AND_TRADING_SOURCES.append(dwell_source(
+    'earth.la-long-beach-truck-planning-index', 'LA/Long Beach Truck Planning Index',
+    'Monthly truck planning-time index for LA/Long Beach, measuring highway reliability and port-area trucking friction relevant to importers and retailers.', 'pti/la-long-beach',
+    ['trucking', 'LA', 'Long-Beach', 'supply-chain'], ['earth.port-la-long-beach-congestion', 'earth.freightwaves-logistics-news'], 'Port of Los Angeles/Long Beach', 33.75, -118.2, color='#a16207',
+))
+NEWS_AND_TRADING_SOURCES.append(dwell_source(
+    'earth.new-york-new-jersey-truck-planning-index', 'NY/NJ Truck Planning Index',
+    'Monthly truck planning-time index for New York/New Jersey, measuring highway reliability and port-area trucking friction relevant to importers and retailers.', 'pti/new-york-new-jersey',
+    ['trucking', 'NY-NJ', 'supply-chain', 'containers'], ['earth.port-new-york-new-jersey-congestion', 'earth.freightwaves-logistics-news'], 'Port of New York and New Jersey', 40.68, -74.02, color='#a16207',
+))
+NEWS_AND_TRADING_SOURCES.append(dwell_source(
+    'earth.los-angeles-import-container-dwell', 'Los Angeles Import Container Dwell',
+    'Daily share of import containers dwelling nine days or longer at the Port of Los Angeles, with aging-container and terminal-congestion correlations.', 'boxdwell/los-angeles-import-containers',
+    ['container-dwell', 'Los-Angeles', 'port-congestion', 'terminal-operations'], ['earth.port-la-long-beach-congestion', 'earth.la-long-beach-ships-awaiting-berth'], 'Port of Los Angeles', 33.73, -118.26, color='#ef4444',
+))
+NEWS_AND_TRADING_SOURCES.append(dwell_source(
+    'earth.la-long-beach-rail-container-dwell', 'LA/Long Beach Rail Container Dwell',
+    'Daily rail-container dwell shares for Los Angeles and Long Beach terminals, tracking intermodal congestion and inland supply-chain friction.', 'boxdwell/rail-dwell-la-long-beach',
+    ['rail-dwell', 'intermodal', 'LA', 'Long-Beach'], ['earth.los-angeles-import-container-dwell', 'earth.freightwaves-logistics-news'], 'Port of Los Angeles/Long Beach', 33.75, -118.2, color='#f97316',
+))
+NEWS_AND_TRADING_SOURCES.append(dwell_source(
+    'earth.us-container-port-volumes', 'US Container Port Volumes',
+    'Monthly loaded-import TEU volumes across the busiest US container ports, with rolling volume key levels and trade-demand correlations.', 'busiest/us-container-ports',
+    ['container-volumes', 'TEU', 'imports', 'trade-demand'], ['earth.us-empty-container-share', 'earth.freightwaves-logistics-news'], 'US container-port system', 39.8, -98.6, color='#22c55e',
+))
+NEWS_AND_TRADING_SOURCES.append(dwell_source(
+    'earth.us-empty-container-share', 'US Empty Container Share',
+    'Monthly empty-container share by US port, tracking equipment imbalances, export weakness, repositioning pressure, and supply-chain efficiency.', 'empty/us-container-ports',
+    ['empty-containers', 'equipment-imbalance', 'trade', 'shipping'], ['earth.us-container-port-volumes', 'earth.splash247-shipping-news'], 'US container-port system', 39.8, -98.6, color='#84cc16',
+))
+NEWS_AND_TRADING_SOURCES.append(dwell_source(
+    'earth.los-angeles-import-values', 'Los Angeles Import Values',
+    'Monthly customs value of goods imported through the Port of Los Angeles, with commodity-mix context and consumer/industrial demand correlations.', 'imports/los-angeles',
+    ['imports', 'customs-value', 'Los-Angeles', 'trade-demand'], ['earth.us-container-port-volumes', 'earth.port-la-long-beach-congestion'], 'Port of Los Angeles', 33.73, -118.26, color='#22c55e',
+))
+NEWS_AND_TRADING_SOURCES.append(dwell_source(
+    'earth.us-average-vessel-dwell', 'US Average Vessel Dwell History',
+    'Historical average vessel dwell time at berth across US ports through the final published 2023 reading, with rolling port-efficiency key levels and maritime supply-chain baseline correlations.', 'dwell/us-average',
+    ['vessel-dwell', 'port-efficiency', 'shipping', 'supply-chain'], ['earth.us-import-friction-board', 'earth.us-ships-awaiting-berth'], 'US container-port system', 39.8, -98.6, color='#38bdf8',
+))
+
+def faa_airport_source(id_, name, description, event_kind, keywords, related_layers,
+                       color="#f97316"):
+    source = contextualize(
+        manifest(
+            id_, name, description, "aviation", "https://nasstatus.faa.gov/api/airport-events",
+            "faa-airport-events", 60000, color, 500,
+            homepage="https://nasstatus.faa.gov/", license_name="US government public data",
+        ),
+        "US National Airspace System", 39.8, -98.6,
+        "aviation-logistics", "transportation", keywords, related_layers,
+    )
+    source["x-wwv-source"]["eventKind"] = event_kind
+    return source
+
+
+def hazard_context_source(id_, name, description, category, url, fmt, poll_ms, color,
+                          max_entities, keywords, related_layers, anchor_label, latitude, longitude,
+                          mapping_spec=None, array_path=None, license_name="public/open data", homepage=None):
+    return contextualize(
+        manifest(
+            id_, name, description, category, url, fmt, poll_ms, color, max_entities,
+            mapping=mapping_spec, array_path=array_path, license_name=license_name, homepage=homepage,
+        ),
+        anchor_label, latitude, longitude, "physical-hazards", "risk-intelligence",
+        keywords, related_layers,
+    )
+
+NEWS_AND_TRADING_SOURCES.append(faa_airport_source(
+    'earth.faa-active-airport-events', 'FAA Active Airport Events',
+    'All active FAA National Airspace System airport events including ground stops, ground delay programs, closures, delays, deicing, NOTAM restrictions, and runway configurations.', 'all',
+    ['FAA', 'airport-events', 'aviation-logistics', 'ground-delays'], ['earth.adsb-chicago-ord-cargo-traffic', 'earth.adsb-newyork-jfk-cargo-traffic', 'earth.google-news-shipping-supply-chain'], color='#f97316',
+))
+NEWS_AND_TRADING_SOURCES.append(faa_airport_source(
+    'earth.faa-ground-stops', 'FAA Ground Stops',
+    'Currently active FAA ground stops with airport, reason, facility scope, timing, and aviation-logistics disruption correlations.', 'ground-stops',
+    ['FAA', 'ground-stops', 'aviation-disruption', 'airport-logistics'], ['earth.faa-active-airport-events', 'earth.adsb-newyork-jfk-cargo-traffic'], color='#dc2626',
+))
+NEWS_AND_TRADING_SOURCES.append(faa_airport_source(
+    'earth.faa-ground-delay-programs', 'FAA Ground Delay Programs',
+    'Currently active FAA ground delay programs with average/maximum delay minutes, impacting condition, facility scope, timing, and aviation-flow correlations.', 'ground-delays',
+    ['FAA', 'ground-delay', 'aviation-disruption', 'airport-logistics'], ['earth.faa-active-airport-events', 'earth.adsb-losangeles-lax-cargo-traffic'], color='#ef4444',
+))
+NEWS_AND_TRADING_SOURCES.append(faa_airport_source(
+    'earth.faa-arrival-delays', 'FAA Arrival Delays',
+    'Currently active FAA arrival-delay events with delay ranges, trends, reasons, and airport logistics correlations.', 'arrival-delays',
+    ['FAA', 'arrival-delays', 'aviation-disruption', 'airport-logistics'], ['earth.faa-active-airport-events'], color='#f97316',
+))
+NEWS_AND_TRADING_SOURCES.append(faa_airport_source(
+    'earth.faa-departure-delays', 'FAA Departure Delays',
+    'Currently active FAA departure-delay events with delay ranges, trends, reasons, and airport logistics correlations.', 'departure-delays',
+    ['FAA', 'departure-delays', 'aviation-disruption', 'airport-logistics'], ['earth.faa-active-airport-events', 'earth.adsb-ontario-ca-cargo-traffic'], color='#facc15',
+))
+NEWS_AND_TRADING_SOURCES.append(faa_airport_source(
+    'earth.faa-deicing-operations', 'FAA Deicing Operations',
+    'Currently active FAA airport deicing operations with event timing, expiration, winter-weather, and aviation-logistics correlations.', 'deicing',
+    ['FAA', 'deicing', 'winter-weather', 'aviation-logistics'], ['earth.noaa-nws-active-alerts', 'earth.faa-active-airport-events'], color='#38bdf8',
+))
+NEWS_AND_TRADING_SOURCES.append(faa_airport_source(
+    'earth.faa-runway-configurations', 'FAA Runway Configurations',
+    'Current FAA airport runway configurations and arrival rates for active-event airports, supporting capacity and aviation-flow analysis.', 'runway-config',
+    ['FAA', 'runways', 'airport-capacity', 'aviation-logistics'], ['earth.faa-active-airport-events', 'earth.faa-ground-delay-programs'], color='#22d3ee',
+))
+NEWS_AND_TRADING_SOURCES.append(faa_airport_source(
+    'earth.faa-freeform-notams', 'FAA Freeform Airport NOTAMs',
+    'Current free-form FAA airport NOTAM restrictions and closure-like operational notices with airport, timing, restriction text, and aviation-logistics correlations.', 'freeform-notams',
+    ['FAA', 'NOTAM', 'airport-closures', 'aviation-logistics'], ['earth.faa-active-airport-events', 'earth.adsb-losangeles-lax-cargo-traffic'], color='#a16207',
+))
+NEWS_AND_TRADING_SOURCES.append(hazard_context_source(
+    'earth.usgs-earthquakes-latest-hour', 'USGS Earthquakes Latest Hour',
+    'All detected earthquakes worldwide in the latest hour from the USGS earthquake GeoJSON feed, including magnitude, depth, tsunami flag, significance, and exact epicenter.', "natural-disaster", 'https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/all_hour.geojson', "geojson", 60000, "#ef4444", 1000,
+    ['earthquakes', 'seismic-risk', 'infrastructure', 'insurance'], ['earth.nasa-eonet-events', 'earth.noaa-nws-active-alerts'], "Global seismic risk", 20.0, 0.0,
+    homepage="https://earthquake.usgs.gov/",
+))
+NEWS_AND_TRADING_SOURCES.append(hazard_context_source(
+    'earth.usgs-m25-earthquakes-day', 'USGS M2.5+ Earthquakes Day',
+    'Magnitude 2.5+ earthquakes worldwide in the latest day from USGS, including magnitude, depth, tsunami flag, significance, and exact epicenter.', "natural-disaster", 'https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/2.5_day.geojson', "geojson", 300000, "#ef4444", 1000,
+    ['earthquakes', 'seismic-risk', 'supply-chain', 'insurance'], ['earth.usgs-earthquakes-latest-hour', 'earth.nasa-eonet-events'], "Global seismic risk", 20.0, 0.0,
+    homepage="https://earthquake.usgs.gov/",
+))
+NEWS_AND_TRADING_SOURCES.append(hazard_context_source(
+    'earth.usgs-m45-earthquakes-week', 'USGS M4.5+ Earthquakes Week',
+    'Magnitude 4.5+ earthquakes worldwide in the latest week from USGS, including exact epicenters, tsunami flags, significance, and infrastructure-risk correlations.', "natural-disaster", 'https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/4.5_week.geojson', "geojson", 300000, "#ef4444", 1000,
+    ['earthquakes', 'seismic-risk', 'ports', 'infrastructure'], ['earth.usgs-m25-earthquakes-day', 'earth.gdacs-alerts'], "Global seismic risk", 20.0, 0.0,
+    homepage="https://earthquake.usgs.gov/",
+))
+NEWS_AND_TRADING_SOURCES.append(hazard_context_source(
+    'earth.usgs-significant-earthquakes-week', 'USGS Significant Earthquakes Week',
+    'Significant earthquakes worldwide in the latest week from USGS, including impact, felt reports, tsunami flag, alert level, and exact epicenter.', "natural-disaster", 'https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/significant_week.geojson', "geojson", 300000, "#ef4444", 500,
+    ['significant-earthquakes', 'seismic-risk', 'insurance', 'infrastructure'], ['earth.usgs-m45-earthquakes-week', 'earth.gdacs-alerts'], "Global seismic risk", 20.0, 0.0,
+    homepage="https://earthquake.usgs.gov/",
+))
+NEWS_AND_TRADING_SOURCES.append(hazard_context_source(
+    'earth.usgs-significant-earthquakes-month', 'USGS Significant Earthquakes Month',
+    'Significant earthquakes worldwide in the latest month from USGS, including impact, felt reports, tsunami flag, alert level, and exact epicenter.', "natural-disaster", 'https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/significant_month.geojson', "geojson", 3600000, "#ef4444", 500,
+    ['significant-earthquakes', 'seismic-risk', 'insurance', 'infrastructure'], ['earth.usgs-significant-earthquakes-week', 'earth.gdacs-alerts'], "Global seismic risk", 20.0, 0.0,
+    homepage="https://earthquake.usgs.gov/",
+))
+NEWS_AND_TRADING_SOURCES.append(hazard_context_source(
+    'earth.usgs-elevated-volcano-alerts', 'USGS Elevated Volcano Alerts',
+    'Currently elevated US volcanoes with exact coordinates, aviation color code, ground alert level, CAP severity/certainty/urgency, observatory, and latest notice links.', 'natural-disaster', 'https://volcanoes.usgs.gov/hans-public/api/volcano/getCapElevated', 'json-mapped', 3600000, '#dc2626', 500,
+    ['volcanoes', 'aviation-hazard', 'natural-disaster', 'insurance'], ['earth.nasa-eonet-events', 'earth.gdacs-alerts'], 'US volcano monitoring network', 38.0, -112.0,
+    mapping_spec=mapping('vnum', 'latitude', 'longitude', label='volcano_name_appended', timestamp='sent_date_cap', altitude='elevation_meters'), homepage='https://www.usgs.gov/volcanoes',
+))
+NEWS_AND_TRADING_SOURCES.append(hazard_context_source(
+    'earth.usgs-monitored-volcano-network', 'USGS Monitored Volcano Network',
+    'Complete USGS-monitored US volcano network with exact coordinates, region, elevation, observatory, threat category, and volcano reference links.', 'natural-disaster', 'https://volcanoes.usgs.gov/hans-public/api/volcano/getUSVolcanoes', 'json-mapped', 86400000, '#f97316', 500,
+    ['volcanoes', 'monitoring-network', 'natural-disaster', 'aviation-hazard'], ['earth.usgs-elevated-volcano-alerts', 'earth.nasa-eonet-events'], 'US volcano monitoring network', 38.0, -112.0,
+    mapping_spec=mapping('vnum', 'latitude', 'longitude', label='volcano_name', altitude='elevation_meters'), homepage='https://www.usgs.gov/volcanoes',
+))
+
+def space_weather_source(id_, name, description, url, dataset_kind, keywords, related_layers,
+                         color="#a855f7", max_entities=100):
+    source = contextualize(
+        manifest(id_, name, description, "infrastructure", url, "space-weather", 300000, color,
+                 max_entities, homepage="https://www.swpc.noaa.gov/", license_name="NOAA public data"),
+        "NOAA Space Weather Prediction Center", 40.0, -105.3,
+        "space-weather", "critical-infrastructure", keywords, related_layers,
+    )
+    source["x-wwv-source"]["datasetKind"] = dataset_kind
+    return source
+
+NEWS_AND_TRADING_SOURCES.append(space_weather_source(
+    'earth.noaa-goes-xray-flux', 'NOAA GOES X-ray Solar Flare Flux',
+    'Live GOES solar X-ray flux by energy band with flare class, seven-day maximum, radio-blackout and power-grid risk correlations.', 'https://services.swpc.noaa.gov/json/goes/primary/xrays-7-day.json', 'xray-flux',
+    ['solar-flare', 'space-weather', 'power-grid', 'radio-blackout'], ['earth.noaa-aurora-ovation', 'earth.wri-power-plants'], color='#f97316', max_entities=20,
+))
+NEWS_AND_TRADING_SOURCES.append(space_weather_source(
+    'earth.noaa-planetary-k-index', 'NOAA Planetary K-index',
+    'Live planetary K-index geomagnetic-storm conditions with current/estimated Kp, 24-hour maximum, storm level, power-grid and satellite-drag correlations.', 'https://services.swpc.noaa.gov/json/planetary_k_index_1m.json', 'kp-index',
+    ['geomagnetic-storm', 'space-weather', 'power-grid', 'satellites'], ['earth.noaa-aurora-ovation', 'earth.wri-power-plants'], color='#a855f7', max_entities=10,
+))
+NEWS_AND_TRADING_SOURCES.append(space_weather_source(
+    'earth.noaa-space-weather-alerts', 'NOAA Space Weather Alerts',
+    'Latest NOAA Space Weather Prediction Center alerts, warnings, watches, and threshold crossings affecting satellites, power grids, aviation, and radio communications.', 'https://services.swpc.noaa.gov/products/alerts.json', 'alerts',
+    ['space-weather', 'alerts', 'satellites', 'critical-infrastructure'], ['earth.noaa-planetary-k-index', 'earth.noaa-goes-xray-flux', 'earth.wri-power-plants'], color='#dc2626', max_entities=100,
+))
+NEWS_AND_TRADING_SOURCES.append(hazard_context_source(
+    'earth.nhc-active-tropical-cyclones', 'NHC Active Tropical Cyclones',
+    'Currently active Atlantic and Pacific tropical cyclones from the National Hurricane Center with classification, intensity, pressure, movement, exact position, and advisory-product metadata.', 'natural-disaster', 'https://www.nhc.noaa.gov/CurrentStorms.json', 'json-mapped', 300000, '#f97316', 100,
+    ['hurricanes', 'tropical-cyclones', 'energy-infrastructure', 'insurance'], ['earth.kalshi-hurricane-risk-markets', 'earth.noaa-nws-active-alerts'], 'Atlantic hurricane basin', 25.0, -75.0,
+    mapping_spec=mapping('id', 'latitudeNumeric', 'longitudeNumeric', label='name', timestamp='lastUpdate'), array_path='activeStorms', homepage='https://www.nhc.noaa.gov/',
+))
+NEWS_AND_TRADING_SOURCES.append(rss_news_source(
+    'earth.nhc-atlantic-tropical-outlook', 'NHC Atlantic Tropical Cyclone Outlook',
+    'National Hurricane Center Atlantic tropical cyclone outlooks, advisories, watches, warnings, and disturbance intelligence for energy, insurance, shipping, and disaster-risk correlation.', "https://www.nhc.noaa.gov/index-at.xml", "natural-disaster",
+    "NHC tropical basin", 25.0, -75.0, "tropical-cyclones", "insurance-risk",
+    ['hurricanes','tropical-cyclones','weather-risk','insurance'], ['earth.nhc-active-tropical-cyclones','earth.kalshi-hurricane-risk-markets','earth.noaa-nws-active-alerts'], color="#f97316",
+))
+NEWS_AND_TRADING_SOURCES.append(rss_news_source(
+    'earth.nhc-east-pacific-tropical-outlook', 'NHC East Pacific Tropical Cyclone Outlook',
+    'National Hurricane Center Eastern Pacific tropical cyclone outlooks, advisories, watches, warnings, and disturbance intelligence for Mexico/US West Coast risk correlation.', "https://www.nhc.noaa.gov/index-ep.xml", "natural-disaster",
+    "NHC tropical basin", 15.0, -110.0, "tropical-cyclones", "insurance-risk",
+    ['hurricanes','tropical-cyclones','weather-risk','insurance'], ['earth.nhc-active-tropical-cyclones','earth.kalshi-hurricane-risk-markets','earth.noaa-nws-active-alerts'], color="#f97316",
+))
+NEWS_AND_TRADING_SOURCES.append(rss_news_source(
+    'earth.nhc-central-pacific-tropical-outlook', 'NHC Central Pacific Tropical Cyclone Outlook',
+    'Central Pacific Hurricane Center tropical cyclone outlooks, advisories, watches, warnings, and disturbance intelligence for Hawaii and Pacific logistics risk correlation.', "https://www.nhc.noaa.gov/index-cp.xml", "natural-disaster",
+    "NHC tropical basin", 20.0, -157.0, "tropical-cyclones", "insurance-risk",
+    ['hurricanes','tropical-cyclones','weather-risk','insurance'], ['earth.nhc-active-tropical-cyclones','earth.kalshi-hurricane-risk-markets','earth.noaa-nws-active-alerts'], color="#f97316",
+))
+
+def nws_weather_source(id_, name, description, anchor_label, latitude, longitude, grid_url,
+                       asset_class, keywords, related_layers, color="#60a5fa"):
+    return contextualize(
+        manifest(id_, name, description, "economic", grid_url, "nws-weather", 1800000, color, 14,
+                 homepage="https://www.weather.gov/", license_name="US government public data"),
+        anchor_label, latitude, longitude, "commodity-weather", asset_class, keywords, related_layers,
+    )
+
+NEWS_AND_TRADING_SOURCES.append(nws_weather_source(
+    'earth.nws-iowa-corn-weather', 'Iowa Corn Belt Weather Forecast',
+    'National Weather Service seven-day forecast for the Iowa Corn Belt crop-production hub with temperature, precipitation probability, storm/freeze/heat risk, crop exposure, and agricultural correlations.', 'Iowa Corn Belt crop hub', 41.58, -93.62,
+    'https://api.weather.gov/gridpoints/DMX/73,49/forecast', 'agricultural-commodity', ['corn', 'soybeans', 'crop-weather', 'agriculture'], ['earth.keylevels-corn', 'earth.usda-nass-news'], color='#84cc16',
+))
+NEWS_AND_TRADING_SOURCES.append(nws_weather_source(
+    'earth.nws-kansas-wheat-weather', 'Kansas Wheat Belt Weather Forecast',
+    'National Weather Service seven-day forecast for the Kansas wheat-production hub with temperature, precipitation probability, storm/freeze/heat risk, crop exposure, and wheat-market correlations.', 'Kansas wheat production hub', 37.69, -97.34,
+    'https://api.weather.gov/gridpoints/ICT/62,34/forecast', 'agricultural-commodity', ['wheat', 'crop-weather', 'agriculture', 'freeze-risk'], ['earth.keylevels-wheat', 'earth.usda-nass-news'], color='#facc15',
+))
+NEWS_AND_TRADING_SOURCES.append(nws_weather_source(
+    'earth.nws-ercot-texas-weather', 'ERCOT Texas Power-Demand Weather Forecast',
+    'National Weather Service seven-day forecast for the ERCOT Texas power-demand hub with cooling/heating degree implications, storm risk, grid stress, natural-gas and power correlations.', 'ERCOT Texas power-demand hub', 32.78, -96.8,
+    'https://api.weather.gov/gridpoints/FWD/89,104/forecast', 'energy-commodity', ['ERCOT', 'power', 'natural-gas', 'cooling-demand'], ['earth.keylevels-natural-gas', 'earth.ercot-system-demand'], color='#f97316',
+))
+NEWS_AND_TRADING_SOURCES.append(nws_weather_source(
+    'earth.nws-pjm-chicago-weather', 'PJM Chicago Power-Demand Weather Forecast',
+    'National Weather Service seven-day forecast for the Chicago/PJM power-demand hub with heating/cooling implications, storm disruption risk, power and natural-gas correlations.', 'Chicago PJM power-demand hub', 41.88, -87.63,
+    'https://api.weather.gov/gridpoints/LOT/76,73/forecast', 'energy-commodity', ['PJM', 'power', 'natural-gas', 'heating-demand'], ['earth.keylevels-natural-gas', 'earth.wri-power-plants'], color='#60a5fa',
+))
+NEWS_AND_TRADING_SOURCES.append(nws_weather_source(
+    'earth.nws-california-power-weather', 'California Power-Demand Weather Forecast',
+    'National Weather Service seven-day forecast for California power-demand and solar/grid operations with heat, wildfire-weather, cooling-demand, hydro and grid-stress correlations.', 'California power-demand hub', 38.58, -121.49,
+    'https://api.weather.gov/gridpoints/STO/41,68/forecast', 'energy-commodity', ['California', 'power', 'solar', 'cooling-demand'], ['earth.caiso-demand-net-demand', 'earth.wri-power-plants'], color='#f97316',
+))
+NEWS_AND_TRADING_SOURCES.append(nws_weather_source(
+    'earth.nws-florida-citrus-weather', 'Florida Citrus Weather Forecast',
+    'National Weather Service seven-day forecast for Florida citrus production with freeze, hurricane, heat, precipitation, crop damage and juice/soft-commodity correlations.', 'Florida citrus production hub', 28.54, -81.38,
+    'https://api.weather.gov/gridpoints/MLB/26,68/forecast', 'agricultural-commodity', ['orange-juice', 'citrus', 'freeze-risk', 'crop-weather'], ['earth.nhc-active-tropical-cyclones', 'earth.usda-nass-news'], color='#fb923c',
+))
+NEWS_AND_TRADING_SOURCES.append(nws_weather_source(
+    'earth.nws-gulf-energy-weather', 'US Gulf Energy Infrastructure Weather Forecast',
+    'National Weather Service seven-day forecast for Houston/Gulf Coast energy infrastructure with hurricane, flood, heat, refinery disruption, shipping and crude-oil correlations.', 'US Gulf energy infrastructure hub', 29.76, -95.37,
+    'https://api.weather.gov/gridpoints/HGX/63,95/forecast', 'energy-commodity', ['hurricanes', 'refineries', 'crude-oil', 'natural-gas'], ['earth.nhc-active-tropical-cyclones', 'earth.keylevels-wti-crude', 'earth.hormuz-oil-products-tankers'], color='#ef4444',
+))
+NEWS_AND_TRADING_SOURCES.append(nws_weather_source(
+    'earth.nws-southeast-feed-weather', 'US Southeast Feed-Crop Weather Forecast',
+    'National Weather Service seven-day forecast for the Southeast feed/poultry production region with heat, storm, precipitation and agricultural-demand correlations.', 'US Southeast feed production hub', 33.75, -84.39,
+    'https://api.weather.gov/gridpoints/FFC/51,87/forecast', 'agricultural-commodity', ['corn', 'soybeans', 'poultry-feed', 'crop-weather'], ['earth.nws-iowa-corn-weather', 'earth.usda-nass-news'], color='#84cc16',
+))
+NEWS_AND_TRADING_SOURCES.append(nws_weather_source(
+    'earth.nws-northeast-heating-weather', 'US Northeast Heating-Demand Weather Forecast',
+    'National Weather Service seven-day forecast for the New York/Northeast heating-demand hub with freeze, heating-degree implications, natural-gas, power and transportation-disruption correlations.', 'New York Northeast heating-demand hub', 40.71, -74.01,
+    'https://api.weather.gov/gridpoints/OKX/33,42/forecast', 'energy-commodity', ['heating-demand', 'natural-gas', 'power', 'winter-storm'], ['earth.keylevels-natural-gas', 'earth.noaa-nws-active-alerts'], color='#60a5fa',
+))
+NEWS_AND_TRADING_SOURCES.append(nws_weather_source(
+    'earth.nws-pnw-wheat-weather', 'Pacific Northwest Wheat Weather Forecast',
+    'National Weather Service seven-day forecast for Pacific Northwest wheat/river logistics with heat, freeze, precipitation, river disruption and crop-export correlations.', 'Pacific Northwest wheat and river logistics hub', 45.52, -122.68,
+    'https://api.weather.gov/gridpoints/PQR/113,104/forecast', 'agricultural-commodity', ['wheat', 'crop-weather', 'river-logistics', 'exports'], ['earth.keylevels-wheat', 'earth.usda-nass-news'], color='#facc15',
+))
+
+def metno_weather_source(id_, name, description, anchor_label, latitude, longitude, asset_class,
+                         keywords, related_layers, color="#38bdf8"):
+    url=(f"https://api.met.no/weatherapi/locationforecast/2.0/compact?lat={latitude}&lon={longitude}")
+    return contextualize(
+        manifest(id_, name, description, "economic", url, "metno-weather", 3600000, color, 28,
+                 headers={"user-agent":"worldwideview-rust/0.343 github.com/Thpow/worldwideview-rust","accept":"application/json"},
+                 homepage="https://www.met.no/en/free-meteorological-data", license_name="MET Norway free meteorological data; attribution required"),
+        anchor_label, latitude, longitude, "global-commodity-weather", asset_class, keywords, related_layers,
+    )
+
+NEWS_AND_TRADING_SOURCES.append(metno_weather_source(
+    'earth.metno-brazil-soy-weather', 'Brazil Soy Belt Weather Forecast',
+    'MET Norway high-frequency weather forecast for the Mato Grosso soy belt with heat, precipitation, crop stress, export logistics and soybean/corn correlations.', 'Brazil Mato Grosso soy belt', -12.5, -55.7, 'agricultural-commodity',
+    ['soybeans', 'corn', 'Brazil', 'crop-weather'], ['earth.cftc-combined-soybeans-positioning', 'earth.nws-iowa-corn-weather'], color='#84cc16',
+))
+NEWS_AND_TRADING_SOURCES.append(metno_weather_source(
+    'earth.metno-argentina-pampas-weather', 'Argentina Pampas Crop Weather Forecast',
+    'MET Norway forecast for the Argentine Pampas crop belt with heat, rainfall, drought/flood crop stress and wheat/corn/soy export correlations.', 'Argentina Pampas crop belt', -34.6, -58.4, 'agricultural-commodity',
+    ['wheat', 'corn', 'soybeans', 'Argentina'], ['earth.cftc-combined-wheat-positioning', 'earth.cftc-combined-corn-positioning'], color='#facc15',
+))
+NEWS_AND_TRADING_SOURCES.append(metno_weather_source(
+    'earth.metno-ukraine-wheat-weather', 'Ukraine Wheat Weather Forecast',
+    'MET Norway forecast for Ukraine wheat production with freeze, heat, precipitation, export logistics and Black Sea supply-risk correlations.', 'Ukraine wheat production hub', 50.45, 30.52, 'agricultural-commodity',
+    ['wheat', 'Ukraine', 'Black-Sea', 'crop-weather'], ['earth.keylevels-wheat', 'earth.google-news-russia-ukraine-war'], color='#facc15',
+))
+NEWS_AND_TRADING_SOURCES.append(metno_weather_source(
+    'earth.metno-russia-wheat-weather', 'Russia Wheat Weather Forecast',
+    'MET Norway forecast for Krasnodar/Russian wheat production with freeze, heat, precipitation, export logistics and Black Sea supply correlations.', 'Russia Krasnodar wheat hub', 45.03, 38.98, 'agricultural-commodity',
+    ['wheat', 'Russia', 'Black-Sea', 'crop-weather'], ['earth.keylevels-wheat', 'earth.cftc-wheat-positioning'], color='#facc15',
+))
+NEWS_AND_TRADING_SOURCES.append(metno_weather_source(
+    'earth.metno-india-monsoon-weather', 'India Monsoon Crop Weather Forecast',
+    'MET Norway forecast for Maharashtra/India monsoon crop production with extreme heat, rainfall, flood/drought, rice/cotton/sugar and energy-demand correlations.', 'India Maharashtra crop hub', 19.75, 75.71, 'agricultural-commodity',
+    ['monsoon', 'India', 'rice', 'cotton', 'sugar'], ['earth.timesofindia-business-news', 'earth.noaa-planetary-k-index'], color='#fb923c',
+))
+NEWS_AND_TRADING_SOURCES.append(metno_weather_source(
+    'earth.metno-china-grain-weather', 'China Grain Belt Weather Forecast',
+    'MET Norway forecast for Henan/China grain production with heat, rainfall, flood/drought, wheat/corn output and import-demand correlations.', 'China Henan grain production hub', 34.75, 113.62, 'agricultural-commodity',
+    ['China', 'wheat', 'corn', 'crop-weather'], ['earth.cftc-corn-positioning', 'earth.cftc-wheat-positioning'], color='#facc15',
+))
+NEWS_AND_TRADING_SOURCES.append(metno_weather_source(
+    'earth.metno-australia-wheat-weather', 'Australia Wheat Weather Forecast',
+    'MET Norway forecast for Western Australia wheat production/export regions with heat, rainfall, harvest logistics and global wheat correlations.', 'Western Australia wheat export hub', -31.95, 115.86, 'agricultural-commodity',
+    ['wheat', 'Australia', 'exports', 'crop-weather'], ['earth.keylevels-wheat', 'earth.smh-australia-business'], color='#facc15',
+))
+NEWS_AND_TRADING_SOURCES.append(metno_weather_source(
+    'earth.metno-canada-canola-weather', 'Canada Canola Weather Forecast',
+    'MET Norway forecast for Saskatchewan canola/wheat production with freeze, heat, rainfall, crop stress and export correlations.', 'Saskatchewan canola production hub', 52.13, -106.67, 'agricultural-commodity',
+    ['canola', 'wheat', 'Canada', 'crop-weather'], ['earth.keylevels-wheat', 'earth.cbc-canada-business'], color='#84cc16',
+))
+NEWS_AND_TRADING_SOURCES.append(metno_weather_source(
+    'earth.metno-france-wheat-weather', 'France Wheat Weather Forecast',
+    'MET Norway forecast for France/EU wheat production with heat, rainfall, crop stress, export competitiveness and European grain correlations.', 'France EU wheat production hub', 48.85, 2.35, 'agricultural-commodity',
+    ['wheat', 'Europe', 'France', 'crop-weather'], ['earth.keylevels-wheat', 'earth.france24-business-news'], color='#facc15',
+))
+NEWS_AND_TRADING_SOURCES.append(metno_weather_source(
+    'earth.metno-uk-power-weather', 'UK Power and Gas Demand Weather Forecast',
+    'MET Norway forecast for the UK power/gas demand center with heating/cooling demand, wind, storm disruption, gas and electricity correlations.', 'UK power and gas demand hub', 51.5, -0.12, 'energy-commodity',
+    ['UK', 'power', 'natural-gas', 'heating-demand'], ['earth.elexon-gb-system-prices', 'earth.elexon-gb-generation-mix'], color='#60a5fa',
+))
+NEWS_AND_TRADING_SOURCES.append(metno_weather_source(
+    'earth.metno-germany-power-weather', 'Germany Power-Demand Weather Forecast',
+    'MET Norway forecast for Germany power demand and renewable generation conditions with heating/cooling demand, wind, solar/cloud cover and electricity correlations.', 'Germany power-demand hub', 52.52, 13.4, 'energy-commodity',
+    ['Germany', 'power', 'renewables', 'heating-demand'], ['earth.elexon-gb-system-prices', 'earth.wri-power-plants'], color='#60a5fa',
+))
+NEWS_AND_TRADING_SOURCES.append(metno_weather_source(
+    'earth.metno-japan-energy-weather', 'Japan Energy-Demand Weather Forecast',
+    'MET Norway forecast for Japan power/LNG demand with heating/cooling demand, storm disruption, LNG imports and electricity correlations.', 'Tokyo Japan power and LNG demand hub', 35.68, 139.65, 'energy-commodity',
+    ['Japan', 'LNG', 'power', 'cooling-demand'], ['earth.keylevels-dollar-yen', 'earth.fsa-japan-en-news'], color='#fb923c',
+))
+NEWS_AND_TRADING_SOURCES.append(metno_weather_source(
+    'earth.metno-southafrica-maize-weather', 'South Africa Maize Weather Forecast',
+    'MET Norway forecast for South Africa maize production with heat, rainfall, drought/flood crop stress, food inflation and regional export correlations.', 'South Africa maize production hub', -26.2, 28.0, 'agricultural-commodity',
+    ['maize', 'corn', 'South-Africa', 'crop-weather'], ['earth.cftc-corn-positioning', 'earth.moneyweb-southafrica-markets'], color='#84cc16',
+))
+NEWS_AND_TRADING_SOURCES.append(metno_weather_source(
+    'earth.metno-qatar-lng-weather', 'Qatar LNG Export Weather Forecast',
+    'MET Norway forecast for Ras Laffan/Qatar LNG export infrastructure with extreme heat, storm disruption, shipping, gas and global LNG correlations.', 'Qatar Ras Laffan LNG export hub', 25.92, 51.61, 'energy-commodity',
+    ['LNG', 'Qatar', 'gas-exports', 'shipping'], ['earth.keylevels-natural-gas', 'earth.bab-el-mandeb-live-ships'], color='#f97316',
+))
+NEWS_AND_TRADING_SOURCES.append(metno_weather_source(
+    'earth.metno-uae-energy-weather', 'UAE Energy and Power Weather Forecast',
+    'MET Norway forecast for UAE power demand, energy infrastructure and Gulf export logistics with extreme heat, cooling demand, storm and crude correlations.', 'UAE energy and power hub', 25.2, 55.27, 'energy-commodity',
+    ['UAE', 'power', 'crude-oil', 'cooling-demand'], ['earth.keylevels-wti-crude', 'earth.hormuz-crude-oil-tankers'], color='#f97316',
+))
+NEWS_AND_TRADING_SOURCES.append(metno_weather_source(
+    'earth.metno-saudi-energy-weather', 'Saudi Energy Infrastructure Weather Forecast',
+    'MET Norway forecast for Saudi Arabia energy demand and infrastructure with extreme heat, cooling demand, dust/storm disruption, crude and gas correlations.', 'Saudi Arabia energy infrastructure hub', 24.71, 46.68, 'energy-commodity',
+    ['Saudi-Arabia', 'crude-oil', 'power', 'cooling-demand'], ['earth.inventory-saudi-crude', 'earth.keylevels-wti-crude'], color='#f97316',
+))
+NEWS_AND_TRADING_SOURCES.append(metno_weather_source(
+    'earth.metno-egypt-power-weather', 'Egypt Power and Gas Weather Forecast',
+    'MET Norway forecast for Egypt power/gas demand and Suez logistics with heat, cooling demand, storm disruption and regional energy correlations.', 'Egypt power gas and Suez logistics hub', 30.04, 31.24, 'energy-commodity',
+    ['Egypt', 'natural-gas', 'power', 'Suez'], ['earth.dailynewsegypt-business', 'earth.keylevels-natural-gas'], color='#60a5fa',
+))
+NEWS_AND_TRADING_SOURCES.append(metno_weather_source(
+    'earth.metno-norway-power-weather', 'Norway Power Weather Forecast',
+    'MET Norway forecast for Norway hydropower and electricity demand with precipitation, temperature, reservoir implications, wind and Nordic power correlations.', 'Norway hydropower demand hub', 59.91, 10.75, 'energy-commodity',
+    ['Norway', 'hydropower', 'Nordic-power', 'precipitation'], ['earth.elexon-gb-system-prices', 'earth.wri-power-plants'], color='#60a5fa',
+))
+NEWS_AND_TRADING_SOURCES.append(metno_weather_source(
+    'earth.metno-sweden-power-weather', 'Sweden Power Weather Forecast',
+    'MET Norway forecast for Sweden electricity demand and Nordic generation conditions with heating demand, wind, precipitation and power-price correlations.', 'Sweden Nordic power hub', 59.33, 18.07, 'energy-commodity',
+    ['Sweden', 'Nordic-power', 'wind', 'heating-demand'], ['earth.elexon-gb-system-prices', 'earth.wri-power-plants'], color='#60a5fa',
+))
+NEWS_AND_TRADING_SOURCES.append(metno_weather_source(
+    'earth.metno-spain-solar-weather', 'Spain Solar and Power Weather Forecast',
+    'MET Norway forecast for Spain solar/power generation and demand with heat, cloud cover, wind, cooling demand and Iberian power correlations.', 'Spain solar power hub', 40.42, -3.7, 'energy-commodity',
+    ['Spain', 'solar', 'power', 'cooling-demand'], ['earth.elexon-gb-system-prices', 'earth.wri-power-plants'], color='#facc15',
+))
+NEWS_AND_TRADING_SOURCES.append(metno_weather_source(
+    'earth.metno-italy-power-weather', 'Italy Power and Gas Weather Forecast',
+    'MET Norway forecast for Italy power/gas demand with heating/cooling demand, storm disruption, LNG imports and European energy correlations.', 'Italy power and gas demand hub', 45.46, 9.19, 'energy-commodity',
+    ['Italy', 'power', 'natural-gas', 'LNG'], ['earth.keylevels-natural-gas', 'earth.elexon-gb-system-prices'], color='#60a5fa',
+))
+NEWS_AND_TRADING_SOURCES.append(metno_weather_source(
+    'earth.metno-turkey-energy-weather', 'Turkey Energy and Bosphorus Weather Forecast',
+    'MET Norway forecast for Turkey energy demand and Bosphorus logistics with heat, winter demand, storm disruption, gas and shipping correlations.', 'Turkey energy and Bosphorus logistics hub', 41.01, 28.98, 'energy-commodity',
+    ['Turkey', 'natural-gas', 'power', 'Bosphorus'], ['earth.keylevels-natural-gas', 'earth.bab-el-mandeb-live-ships'], color='#f97316',
+))
+NEWS_AND_TRADING_SOURCES.append(metno_weather_source(
+    'earth.metno-korea-energy-weather', 'South Korea Power and LNG Weather Forecast',
+    'MET Norway forecast for South Korea power/LNG demand with heating/cooling demand, typhoon disruption, LNG imports and manufacturing-energy correlations.', 'South Korea power and LNG demand hub', 37.57, 126.98, 'energy-commodity',
+    ['South-Korea', 'LNG', 'power', 'manufacturing'], ['earth.inventory-south-korea-crude', 'earth.korea-herald-business-news'], color='#fb923c',
+))
+NEWS_AND_TRADING_SOURCES.append(metno_weather_source(
+    'earth.metno-china-power-weather', 'China Power-Demand Weather Forecast',
+    'MET Norway forecast for Beijing/China power and industrial energy demand with heat, cold, storm disruption, coal/gas/power and manufacturing correlations.', 'China Beijing power-demand hub', 39.9, 116.41, 'energy-commodity',
+    ['China', 'power', 'coal', 'natural-gas'], ['earth.metno-china-grain-weather', 'earth.keylevels-china-fxi'], color='#ef4444',
+))
+NEWS_AND_TRADING_SOURCES.append(metno_weather_source(
+    'earth.metno-vietnam-rice-weather', 'Vietnam Mekong Rice Weather Forecast',
+    'MET Norway forecast for Vietnam Mekong rice production/export regions with monsoon rainfall, flood/drought, heat and global rice correlations.', 'Vietnam Mekong rice export hub', 10.03, 105.78, 'agricultural-commodity',
+    ['rice', 'Vietnam', 'monsoon', 'exports'], ['earth.cftc-rough-rice-positioning', 'earth.vnexpress-vietnam-business'], color='#84cc16',
+))
+NEWS_AND_TRADING_SOURCES.append(metno_weather_source(
+    'earth.metno-thailand-rice-weather', 'Thailand Rice Weather Forecast',
+    'MET Norway forecast for Thailand rice production with monsoon rainfall, heat, flood/drought, export logistics and global rice correlations.', 'Thailand rice production hub', 13.76, 100.5, 'agricultural-commodity',
+    ['rice', 'Thailand', 'monsoon', 'exports'], ['earth.cftc-rough-rice-positioning', 'earth.bangkokpost-thailand-business'], color='#84cc16',
+))
+NEWS_AND_TRADING_SOURCES.append(metno_weather_source(
+    'earth.metno-indonesia-palm-weather', 'Indonesia Palm Oil Weather Forecast',
+    'MET Norway forecast for Sumatra/Indonesia palm-oil production with rainfall, heat, drought/flood stress, export logistics and vegetable-oil correlations.', 'Indonesia Sumatra palm-oil hub', 0.51, 101.45, 'agricultural-commodity',
+    ['palm-oil', 'Indonesia', 'vegetable-oils', 'exports'], ['earth.cftc-soybean-oil-positioning', 'earth.keylevels-soybeanoil'], color='#84cc16',
+))
+NEWS_AND_TRADING_SOURCES.append(metno_weather_source(
+    'earth.metno-malaysia-palm-weather', 'Malaysia Palm Oil Weather Forecast',
+    'MET Norway forecast for Malaysia palm-oil production/export regions with rainfall, heat, drought/flood stress, logistics and vegetable-oil correlations.', 'Malaysia palm-oil export hub', 3.14, 101.7, 'agricultural-commodity',
+    ['palm-oil', 'Malaysia', 'vegetable-oils', 'exports'], ['earth.cftc-soybean-oil-positioning', 'earth.fmt-malaysia-business'], color='#84cc16',
+))
+NEWS_AND_TRADING_SOURCES.append(metno_weather_source(
+    'earth.metno-chile-copper-weather', 'Chile Copper Mining Weather Forecast',
+    'MET Norway forecast for Chile copper-mining regions with heat, precipitation, water stress, power demand, mine disruption and copper correlations.', 'Chile copper mining hub', -33.45, -70.66, 'metals-commodity',
+    ['copper', 'Chile', 'mining', 'water-risk'], ['earth.keylevels-copper', 'earth.cftc-copper-positioning'], color='#fb923c',
+))
+NEWS_AND_TRADING_SOURCES.append(metno_weather_source(
+    'earth.metno-peru-copper-weather', 'Peru Copper Mining Weather Forecast',
+    'MET Norway forecast for Peru copper-mining regions with precipitation, heat, flood/landslide disruption, power demand and copper correlations.', 'Peru copper mining hub', -16.4, -71.54, 'metals-commodity',
+    ['copper', 'Peru', 'mining', 'landslide-risk'], ['earth.keylevels-copper', 'earth.cftc-copper-positioning'], color='#fb923c',
+))
+NEWS_AND_TRADING_SOURCES.append(metno_weather_source(
+    'earth.metno-mexico-energy-weather', 'Mexico Energy and Crop Weather Forecast',
+    'MET Norway forecast for Mexico power demand and crop production with heat, rainfall, drought/flood stress, energy demand and agricultural correlations.', 'Mexico energy and crop hub', 19.43, -99.13, 'energy-commodity',
+    ['Mexico', 'power', 'corn', 'energy-demand'], ['earth.elfinanciero-mexico-markets', 'earth.kalshi-newmexico-crude-markets'], color='#f97316',
+))
+NEWS_AND_TRADING_SOURCES.append(metno_weather_source(
+    'earth.metno-morocco-wheat-weather', 'Morocco Wheat and Phosphate Weather Forecast',
+    'MET Norway forecast for Morocco wheat/phosphate production with heat, rainfall, drought stress, food inflation and fertilizer/mining correlations.', 'Morocco wheat and phosphate hub', 33.57, -7.59, 'agricultural-commodity',
+    ['wheat', 'Morocco', 'phosphate', 'drought'], ['earth.keylevels-wheat', 'earth.cftc-wheat-positioning'], color='#facc15',
+))
+NEWS_AND_TRADING_SOURCES.append(metno_weather_source(
+    'earth.metno-bangladesh-rice-weather', 'Bangladesh Rice Monsoon Weather Forecast',
+    'MET Norway forecast for Bangladesh rice production with monsoon rainfall, flooding, heat, food-security and global rice correlations.', 'Bangladesh rice production hub', 23.81, 90.41, 'agricultural-commodity',
+    ['rice', 'Bangladesh', 'monsoon', 'food-security'], ['earth.cftc-rough-rice-positioning', 'earth.reliefweb-humanitarian-updates'], color='#84cc16',
+))
+NEWS_AND_TRADING_SOURCES.append(rss_news_source(
+    'earth.reinsurance-news-market', 'Reinsurance News Market Coverage',
+    'Reinsurance and insurance-linked securities market news covering catastrophe risk, pricing, capital flows, losses, and trading-relevant insurance correlations.', 'https://www.reinsurancene.ws/feed/', 'economic', 'Bermuda reinsurance market', 32.294, -64.783,
+    'insurance-markets', 'insurance-risk', ['reinsurance', 'ILS', 'catastrophe-risk', 'insurance'], ['earth.kalshi-hurricane-risk-markets', 'earth.nhc-active-tropical-cyclones'], color='#38bdf8',
+))
+NEWS_AND_TRADING_SOURCES.append(rss_news_source(
+    'earth.artemis-catastrophe-insurance-news', 'Artemis Catastrophe Bond and ILS News',
+    'Artemis catastrophe bond, insurance-linked securities, reinsurance and risk-transfer news correlated with hurricanes, earthquakes, disaster losses and alternative-capital markets.', 'https://www.artemis.bm/feed/', 'economic', 'Bermuda insurance-linked securities market', 32.294, -64.783,
+    'insurance-linked-securities', 'insurance-risk', ['catastrophe-bonds', 'ILS', 'reinsurance', 'disaster-risk'], ['earth.kalshi-hurricane-risk-markets', 'earth.usgs-significant-earthquakes-week'], color='#38bdf8',
+))
+NEWS_AND_TRADING_SOURCES.append(rss_news_source(
+    'earth.insurancejournal-us-market-news', 'Insurance Journal US Market News',
+    'US insurance market news covering catastrophe losses, casualty/property pricing, litigation, regulation, and insurance-sector trading correlations.', 'https://www.insurancejournal.com/feed/', 'economic', 'New York insurance market', 40.706, -74.011,
+    'insurance-markets', 'insurance-risk', ['insurance', 'underwriting', 'catastrophe-losses', 'regulation'], ['earth.nhc-active-tropical-cyclones', 'earth.usgs-significant-earthquakes-week'], color='#60a5fa',
+))
+NEWS_AND_TRADING_SOURCES.append(rss_news_source(
+    'earth.marinelink-shipping-news', 'MarineLink Maritime and Shipping News',
+    'MarineLink maritime, offshore, shipping, shipbuilding, port and marine-engineering news correlated with global trade, energy logistics and chokepoint risk.', 'https://www.marinelink.com/rss', 'economic', 'New York maritime media center', 40.706, -74.011,
+    'maritime-logistics', 'shipping', ['shipping', 'shipbuilding', 'ports', 'offshore'], ['earth.hormuz-strait-live-traffic', 'earth.digitraffic-ais-vessels'], color='#22d3ee',
+))
+NEWS_AND_TRADING_SOURCES.append(rss_news_source(
+    'earth.powertechnology-power-news', 'Power Technology Global Power News',
+    'Power Technology generation, grid, nuclear, renewables, power-market and utility-infrastructure news correlated with energy prices, weather and power-demand layers.', 'https://www.power-technology.com/feed/', 'economic', 'London energy media center', 51.507, -0.128,
+    'power-infrastructure', 'energy-commodity', ['power', 'utilities', 'nuclear', 'renewables'], ['earth.wri-power-plants', 'earth.elexon-gb-system-prices'], color='#f97316',
+))
+NEWS_AND_TRADING_SOURCES.append(rss_news_source(
+    'earth.naturalgasintel-market-news', 'Natural Gas Intelligence Market News',
+    'Natural Gas Intelligence North American gas market, pipeline, LNG, storage, basis and power-demand news correlated with Henry Hub key levels and weather-driven energy trading.', 'https://www.naturalgasintel.com/feed/', 'economic', 'Houston natural gas market', 29.76, -95.369,
+    'natural-gas-markets', 'energy-commodity', ['natural-gas', 'LNG', 'pipelines', 'Henry-Hub'], ['earth.keylevels-natural-gas', 'earth.eia-weekly-natural-gas-storage'], color='#f97316',
+))
+NEWS_AND_TRADING_SOURCES.append(rss_news_source(
+    'earth.farmprogress-us-crop-news', 'Farm Progress US Crop News',
+    'Farm Progress US crop, weather, grain-market, input-cost and farm-policy news correlated with corn, wheat, soybean positioning and US crop-weather forecasts.', 'https://www.farmprogress.com/rss.xml', 'economic', 'US Midwest agricultural center', 41.586, -93.625,
+    'agricultural-markets', 'agricultural-commodity', ['corn', 'soybeans', 'wheat', 'farm-policy'], ['earth.keylevels-corn', 'earth.nws-iowa-corn-weather'], color='#84cc16',
+))
+NEWS_AND_TRADING_SOURCES.append(rss_news_source(
+    'earth.agriland-ireland-agriculture-news', 'Agriland Ireland Agriculture News',
+    'Irish and European agriculture news covering dairy, livestock, crops, farm inputs, weather and food-production correlations.', 'https://www.agriland.ie/feed/', 'economic', 'Dublin agricultural media center', 53.349, -6.26,
+    'european-agriculture', 'agricultural-commodity', ['Ireland', 'agriculture', 'dairy', 'livestock'], ['earth.keylevels-wheat', 'earth.metno-france-wheat-weather'], color='#84cc16',
+))
+NEWS_AND_TRADING_SOURCES.append(rss_news_source(
+    'earth.theloadstar-logistics-news', 'The Loadstar Logistics News',
+    'The Loadstar freight, container shipping, air cargo, forwarding, supply-chain and logistics-market news correlated with ports, vessels, cargo aviation and global trade.', 'https://theloadstar.com/feed/', 'economic', 'London logistics media center', 51.507, -0.128,
+    'logistics-markets', 'shipping', ['container-shipping', 'air-cargo', 'freight', 'supply-chain'], ['earth.freightwaves-logistics-news', 'earth.hormuz-strait-live-traffic'], color='#22d3ee',
+))
+NEWS_AND_TRADING_SOURCES.append(rss_news_source(
+    'earth.logisticsmanager-freight-news', 'Logistics Manager Freight News',
+    'Logistics Manager supply-chain, warehousing, freight, transport and distribution news correlated with logistics volumes, shipping disruption and industrial demand.', 'https://www.logisticsmanager.com/feed/', 'economic', 'London logistics media center', 51.507, -0.128,
+    'logistics-markets', 'shipping', ['logistics', 'warehousing', 'freight', 'distribution'], ['earth.theloadstar-logistics-news', 'earth.freightwaves-logistics-news'], color='#22d3ee',
+))
+NEWS_AND_TRADING_SOURCES.append(rss_news_source(
+    'earth.aerotime-aviation-news', 'AeroTime Aviation News',
+    'AeroTime airline, aircraft, airport, aerospace and aviation-market news correlated with cargo-aircraft traffic, airport disruptions, defense aerospace and travel demand.', 'https://www.aerotime.aero/feed', 'economic', 'London aviation media center', 51.507, -0.128,
+    'aviation-markets', 'industrial-equity', ['airlines', 'airports', 'aerospace', 'aviation'], ['earth.aviationweek-aerospace-news', 'earth.flightglobal-aviation-news'], color='#60a5fa',
+))
+NEWS_AND_TRADING_SOURCES.append(rss_news_source(
+    'earth.aviation24-airline-news', 'Aviation24 Airline News',
+    'Aviation24 airline, airport, aircraft and route-development news correlated with passenger demand, cargo aviation, airport disruption and aerospace supply chains.', 'https://www.aviation24.be/feed/', 'economic', 'Brussels aviation media center', 50.85, 4.352,
+    'aviation-markets', 'industrial-equity', ['airlines', 'airports', 'routes', 'aviation'], ['earth.aerotime-aviation-news', 'earth.flightglobal-aviation-news'], color='#60a5fa',
+))
+NEWS_AND_TRADING_SOURCES.append(rss_news_source(
+    'earth.aircargoweek-cargo-news', 'Air Cargo Week News',
+    'Air Cargo Week freight aviation, airport cargo, logistics, capacity and supply-chain news correlated with cargo-aircraft traffic and global trade.', 'https://www.aircargoweek.com/feed/', 'economic', 'London air-cargo media center', 51.507, -0.128,
+    'air-cargo-logistics', 'shipping', ['air-cargo', 'freight', 'airports', 'supply-chain'], ['earth.aircargonews-cargo-news', 'earth.theloadstar-logistics-news'], color='#22d3ee',
+))
+NEWS_AND_TRADING_SOURCES.append(rss_news_source(
+    'earth.stattimes-aircargo-news', 'STAT Times Air Cargo News',
+    'STAT Times air cargo, aviation logistics, freight forwarding, airport cargo and supply-chain news correlated with cargo aviation and global trade.', 'https://www.stattimes.com/feed/', 'economic', 'Mumbai air-cargo media center', 19.076, 72.877,
+    'air-cargo-logistics', 'shipping', ['air-cargo', 'freight-forwarding', 'logistics', 'aviation'], ['earth.aircargoweek-cargo-news', 'earth.theloadstar-logistics-news'], color='#22d3ee',
+))
+NEWS_AND_TRADING_SOURCES.append(rss_news_source(
+    'earth.globalrailnews-rail-news', 'Global Rail News',
+    'Global Rail News passenger/freight rail, infrastructure, rolling-stock and rail-policy coverage correlated with logistics, industrial demand and transportation disruption.', 'https://www.globalrailnews.com/feed/', 'economic', 'London rail media center', 51.507, -0.128,
+    'rail-logistics', 'industrial-equity', ['rail', 'freight', 'infrastructure', 'transport'], ['earth.freightwaves-logistics-news', 'earth.theloadstar-logistics-news'], color='#a3e635',
+))
+NEWS_AND_TRADING_SOURCES.append(rss_news_source(
+    'earth.energystorage-news', 'Energy Storage News',
+    'Energy-storage.news battery storage, grid flexibility, renewable integration, utility-scale storage and power-market infrastructure news correlated with power prices and energy transition.', 'https://www.energy-storage.news/feed/', 'economic', 'London energy media center', 51.507, -0.128,
+    'energy-storage', 'energy-commodity', ['batteries', 'energy-storage', 'grid', 'renewables'], ['earth.wri-power-plants', 'earth.metno-germany-power-weather'], color='#f97316',
+))
+NEWS_AND_TRADING_SOURCES.append(rss_news_source(
+    'earth.immining-mining-news', 'International Mining News',
+    'International Mining underground/surface mining technology, equipment, automation, safety and project news correlated with metals production and mining supply chains.', 'https://im-mining.com/feed/', 'economic', 'London mining media center', 51.507, -0.128,
+    'mining-operations', 'metals-commodity', ['mining', 'equipment', 'automation', 'metals'], ['earth.miningcom-global-news', 'earth.keylevels-copper'], color='#fb923c',
+))
+NEWS_AND_TRADING_SOURCES.append(rss_news_source(
+    'earth.miningtechnology-mining-news', 'Mining Technology News',
+    'Mining Technology project, commodity, equipment, regulation and mine-operations news correlated with metals, critical minerals and mining-equity risk.', 'https://www.mining-technology.com/feed/', 'economic', 'London mining media center', 51.507, -0.128,
+    'mining-markets', 'metals-commodity', ['mining', 'critical-minerals', 'metals', 'projects'], ['earth.miningcom-global-news', 'earth.keylevels-copper'], color='#fb923c',
+))
+NEWS_AND_TRADING_SOURCES.append(rss_news_source(
+    'earth.utilitydive-power-news', 'Utility Dive Power Market News',
+    'Utility Dive utility regulation, grid reliability, power markets, renewables, transmission and electricity-policy news correlated with power prices, weather and infrastructure.', 'https://www.utilitydive.com/feeds/news/', 'economic', 'Washington energy policy center', 38.895, -77.036,
+    'power-markets', 'energy-commodity', ['utilities', 'power-markets', 'grid', 'renewables'], ['earth.wri-power-plants', 'earth.elexon-gb-system-prices'], color='#f97316',
+))
+NEWS_AND_TRADING_SOURCES.append(rss_news_source(
+    'earth.constructiondive-construction-news', 'Construction Dive News',
+    'US construction, infrastructure, labor, materials, project and contractor news correlated with housing, industrial equities, commodities and public spending.', 'https://www.constructiondive.com/feeds/news/', 'economic', 'Washington construction policy center', 38.895, -77.036,
+    'construction-industrial', 'industrial-equity', ['construction', 'infrastructure', 'materials', 'housing'], ['earth.fred-houst', 'earth.keylevels-industrials-xli'], color='#a3e635',
+))
+NEWS_AND_TRADING_SOURCES.append(rss_news_source(
+    'earth.manufacturingdive-industrial-news', 'Manufacturing Dive News',
+    'US manufacturing, factory investment, supply-chain, automation, labor and industrial-policy news correlated with production, sector ETFs and logistics.', 'https://www.manufacturingdive.com/feeds/news/', 'economic', 'Washington manufacturing policy center', 38.895, -77.036,
+    'manufacturing-industrial', 'industrial-equity', ['manufacturing', 'factories', 'supply-chain', 'automation'], ['earth.fred-indpro', 'earth.options-industrials-xli'], color='#a3e635',
+))
+NEWS_AND_TRADING_SOURCES.append(rss_news_source(
+    'earth.retaildive-consumer-news', 'Retail Dive Consumer News',
+    'US retail, e-commerce, consumer-demand, inventory, pricing and supply-chain news correlated with consumption, retail earnings and consumer-discretionary positioning.', 'https://www.retaildive.com/feeds/news/', 'economic', 'New York retail market', 40.706, -74.011,
+    'consumer-retail', 'consumer-equity', ['retail', 'e-commerce', 'consumer-demand', 'inventories'], ['earth.fred-rsafs', 'earth.options-discretionary-xly'], color='#f472b6',
+))
+NEWS_AND_TRADING_SOURCES.append(rss_news_source(
+    'earth.fooddive-food-news', 'Food Dive Food Industry News',
+    'US food manufacturing, grocery, input-cost, supply-chain, agriculture and consumer-staples news correlated with crop prices, inflation and consumer staples.', 'https://www.fooddive.com/feeds/news/', 'economic', 'New York food industry center', 40.706, -74.011,
+    'food-consumer', 'consumer-equity', ['food', 'groceries', 'agriculture', 'consumer-staples'], ['earth.fred-rsafs', 'earth.keylevels-corn'], color='#84cc16',
+))
+NEWS_AND_TRADING_SOURCES.append(rss_news_source(
+    'earth.biopharmadive-biotech-news', 'BioPharma Dive News',
+    'Biotech and pharmaceutical trial, approval, regulation, manufacturing and market news correlated with XBI/XLV positioning, FDA catalysts and healthcare volatility.', 'https://www.biopharmadive.com/feeds/news/', 'economic', 'Washington pharmaceutical policy center', 38.895, -77.036,
+    'biotech-pharma', 'healthcare-equity', ['biotech', 'pharma', 'FDA', 'drug-approvals'], ['earth.options-biotech-xbi', 'earth.options-healthcare-xlv'], color='#22d3ee',
+))
+NEWS_AND_TRADING_SOURCES.append(rss_news_source(
+    'earth.pharmatech-pharma-news', 'Pharmaceutical Technology News',
+    'Pharmaceutical Technology drug-development, manufacturing, regulation, trials and pharma-supply-chain news correlated with healthcare equities and FDA catalysts.', 'https://www.pharmaceutical-technology.com/feed/', 'economic', 'London pharmaceutical media center', 51.507, -0.128,
+    'pharma-manufacturing', 'healthcare-equity', ['pharmaceuticals', 'drug-development', 'manufacturing', 'regulation'], ['earth.biopharmadive-biotech-news', 'earth.options-healthcare-xlv'], color='#22d3ee',
+))
+NEWS_AND_TRADING_SOURCES.append(rss_news_source(
+    'earth.semiconductordigest-news', 'Semiconductor Digest News',
+    'Semiconductor Digest fabrication, packaging, equipment, materials and chip-supply-chain news correlated with semiconductor ETFs, Taiwan/Asia manufacturing and AI infrastructure.', 'https://www.semiconductor-digest.com/feed/', 'economic', 'Arizona semiconductor manufacturing hub', 33.448, -112.074,
+    'semiconductor-supply-chain', 'technology-equity', ['semiconductors', 'fabs', 'chip-equipment', 'supply-chain'], ['earth.options-semiconductor-smh', 'earth.google-news-semiconductor-technology'], color='#a3e635',
+))
+NEWS_AND_TRADING_SOURCES.append(rss_news_source(
+    'earth.eenewseurope-electronics-news', 'eeNews Europe Electronics News',
+    'European electronics, semiconductor, embedded-systems, power-electronics and chip-supply-chain news correlated with semiconductor manufacturing and industrial technology.', 'https://www.eenewseurope.com/en/feed/', 'economic', 'Brussels electronics media center', 50.85, 4.352,
+    'semiconductor-electronics', 'technology-equity', ['semiconductors', 'electronics', 'Europe', 'power-electronics'], ['earth.semiconductordigest-news', 'earth.options-semiconductor-soxx'], color='#a3e635',
+))
+
+def noaa_coops_source(id_, name, description, station, anchor_label, latitude, longitude,
+                      keywords, related_layers, color="#22d3ee", dataset_kind="water-level", product="water_level"):
+    url=(f"https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?product={product}&date=latest&"
+         f"station={station}&time_zone=gmt&units=english&format=json" + ("&datum=MLLW" if product == "water_level" else ""))
+    source=contextualize(
+        manifest(id_,name,description,"economic",url,"noaa-coops",300000,color,10,
+                 homepage="https://tidesandcurrents.noaa.gov/",license_name="NOAA public data"),
+        anchor_label,latitude,longitude,"port-water-conditions","shipping",keywords,related_layers)
+    source["x-wwv-source"]["datasetKind"]=dataset_kind
+    return source
+
+NEWS_AND_TRADING_SOURCES.append(noaa_coops_source(
+    'earth.noaa-water-newyork-battery', 'NOAA New York Harbor Water Level',
+    'Live NOAA water-level observations at The Battery for New York/New Jersey port operations, coastal flooding, shipping access and infrastructure risk.', '8518750', 'New York Harbor The Battery', 40.7006, -74.0142,
+    ['New-York', 'port', 'water-level', 'shipping'], ['earth.port-new-york-new-jersey-congestion', 'earth.faa-active-airport-events'],
+))
+NEWS_AND_TRADING_SOURCES.append(noaa_coops_source(
+    'earth.noaa-water-losangeles', 'NOAA Los Angeles Port Water Level',
+    'Live NOAA water-level observations at Los Angeles for San Pedro Bay port operations, coastal flooding, shipping access and logistics risk.', '9410660', 'Port of Los Angeles', 33.7199, -118.2728,
+    ['Los-Angeles', 'port', 'water-level', 'shipping'], ['earth.port-la-long-beach-congestion', 'earth.los-angeles-import-values'],
+))
+NEWS_AND_TRADING_SOURCES.append(noaa_coops_source(
+    'earth.noaa-water-galveston', 'NOAA Galveston Water Level',
+    'Live NOAA water-level observations at Galveston Pier 21 for Houston/Gulf energy logistics, coastal flooding, shipping access and hurricane risk.', '8771450', 'Galveston Houston Ship Channel', 29.3108, -94.7939,
+    ['Galveston', 'Houston', 'port', 'energy-logistics'], ['earth.nws-gulf-energy-weather', 'earth.keylevels-wti-crude'],
+))
+NEWS_AND_TRADING_SOURCES.append(noaa_coops_source(
+    'earth.noaa-water-grandisle', 'NOAA Grand Isle Louisiana Water Level',
+    'Live NOAA water-level observations at Grand Isle for Louisiana offshore energy, Gulf shipping, hurricane surge and coastal-infrastructure risk.', '8761724', 'Grand Isle Louisiana energy coast', 29.2634, -89.9567,
+    ['Louisiana', 'offshore-energy', 'storm-surge', 'shipping'], ['earth.nws-gulf-energy-weather', 'earth.keylevels-natural-gas'],
+))
+NEWS_AND_TRADING_SOURCES.append(noaa_coops_source(
+    'earth.noaa-water-miami', 'NOAA Miami Virginia Key Water Level',
+    'Live NOAA water-level observations at Virginia Key/Miami for Florida ports, hurricane surge, coastal flooding and marine logistics risk.', '8723214', 'Miami Virginia Key port coast', 25.7314, -80.1618,
+    ['Miami', 'Florida', 'storm-surge', 'ports'], ['earth.nws-florida-citrus-weather', 'earth.nhc-active-tropical-cyclones'],
+))
+NEWS_AND_TRADING_SOURCES.append(noaa_coops_source(
+    'earth.noaa-water-savannah', 'NOAA Savannah Water Level',
+    'Live NOAA water-level observations at Fort Pulaski/Savannah for container-port operations, coastal flooding, shipping access and hurricane risk.', '8670870', 'Savannah Fort Pulaski port coast', 32.0346, -80.9022,
+    ['Savannah', 'container-port', 'water-level', 'shipping'], ['earth.port-savannah-congestion', 'earth.savannah-ships-awaiting-berth'],
+))
+NEWS_AND_TRADING_SOURCES.append(noaa_coops_source(
+    'earth.noaa-water-norfolk', 'NOAA Norfolk Water Level',
+    'Live NOAA water-level observations at Sewells Point/Norfolk for Virginia port operations, naval infrastructure, coastal flooding and shipping access.', '8638610', 'Norfolk Sewells Point port coast', 36.9467, -76.33,
+    ['Norfolk', 'naval-infrastructure', 'port', 'water-level'], ['earth.marinelink-shipping-news', 'earth.nhc-atlantic-tropical-outlook'],
+))
+NEWS_AND_TRADING_SOURCES.append(noaa_coops_source(
+    'earth.noaa-water-baltimore', 'NOAA Baltimore Water Level',
+    'Live NOAA water-level observations at Baltimore for Chesapeake port operations, coastal flooding, shipping access and logistics risk.', '8574680', 'Baltimore Chesapeake port', 39.2667, -76.5783,
+    ['Baltimore', 'Chesapeake', 'container-port', 'shipping'], ['earth.theloadstar-logistics-news', 'earth.freightwaves-logistics-news'],
+))
+NEWS_AND_TRADING_SOURCES.append(noaa_coops_source(
+    'earth.noaa-water-boston', 'NOAA Boston Water Level',
+    'Live NOAA water-level observations at Boston for New England port operations, coastal flooding, shipping access and storm risk.', '8443970', 'Boston Harbor port', 42.3539, -71.0503,
+    ['Boston', 'New-England', 'port', 'water-level'], ['earth.nws-northeast-heating-weather', 'earth.marinelink-shipping-news'],
+))
+NEWS_AND_TRADING_SOURCES.append(noaa_coops_source(
+    'earth.noaa-water-seattle', 'NOAA Seattle Water Level',
+    'Live NOAA water-level observations at Seattle for Pacific Northwest port operations, coastal flooding, shipping access and export logistics.', '9447130', 'Seattle Puget Sound port', 47.6026, -122.3393,
+    ['Seattle', 'Puget-Sound', 'container-port', 'shipping'], ['earth.nws-pnw-wheat-weather', 'earth.us-ships-awaiting-berth'],
+))
+NEWS_AND_TRADING_SOURCES.append(noaa_coops_source(
+    'earth.noaa-water-honolulu', 'NOAA Honolulu Water Level',
+    'Live NOAA water-level observations at Honolulu for Hawaii port operations, Pacific shipping, coastal flooding and island logistics risk.', '1612340', 'Honolulu Harbor port', 21.3061, -157.865,
+    ['Hawaii', 'Honolulu', 'Pacific-shipping', 'port'], ['earth.nhc-central-pacific-tropical-outlook', 'earth.hormuz-daily-gas-exports'],
+))
+
+
+NOAA_PORT_ENVIRONMENT_STATIONS = [
+    ("newyork", "8518750", "New York Harbor The Battery", 40.7006, -74.0142, "earth.noaa-water-newyork-battery", {"water_temperature", "air_temperature", "air_pressure"}),
+    ("losangeles", "9410660", "Port of Los Angeles", 33.7199, -118.2728, "earth.noaa-water-losangeles", {"air_pressure"}),
+    ("galveston", "8771450", "Galveston Houston Ship Channel", 29.3108, -94.7939, "earth.noaa-water-galveston", {"water_temperature", "air_temperature", "wind", "air_pressure"}),
+    ("grandisle", "8761724", "Grand Isle Louisiana energy coast", 29.2634, -89.9567, "earth.noaa-water-grandisle", {"water_temperature", "air_temperature", "wind", "air_pressure"}),
+    ("miami", "8723214", "Miami Virginia Key port coast", 25.7314, -80.1618, "earth.noaa-water-miami", {"water_temperature", "air_temperature", "wind", "air_pressure"}),
+    ("savannah", "8670870", "Savannah Fort Pulaski port coast", 32.0346, -80.9022, "earth.noaa-water-savannah", {"water_temperature", "air_temperature", "wind", "air_pressure"}),
+    ("norfolk", "8638610", "Norfolk Sewells Point port coast", 36.9467, -76.3300, "earth.noaa-water-norfolk", {"water_temperature", "air_temperature", "air_pressure"}),
+    ("baltimore", "8574680", "Baltimore Chesapeake port", 39.2667, -76.5783, "earth.noaa-water-baltimore", {"water_temperature", "air_temperature", "wind", "air_pressure"}),
+    ("boston", "8443970", "Boston Harbor port", 42.3539, -71.0503, "earth.noaa-water-boston", {"air_temperature", "air_pressure"}),
+    ("seattle", "9447130", "Seattle Puget Sound port", 47.6026, -122.3393, "earth.noaa-water-seattle", {"air_pressure"}),
+    ("honolulu", "1612340", "Honolulu Harbor port", 21.3061, -157.8650, "earth.noaa-water-honolulu", {"water_temperature", "air_temperature", "wind", "air_pressure"}),
+]
+NOAA_PORT_ENVIRONMENT_PRODUCTS = [
+    ("water_temperature", "water-temperature", "Water Temperature", "water temperature affecting port biology, fog formation, storm intensity and coastal operations", "#06b6d4"),
+    ("air_temperature", "air-temperature", "Air Temperature", "air temperature affecting port labor, cargo handling, energy demand and coastal operations", "#f97316"),
+    ("wind", "wind", "Wind", "wind affecting vessel berthing, crane operations, port closures, aviation and coastal storm risk", "#a78bfa"),
+    ("air_pressure", "air-pressure", "Air Pressure", "barometric pressure affecting marine weather, storm development and coastal operations", "#64748b"),
+]
+for slug, station, anchor_label, latitude, longitude, water_layer, valid_products in NOAA_PORT_ENVIRONMENT_STATIONS:
+    port_name = anchor_label.split(" port", 1)[0].replace(" Harbor", "").replace(" coast", "")
+    for product, dataset_kind, product_label, product_meaning, product_color in NOAA_PORT_ENVIRONMENT_PRODUCTS:
+        if product not in valid_products:
+            continue
+        NEWS_AND_TRADING_SOURCES.append(noaa_coops_source(
+            f"earth.noaa-{dataset_kind}-{slug}",
+            f"NOAA {port_name} {product_label}",
+            f"Live NOAA {product_label.lower()} observations at {anchor_label} for {product_meaning}, with exact station coordinates, quality flags, MSA and shipping correlations.",
+            station, anchor_label, latitude, longitude,
+            [dataset_kind, "port", "marine-weather", "shipping"],
+            [water_layer, "earth.marinelink-shipping-news"],
+            color=product_color,
+            dataset_kind=dataset_kind, product=product,
+        ))
+
+
+
+def ndbc_realtime_source(station, latitude, longitude, anchor_label):
+    source=contextualize(
+        manifest(f"earth.ndbc-{station}-marine", f"NOAA NDBC {anchor_label} Marine Conditions",
+            f"Live NOAA buoy {station} wind, gust, wave, pressure, air-temperature and sea-temperature observations at {anchor_label} for offshore energy, shipping, port-approach, hurricane, fisheries and insurance-risk correlation.",
+            "maritime", f"https://www.ndbc.noaa.gov/data/realtime2/{station}.txt", "ndbc-realtime", 300000, "#0284c7", 1,
+            homepage="https://www.ndbc.noaa.gov/", license_name="NOAA public data"),
+        anchor_label, latitude, longitude, "marine-weather", "shipping",
+        ["marine-weather", "offshore-energy", "shipping", "hurricane", "sea-state"],
+        ["earth.noaa-ndbc-buoys", "earth.noaa-nws-active-alerts", "earth.marinelink-shipping-news", "earth.digitraffic-ais-vessels"],
+    )
+    source["x-wwv-source"]["stationId"] = station
+    return source
+
+NDBC_REALTIME_STATIONS = [
+    ('42001', 25.922, -89.638, 'MID GULF - 180 nm South of Southwest Pass, LA'),
+    ('42002', 25.95, -93.78, 'WEST GULF - 207 NM East of Brownsville, TX'),
+    ('42035', 29.235, -94.41, 'GALVESTON,TX - 22 NM East of Galveston, TX'),
+    ('42036', 28.5, -84.505, 'WEST TAMPA - 112 NM WNW of Tampa, FL'),
+    ('42039', 28.768, -86.024, 'PENSACOLA - 115NM SSE of Pensacola, FL'),
+    ('46026', 37.75, -122.838, 'SAN FRANCISCO - 18NM West of San Francisco, CA'),
+    ('51001', 24.475, -162.03, 'NORTHWESTERN HAWAII ONE - 188 NM NW of Kauai Island, HI'),
+    ('44009', 38.46, -74.692, 'DELAWARE BAY 26 NM Southeast of Cape May, NJ'),
+    ('44025', 40.258, -73.175, 'LONG ISLAND - 30 NM South of Islip, NY'),
+    ('44065', 40.368, -73.701, 'New York Harbor Entrance - 15 NM SE of Breezy Point , NY'),
+    ('46042', 36.787, -122.408, 'MONTEREY - 27NM WNW of Monterey, CA'),
+    ('46059', 38.067, -129.895, 'WEST CALIFORNIA - 357NM West of San Francisco, CA'),
+    ('46069', 33.657, -120.227, 'SOUTH SANTA ROSA - 14 NM SW of Santa Rosa Island, CA'),
+    ('41004', 32.502, -79.099, 'EDISTO - 41 NM Southeast of Charleston, SC'),
+    ('41008', 31.4, -80.866, 'GRAYS REEF - 40 NM Southeast of Savannah, GA'),
+    ('41009', 28.508, -80.185, 'CANAVERAL 20 NM East of Cape Canaveral, FL'),
+    ('41010', 28.86, -78.478, 'CANAVERAL EAST - 120NM East of Cape Canaveral'),
+    ('41013', 33.436, -77.764, 'Frying Pan Shoals, NC'),
+    ('41025', 35.026, -75.38, 'Diamond Shoals, NC'),
+    ('41044', 21.582, -58.63, 'NE ST MARTIN - 330 NM NE St Martin Is'),
+    ('41046', 23.84, -68.34, 'EAST BAHAMAS - 335 NM East of San Salvador Is, Bahamas'),
+    ('41047', 27.557, -71.48, 'NE BAHAMAS - 350 NM ENE of Nassau, Bahamas'),
+    ('41048', 31.878, -69.722, 'WEST BERMUDA - 240 NM West of Bermuda'),
+    ('41049', 27.505, -62.271, 'SOUTH BERMUDA - 300 NM SSE of Bermuda'),
+    ('42055', 22.14, -94.112, 'BAY OF CAMPECHE - 214 NM NE of Veracruz, MX'),
+    ('42056', 19.82, -84.98, 'Yucatan Basin - 120 NM ESE of Cozumel, MX'),
+    ('42057', 16.975, -81.578, 'Western Caribbean - 195 NM WSW of Negril, Jamaica'),
+    ('42058', 14.114, -75.949, 'Central Caribbean - 210 NM SSE of Kingston, Jamaica'),
+    ('42060', 16.428, -63.21, 'Caribbean Valley - 63 NM WSW of Montserrat'),
+    ('46001', 56.296, -148.027, 'WESTERN GULF OF ALASKA - 175NM SE of Kodiak, AK'),
+    ('46002', 42.56, -130.523, 'WEST OREGON - 275NM West of Coos Bay, OR'),
+    ('46005', 46.147, -131.077, 'WEST WASHINGTON - 300NM West of Aberdeen, WA'),
+    ('46006', 40.73, -137.42, 'SOUTHEAST PAPA - 600NM West of Eureka, CA'),
+    ('46011', 34.937, -120.999, 'SANTA MARIA - 21NM NW of Point Arguello, CA'),
+    ('46015', 42.754, -124.839, 'PORT ORFORD - 15 NM West of Port Orford, OR'),
+    ('46022', 40.716, -124.54, 'EEL RIVER - 17NM WSW of Eureka, CA'),
+    ('46025', 33.765, -119.077, 'Santa Monica Basin - 33NM WSW of Santa Monica, CA'),
+    ('46028', 35.763, -121.9, 'CAPE SAN MARTIN - 55NM West NW of Morro Bay, CA'),
+    ('46035', 57.034, -177.468, 'CENTRAL BERING SEA - 310 NM North of Adak, AK'),
+    ('46047', 32.418, -119.535, 'TANNER BANK - 121 NM West of San Diego, CA'),
+    ('46050', 44.679, -124.535, 'STONEWALL BANK - 20NM West of Newport, OR'),
+    ('46053', 34.246, -119.842, 'EAST SANTA BARBARA - 12NM Southwest of Santa Barbara, CA'),
+    ('46054', 34.274, -120.468, 'WEST SANTA BARBARA 38 NM West of Santa Barbara, CA'),
+    ('46060', 60.571, -146.795, 'WEST ORCA BAY - 8NM NW of Hinchinbrook Is., AK'),
+    ('46061', 60.231, -146.84, 'Seal Rocks - Between Montague and Hinchinbrook Islands, AK'),
+    ('46066', 52.776, -154.992, 'SOUTH KODIAK - 310NM SSW of Kodiak, AK'),
+    ('46070', 55.048, 175.246, 'SOUTHWEST BERING SEA - 142NM NNE OF ATTU IS, AK'),
+    ('46071', 51.035, 179.808, 'WESTERN ALEUTIANS - 14NM SOUTH OF AMCHITKA IS, AK'),
+    ('46072', 51.645, -172.145, 'CENTRAL ALEUTIANS 230 NM SW Dutch Harbor'),
+    ('46073', 54.985, -171.874, 'SOUTHEAST BERING SEA - 205 NM WNW of Dutch Harbor, AK'),
+    ('46075', 53.93, -160.763, 'SHUMAGIN ISLANDS - 85NM South of Sand Point, AK'),
+    ('46076', 59.508, -148.005, 'CAPE CLEARE - 17 NM South of Montague Is, AK'),
+    ('46077', 57.869, -154.211, 'SHELIKOF STRAIT, AK'),
+    ('46078', 55.561, -152.599, 'ALBATROSS BANK - 104NM South of Kodiak Is., AK'),
+    ('46080', 57.91, -150.129, 'PORTLOCK BANK - 76 NM ENE of Kodiak, AK'),
+    ('46081', 60.802, -148.283, 'Western Prince William Sound'),
+    ('46082', 59.67, -143.353, 'Cape Suckling - 35 NM SE of Kayak Is, AK'),
+    ('46083', 58.276, -138.024, 'FAIRWEATHER GROUND - 105 NM West of Juneau, AK'),
+    ('46084', 56.614, -136.04, 'CAPE EDGECUMBE - 25NM SSW of Cape Edgecumbe, AK'),
+    ('46085', 55.84, -142.895, 'CENTRAL GULF OF ALASKA - 265NM West of Cape Ommaney, AK'),
+    ('46086', 32.504, -118.029, 'SAN CLEMENTE BASIN - 27NM SE Of San Clemente Is, CA'),
+    ('46087', 48.493, -124.727, 'Neah Bay - 6 NM North of Cape Flattery, WA (Traffic Separation Lighted Buoy)'),
+    ('46088', 48.332, -123.179, 'NEW DUNGENESS - 17 NM NE of Port Angeles, WA'),
+    ('46089', 45.928, -125.815, 'TILLAMOOK, OR - 85 NM WNW of Tillamook, OR'),
+    ('51000', 23.534, -153.752, 'NORTHERN HAWAII ONE - 245NM NE of Honolulu HI'),
+    ('51002', 17.07, -157.755, 'SOUTHWEST HAWAII - 215NM SSW of Hilo, HI'),
+    ('51003', 19.151, -160.617, 'WESTERN HAWAII - 205 NM SW of Honolulu, HI'),
+    ('51004', 17.504, -152.197, 'SOUTHEAST HAWAII - 205 NM Southeast of Hilo, HI'),
+    ('51101', 24.34, -162.073, 'NORTHWESTERN HAWAII TWO - 186 NM NW of Kauai Is., HI')
+]
+for station, latitude, longitude, anchor_label in NDBC_REALTIME_STATIONS:
+    NEWS_AND_TRADING_SOURCES.append(ndbc_realtime_source(station, latitude, longitude, anchor_label))
+
+
+
+def federal_register_source(id_, name, description, agency_slug, agency_focus, keywords, related_layers, color="#7c3aed"):
+    url=(f"https://www.federalregister.gov/api/v1/documents.json?per_page=50&order=newest&conditions%5Bagencies%5D%5B%5D={agency_slug}")
+    source=contextualize(
+        manifest(id_,name,description,"economic",url,"federal-register",3600000,color,50,
+                 homepage="https://www.federalregister.gov/developers/documentation/api/v1",license_name="US government public data"),
+        "Washington DC Federal Register",38.897,-77.036,"regulatory-policy","multi-asset",keywords,related_layers)
+    source["x-wwv-source"]["agencyFocus"]=agency_focus
+    return source
+
+FEDERAL_REGISTER_AGENCIES = [
+    ("earth.federal-register-sec", "Federal Register SEC Documents", "Official SEC Federal Register rules, proposed rules, notices and regulatory actions for securities-market structure, disclosure, trading and enforcement-risk correlation.", "securities-and-exchange-commission", "securities-regulation", ["SEC", "securities", "market-structure", "disclosure"], ["earth.sec-congressional-testimony", "earth.gdacs-alerts"], "#7c3aed"),
+    ("earth.federal-register-cftc", "Federal Register CFTC Documents", "Official CFTC Federal Register rules, proposed rules and notices for futures, derivatives, event-contract, clearing and commodity-market correlation.", "commodity-futures-trading-commission", "derivatives-regulation", ["CFTC", "derivatives", "futures", "event-contracts"], ["earth.cftc-wti-crude-positioning", "earth.gdacs-alerts"], "#8b5cf6"),
+    ("earth.federal-register-federal-reserve", "Federal Register Federal Reserve Documents", "Official Federal Reserve Federal Register rules, notices and regulatory actions for banking, liquidity, rates and financial-system correlation.", "federal-reserve-system", "banking-monetary-regulation", ["Federal-Reserve", "banking", "liquidity", "rates"], ["earth.federal-reserve-press", "earth.fred-t10y2y"], "#4f46e5"),
+    ("earth.federal-register-treasury", "Federal Register Treasury Documents", "Official Treasury Federal Register rules, notices, sanctions-adjacent actions and debt-market regulatory documents for rates, banking and sovereign-risk correlation.", "treasury-department", "treasury-regulation", ["Treasury", "debt-market", "sanctions", "banking"], ["earth.treasury-auction-results", "earth.treasury-tga-cash-flows"], "#334155"),
+    ("earth.federal-register-commerce", "Federal Register Commerce Documents", "Official Commerce Department Federal Register rules and notices for trade controls, tariffs, export restrictions, industrial policy and supply-chain correlation.", "commerce-department", "trade-industrial-policy", ["Commerce", "tariffs", "export-controls", "supply-chain"], ["earth.google-news-world-markets", "earth.gdelt-global-news-events"], "#ea580c"),
+    ("earth.federal-register-energy", "Federal Register Energy Documents", "Official Energy Department Federal Register rules and notices for energy infrastructure, strategic reserves, grid, LNG, efficiency and commodity-policy correlation.", "energy-department", "energy-policy", ["energy", "DOE", "LNG", "grid", "strategic-reserve"], ["earth.doe-energy-news", "earth.eia-weekly-petroleum-balance"], "#f59e0b"),
+    ("earth.federal-register-epa", "Federal Register EPA Documents", "Official EPA Federal Register rules and notices for emissions, power generation, fuels, chemicals, environmental compliance and industrial-cost correlation.", "environmental-protection-agency", "environmental-regulation", ["EPA", "emissions", "power", "chemicals", "environment"], ["earth.eia-weekly-petroleum-balance", "earth.google-news-energy-commodities"], "#16a34a"),
+    ("earth.federal-register-fda", "Federal Register FDA Documents", "Official FDA Federal Register rules and notices for drug, device, food, tobacco and healthcare regulatory-risk correlation.", "food-and-drug-administration", "healthcare-regulation", ["FDA", "drugs", "medical-devices", "food-safety"], ["earth.fda-press-releases", "earth.fda-recalls"], "#dc2626"),
+    ("earth.federal-register-usda", "Federal Register USDA Documents", "Official USDA Federal Register rules and notices for crop, livestock, food, farm-support, trade and agricultural-commodity correlation.", "agriculture-department", "agriculture-policy", ["USDA", "crops", "livestock", "farm-support", "food"], ["earth.usda-nass-news", "earth.google-news-agriculture-food"], "#65a30d"),
+    ("earth.federal-register-transportation", "Federal Register Transportation Documents", "Official Transportation Department Federal Register rules and notices for aviation, rail, trucking, maritime, pipeline, safety and logistics correlation.", "transportation-department", "transportation-regulation", ["DOT", "aviation", "rail", "trucking", "pipeline"], ["earth.faa-press-releases", "earth.freightwaves-logistics-news"], "#0284c7"),
+    ("earth.federal-register-labor", "Federal Register Labor Documents", "Official Labor Department Federal Register rules and notices for wages, workplace safety, labor costs, strikes and employment-policy correlation.", "labor-department", "labor-regulation", ["labor", "wages", "workplace-safety", "employment"], ["earth.worldbank-unemployment", "earth.gdelt-global-news-events"], "#9333ea"),
+    ("earth.federal-register-interior", "Federal Register Interior Documents", "Official Interior Department Federal Register rules and notices for federal lands, offshore energy, mining, water, wildlife and resource-permitting correlation.", "interior-department", "natural-resources-policy", ["Interior", "offshore-energy", "mining", "federal-lands", "water"], ["earth.usgs-mrds-mineral-sites", "earth.usgs-mrds-mineral-sites"], "#b45309"),
+    ("earth.federal-register-fcc", "Federal Register FCC Documents", "Official FCC Federal Register rules and notices for spectrum, telecom, broadband, satellite, media and communications-infrastructure correlation.", "federal-communications-commission", "communications-regulation", ["FCC", "spectrum", "telecom", "broadband", "satellite"], ["earth.google-news-cyber-infrastructure", "earth.gdelt-global-news-events"], "#2563eb"),
+    ("earth.federal-register-ftc", "Federal Register FTC Documents", "Official FTC Federal Register rules and notices for competition, consumer protection, advertising, mergers and platform-market correlation.", "federal-trade-commission", "competition-consumer-regulation", ["FTC", "antitrust", "consumer-protection", "mergers"], ["earth.google-news-world-markets", "earth.gdelt-global-news-events"], "#db2777"),
+    ("earth.federal-register-homeland-security", "Federal Register Homeland Security Documents", "Official Homeland Security Federal Register rules and notices for border, cybersecurity, emergency-management, infrastructure and supply-chain security correlation.", "homeland-security-department", "security-emergency-policy", ["DHS", "border", "cybersecurity", "emergency-management"], ["earth.google-news-cyber-infrastructure", "earth.gdacs-alerts"], "#dc2626"),
+    ("earth.federal-register-hhs", "Federal Register HHS Documents", "Official Health and Human Services Federal Register rules and notices for healthcare, public-health, drug-pricing and medical-system correlation.", "health-and-human-services-department", "healthcare-policy", ["HHS", "healthcare", "public-health", "drug-pricing"], ["earth.fda-press-releases", "earth.google-news-world-markets"], "#ef4444"),
+    ("earth.federal-register-hud", "Federal Register HUD Documents", "Official Housing and Urban Development Federal Register rules and notices for housing finance, mortgage, real-estate and community-development correlation.", "housing-and-urban-development-department", "housing-policy", ["HUD", "housing", "mortgages", "real-estate"], ["earth.fred-mortgage30us", "earth.google-news-world-markets"], "#f97316"),
+    ("earth.federal-register-state", "Federal Register State Department Documents", "Official State Department Federal Register rules and notices for sanctions, export controls, visas, foreign-policy and geopolitical-risk correlation.", "state-department", "foreign-policy-sanctions", ["State-Department", "sanctions", "export-controls", "geopolitics"], ["earth.google-news-geopolitical-risk", "earth.gdelt-global-news-events"], "#7c2d12"),
+    ("earth.federal-register-defense", "Federal Register Defense Documents", "Official Defense Department Federal Register rules and notices for defense procurement, industrial base, cybersecurity and geopolitical-risk correlation.", "defense-department", "defense-industrial-policy", ["Defense", "procurement", "industrial-base", "geopolitics"], ["earth.defensenews-global-defense", "earth.google-news-geopolitical-risk"], "#525252"),
+    ("earth.federal-register-justice", "Federal Register Justice Documents", "Official Justice Department Federal Register rules and notices for antitrust, enforcement, sanctions, corporate-crime and compliance-risk correlation.", "justice-department", "legal-enforcement-policy", ["DOJ", "antitrust", "enforcement", "compliance"], ["earth.google-news-world-markets", "earth.gdelt-global-news-events"], "#991b1b"),
+    ("earth.federal-register-cfpb", "Federal Register CFPB Documents", "Official CFPB Federal Register rules and notices for consumer credit, banking, payments, lending and financial-compliance correlation.", "consumer-financial-protection-bureau", "consumer-finance-regulation", ["CFPB", "consumer-credit", "banking", "payments"], ["earth.federal-reserve-press", "earth.google-news-world-markets"], "#0f766e"),
+    ("earth.federal-register-ferc", "Federal Register FERC Documents", "Official FERC Federal Register rules and notices for power markets, pipelines, LNG, transmission, hydropower and energy-infrastructure correlation.", "federal-energy-regulatory-commission", "energy-market-regulation", ["FERC", "power-markets", "pipelines", "LNG", "transmission"], ["earth.federal-register-energy", "earth.eia-weekly-natural-gas-storage"], "#ca8a04"),
+    ("earth.federal-register-nrc", "Federal Register NRC Documents", "Official Nuclear Regulatory Commission Federal Register rules and notices for nuclear power, uranium, reactor licensing, safety and energy-security correlation.", "nuclear-regulatory-commission", "nuclear-regulation", ["NRC", "nuclear", "uranium", "reactor-licensing"], ["earth.keylevels-uranium-ura", "earth.google-news-energy-commodities"], "#84cc16"),
+    ("earth.federal-register-stb", "Federal Register Surface Transportation Documents", "Official Surface Transportation Board Federal Register rules and notices for railroads, freight competition, mergers and logistics correlation.", "surface-transportation-board", "rail-freight-regulation", ["railroads", "freight", "logistics", "competition"], ["earth.freightwaves-logistics-news", "earth.railwaygazette-rail-news"], "#78716c"),
+    ("earth.federal-register-maritime", "Federal Register Maritime Commission Documents", "Official Federal Maritime Commission Federal Register rules and notices for ocean shipping, carrier alliances, port fees and container-logistics correlation.", "federal-maritime-commission", "maritime-shipping-regulation", ["maritime", "ocean-shipping", "container-freight", "ports"], ["earth.marinelink-shipping-news", "earth.port-la-long-beach-congestion"], "#0891b2"),
+    ("earth.federal-register-phmsa", "Federal Register Pipeline Safety Documents", "Official PHMSA Federal Register rules and notices for pipelines, hazardous materials, LNG, fuel transport and energy-logistics safety correlation.", "pipeline-and-hazardous-materials-safety-administration", "pipeline-hazmat-regulation", ["PHMSA", "pipelines", "hazardous-materials", "LNG"], ["earth.federal-register-transportation", "earth.eia-weekly-natural-gas-storage"], "#b45309"),
+]
+for row in FEDERAL_REGISTER_AGENCIES:
+    NEWS_AND_TRADING_SOURCES.append(federal_register_source(*row))
+
+
+
+def federal_register_topic_source(id_, name, description, term, topic_focus, keywords, related_layers, color="#7c3aed"):
+    query = f'"{term}"' if " " in term else term
+    encoded=query.replace(" ", "%20").replace(chr(34), "%22")
+    url=(f"https://www.federalregister.gov/api/v1/documents.json?per_page=50&order=newest&conditions%5Bterm%5D={encoded}")
+    source=contextualize(
+        manifest(id_,name,description,"economic",url,"federal-register",3600000,color,50,
+                 homepage="https://www.federalregister.gov/developers/documentation/api/v1",license_name="US government public data"),
+        "Washington DC Federal Register",38.897,-77.036,"thematic-regulatory-policy","multi-asset",keywords,related_layers)
+    source["x-wwv-source"]["agencyFocus"]=topic_focus
+    return source
+
+FEDERAL_REGISTER_TOPICS = [
+    ("earth.federal-register-tariffs", "Federal Register Tariff Policy", "Cross-agency Federal Register tariff, customs, trade-remedy and import-policy documents for trade, inflation, equity-sector and supply-chain correlation.", "tariff", "tariff-trade-policy", ["tariffs", "trade-remedies", "imports", "supply-chain"], ["earth.federal-register-commerce", "earth.google-news-world-markets"], "#ea580c"),
+    ("earth.federal-register-export-controls", "Federal Register Export Controls", "Cross-agency Federal Register export-control, defense-trade, dual-use technology and sanctions-adjacent documents for semiconductor, defense and geopolitical-risk correlation.", "export control", "export-control-policy", ["export-controls", "dual-use", "semiconductors", "defense-trade"], ["earth.federal-register-commerce", "earth.google-news-semiconductor-technology"], "#dc2626"),
+    ("earth.federal-register-sanctions", "Federal Register Sanctions Policy", "Cross-agency Federal Register sanctions, restricted-party, foreign-policy and compliance documents for geopolitical, commodity, shipping and banking-risk correlation.", "sanctions", "sanctions-policy", ["sanctions", "compliance", "geopolitics", "banking"], ["earth.federal-register-state", "earth.google-news-geopolitical-risk"], "#991b1b"),
+    ("earth.federal-register-semiconductors", "Federal Register Semiconductor Policy", "Cross-agency Federal Register semiconductor, chip, export-control, industrial-policy and supply-chain documents for technology-equity and geopolitical correlation.", "semiconductor", "semiconductor-policy", ["semiconductors", "chips", "export-controls", "industrial-policy"], ["earth.google-news-semiconductor-technology", "earth.keylevels-semiconductor-smh"], "#2563eb"),
+    ("earth.federal-register-critical-minerals", "Federal Register Critical Minerals Policy", "Cross-agency Federal Register critical-minerals, mining, battery-materials, defense-supply-chain and resource-security documents for metals and industrial-policy correlation.", "critical minerals", "critical-minerals-policy", ["critical-minerals", "mining", "battery-metals", "resource-security"], ["earth.usgs-mrds-mineral-sites", "earth.miningcom-battery-metals-news"], "#65a30d"),
+    ("earth.federal-register-ai", "Federal Register Artificial Intelligence Policy", "Cross-agency Federal Register artificial-intelligence, algorithm, data-governance, export-control and technology-policy documents for AI-equity and regulatory-risk correlation.", "artificial intelligence", "ai-technology-policy", ["artificial-intelligence", "algorithms", "data-governance", "technology-policy"], ["earth.mittechreview-ai-news", "earth.google-news-cyber-infrastructure"], "#7c3aed"),
+    ("earth.federal-register-digital-assets", "Federal Register Digital Asset Policy", "Cross-agency Federal Register digital-asset, crypto, token, payments and financial-market documents for crypto-regulation and market-structure correlation.", "digital assets", "digital-asset-regulation", ["digital-assets", "crypto", "payments", "market-structure"], ["earth.sec-congressional-testimony", "earth.coindesk-crypto-news"], "#f59e0b"),
+    ("earth.federal-register-cannabis", "Federal Register Cannabis Policy", "Cross-agency Federal Register cannabis, hemp, controlled-substance, agriculture and healthcare documents for cannabis-equity and regulatory-risk correlation.", "cannabis", "cannabis-regulation", ["cannabis", "hemp", "controlled-substances", "regulation"], ["earth.fda-press-releases", "earth.google-news-world-markets"], "#16a34a"),
+    ("earth.federal-register-offshore-wind", "Federal Register Offshore Wind Policy", "Cross-agency Federal Register offshore-wind, leasing, permitting, transmission and marine-environment documents for renewable-energy and infrastructure correlation.", "offshore wind", "offshore-wind-policy", ["offshore-wind", "renewables", "leasing", "transmission"], ["earth.federal-register-interior", "earth.google-news-energy-commodities"], "#0891b2"),
+    ("earth.federal-register-pipelines", "Federal Register Pipeline Policy", "Cross-agency Federal Register pipeline, hazardous-materials, LNG, energy-infrastructure and safety documents for oil, gas and logistics correlation.", "pipeline", "pipeline-energy-policy", ["pipelines", "hazardous-materials", "energy-infrastructure", "safety"], ["earth.federal-register-phmsa", "earth.eia-weekly-natural-gas-storage"], "#b45309"),
+    ("earth.federal-register-lng", "Federal Register LNG Policy", "Cross-agency Federal Register liquefied-natural-gas, export-terminal, pipeline and energy-security documents for gas, shipping and infrastructure correlation.", "liquefied natural gas", "lng-energy-policy", ["LNG", "natural-gas", "export-terminals", "energy-security"], ["earth.federal-register-ferc", "earth.eia-weekly-natural-gas-storage"], "#0284c7"),
+    ("earth.federal-register-ev", "Federal Register Electric Vehicle Policy", "Cross-agency Federal Register electric-vehicle, battery, charging, fuel-economy and industrial-policy documents for auto, battery-metal and energy-transition correlation.", "electric vehicle", "ev-battery-policy", ["electric-vehicles", "batteries", "charging", "fuel-economy"], ["earth.miningcom-battery-metals-news", "earth.google-news-energy-commodities"], "#84cc16"),
+]
+for row in FEDERAL_REGISTER_TOPICS:
+    NEWS_AND_TRADING_SOURCES.append(federal_register_topic_source(*row))
+
+
+
+SPECIALIZED_TRADE_RSS_SPECS = [
+    ("earth.truckingdive-trucking-news", "Trucking Dive Freight News", "trucking, fleet, driver, freight-capacity and logistics news", "https://www.truckingdive.com/feeds/news/", "economic", "Washington DC trucking media", 38.897, -77.036, "trucking-logistics", "logistics", ["trucking", "freight-capacity", "driver-shortage", "logistics"], ["earth.freightwaves-logistics-news", "earth.federal-register-stb"], "#78716c"),
+    ("earth.bankingdive-banking-news", "Banking Dive Financial News", "banking, consumer-credit, payments, regulation and financial-institution news", "https://www.bankingdive.com/feeds/news/", "economic", "Washington DC banking media", 38.897, -77.036, "banking-finance", "financials", ["banking", "consumer-credit", "payments", "regulation"], ["earth.federal-register-cfpb", "earth.fred-totbkcr"], "#0f766e"),
+    ("earth.paymentsdive-payments-news", "Payments Dive Payments News", "payments, card networks, fintech, merchant acquiring and digital-transaction news", "https://www.paymentsdive.com/feeds/news/", "economic", "Washington DC payments media", 38.897, -77.036, "payments-fintech", "financials", ["payments", "fintech", "cards", "merchant-acquiring"], ["earth.bankingdive-banking-news", "earth.federal-register-digital-assets"], "#14b8a6"),
+    ("earth.cfodive-corporate-finance-news", "CFO Dive Corporate Finance News", "corporate finance, treasury, accounting, risk, cost and capital-allocation news", "https://www.cfodive.com/feeds/news/", "economic", "Washington DC corporate-finance media", 38.897, -77.036, "corporate-finance", "financials", ["CFO", "treasury", "capital-allocation", "costs"], ["earth.google-news-world-markets", "earth.fred-bamlc0a0cm"], "#64748b"),
+    ("earth.ciodive-enterprise-tech-news", "CIO Dive Enterprise Technology News", "enterprise technology, cloud, AI adoption, IT spending and digital-transformation news", "https://www.ciodive.com/feeds/news/", "technology", "Washington DC technology media", 38.897, -77.036, "enterprise-technology", "technology", ["CIO", "cloud", "AI", "IT-spending"], ["earth.mittechreview-ai-news", "earth.google-news-cyber-infrastructure"], "#2563eb"),
+    ("earth.cybersecuritydive-security-news", "Cybersecurity Dive Security News", "cybersecurity, breaches, vulnerabilities, ransomware, identity and critical-infrastructure security news", "https://www.cybersecuritydive.com/feeds/news/", "technology", "Washington DC cybersecurity media", 38.897, -77.036, "cybersecurity", "technology", ["cybersecurity", "ransomware", "breaches", "critical-infrastructure"], ["earth.google-news-cyber-infrastructure", "earth.federal-register-homeland-security"], "#dc2626"),
+    ("earth.hoteldive-travel-news", "Hotel Dive Travel Demand News", "hotel, travel, lodging, tourism-demand and hospitality-industry news", "https://www.hoteldive.com/feeds/news/", "economic", "Washington DC hospitality media", 38.897, -77.036, "travel-demand", "consumer-discretionary", ["hotels", "travel", "tourism", "consumer-demand"], ["earth.retaildive-consumer-news", "earth.google-news-world-markets"], "#f97316"),
+    ("earth.restaurantdive-foodservice-news", "Restaurant Dive Foodservice News", "restaurant, foodservice, consumer-demand, labor-cost and food-inflation news", "https://www.restaurantdive.com/feeds/news/", "economic", "Washington DC restaurant media", 38.897, -77.036, "foodservice-demand", "consumer-discretionary", ["restaurants", "foodservice", "consumer-demand", "food-inflation"], ["earth.grocerydive-food-retail-news", "earth.retaildive-consumer-news"], "#ea580c"),
+    ("earth.grocerydive-food-retail-news", "Grocery Dive Food Retail News", "grocery, food-retail, packaged-food, consumer-demand and food-inflation news", "https://www.grocerydive.com/feeds/news/", "economic", "Washington DC grocery media", 38.897, -77.036, "food-retail", "consumer-staples", ["grocery", "food-retail", "packaged-food", "food-inflation"], ["earth.google-news-agriculture-food", "earth.retaildive-consumer-news"], "#84cc16"),
+    ("earth.solarpowerworld-solar-news", "Solar Power World Solar News", "solar-project, module, inverter, financing, policy and grid-integration news", "https://www.solarpowerworldonline.com/feed/", "energy", "New York renewable-energy media", 40.713, -74.006, "solar-energy", "renewable-energy", ["solar", "renewables", "grid", "project-finance"], ["earth.utilitydive-power-news", "earth.google-news-energy-commodities"], "#facc15"),
+    ("earth.hydroreview-hydropower-news", "Hydro Review Hydropower News", "hydropower, dam, water-resource, pumped-storage and grid-reliability news", "https://www.hydroreview.com/feed/", "energy", "New York hydropower media", 40.713, -74.006, "hydropower", "renewable-energy", ["hydropower", "dams", "water", "grid-reliability"], ["earth.utilitydive-power-news", "earth.federal-register-ferc"], "#0284c7"),
+    ("earth.powermag-power-generation-news", "Power Magazine Generation News", "power-generation, grid, nuclear, gas, coal, renewables and plant-operations news", "https://www.powermag.com/feed/", "energy", "New York power-market media", 40.713, -74.006, "power-generation", "utilities", ["power-generation", "grid", "nuclear", "natural-gas"], ["earth.utilitydive-power-news", "earth.federal-register-nrc"], "#64748b"),
+    ("earth.rigzone-oilgas-news", "Rigzone Oil and Gas News", "oil, gas, offshore drilling, upstream employment, rig activity and energy-project news", "https://www.rigzone.com/news/rss/rigzone_latest.aspx", "energy", "Houston energy media", 29.76, -95.37, "upstream-energy", "energy", ["oil", "natural-gas", "offshore-drilling", "rigs"], ["earth.eia-weekly-petroleum-balance", "earth.keylevels-energy-xle"], "#b45309"),
+    ("earth.railwaytech-rail-news", "Railway Technology Rail News", "railway, rolling-stock, freight-rail, passenger-rail and transport-infrastructure news", "https://www.railway-technology.com/feed/", "economic", "London transport-infrastructure media", 51.507, -0.128, "rail-infrastructure", "logistics", ["rail", "freight-rail", "infrastructure", "rolling-stock"], ["earth.railwaygazette-rail-news", "earth.federal-register-stb"], "#78716c"),
+    ("earth.airporttech-aviation-news", "Airport Technology Aviation Infrastructure News", "airport, aviation-infrastructure, air-traffic, airport-technology and airline-operations news", "https://www.airport-technology.com/feed/", "aviation", "London aviation-infrastructure media", 51.507, -0.128, "aviation-infrastructure", "aviation", ["airports", "aviation", "air-traffic", "infrastructure"], ["earth.faa-press-releases", "earth.faa-active-airport-events"], "#60a5fa"),
+    ("earth.shiptech-maritime-news", "Ship Technology Maritime News", "shipbuilding, maritime technology, ports, vessels and shipping-decarbonization news", "https://www.ship-technology.com/feed/", "maritime", "London maritime-technology media", 51.507, -0.128, "maritime-technology", "shipping", ["ships", "shipbuilding", "ports", "maritime-technology"], ["earth.marinelink-shipping-news", "earth.federal-register-maritime"], "#0891b2"),
+    ("earth.healthcaredive-healthcare-news", "Healthcare Dive Healthcare Industry News", "hospitals, insurers, healthcare policy, medical costs and health-system industry news", "https://www.healthcaredive.com/feeds/news/", "economic", "Washington DC healthcare media", 38.897, -77.036, "healthcare-industry", "healthcare", ["healthcare", "hospitals", "insurers", "medical-costs"], ["earth.federal-register-hhs", "earth.fda-press-releases"], "#ef4444"),
+    ("earth.semiengineering-semiconductor-news", "Semiconductor Engineering News", "semiconductor design, manufacturing, advanced packaging, lithography and chip-supply-chain technical news", "https://semiengineering.com/feed/", "technology", "Silicon Valley semiconductor media", 37.338, -121.886, "semiconductor-manufacturing", "technology", ["semiconductors", "chip-manufacturing", "packaging", "lithography"], ["earth.google-news-semiconductor-technology", "earth.federal-register-semiconductors"], "#2563eb"),
+    ("earth.carboncredits-carbon-market-news", "Carbon Credits Market News", "carbon-credit, carbon-market, offsets, emissions, climate-policy and energy-transition news", "https://carboncredits.com/feed/", "energy", "London carbon-market media", 51.507, -0.128, "carbon-markets", "environmental-commodity", ["carbon-credits", "emissions", "climate-policy", "offsets"], ["earth.google-news-climate-commodity-risk", "earth.federal-register-epa"], "#16a34a"),
+    ("earth.pvmagazine-solar-news", "PV Magazine Solar Energy News", "photovoltaic, solar-storage, grid, project, manufacturing and renewable-energy-policy news", "https://www.pv-magazine.com/feed/", "energy", "Berlin solar-energy media", 52.52, 13.405, "solar-energy", "renewable-energy", ["solar", "photovoltaics", "storage", "renewables"], ["earth.solarpowerworld-solar-news", "earth.google-news-energy-commodities"], "#facc15"),
+]
+for row in SPECIALIZED_TRADE_RSS_SPECS:
+    NEWS_AND_TRADING_SOURCES.append(rss_news_source(*row))
+
+
+
+INDUSTRIAL_COMMODITY_RSS_SPECS = [
+    ("earth.riskinsurance-commercial-insurance-news", "Risk & Insurance Commercial Insurance News", "commercial insurance, workers compensation, catastrophe, cyber, liability and risk-management news", "https://riskandinsurance.com/feed/", "economic", "Philadelphia insurance media", 39.952, -75.165, "commercial-insurance", "insurance", ["insurance", "catastrophe-risk", "cyber-insurance", "liability"], ["earth.insurancejournal-us-market-news", "earth.federal-register-homeland-security"], "#dc2626"),
+    ("earth.reinsurancenews-reinsurance-news", "Reinsurance News", "reinsurance, catastrophe-loss, insurance-linked securities, retrocession and global risk-transfer news", "https://www.reinsurancene.ws/feed/", "economic", "London reinsurance media", 51.507, -0.128, "reinsurance-risk-transfer", "insurance", ["reinsurance", "catastrophe-losses", "ILS", "risk-transfer"], ["earth.artemis-catastrophe-insurance-news", "earth.insurancejournal-us-market-news"], "#991b1b"),
+    ("earth.insurancebusiness-us-news", "Insurance Business US News", "US insurance, underwriting, broker, claims, catastrophe and specialty-insurance market news", "https://www.insurancebusinessmag.com/us/rss/", "economic", "New York insurance media", 40.713, -74.006, "insurance-markets", "insurance", ["insurance", "underwriting", "claims", "specialty-insurance"], ["earth.insurancejournal-us-market-news", "earth.reinsurancenews-reinsurance-news"], "#f97316"),
+    ("earth.commercialobserver-real-estate-news", "Commercial Observer Real Estate News", "commercial real estate, office, multifamily, financing, leasing and property-market news", "https://commercialobserver.com/feed/", "economic", "New York real-estate media", 40.713, -74.006, "commercial-real-estate", "real-estate", ["commercial-real-estate", "office", "multifamily", "property-finance"], ["earth.fred-mortgage30us", "earth.federal-register-hud"], "#f59e0b"),
+    ("earth.electrek-ev-energy-news", "Electrek EV and Clean Energy News", "electric vehicles, batteries, charging, solar, storage, Tesla and clean-energy industry news", "https://electrek.co/feed/", "technology", "California clean-technology media", 37.338, -121.886, "ev-clean-energy", "technology", ["electric-vehicles", "batteries", "charging", "clean-energy"], ["earth.miningcom-battery-metals-news", "earth.federal-register-ev"], "#84cc16"),
+    ("earth.wattpoultry-poultry-news", "WATTPoultry Industry News", "poultry production, processing, feed, disease, trade and animal-protein market news", "https://www.wattagnet.com/rss", "economic", "Illinois poultry media", 41.878, -87.63, "poultry-protein", "agricultural-commodity", ["poultry", "animal-protein", "feed", "avian-influenza"], ["earth.google-news-agriculture-food", "earth.usda-nass-news"], "#eab308"),
+    ("earth.chemeng-chemicals-news", "Chemical Engineering News", "chemical plants, process industries, petrochemicals, industrial operations and engineering technology news", "https://www.chemengonline.com/feed/", "industrial", "New York chemical-industry media", 40.713, -74.006, "chemical-industry", "industrials", ["chemicals", "petrochemicals", "process-industries", "industrial-operations"], ["earth.federal-register-epa", "earth.eia-weekly-petroleum-balance"], "#64748b"),
+    ("earth.fertilizerdaily-fertilizer-news", "Fertilizer Daily Market News", "fertilizer, ammonia, nitrogen, potash, phosphate, agricultural-input and crop-cost market news", "https://www.fertilizerdaily.com/feed/", "economic", "Moscow agriculture-input media", 55.756, 37.617, "fertilizer-inputs", "agricultural-commodity", ["fertilizer", "ammonia", "potash", "crop-costs"], ["earth.google-news-agriculture-food", "earth.fred-pmaizmtusdm"], "#65a30d"),
+    ("earth.biofuelsdigest-biofuels-news", "Biofuels Digest News", "biofuels, ethanol, renewable diesel, sustainable aviation fuel, feedstocks and low-carbon fuel policy news", "https://www.biofuelsdigest.com/feed/", "energy", "Florida biofuels media", 27.951, -82.457, "biofuels-energy", "energy", ["biofuels", "ethanol", "renewable-diesel", "SAF"], ["earth.google-news-energy-commodities", "earth.fred-pmaizmtusdm"], "#16a34a"),
+    ("earth.marinelog-maritime-news", "Marine Log Maritime News", "commercial vessels, shipbuilding, offshore, ports, maritime regulation and shipping-technology news", "https://www.marinelog.com/feed/", "maritime", "New York maritime media", 40.713, -74.006, "commercial-maritime", "shipping", ["vessels", "shipbuilding", "ports", "maritime-regulation"], ["earth.shiptech-maritime-news", "earth.federal-register-maritime"], "#0891b2"),
+    ("earth.windpowerengineering-wind-news", "Windpower Engineering News", "wind turbines, wind farms, blades, grid integration, offshore wind and renewable-energy engineering news", "https://www.windpowerengineering.com/feed/", "energy", "Wisconsin wind-energy media", 43.073, -89.401, "wind-energy", "renewable-energy", ["wind-energy", "turbines", "offshore-wind", "grid-integration"], ["earth.federal-register-offshore-wind", "earth.utilitydive-power-news"], "#0284c7"),
+    ("earth.solarbuilder-solar-news", "Solar Builder News", "solar construction, installers, modules, inverters, storage, financing and distributed-energy news", "https://solarbuildermag.com/feed/", "energy", "Illinois solar-construction media", 41.878, -87.63, "solar-construction", "renewable-energy", ["solar", "installers", "storage", "distributed-energy"], ["earth.solarpowerworld-solar-news", "earth.pvmagazine-solar-news"], "#facc15"),
+    ("earth.cleantechnica-energy-transition-news", "CleanTechnica Energy Transition News", "clean technology, EVs, batteries, solar, wind, energy storage and climate-transition industry news", "https://cleantechnica.com/feed/", "technology", "California clean-technology media", 37.338, -121.886, "energy-transition", "technology", ["clean-technology", "EVs", "solar", "energy-storage"], ["earth.electrek-ev-energy-news", "earth.google-news-energy-commodities"], "#22c55e"),
+]
+for row in INDUSTRIAL_COMMODITY_RSS_SPECS:
+    NEWS_AND_TRADING_SOURCES.append(rss_news_source(*row))
+
+
+
+def openfda_enforcement_source(id_, name, description, endpoint, product_kind, keywords, related_layers, color):
+    url=f"https://api.fda.gov/{endpoint}/enforcement.json?limit=100&sort=report_date:desc"
+    source=contextualize(manifest(id_,name,description,"economic",url,"openfda-enforcement",3600000,color,100,homepage="https://open.fda.gov/apis/",license_name="US government public data"),"United States FDA regulatory center",38.897,-77.036,"product-recall-regulation","healthcare",keywords,related_layers)
+    source["x-wwv-source"]["productKind"]=product_kind
+    return source
+
+for row in [
+    ("earth.openfda-drug-enforcement", "openFDA Drug Recall Enforcement", "Latest FDA drug enforcement recalls with classification severity, firm, reason, distribution, termination status and healthcare/supply-chain trading correlation.", "drug", "drug", ["FDA", "drug-recalls", "pharmaceuticals", "healthcare"], ["earth.fda-recalls", "earth.fda-medwatch"], "#dc2626"),
+    ("earth.openfda-food-enforcement", "openFDA Food Recall Enforcement", "Latest FDA food enforcement recalls with classification severity, firm, reason, distribution, termination status and consumer/food-safety trading correlation.", "food", "food", ["FDA", "food-recalls", "food-safety", "consumer-staples"], ["earth.fda-recalls", "earth.grocerydive-food-retail-news"], "#f97316"),
+    ("earth.openfda-device-enforcement", "openFDA Medical Device Recall Enforcement", "Latest FDA medical-device enforcement recalls with classification severity, firm, reason, distribution, termination status and healthcare-equipment trading correlation.", "device", "medical-device", ["FDA", "medical-devices", "recalls", "healthcare"], ["earth.fda-medwatch", "earth.healthcaredive-healthcare-news"], "#7c3aed"),
+]:
+    NEWS_AND_TRADING_SOURCES.append(openfda_enforcement_source(*row))
 
 SOURCES.extend(NEWS_AND_TRADING_SOURCES)
 

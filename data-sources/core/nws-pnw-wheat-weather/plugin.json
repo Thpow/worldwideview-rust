@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "nws-weather",
+    "method": "GET",
+    "pollInterval": 1800000,
+    "url": "https://api.weather.gov/gridpoints/PQR/113,104/forecast"
+  },
+  "description": "National Weather Service seven-day forecast for Pacific Northwest wheat/river logistics with heat, freeze, precipitation, river disruption and crop-export correlations.",
+  "format": "declarative",
+  "id": "earth.nws-pnw-wheat-weather",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Pacific Northwest Wheat Weather Forecast",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 14
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Pacific Northwest wheat and river logistics hub",
+    "anchorLatitude": 45.52,
+    "anchorLongitude": -122.68,
+    "assetClass": "agricultural-commodity",
+    "correlationKeywords": [
+      "wheat",
+      "crop-weather",
+      "river-logistics",
+      "exports"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.weather.gov/",
+    "license": "US government public data",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.keylevels-wheat",
+      "earth.usda-nass-news"
+    ],
+    "theme": "commodity-weather",
+    "updateStrategy": "poll"
+  }
+}

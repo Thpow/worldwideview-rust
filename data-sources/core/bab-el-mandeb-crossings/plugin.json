@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "maritime-chokepoint",
+    "method": "GET",
+    "pollInterval": 300000,
+    "url": "https://hormuz.data-tracking.net/api/bab/crossings?hours=24"
+  },
+  "description": "Detected northbound and southbound vessel transits through Bab el-Mandeb with zone sequence, crossing gap, vessel class, tonnage, destination, and Suez-route correlations.",
+  "format": "declarative",
+  "id": "earth.bab-el-mandeb-crossings",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Bab el-Mandeb Transit Crossings",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 200
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Bab el-Mandeb maritime chokepoint",
+    "anchorLatitude": 12.58,
+    "anchorLongitude": 43.33,
+    "assetClass": "energy-logistics",
+    "correlationKeywords": [
+      "Bab-el-Mandeb",
+      "transit-crossings",
+      "Red-Sea",
+      "Suez-route"
+    ],
+    "datasetKind": "bab-crossings",
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://hormuz.data-tracking.net/",
+    "license": "CC BY 4.0; UKMTO incident text under Open Government Licence v3.0",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.bab-el-mandeb-live-ships",
+      "earth.ukmto-maritime-security-incidents",
+      "earth.hormuz-transit-crossings"
+    ],
+    "theme": "maritime-chokepoints",
+    "updateStrategy": "poll"
+  }
+}

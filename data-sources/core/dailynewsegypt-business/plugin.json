@@ -1,0 +1,62 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://www.dailynewsegypt.com/feed/"
+  },
+  "description": "Daily News Egypt coverage of Egyptian business, inflation, currency pressure, energy, infrastructure, tourism, agriculture, and macro-financial catalysts.",
+  "format": "declarative",
+  "id": "earth.dailynewsegypt-business",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Daily News Egypt Business News",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Cairo Financial District",
+    "anchorLatitude": 30.0444,
+    "anchorLongitude": 31.2357,
+    "assetClass": "multi-asset",
+    "correlationKeywords": [
+      "Egypt",
+      "business",
+      "inflation",
+      "currency-pressure",
+      "energy",
+      "infrastructure",
+      "tourism"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.dailynewsegypt.com",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.worldbank-gdp-growth",
+      "earth.reliefweb-humanitarian-updates",
+      "earth.investing-market-news"
+    ],
+    "theme": "africa-mena-markets",
+    "updateStrategy": "poll"
+  }
+}

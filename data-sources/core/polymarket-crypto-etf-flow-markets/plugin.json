@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "prediction-markets",
+  "dataSource": {
+    "format": "polymarket-markets",
+    "method": "GET",
+    "pollInterval": 300000,
+    "url": "https://gamma-api.polymarket.com/markets?active=true&closed=false&limit=100&tag_id=833"
+  },
+  "description": "Live crowd probabilities and positioning for Bitcoin and Ethereum ETF flow outcome markets.",
+  "format": "declarative",
+  "id": "earth.polymarket-crypto-etf-flow-markets",
+  "mcpCapabilities": [
+    "point-layer",
+    "prediction-markets",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Polymarket Crypto ETF Flow Prediction Markets",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "New York digital-asset ETF center",
+    "anchorLatitude": 40.706,
+    "anchorLongitude": -74.011,
+    "assetClass": "macro-political-risk",
+    "correlationKeywords": [
+      "Bitcoin",
+      "Ethereum",
+      "ETF-flows",
+      "crypto",
+      "prediction-markets"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https:/",
+    "license": "Polymarket Gamma public API; market content rights remain with Polymarket",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.keylevels-bitcoin-ibit",
+      "earth.options-bitcoin-ibit",
+      "earth.keylevels-ethereum-etha"
+    ],
+    "theme": "prediction-markets",
+    "updateStrategy": "poll"
+  }
+}

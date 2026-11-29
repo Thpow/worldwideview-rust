@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "cyber",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://thehackernews.com/feeds/posts/default"
+  },
+  "description": "The Hacker News coverage of vulnerabilities, malware, ransomware, exploit chains, data breaches, enterprise exposure, and fast-moving cybersecurity catalysts.",
+  "format": "declarative",
+  "id": "earth.hackernews-cyber-threats",
+  "mcpCapabilities": [
+    "point-layer",
+    "cyber",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "The Hacker News Cyber Threats",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Singapore Cybersecurity Hub",
+    "anchorLatitude": 1.3521,
+    "anchorLongitude": 103.8198,
+    "assetClass": "equities",
+    "correlationKeywords": [
+      "vulnerabilities",
+      "malware",
+      "ransomware",
+      "exploit-chains",
+      "data-breaches",
+      "enterprise-exposure"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://thehackernews.com/feeds",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.wsj-technology-news",
+      "earth.defenseone-security-news",
+      "earth.cnbc-investing-news"
+    ],
+    "theme": "cybersecurity-risk",
+    "updateStrategy": "poll"
+  }
+}

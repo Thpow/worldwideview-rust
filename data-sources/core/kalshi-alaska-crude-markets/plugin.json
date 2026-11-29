@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "prediction-markets",
+  "dataSource": {
+    "format": "kalshi-markets",
+    "method": "GET",
+    "pollInterval": 300000,
+    "url": "https://api.elections.kalshi.com/trade-api/v2/markets?status=open&limit=100&series_ticker=KXAKCRUDEOIL"
+  },
+  "description": "Live Alaska crude-oil production prediction markets with probability levels and energy-supply correlations.",
+  "format": "declarative",
+  "id": "earth.kalshi-alaska-crude-markets",
+  "mcpCapabilities": [
+    "point-layer",
+    "prediction-markets",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Kalshi Alaska Crude Production Markets",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Alaska energy production center",
+    "anchorLatitude": 61.218,
+    "anchorLongitude": -149.9,
+    "assetClass": "macro-political-risk",
+    "correlationKeywords": [
+      "Alaska",
+      "crude-oil",
+      "production",
+      "prediction-markets"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://api.elections.kalshi.com/trade-api",
+    "license": "Kalshi public market-data API; market content rights remain with Kalshi",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.keylevels-wti-crude",
+      "earth.oilprice-energy-news"
+    ],
+    "theme": "prediction-markets",
+    "updateStrategy": "poll"
+  }
+}

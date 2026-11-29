@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://www.energy-storage.news/feed/"
+  },
+  "description": "Energy-storage.news battery storage, grid flexibility, renewable integration, utility-scale storage and power-market infrastructure news correlated with power prices and energy transition.",
+  "format": "declarative",
+  "id": "earth.energystorage-news",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Energy Storage News",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "London energy media center",
+    "anchorLatitude": 51.507,
+    "anchorLongitude": -0.128,
+    "assetClass": "energy-commodity",
+    "correlationKeywords": [
+      "batteries",
+      "energy-storage",
+      "grid",
+      "renewables"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.energy-storage.news",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.wri-power-plants",
+      "earth.metno-germany-power-weather"
+    ],
+    "theme": "energy-storage",
+    "updateStrategy": "poll"
+  }
+}

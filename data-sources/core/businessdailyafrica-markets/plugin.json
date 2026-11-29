@@ -1,0 +1,62 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://www.businessdailyafrica.com/bd/rss.xml"
+  },
+  "description": "Business Daily Africa coverage of East African equities, banking, currencies, infrastructure, trade, agriculture, energy, and regional corporate catalysts.",
+  "format": "declarative",
+  "id": "earth.businessdailyafrica-markets",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Business Daily Africa Markets News",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Nairobi Financial District",
+    "anchorLatitude": -1.2864,
+    "anchorLongitude": 36.8172,
+    "assetClass": "multi-asset",
+    "correlationKeywords": [
+      "East-Africa",
+      "equities",
+      "banking",
+      "currencies",
+      "infrastructure",
+      "trade",
+      "agriculture"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.businessdailyafrica.com",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.worldbank-gdp-growth",
+      "earth.reliefweb-humanitarian-updates",
+      "earth.investing-market-news"
+    ],
+    "theme": "africa-mena-markets",
+    "updateStrategy": "poll"
+  }
+}

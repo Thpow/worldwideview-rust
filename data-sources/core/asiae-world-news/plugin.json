@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://view.asiae.co.kr/rss/world.htm"
+  },
+  "description": "Asia Economy international and geopolitical headlines geocoded from explicit place mentions for Korean and Asia-Pacific risk correlation.",
+  "format": "declarative",
+  "id": "earth.asiae-world-news",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Asia Economy World News",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Seoul media center",
+    "anchorLatitude": 37.566,
+    "anchorLongitude": 126.978,
+    "assetClass": "macro-political-risk",
+    "correlationKeywords": [
+      "South-Korea",
+      "world-news",
+      "geopolitics",
+      "Asia-Pacific"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://view.asiae.co.kr",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.korea-herald-world-news",
+      "earth.gdelt-global-news-events"
+    ],
+    "theme": "world-news",
+    "updateStrategy": "poll"
+  }
+}

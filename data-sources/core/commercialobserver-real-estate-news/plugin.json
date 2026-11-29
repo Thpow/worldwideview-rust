@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://commercialobserver.com/feed/"
+  },
+  "description": "commercial real estate, office, multifamily, financing, leasing and property-market news",
+  "format": "declarative",
+  "id": "earth.commercialobserver-real-estate-news",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Commercial Observer Real Estate News",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "New York real-estate media",
+    "anchorLatitude": 40.713,
+    "anchorLongitude": -74.006,
+    "assetClass": "real-estate",
+    "correlationKeywords": [
+      "commercial-real-estate",
+      "office",
+      "multifamily",
+      "property-finance"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://commercialobserver.com",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.fred-mortgage30us",
+      "earth.federal-register-hud"
+    ],
+    "theme": "commercial-real-estate",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://www.aircargonews.net/feed/"
+  },
+  "description": "Air Cargo News coverage of air freight rates, cargo capacity, airport logistics, ecommerce shipping, freighter operations, and time-critical supply-chain catalysts.",
+  "format": "declarative",
+  "id": "earth.aircargonews-cargo-news",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Air Cargo News",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#38bdf8",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/aviation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "London Heathrow",
+    "anchorLatitude": 51.47,
+    "anchorLongitude": -0.4543,
+    "assetClass": "commodities",
+    "correlationKeywords": [
+      "air-freight",
+      "cargo-capacity",
+      "airport-logistics",
+      "ecommerce-shipping",
+      "freighters",
+      "supply-chain"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.aircargonews.net",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.freightwaves-logistics-news",
+      "earth.gcaptain-maritime-news",
+      "earth.adsb-hongkong-cargo-traffic"
+    ],
+    "theme": "air-cargo-logistics",
+    "updateStrategy": "poll"
+  }
+}

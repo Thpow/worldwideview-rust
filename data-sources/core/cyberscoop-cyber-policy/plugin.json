@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "cyber",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://cyberscoop.com/feed/"
+  },
+  "description": "CyberScoop coverage of government cybersecurity, state-backed hacking, critical infrastructure defense, cyber regulation, intelligence, and security-policy catalysts.",
+  "format": "declarative",
+  "id": "earth.cyberscoop-cyber-policy",
+  "mcpCapabilities": [
+    "point-layer",
+    "cyber",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "CyberScoop Cyber Policy News",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Washington DC Cybersecurity Hub",
+    "anchorLatitude": 38.907,
+    "anchorLongitude": -77.037,
+    "assetClass": "equities",
+    "correlationKeywords": [
+      "government-cybersecurity",
+      "state-backed-hacking",
+      "critical-infrastructure-defense",
+      "cyber-regulation",
+      "intelligence"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://cyberscoop.com",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.wsj-technology-news",
+      "earth.defenseone-security-news",
+      "earth.cnbc-investing-news"
+    ],
+    "theme": "cybersecurity-risk",
+    "updateStrategy": "poll"
+  }
+}

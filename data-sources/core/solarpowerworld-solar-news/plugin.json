@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "energy",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://www.solarpowerworldonline.com/feed/"
+  },
+  "description": "solar-project, module, inverter, financing, policy and grid-integration news",
+  "format": "declarative",
+  "id": "earth.solarpowerworld-solar-news",
+  "mcpCapabilities": [
+    "point-layer",
+    "energy",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Solar Power World Solar News",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "New York renewable-energy media",
+    "anchorLatitude": 40.713,
+    "anchorLongitude": -74.006,
+    "assetClass": "renewable-energy",
+    "correlationKeywords": [
+      "solar",
+      "renewables",
+      "grid",
+      "project-finance"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.solarpowerworldonline.com",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.utilitydive-power-news",
+      "earth.google-news-energy-commodities"
+    ],
+    "theme": "solar-energy",
+    "updateStrategy": "poll"
+  }
+}

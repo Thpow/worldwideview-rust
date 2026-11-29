@@ -1,0 +1,59 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "clinical-trials",
+  "dataSource": {
+    "format": "clinicaltrials-study",
+    "method": "GET",
+    "pollInterval": 21600000,
+    "url": "https://clinicaltrials.gov/api/v2/studies?query.term=immunology%20OR%20autoimmune&filter.overallStatus=RECRUITING&filter.advanced=AREA%5BPhase%5DPHASE3&pageSize=100&format=json"
+  },
+  "description": "ClinicalTrials.gov immunology/autoimmune disease PHASE3 recruiting studies with sponsor, enrollment, intervention, completion timing, FDA-regulated flags, results status, biotech-catalyst key levels, MSA, and healthcare correlations.",
+  "format": "declarative",
+  "id": "earth.clinicaltrials-immunology-phase3",
+  "mcpCapabilities": [
+    "point-layer",
+    "clinical-trials",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Clinical Trials Immunology Phase 3 Catalysts",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "US National Library of Medicine Bethesda",
+    "anchorLatitude": 39.003,
+    "anchorLongitude": -77.101,
+    "assetClass": "healthcare-biotech",
+    "correlationKeywords": [
+      "immunology",
+      "autoimmune",
+      "clinical-trials"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://clinicaltrials.gov/api",
+    "license": "ClinicalTrials.gov public API; US National Library of Medicine public data terms",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.clinicaltrials-oncology-phase3",
+      "earth.openfda-drug-applications",
+      "earth.openfda-drug-enforcement"
+    ],
+    "theme": "clinicaltrials-study",
+    "therapeuticArea": "immunology/autoimmune disease",
+    "updateStrategy": "poll"
+  }
+}

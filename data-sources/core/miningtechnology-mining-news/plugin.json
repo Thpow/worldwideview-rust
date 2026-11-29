@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://www.mining-technology.com/feed/"
+  },
+  "description": "Mining Technology project, commodity, equipment, regulation and mine-operations news correlated with metals, critical minerals and mining-equity risk.",
+  "format": "declarative",
+  "id": "earth.miningtechnology-mining-news",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Mining Technology News",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "London mining media center",
+    "anchorLatitude": 51.507,
+    "anchorLongitude": -0.128,
+    "assetClass": "metals-commodity",
+    "correlationKeywords": [
+      "mining",
+      "critical-minerals",
+      "metals",
+      "projects"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.mining-technology.com",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.miningcom-global-news",
+      "earth.keylevels-copper"
+    ],
+    "theme": "mining-markets",
+    "updateStrategy": "poll"
+  }
+}

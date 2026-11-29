@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "worldbank-news",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://search.worldbank.org/api/v2/news?format=json&rows=100&fct=displayconttype_exact,topic_exact,lang_exact,count_exact,admreg_exact&src=cq55&apilang=en&lang_exact=English&displayconttype_exact=Press%20Release&os=0"
+  },
+  "description": "World Bank press releases covering development finance, growth, debt, poverty, infrastructure, climate, and country macro risk.",
+  "format": "declarative",
+  "id": "earth.worldbank-press-releases",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "World Bank Press Releases",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "World Bank Washington DC",
+    "anchorLatitude": 38.897,
+    "anchorLongitude": -77.036,
+    "assetClass": "macro-political-risk",
+    "correlationKeywords": [
+      "World-Bank",
+      "development-finance",
+      "growth",
+      "debt",
+      "poverty",
+      "infrastructure"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://search.worldbank.org/api",
+    "license": "World Bank public search API; content rights remain with the World Bank",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.un-news",
+      "earth.reliefweb-humanitarian-updates",
+      "earth.google-news-central-banks-rates"
+    ],
+    "theme": "development-macro",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://www.railway-technology.com/feed/"
+  },
+  "description": "railway, rolling-stock, freight-rail, passenger-rail and transport-infrastructure news",
+  "format": "declarative",
+  "id": "earth.railwaytech-rail-news",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Railway Technology Rail News",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "London transport-infrastructure media",
+    "anchorLatitude": 51.507,
+    "anchorLongitude": -0.128,
+    "assetClass": "logistics",
+    "correlationKeywords": [
+      "rail",
+      "freight-rail",
+      "infrastructure",
+      "rolling-stock"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.railway-technology.com",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.railwaygazette-rail-news",
+      "earth.federal-register-stb"
+    ],
+    "theme": "rail-infrastructure",
+    "updateStrategy": "poll"
+  }
+}

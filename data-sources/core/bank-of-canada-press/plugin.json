@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://www.bankofcanada.ca/content_type/press/feed/"
+  },
+  "description": "Bank of Canada press releases covering monetary policy, balance-sheet operations, financial-system infrastructure, market facilities, governance, and Canadian rates correlation.",
+  "format": "declarative",
+  "id": "earth.bank-of-canada-press",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Bank of Canada Press Releases",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Bank of Canada Ottawa",
+    "anchorLatitude": 45.421,
+    "anchorLongitude": -75.697,
+    "assetClass": "rates",
+    "correlationKeywords": [
+      "Bank-of-Canada",
+      "monetary-policy",
+      "Canadian-rates",
+      "market-operations",
+      "financial-system"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.bankofcanada.ca/content_type/press",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.bank-of-canada-news",
+      "earth.cftc-canadian-dollar-positioning",
+      "earth.treasury-yield-curve"
+    ],
+    "theme": "central-banks",
+    "updateStrategy": "poll"
+  }
+}

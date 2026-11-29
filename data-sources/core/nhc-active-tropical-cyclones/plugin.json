@@ -1,0 +1,67 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "arrayPath": "activeStorms",
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 300000,
+    "url": "https://www.nhc.noaa.gov/CurrentStorms.json"
+  },
+  "description": "Currently active Atlantic and Pacific tropical cyclones from the National Hurricane Center with classification, intensity, pressure, movement, exact position, and advisory-product metadata.",
+  "fieldMapping": {
+    "id": "id",
+    "label": "name",
+    "latitude": "latitudeNumeric",
+    "longitude": "longitudeNumeric",
+    "properties": {},
+    "timestamp": "lastUpdate"
+  },
+  "format": "declarative",
+  "id": "earth.nhc-active-tropical-cyclones",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "NHC Active Tropical Cyclones",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Atlantic hurricane basin",
+    "anchorLatitude": 25.0,
+    "anchorLongitude": -75.0,
+    "assetClass": "risk-intelligence",
+    "correlationKeywords": [
+      "hurricanes",
+      "tropical-cyclones",
+      "energy-infrastructure",
+      "insurance"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.nhc.noaa.gov/",
+    "license": "public/open data",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.kalshi-hurricane-risk-markets",
+      "earth.noaa-nws-active-alerts"
+    ],
+    "theme": "physical-hazards",
+    "updateStrategy": "poll"
+  }
+}

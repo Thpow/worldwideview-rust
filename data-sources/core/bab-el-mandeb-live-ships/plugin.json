@@ -1,0 +1,69 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 300000,
+    "url": "https://hormuz.data-tracking.net/api/bab/ships"
+  },
+  "description": "Live AIS vessels across the Red Sea, Bab el-Mandeb, and Gulf of Aden monitoring zones with positions, speed, course, destination, flag, ship category, and Suez-route correlations.",
+  "fieldMapping": {
+    "heading": "course",
+    "id": "mmsi",
+    "label": "name",
+    "latitude": "latitude",
+    "longitude": "longitude",
+    "properties": {},
+    "speed": "speed",
+    "timestamp": "timestamp"
+  },
+  "format": "declarative",
+  "id": "earth.bab-el-mandeb-live-ships",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Bab el-Mandeb Live Ships",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Bab el-Mandeb maritime chokepoint",
+    "anchorLatitude": 12.58,
+    "anchorLongitude": 43.33,
+    "assetClass": "energy-logistics",
+    "correlationKeywords": [
+      "Bab-el-Mandeb",
+      "Red-Sea",
+      "Suez-route",
+      "shipping"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://hormuz.data-tracking.net/bab-el-mandeb",
+    "license": "CC BY 4.0",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.hormuz-strait-live-traffic",
+      "earth.ukmto-maritime-security-incidents",
+      "earth.keylevels-wti-crude"
+    ],
+    "theme": "maritime-chokepoints",
+    "updateStrategy": "poll"
+  }
+}

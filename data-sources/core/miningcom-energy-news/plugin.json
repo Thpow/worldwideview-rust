@@ -1,0 +1,64 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "news-rss",
+    "headers": {
+      "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131 Safari/537.36"
+    },
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://www.mining.com/category/energy/feed/"
+  },
+  "description": "MINING.com energy-minerals coverage of uranium, coal, oil sands, gas-linked mining, power fuels, permitting, production, and energy-security catalysts.",
+  "format": "declarative",
+  "id": "earth.miningcom-energy-news",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Mining.com Energy Minerals News",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Toronto Mining Finance Hub",
+    "anchorLatitude": 43.6532,
+    "anchorLongitude": -79.3832,
+    "assetClass": "commodities",
+    "correlationKeywords": [
+      "uranium",
+      "coal",
+      "oil-sands",
+      "power-fuels",
+      "permitting",
+      "energy-security"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.mining.com/category/energy",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.worldbank-exports-gdp",
+      "earth.investing-commodities-news",
+      "earth.oilprice-energy-news"
+    ],
+    "theme": "mining-commodities",
+    "updateStrategy": "poll"
+  }
+}

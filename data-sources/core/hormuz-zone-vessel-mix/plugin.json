@@ -1,0 +1,59 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "maritime-chokepoint",
+    "method": "GET",
+    "pollInterval": 300000,
+    "url": "https://hormuz.data-tracking.net/api/ships/by_zone"
+  },
+  "description": "Current vessel counts and aggregate deadweight tonnage by Hormuz monitoring zone and vessel class for congestion, convoy, and disruption analysis.",
+  "format": "declarative",
+  "id": "earth.hormuz-zone-vessel-mix",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Hormuz Zone Vessel Mix",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 250
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Strait of Hormuz maritime chokepoint",
+    "anchorLatitude": 26.566,
+    "anchorLongitude": 56.25,
+    "assetClass": "energy-logistics",
+    "correlationKeywords": [
+      "Hormuz",
+      "vessel-mix",
+      "shipping-congestion",
+      "tankers"
+    ],
+    "datasetKind": "hormuz-zone-vessel-mix",
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://hormuz.data-tracking.net/",
+    "license": "CC BY 4.0; UKMTO incident text under Open Government Licence v3.0",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.hormuz-strait-live-traffic",
+      "earth.hormuz-24h-flow-summary"
+    ],
+    "theme": "maritime-chokepoints",
+    "updateStrategy": "poll"
+  }
+}

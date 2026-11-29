@@ -1,0 +1,62 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "metno-weather",
+    "headers": {
+      "accept": "application/json",
+      "user-agent": "worldwideview-rust/0.343 github.com/Thpow/worldwideview-rust"
+    },
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=19.43&lon=-99.13"
+  },
+  "description": "MET Norway forecast for Mexico power demand and crop production with heat, rainfall, drought/flood stress, energy demand and agricultural correlations.",
+  "format": "declarative",
+  "id": "earth.metno-mexico-energy-weather",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Mexico Energy and Crop Weather Forecast",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 28
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Mexico energy and crop hub",
+    "anchorLatitude": 19.43,
+    "anchorLongitude": -99.13,
+    "assetClass": "energy-commodity",
+    "correlationKeywords": [
+      "Mexico",
+      "power",
+      "corn",
+      "energy-demand"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.met.no/en/free-meteorological-data",
+    "license": "MET Norway free meteorological data; attribution required",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.elfinanciero-mexico-markets",
+      "earth.kalshi-newmexico-crude-markets"
+    ],
+    "theme": "global-commodity-weather",
+    "updateStrategy": "poll"
+  }
+}

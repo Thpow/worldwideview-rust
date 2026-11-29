@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://www.navalnews.com/feed/"
+  },
+  "description": "Naval News coverage of naval procurement, shipbuilding, maritime security, fleet deployments, sea-lane conflict, shipyards, and maritime-defense catalysts.",
+  "format": "declarative",
+  "id": "earth.navalnews-naval-defense",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Naval News Naval Defense News",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Singapore Maritime Security Hub",
+    "anchorLatitude": 1.2644,
+    "anchorLongitude": 103.84,
+    "assetClass": "defense-geopolitical-risk",
+    "correlationKeywords": [
+      "naval-procurement",
+      "shipbuilding",
+      "maritime-security",
+      "fleet-deployments",
+      "sea-lane-conflict",
+      "shipyards"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.navalnews.com",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.middleeastmonitor-geopolitics",
+      "earth.aviationweek-aerospace-news",
+      "earth.reliefweb-humanitarian-updates"
+    ],
+    "theme": "naval-security",
+    "updateStrategy": "poll"
+  }
+}

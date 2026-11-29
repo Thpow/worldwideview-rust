@@ -1,0 +1,63 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "corporate-fundamentals",
+  "dataSource": {
+    "format": "sec-company-facts",
+    "headers": {
+      "user-agent": "WorldWideView/0.1 market-intelligence-research"
+    },
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001730168.json"
+  },
+  "description": "Broadcom SEC XBRL fundamentals with revenue/income/assets/cash/debt/equity/cash-flow key levels, MSA, and ticker correlations.",
+  "format": "declarative",
+  "id": "earth.sec-broadcom-fundamentals",
+  "mcpCapabilities": [
+    "point-layer",
+    "corporate-fundamentals",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Broadcom SEC Fundamentals",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 12
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Broadcom Palo Alto headquarters",
+    "anchorLatitude": 37.441,
+    "anchorLongitude": -122.143,
+    "assetClass": "equities",
+    "companyName": "Broadcom",
+    "correlationKeywords": [
+      "AVGO",
+      "Broadcom",
+      "fundamentals",
+      "semiconductors"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://data.sec.gov/api/xbrl",
+    "license": "SEC EDGAR public companyfacts API; US government/public filing data",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.keylevels-broadcom",
+      "earth.options-broadcom"
+    ],
+    "theme": "company-fundamentals",
+    "ticker": "AVGO",
+    "updateStrategy": "poll"
+  }
+}

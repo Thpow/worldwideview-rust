@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "logistics",
+  "dataSource": {
+    "format": "dwell-port-logistics",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://the-dwell.com/api/v1/series/waiting/all-us.json"
+  },
+  "description": "Weekly count of container ships awaiting berth across all tracked US ports, with rolling key levels and supply-chain congestion correlations.",
+  "format": "declarative",
+  "id": "earth.us-ships-awaiting-berth",
+  "mcpCapabilities": [
+    "point-layer",
+    "logistics",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "US Ships Awaiting Berth",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 180
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "US container-port system",
+    "anchorLatitude": 39.8,
+    "anchorLongitude": -98.6,
+    "assetClass": "supply-chain",
+    "correlationKeywords": [
+      "ships-at-anchor",
+      "port-congestion",
+      "supply-chain",
+      "containers"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://the-dwell.com/",
+    "license": "Free to use and republish with attribution; underlying figures are public records",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.us-import-friction-board",
+      "earth.splash247-shipping-news"
+    ],
+    "theme": "port-logistics",
+    "updateStrategy": "poll"
+  }
+}

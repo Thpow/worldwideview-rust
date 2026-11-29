@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://www.beefcentral.com/feed/"
+  },
+  "description": "Beef Central coverage of cattle markets, livestock supply, meat processing, grazing conditions, exports, biosecurity, and protein commodity catalysts.",
+  "format": "declarative",
+  "id": "earth.beefcentral-livestock-news",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Beef Central Livestock News",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Brisbane Agricultural Markets",
+    "anchorLatitude": -27.4698,
+    "anchorLongitude": 153.0251,
+    "assetClass": "commodities",
+    "correlationKeywords": [
+      "cattle",
+      "livestock",
+      "meat-processing",
+      "grazing",
+      "exports",
+      "biosecurity"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.beefcentral.com",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.usda-nass-news",
+      "earth.reliefweb-humanitarian-updates",
+      "earth.worldbank-exports-gdp"
+    ],
+    "theme": "agricultural-commodities",
+    "updateStrategy": "poll"
+  }
+}

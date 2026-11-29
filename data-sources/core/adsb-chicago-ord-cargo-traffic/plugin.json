@@ -1,0 +1,52 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "arrayPath": "ac",
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 30000,
+    "url": "https://api.adsb.lol/v2/point/41.9742/-87.9073/200"
+  },
+  "description": "Live aircraft within 200 nautical miles of Chicago O\u2019Hare air cargo and passenger traffic from the public ADSB.lol aggregator.",
+  "fieldMapping": {
+    "altitude": "alt_geom",
+    "heading": "track",
+    "id": "hex",
+    "label": "flight",
+    "latitude": "lat",
+    "longitude": "lon",
+    "properties": {},
+    "speed": "gs"
+  },
+  "format": "declarative",
+  "id": "earth.adsb-chicago-ord-cargo-traffic",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation"
+  ],
+  "name": "Chicago ORD Air Cargo Traffic",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://adsb.lol/",
+    "license": "public/open data",
+    "packageVersion": 1,
+    "updateStrategy": "poll"
+  }
+}

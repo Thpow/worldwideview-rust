@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "logistics",
+  "dataSource": {
+    "format": "dwell-port-logistics",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://the-dwell.com/api/v1/series/boxdwell/rail-dwell-la-long-beach.json"
+  },
+  "description": "Daily rail-container dwell shares for Los Angeles and Long Beach terminals, tracking intermodal congestion and inland supply-chain friction.",
+  "format": "declarative",
+  "id": "earth.la-long-beach-rail-container-dwell",
+  "mcpCapabilities": [
+    "point-layer",
+    "logistics",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "LA/Long Beach Rail Container Dwell",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 180
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Port of Los Angeles/Long Beach",
+    "anchorLatitude": 33.75,
+    "anchorLongitude": -118.2,
+    "assetClass": "supply-chain",
+    "correlationKeywords": [
+      "rail-dwell",
+      "intermodal",
+      "LA",
+      "Long-Beach"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://the-dwell.com/",
+    "license": "Free to use and republish with attribution; underlying figures are public records",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.los-angeles-import-container-dwell",
+      "earth.freightwaves-logistics-news"
+    ],
+    "theme": "port-logistics",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://volcanoes.usgs.gov/hans-public/api/volcano/getUSVolcanoes"
+  },
+  "description": "Complete USGS-monitored US volcano network with exact coordinates, region, elevation, observatory, threat category, and volcano reference links.",
+  "fieldMapping": {
+    "altitude": "elevation_meters",
+    "id": "vnum",
+    "label": "volcano_name",
+    "latitude": "latitude",
+    "longitude": "longitude",
+    "properties": {}
+  },
+  "format": "declarative",
+  "id": "earth.usgs-monitored-volcano-network",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "USGS Monitored Volcano Network",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 500
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "US volcano monitoring network",
+    "anchorLatitude": 38.0,
+    "anchorLongitude": -112.0,
+    "assetClass": "risk-intelligence",
+    "correlationKeywords": [
+      "volcanoes",
+      "monitoring-network",
+      "natural-disaster",
+      "aviation-hazard"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.usgs.gov/volcanoes",
+    "license": "public/open data",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.usgs-elevated-volcano-alerts",
+      "earth.nasa-eonet-events"
+    ],
+    "theme": "physical-hazards",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://www.scmp.com/rss/91/feed"
+  },
+  "description": "South China Morning Post top coverage of China, Hong Kong, Asia geopolitics, policy, security, trade, technology, and macro-sensitive regional developments.",
+  "format": "declarative",
+  "id": "earth.scmp-top-news",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "SCMP Top News",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Hong Kong financial center",
+    "anchorLatitude": 22.319,
+    "anchorLongitude": 114.169,
+    "assetClass": "multi-asset",
+    "correlationKeywords": [
+      "China",
+      "Hong-Kong",
+      "Asia",
+      "geopolitics",
+      "policy",
+      "security",
+      "trade",
+      "technology"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.scmp.com/rss",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.scmp-business-news",
+      "earth.nikkei-asia-news",
+      "earth.investing-market-news"
+    ],
+    "theme": "china-macro-news",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "cyber",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://siliconangle.com/feed/"
+  },
+  "description": "SiliconANGLE coverage of cloud infrastructure, AI, semiconductors, cybersecurity, enterprise software, startups, and technology-market catalysts.",
+  "format": "declarative",
+  "id": "earth.siliconangle-enterprise-tech",
+  "mcpCapabilities": [
+    "point-layer",
+    "cyber",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Silicon ANGLE Enterprise Technology News",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Palo Alto Technology Hub",
+    "anchorLatitude": 37.4419,
+    "anchorLongitude": -122.143,
+    "assetClass": "equities",
+    "correlationKeywords": [
+      "cloud-infrastructure",
+      "AI",
+      "semiconductors",
+      "cybersecurity",
+      "enterprise-software",
+      "startups"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://siliconangle.com",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.wsj-technology-news",
+      "earth.defenseone-security-news",
+      "earth.cnbc-investing-news"
+    ],
+    "theme": "technology-equities",
+    "updateStrategy": "poll"
+  }
+}

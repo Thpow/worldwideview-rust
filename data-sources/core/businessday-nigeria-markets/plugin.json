@@ -1,0 +1,62 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://businessday.ng/feed/"
+  },
+  "description": "BusinessDay Nigeria coverage of equities, banking, naira rates, energy, inflation, fiscal policy, agriculture, and West African market catalysts.",
+  "format": "declarative",
+  "id": "earth.businessday-nigeria-markets",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "BusinessDay Nigeria Markets News",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Lagos Financial District",
+    "anchorLatitude": 6.5244,
+    "anchorLongitude": 3.3792,
+    "assetClass": "multi-asset",
+    "correlationKeywords": [
+      "Nigeria",
+      "equities",
+      "banking",
+      "naira",
+      "energy",
+      "inflation",
+      "agriculture"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://businessday.ng",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.worldbank-gdp-growth",
+      "earth.reliefweb-humanitarian-updates",
+      "earth.investing-market-news"
+    ],
+    "theme": "africa-mena-markets",
+    "updateStrategy": "poll"
+  }
+}

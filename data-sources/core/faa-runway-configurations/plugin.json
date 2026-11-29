@@ -1,0 +1,59 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "faa-airport-events",
+    "method": "GET",
+    "pollInterval": 60000,
+    "url": "https://nasstatus.faa.gov/api/airport-events"
+  },
+  "description": "Current FAA airport runway configurations and arrival rates for active-event airports, supporting capacity and aviation-flow analysis.",
+  "format": "declarative",
+  "id": "earth.faa-runway-configurations",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "FAA Runway Configurations",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#38bdf8",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/aviation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 500
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "US National Airspace System",
+    "anchorLatitude": 39.8,
+    "anchorLongitude": -98.6,
+    "assetClass": "transportation",
+    "correlationKeywords": [
+      "FAA",
+      "runways",
+      "airport-capacity",
+      "aviation-logistics"
+    ],
+    "eventKind": "runway-config",
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://nasstatus.faa.gov/",
+    "license": "US government public data",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.faa-active-airport-events",
+      "earth.faa-ground-delay-programs"
+    ],
+    "theme": "aviation-logistics",
+    "updateStrategy": "poll"
+  }
+}

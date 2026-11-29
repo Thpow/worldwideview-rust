@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "maritime-chokepoint",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://hormuz.data-tracking.net/api/inventories/summary"
+  },
+  "description": "Aggregated US, European, UK, India, Japan, Korea, and Saudi crude/fuel inventory levels with latest changes and cross-region energy-market correlations.",
+  "format": "declarative",
+  "id": "earth.global-energy-inventory-monitor",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Global Energy Inventory Monitor",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 50
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Global energy inventory hubs",
+    "anchorLatitude": 20.0,
+    "anchorLongitude": 0.0,
+    "assetClass": "energy-logistics",
+    "correlationKeywords": [
+      "energy-inventories",
+      "crude-oil",
+      "gasoline",
+      "distillate"
+    ],
+    "datasetKind": "energy-inventory-summary",
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://hormuz.data-tracking.net/",
+    "license": "CC BY 4.0; UKMTO incident text under Open Government Licence v3.0",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.eia-weekly-petroleum-balance",
+      "earth.keylevels-wti-crude",
+      "earth.keylevels-gasoline"
+    ],
+    "theme": "maritime-chokepoints",
+    "updateStrategy": "poll"
+  }
+}

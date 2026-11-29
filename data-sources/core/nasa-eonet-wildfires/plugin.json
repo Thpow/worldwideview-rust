@@ -1,0 +1,55 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 1800000,
+    "url": "https://eonet.gsfc.nasa.gov/api/v3/events/geojson?status=open&category=wildfires"
+  },
+  "description": "Open NASA EONET wildfires events with live event locations, timestamps and category-specific natural-hazard market-risk correlation.",
+  "format": "declarative",
+  "id": "earth.nasa-eonet-wildfires",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster"
+  ],
+  "name": "NASA EONET Wildfires",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 500
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "assetClass": "multi-asset",
+    "correlationKeywords": [
+      "wildfire",
+      "fire-weather",
+      "insurance",
+      "agriculture",
+      "power"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://eonet.gsfc.nasa.gov/",
+    "license": "public/open data",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.gdacs-alerts",
+      "earth.noaa-nws-active-alerts",
+      "earth.google-news-climate-commodity-risk"
+    ],
+    "theme": "natural-hazard-market-risk",
+    "updateStrategy": "poll"
+  }
+}

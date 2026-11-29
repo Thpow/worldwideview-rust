@@ -1,0 +1,59 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "prediction-markets",
+  "dataSource": {
+    "format": "polymarket-markets",
+    "method": "GET",
+    "pollInterval": 300000,
+    "url": "https://gamma-api.polymarket.com/markets?active=true&closed=false&limit=100&tag_id=537"
+  },
+  "description": "Live crowd probabilities and market positioning for OpenAI/AI-sector valuation and technology-event outcomes.",
+  "format": "declarative",
+  "id": "earth.polymarket-ai-valuation-markets",
+  "mcpCapabilities": [
+    "point-layer",
+    "prediction-markets",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Polymarket AI Valuation Prediction Markets",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "San Francisco AI technology center",
+    "anchorLatitude": 37.774,
+    "anchorLongitude": -122.419,
+    "assetClass": "macro-political-risk",
+    "correlationKeywords": [
+      "OpenAI",
+      "AI",
+      "technology",
+      "valuation",
+      "prediction-markets"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https:/",
+    "license": "Polymarket Gamma public API; market content rights remain with Polymarket",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.keylevels-etf-qqq",
+      "earth.mittechreview-ai-news"
+    ],
+    "theme": "prediction-markets",
+    "updateStrategy": "poll"
+  }
+}

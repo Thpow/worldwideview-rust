@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://theloadstar.com/feed/"
+  },
+  "description": "The Loadstar freight, container shipping, air cargo, forwarding, supply-chain and logistics-market news correlated with ports, vessels, cargo aviation and global trade.",
+  "format": "declarative",
+  "id": "earth.theloadstar-logistics-news",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "The Loadstar Logistics News",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "London logistics media center",
+    "anchorLatitude": 51.507,
+    "anchorLongitude": -0.128,
+    "assetClass": "shipping",
+    "correlationKeywords": [
+      "container-shipping",
+      "air-cargo",
+      "freight",
+      "supply-chain"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://theloadstar.com",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.freightwaves-logistics-news",
+      "earth.hormuz-strait-live-traffic"
+    ],
+    "theme": "logistics-markets",
+    "updateStrategy": "poll"
+  }
+}

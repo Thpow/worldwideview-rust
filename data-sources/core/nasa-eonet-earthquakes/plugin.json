@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 1800000,
+    "url": "https://eonet.gsfc.nasa.gov/api/v3/events/geojson?status=open&category=earthquakes"
+  },
+  "description": "Open NASA EONET earthquakes events with live event locations, timestamps and category-specific natural-hazard market-risk correlation.",
+  "format": "declarative",
+  "id": "earth.nasa-eonet-earthquakes",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster"
+  ],
+  "name": "NASA EONET Earthquakes",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 500
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "assetClass": "multi-asset",
+    "correlationKeywords": [
+      "earthquake",
+      "infrastructure",
+      "insurance",
+      "supply-chain"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://eonet.gsfc.nasa.gov/",
+    "license": "public/open data",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.gdacs-alerts",
+      "earth.usgs-m45-earthquakes-week"
+    ],
+    "theme": "natural-hazard-market-risk",
+    "updateStrategy": "poll"
+  }
+}

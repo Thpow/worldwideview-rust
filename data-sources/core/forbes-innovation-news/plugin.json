@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://www.forbes.com/innovation/feed/"
+  },
+  "description": "Forbes innovation, technology, AI, science, transportation, and industrial-transformation headlines for growth-equity and thematic-market correlation.",
+  "format": "declarative",
+  "id": "earth.forbes-innovation-news",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Forbes Innovation News",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "New York business media center",
+    "anchorLatitude": 40.706,
+    "anchorLongitude": -74.011,
+    "assetClass": "technology-equities",
+    "correlationKeywords": [
+      "innovation",
+      "technology",
+      "AI",
+      "science",
+      "transportation"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.forbes.com/innovation",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.forbes-business-news",
+      "earth.options-technology-xlk",
+      "earth.keylevels-nasdaq"
+    ],
+    "theme": "innovation-news",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://www.myjoyonline.com/business/rss"
+  },
+  "description": "JoyBusiness coverage of Ghanaian business, cedi rates, banking, cocoa, gold, energy, inflation, fiscal policy, and West African market catalysts.",
+  "format": "declarative",
+  "id": "earth.myjoyonline-ghana-business",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "JoyBusiness Ghana Business News",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Accra Financial District",
+    "anchorLatitude": 5.6037,
+    "anchorLongitude": -0.187,
+    "assetClass": "multi-asset",
+    "correlationKeywords": [
+      "Ghana",
+      "business",
+      "cedi",
+      "banking",
+      "cocoa",
+      "gold",
+      "energy",
+      "inflation"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.myjoyonline.com",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.worldbank-gdp-growth",
+      "earth.reliefweb-humanitarian-updates",
+      "earth.investing-market-news"
+    ],
+    "theme": "africa-mena-markets",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "technology",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://www.cybersecuritydive.com/feeds/news/"
+  },
+  "description": "cybersecurity, breaches, vulnerabilities, ransomware, identity and critical-infrastructure security news",
+  "format": "declarative",
+  "id": "earth.cybersecuritydive-security-news",
+  "mcpCapabilities": [
+    "point-layer",
+    "technology",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Cybersecurity Dive Security News",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Washington DC cybersecurity media",
+    "anchorLatitude": 38.897,
+    "anchorLongitude": -77.036,
+    "assetClass": "technology",
+    "correlationKeywords": [
+      "cybersecurity",
+      "ransomware",
+      "breaches",
+      "critical-infrastructure"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.cybersecuritydive.com/feeds",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.google-news-cyber-infrastructure",
+      "earth.federal-register-homeland-security"
+    ],
+    "theme": "cybersecurity",
+    "updateStrategy": "poll"
+  }
+}

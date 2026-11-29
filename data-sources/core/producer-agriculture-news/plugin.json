@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://www.producer.com/feed/"
+  },
+  "description": "Western Producer coverage of Canadian grain, oilseeds, livestock, farm policy, crop conditions, rail logistics, exports, and North American agricultural commodity markets.",
+  "format": "declarative",
+  "id": "earth.producer-agriculture-news",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Western Producer Agriculture News",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Saskatoon Agricultural Markets",
+    "anchorLatitude": 52.1579,
+    "anchorLongitude": -106.6702,
+    "assetClass": "commodities",
+    "correlationKeywords": [
+      "Canadian-grain",
+      "oilseeds",
+      "livestock",
+      "farm-policy",
+      "crop-conditions",
+      "rail-logistics"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.producer.com",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.usda-nass-news",
+      "earth.graincentral-grain-news",
+      "earth.freightwaves-logistics-news"
+    ],
+    "theme": "agricultural-commodities",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "logistics",
+  "dataSource": {
+    "format": "dwell-port-logistics",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://the-dwell.com/api/v1/series/waiting/by-coast.json"
+  },
+  "description": "Weekly ships-at-anchor counts for West, East, Gulf, and all US coasts, enabling regional congestion comparison and supply-chain risk monitoring.",
+  "format": "declarative",
+  "id": "earth.us-ships-at-anchor-by-coast",
+  "mcpCapabilities": [
+    "point-layer",
+    "logistics",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "US Ships at Anchor by Coast",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 180
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "US coastal container-port system",
+    "anchorLatitude": 39.8,
+    "anchorLongitude": -98.6,
+    "assetClass": "supply-chain",
+    "correlationKeywords": [
+      "ships-at-anchor",
+      "coastal-shipping",
+      "port-congestion",
+      "supply-chain"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://the-dwell.com/",
+    "license": "Free to use and republish with attribution; underlying figures are public records",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.us-ships-awaiting-berth",
+      "earth.splash247-shipping-news"
+    ],
+    "theme": "port-logistics",
+    "updateStrategy": "poll"
+  }
+}

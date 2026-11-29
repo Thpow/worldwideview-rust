@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://www.globalrailnews.com/feed/"
+  },
+  "description": "Global Rail News passenger/freight rail, infrastructure, rolling-stock and rail-policy coverage correlated with logistics, industrial demand and transportation disruption.",
+  "format": "declarative",
+  "id": "earth.globalrailnews-rail-news",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Global Rail News",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "London rail media center",
+    "anchorLatitude": 51.507,
+    "anchorLongitude": -0.128,
+    "assetClass": "industrial-equity",
+    "correlationKeywords": [
+      "rail",
+      "freight",
+      "infrastructure",
+      "transport"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.globalrailnews.com",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.freightwaves-logistics-news",
+      "earth.theloadstar-logistics-news"
+    ],
+    "theme": "rail-logistics",
+    "updateStrategy": "poll"
+  }
+}

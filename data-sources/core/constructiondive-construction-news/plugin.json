@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://www.constructiondive.com/feeds/news/"
+  },
+  "description": "US construction, infrastructure, labor, materials, project and contractor news correlated with housing, industrial equities, commodities and public spending.",
+  "format": "declarative",
+  "id": "earth.constructiondive-construction-news",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Construction Dive News",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Washington construction policy center",
+    "anchorLatitude": 38.895,
+    "anchorLongitude": -77.036,
+    "assetClass": "industrial-equity",
+    "correlationKeywords": [
+      "construction",
+      "infrastructure",
+      "materials",
+      "housing"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.constructiondive.com/feeds",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.fred-houst",
+      "earth.keylevels-industrials-xli"
+    ],
+    "theme": "construction-industrial",
+    "updateStrategy": "poll"
+  }
+}

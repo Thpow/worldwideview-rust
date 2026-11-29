@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "energy",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://www.biofuelsdigest.com/feed/"
+  },
+  "description": "biofuels, ethanol, renewable diesel, sustainable aviation fuel, feedstocks and low-carbon fuel policy news",
+  "format": "declarative",
+  "id": "earth.biofuelsdigest-biofuels-news",
+  "mcpCapabilities": [
+    "point-layer",
+    "energy",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Biofuels Digest News",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Florida biofuels media",
+    "anchorLatitude": 27.951,
+    "anchorLongitude": -82.457,
+    "assetClass": "energy",
+    "correlationKeywords": [
+      "biofuels",
+      "ethanol",
+      "renewable-diesel",
+      "SAF"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.biofuelsdigest.com",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.google-news-energy-commodities",
+      "earth.fred-pmaizmtusdm"
+    ],
+    "theme": "biofuels-energy",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "ndbc-realtime",
+    "method": "GET",
+    "pollInterval": 300000,
+    "url": "https://www.ndbc.noaa.gov/data/realtime2/42060.txt"
+  },
+  "description": "Live NOAA buoy 42060 wind, gust, wave, pressure, air-temperature and sea-temperature observations at Caribbean Valley - 63 NM WSW of Montserrat for offshore energy, shipping, port-approach, hurricane, fisheries and insurance-risk correlation.",
+  "format": "declarative",
+  "id": "earth.ndbc-42060-marine",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "NOAA NDBC Caribbean Valley - 63 NM WSW of Montserrat Marine Conditions",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 1
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Caribbean Valley - 63 NM WSW of Montserrat",
+    "anchorLatitude": 16.428,
+    "anchorLongitude": -63.21,
+    "assetClass": "shipping",
+    "correlationKeywords": [
+      "marine-weather",
+      "offshore-energy",
+      "shipping",
+      "hurricane",
+      "sea-state"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.ndbc.noaa.gov/",
+    "license": "NOAA public data",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.noaa-ndbc-buoys",
+      "earth.noaa-nws-active-alerts",
+      "earth.marinelink-shipping-news",
+      "earth.digitraffic-ais-vessels"
+    ],
+    "stationId": "42060",
+    "theme": "marine-weather",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "space-weather",
+    "method": "GET",
+    "pollInterval": 300000,
+    "url": "https://services.swpc.noaa.gov/products/alerts.json"
+  },
+  "description": "Latest NOAA Space Weather Prediction Center alerts, warnings, watches, and threshold crossings affecting satellites, power grids, aviation, and radio communications.",
+  "format": "declarative",
+  "id": "earth.noaa-space-weather-alerts",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "NOAA Space Weather Alerts",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#c084fc",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/space.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "NOAA Space Weather Prediction Center",
+    "anchorLatitude": 40.0,
+    "anchorLongitude": -105.3,
+    "assetClass": "critical-infrastructure",
+    "correlationKeywords": [
+      "space-weather",
+      "alerts",
+      "satellites",
+      "critical-infrastructure"
+    ],
+    "datasetKind": "alerts",
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.swpc.noaa.gov/",
+    "license": "NOAA public data",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.noaa-planetary-k-index",
+      "earth.noaa-goes-xray-flux",
+      "earth.wri-power-plants"
+    ],
+    "theme": "space-weather",
+    "updateStrategy": "poll"
+  }
+}

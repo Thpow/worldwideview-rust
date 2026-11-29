@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "technology",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://semiengineering.com/feed/"
+  },
+  "description": "semiconductor design, manufacturing, advanced packaging, lithography and chip-supply-chain technical news",
+  "format": "declarative",
+  "id": "earth.semiengineering-semiconductor-news",
+  "mcpCapabilities": [
+    "point-layer",
+    "technology",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Semiconductor Engineering News",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Silicon Valley semiconductor media",
+    "anchorLatitude": 37.338,
+    "anchorLongitude": -121.886,
+    "assetClass": "technology",
+    "correlationKeywords": [
+      "semiconductors",
+      "chip-manufacturing",
+      "packaging",
+      "lithography"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://semiengineering.com",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.google-news-semiconductor-technology",
+      "earth.federal-register-semiconductors"
+    ],
+    "theme": "semiconductor-manufacturing",
+    "updateStrategy": "poll"
+  }
+}

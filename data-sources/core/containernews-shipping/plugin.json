@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://container-news.com/feed/"
+  },
+  "description": "Container News coverage of container shipping, port congestion, terminal capacity, liner schedules, freight rates, equipment shortages, and supply-chain disruption.",
+  "format": "declarative",
+  "id": "earth.containernews-shipping",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Container News Shipping News",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Rotterdam Port",
+    "anchorLatitude": 51.9555,
+    "anchorLongitude": 4.4652,
+    "assetClass": "commodities",
+    "correlationKeywords": [
+      "container-shipping",
+      "port-congestion",
+      "terminal-capacity",
+      "liner-schedules",
+      "freight-rates",
+      "equipment-shortages"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://container-news.com",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.freightwaves-logistics-news",
+      "earth.gcaptain-maritime-news",
+      "earth.adsb-hongkong-cargo-traffic"
+    ],
+    "theme": "container-logistics",
+    "updateStrategy": "poll"
+  }
+}

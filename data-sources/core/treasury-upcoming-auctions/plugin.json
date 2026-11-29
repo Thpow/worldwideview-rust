@@ -1,0 +1,59 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "fiscal-markets",
+  "dataSource": {
+    "format": "treasury-fiscal",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/od/upcoming_auctions?sort=-auction_date&page%5Bsize%5D=100"
+  },
+  "description": "Official upcoming Treasury auction schedule with security terms, offering amounts, key financing levels, MSA, and rates-market correlations.",
+  "format": "declarative",
+  "id": "earth.treasury-upcoming-auctions",
+  "mcpCapabilities": [
+    "point-layer",
+    "fiscal-markets",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Treasury Upcoming Auctions",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 150
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "US Treasury Washington DC",
+    "anchorLatitude": 38.897,
+    "anchorLongitude": -77.036,
+    "assetClass": "rates-sovereign-liquidity",
+    "correlationKeywords": [
+      "Treasury",
+      "auctions",
+      "bonds",
+      "rates"
+    ],
+    "datasetKind": "upcoming-auction",
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting",
+    "license": "US Treasury Fiscal Data public API; US government work/public data terms",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.keylevels-treasury-tlt",
+      "earth.kalshi-fed-rate-markets"
+    ],
+    "theme": "treasury-fiscal",
+    "updateStrategy": "poll"
+  }
+}

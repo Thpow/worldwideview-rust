@@ -1,0 +1,62 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://www.nass.usda.gov/rss/news.xml"
+  },
+  "description": "USDA National Agricultural Statistics Service releases covering crop production, grain stocks, livestock, acreage, yields, prices, and agricultural commodity supply catalysts.",
+  "format": "declarative",
+  "id": "earth.usda-nass-news",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "USDA NASS Agricultural Statistics News",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "USDA Washington DC",
+    "anchorLatitude": 38.888,
+    "anchorLongitude": -77.031,
+    "assetClass": "commodities",
+    "correlationKeywords": [
+      "USDA",
+      "NASS",
+      "crop-production",
+      "grain-stocks",
+      "livestock",
+      "acreage",
+      "yields"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.nass.usda.gov",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.google-news-energy-commodities",
+      "earth.noaa-research-news",
+      "earth.worldbank-imports-gdp"
+    ],
+    "theme": "agricultural-commodities",
+    "updateStrategy": "poll"
+  }
+}

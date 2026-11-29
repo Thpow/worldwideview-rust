@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://www.aviation24.be/feed/"
+  },
+  "description": "Aviation24 airline, airport, aircraft and route-development news correlated with passenger demand, cargo aviation, airport disruption and aerospace supply chains.",
+  "format": "declarative",
+  "id": "earth.aviation24-airline-news",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Aviation24 Airline News",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#38bdf8",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/aviation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Brussels aviation media center",
+    "anchorLatitude": 50.85,
+    "anchorLongitude": 4.352,
+    "assetClass": "industrial-equity",
+    "correlationKeywords": [
+      "airlines",
+      "airports",
+      "routes",
+      "aviation"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.aviation24.be",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.aerotime-aviation-news",
+      "earth.flightglobal-aviation-news"
+    ],
+    "theme": "aviation-markets",
+    "updateStrategy": "poll"
+  }
+}

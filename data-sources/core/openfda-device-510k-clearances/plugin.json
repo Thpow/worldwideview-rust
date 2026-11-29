@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "fiscal-markets",
+  "dataSource": {
+    "format": "openfda-regulatory",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://api.fda.gov/device/510k.json?limit=100&sort=decision_date%3Adesc"
+  },
+  "description": "Official FDA 510(k) medical-device clearance decisions with applicant, device, product code, advisory committee, regulatory-catalyst MSA, and medtech correlations.",
+  "format": "declarative",
+  "id": "earth.openfda-device-510k-clearances",
+  "mcpCapabilities": [
+    "point-layer",
+    "fiscal-markets",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "FDA Device 510(k) Clearances",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 150
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "US Treasury Washington DC",
+    "anchorLatitude": 38.897,
+    "anchorLongitude": -77.036,
+    "assetClass": "rates-sovereign-liquidity",
+    "correlationKeywords": [
+      "FDA",
+      "medical-devices",
+      "medtech",
+      "regulatory-catalyst"
+    ],
+    "datasetKind": "device-510k",
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service",
+    "license": "openFDA public API; FDA/public government data terms",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.openfda-device-enforcement",
+      "earth.federal-register-fda",
+      "earth.fda-medwatch"
+    ],
+    "theme": "treasury-fiscal",
+    "updateStrategy": "poll"
+  }
+}

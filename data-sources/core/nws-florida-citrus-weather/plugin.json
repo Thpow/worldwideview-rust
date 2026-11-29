@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "nws-weather",
+    "method": "GET",
+    "pollInterval": 1800000,
+    "url": "https://api.weather.gov/gridpoints/MLB/26,68/forecast"
+  },
+  "description": "National Weather Service seven-day forecast for Florida citrus production with freeze, hurricane, heat, precipitation, crop damage and juice/soft-commodity correlations.",
+  "format": "declarative",
+  "id": "earth.nws-florida-citrus-weather",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Florida Citrus Weather Forecast",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 14
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Florida citrus production hub",
+    "anchorLatitude": 28.54,
+    "anchorLongitude": -81.38,
+    "assetClass": "agricultural-commodity",
+    "correlationKeywords": [
+      "orange-juice",
+      "citrus",
+      "freeze-risk",
+      "crop-weather"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.weather.gov/",
+    "license": "US government public data",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.nhc-active-tropical-cyclones",
+      "earth.usda-nass-news"
+    ],
+    "theme": "commodity-weather",
+    "updateStrategy": "poll"
+  }
+}

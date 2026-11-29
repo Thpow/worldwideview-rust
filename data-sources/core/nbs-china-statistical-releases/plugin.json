@@ -1,0 +1,62 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://www.stats.gov.cn/english/PressRelease/rss.xml"
+  },
+  "description": "China National Bureau of Statistics official releases covering industrial production, retail sales, fixed-asset investment, GDP, inflation, property, and macro data for China, commodity, and Asia-Pacific trading correlation.",
+  "format": "declarative",
+  "id": "earth.nbs-china-statistical-releases",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "NBS China Statistical Releases",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "National Bureau of Statistics Beijing",
+    "anchorLatitude": 39.904,
+    "anchorLongitude": 116.407,
+    "assetClass": "china-macro",
+    "correlationKeywords": [
+      "China",
+      "NBS",
+      "GDP",
+      "inflation",
+      "industrial-production",
+      "retail-sales",
+      "property"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.stats.gov.cn/english",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.scmp-china-news",
+      "earth.google-news-asia-pacific-markets",
+      "earth.cftc-copper-positioning"
+    ],
+    "theme": "china-macro-statistics",
+    "updateStrategy": "poll"
+  }
+}

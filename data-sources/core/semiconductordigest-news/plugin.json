@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://www.semiconductor-digest.com/feed/"
+  },
+  "description": "Semiconductor Digest fabrication, packaging, equipment, materials and chip-supply-chain news correlated with semiconductor ETFs, Taiwan/Asia manufacturing and AI infrastructure.",
+  "format": "declarative",
+  "id": "earth.semiconductordigest-news",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Semiconductor Digest News",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Arizona semiconductor manufacturing hub",
+    "anchorLatitude": 33.448,
+    "anchorLongitude": -112.074,
+    "assetClass": "technology-equity",
+    "correlationKeywords": [
+      "semiconductors",
+      "fabs",
+      "chip-equipment",
+      "supply-chain"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.semiconductor-digest.com",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.options-semiconductor-smh",
+      "earth.google-news-semiconductor-technology"
+    ],
+    "theme": "semiconductor-supply-chain",
+    "updateStrategy": "poll"
+  }
+}

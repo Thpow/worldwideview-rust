@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://www.artemis.bm/feed/"
+  },
+  "description": "Artemis catastrophe bond, insurance-linked securities, reinsurance and risk-transfer news correlated with hurricanes, earthquakes, disaster losses and alternative-capital markets.",
+  "format": "declarative",
+  "id": "earth.artemis-catastrophe-insurance-news",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Artemis Catastrophe Bond and ILS News",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Bermuda insurance-linked securities market",
+    "anchorLatitude": 32.294,
+    "anchorLongitude": -64.783,
+    "assetClass": "insurance-risk",
+    "correlationKeywords": [
+      "catastrophe-bonds",
+      "ILS",
+      "reinsurance",
+      "disaster-risk"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.artemis.bm",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.kalshi-hurricane-risk-markets",
+      "earth.usgs-significant-earthquakes-week"
+    ],
+    "theme": "insurance-linked-securities",
+    "updateStrategy": "poll"
+  }
+}

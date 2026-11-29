@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://cointelegraph.com/rss/tag/defi"
+  },
+  "description": "Cointelegraph decentralized-finance, exchange, lending, liquidity, tokenization, stablecoin, and smart-contract headlines for crypto-market risk correlation.",
+  "format": "declarative",
+  "id": "earth.cointelegraph-defi-news",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Cointelegraph DeFi News",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "New York crypto media center",
+    "anchorLatitude": 40.706,
+    "anchorLongitude": -74.011,
+    "assetClass": "crypto",
+    "correlationKeywords": [
+      "DeFi",
+      "DEX",
+      "lending",
+      "stablecoins",
+      "tokenization"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://cointelegraph.com/rss",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.edge-crypto-liquidations",
+      "earth.edge-funding-arbitrage",
+      "earth.deribit-ethereum-perpetual"
+    ],
+    "theme": "defi-news",
+    "updateStrategy": "poll"
+  }
+}

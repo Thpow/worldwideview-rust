@@ -1,5 +1,6 @@
 mod aemo;
 mod bitfinex;
+mod bitget;
 mod bitstamp;
 mod caiso;
 pub mod cboe;

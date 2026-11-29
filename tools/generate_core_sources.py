@@ -811,6 +811,23 @@ def aemo_tradingis_source():
     )
 
 
+def aemo_dispatchis_source():
+    return contextualize(
+        manifest(
+            "earth.aemo-nem-dispatch-balance", "AEMO Australian NEM Dispatch Balance",
+            "Official AEMO five-minute regional dispatch demand, available generation, reserve margins, renewable output, storage state, net interchange, and constrained interconnector limits with scarcity/congestion states, key levels, MSA, and energy-trading correlations.",
+            "energy", "https://nemweb.com.au/Reports/CURRENT/DispatchIS_Reports/", "aemo-dispatchis", 300000,
+            "#84cc16", 12,
+            headers={"user-agent": "WorldWideView-Rust/0.1", "accept": "text/html,text/xml,*/*"},
+            homepage="https://nemweb.com.au/Reports/CURRENT/DispatchIS_Reports/",
+            license_name="AEMO public market data",
+        ),
+        "AEMO National Electricity Market", -33.8688, 151.2093, "power-markets", "energy",
+        ["power", "electricity", "australia", "nem", "dispatch", "renewables", "storage", "reserve-margin", "energy-trading"],
+        ["earth.aemo-nem-power-market", "earth.eia-weekly-natural-gas-storage", "earth.ieso-supply-adequacy", "earth.gdelt-global-news-events"],
+    )
+
+
 def miso_power_price_source():
     return contextualize(
         manifest(
@@ -1898,6 +1915,7 @@ NEWS_AND_TRADING_SOURCES.append(ieso_dayahead_zonal_price_source())
 NEWS_AND_TRADING_SOURCES.append(ieso_dayahead_intertie_lmp_source())
 NEWS_AND_TRADING_SOURCES.append(ieso_rt_intertie_or_lmp_source())
 NEWS_AND_TRADING_SOURCES.append(aemo_tradingis_source())
+NEWS_AND_TRADING_SOURCES.append(aemo_dispatchis_source())
 NEWS_AND_TRADING_SOURCES.append(ercot_power_price_source())
 NEWS_AND_TRADING_SOURCES.append(ercot_fuel_mix_source())
 NEWS_AND_TRADING_SOURCES.append(ercot_supply_demand_source())

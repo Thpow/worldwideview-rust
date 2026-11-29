@@ -17,6 +17,7 @@ mod gdelt;
 mod ieso;
 mod isone;
 pub mod iss;
+mod kucoin;
 mod market_microstructure;
 mod mexc;
 pub mod miso;

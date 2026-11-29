@@ -65,6 +65,8 @@ s,b=req('/api/ba/sign-out','POST',{});check('sign-out succeeds',s==200 and b.get
 s,b=req('/api/ba/session');check('sign-out invalidates session',s==200 and b is None,f'status={s}')
 s,b=req('/api/v1/entities/search?q=quake');check('protected API rejects signed-out session',s==401,f'status={s}')
 s,b=req('/api/ba/sign-in/email','POST',{'email':email,'password':password});check('email sign-in creates fresh session',s==200 and b.get('user',{}).get('email')==email,f'status={s}')
+s,b=req('/api/ba/sign-in/email','POST',{'email':'not-an-email','password':password});check('email sign-in rejects invalid email shape',s==400 and b.get('code')=='INVALID_EMAIL',f'status={s}')
+s,h,raw=raw_req('/api/ba/sign-in/email','POST',{'email':email,'password':password,'callbackURL':'https://untrusted.example/callback'});loc=header_location(h);payload=json.loads(raw or b'{}');check('email sign-in does not trusted-origin validate callbackURL',s==200 and loc=='https://untrusted.example/callback' and payload.get('redirect') is True and payload.get('url')=='https://untrusted.example/callback',f'status={s} location={loc}')
 s,h,raw=raw_req('/api/ba/callback/google');loc=header_location(h);check('oauth callback missing state redirects to error',s==302 and 'error=state_not_found' in loc,f'status={s} location={loc}')
 s,h,raw=raw_req('/api/ba/callback/google?state=missing&code=abc');loc=header_location(h);check('oauth callback unknown state redirects mismatch',s==302 and 'error=state_mismatch' in loc,f'status={s} location={loc}')
 s,h,raw=raw_req('/api/ba/callback/google','POST',{'code':'abc','state':'body'});loc=header_location(h);check('oauth callback post redirects to get callback',s==302 and '/api/ba/callback/google?code=abc&state=body' in loc,f'status={s} location={loc}')

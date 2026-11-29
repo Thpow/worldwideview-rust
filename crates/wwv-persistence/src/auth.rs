@@ -616,9 +616,11 @@ pub async fn authenticate_password(
     .fetch_optional(pool)
     .await?;
     let Some(row) = row else {
+        let _ = hash_password_unchecked(password);
         return Err(CredentialError::InvalidCredentials);
     };
     let Some(hash) = row.password else {
+        let _ = hash_password_unchecked(password);
         return Err(CredentialError::InvalidCredentials);
     };
     if !verify_password(password, &hash).unwrap_or(false) {

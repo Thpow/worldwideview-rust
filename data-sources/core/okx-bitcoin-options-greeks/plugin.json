@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "okx-options-greeks",
+    "method": "GET",
+    "pollInterval": 30000,
+    "url": "https://www.okx.com/api/v5/public/opt-summary?instType=OPTION&uly=BTC-USD"
+  },
+  "description": "Live OKX Bitcoin option volatility surface and high gamma/vega contract Greeks: ATM volatility, put/call skew, forward key levels, strike levels, delta, gamma, vega, theta, MSA, and crypto derivatives correlations.",
+  "format": "declarative",
+  "id": "earth.okx-bitcoin-options-greeks",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "OKX Bitcoin Options Greeks",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 30
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Seychelles crypto derivatives market",
+    "anchorLatitude": -4.6796,
+    "anchorLongitude": 55.492,
+    "assetClass": "crypto",
+    "correlationKeywords": [
+      "Bitcoin",
+      "options",
+      "Greeks",
+      "volatility",
+      "key-levels"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.okx.com",
+    "license": "public exchange/market data API response",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.deribit-bitcoin-options",
+      "earth.deribit-bitcoin-orderbook-depth",
+      "earth.okx-crypto-swap-liquidity"
+    ],
+    "theme": "btc",
+    "updateStrategy": "poll"
+  }
+}

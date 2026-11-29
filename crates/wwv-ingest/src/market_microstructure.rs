@@ -1505,6 +1505,362 @@ pub fn parse_okx_swap_liquidity(
     entities
 }
 
+fn parse_okx_option_instrument(instrument: &str) -> Option<(NaiveDate, f64, bool)> {
+    let parts: Vec<&str> = instrument.split('-').collect();
+    if parts.len() < 5 {
+        return None;
+    }
+    let expiry_raw = parts[parts.len() - 3];
+    if expiry_raw.len() != 6
+        || !expiry_raw
+            .chars()
+            .all(|character| character.is_ascii_digit())
+    {
+        return None;
+    }
+    let year = 2000 + expiry_raw[..2].parse::<i32>().ok()?;
+    let month = expiry_raw[2..4].parse::<u32>().ok()?;
+    let day = expiry_raw[4..6].parse::<u32>().ok()?;
+    Some((
+        NaiveDate::from_ymd_opt(year, month, day)?,
+        parts[parts.len() - 2].parse::<f64>().ok()?,
+        parts[parts.len() - 1] == "C",
+    ))
+}
+
+pub fn parse_okx_options_greeks(
+    payload: &Value,
+    plugin_id: &str,
+    context: &SourceContext,
+    limit: usize,
+) -> Vec<GeoEntity> {
+    if limit == 0 {
+        return vec![];
+    }
+    let Some(rows) = payload.get("data").and_then(Value::as_array) else {
+        return vec![];
+    };
+    let mut contracts = rows
+        .iter()
+        .filter_map(|row| {
+            let instrument = row.get("instId")?.as_str()?;
+            let (expiry, strike, is_call) = parse_okx_option_instrument(instrument)?;
+            let forward = as_f64(row.get("fwdPx"))?;
+            let mark_iv = as_f64(row.get("markVol"))?;
+            let delta = as_f64(row.get("deltaBS")).or_else(|| as_f64(row.get("delta")))?;
+            let gamma = as_f64(row.get("gammaBS")).or_else(|| as_f64(row.get("gamma")))?;
+            let vega = as_f64(row.get("vegaBS")).or_else(|| as_f64(row.get("vega")))?;
+            let theta = as_f64(row.get("thetaBS")).or_else(|| as_f64(row.get("theta")))?;
+            let timestamp = row
+                .get("ts")
+                .and_then(Value::as_str)
+                .and_then(|raw| raw.parse::<i64>().ok())
+                .and_then(DateTime::from_timestamp_millis)
+                .unwrap_or_else(Utc::now);
+            Some((
+                row.clone(),
+                instrument.to_owned(),
+                expiry,
+                strike,
+                is_call,
+                forward,
+                mark_iv,
+                delta,
+                gamma,
+                vega,
+                theta,
+                timestamp,
+            ))
+        })
+        .collect::<Vec<_>>();
+    if contracts.is_empty() {
+        return vec![];
+    }
+    let unified_count = contracts
+        .iter()
+        .filter(|contract| contract.1.contains("-USD_UM-"))
+        .count();
+    let use_unified = unified_count * 2 > contracts.len();
+    contracts.retain(|contract| contract.1.contains("-USD_UM-") == use_unified);
+    let settlement_family = if use_unified {
+        "unified-margin"
+    } else {
+        "coin-margined"
+    };
+    contracts.sort_by_key(|(_, _, expiry, ..)| *expiry);
+    let earliest = contracts[0].2;
+    let forward = contracts
+        .iter()
+        .find(|contract| contract.2 == earliest)
+        .map(|contract| contract.5)
+        .unwrap_or(contracts[0].5);
+    let near = contracts
+        .iter()
+        .filter(|contract| {
+            contract.2 == earliest
+                && contract.6 > 0.0
+                && contract.7.abs() >= 0.35
+                && contract.7.abs() <= 0.65
+        })
+        .collect::<Vec<_>>();
+    let mut venue_atm_values = contracts
+        .iter()
+        .filter(|contract| contract.2 == earliest)
+        .filter_map(|contract| as_f64(contract.0.get("volLv")))
+        .filter(|value| *value > 0.0)
+        .collect::<Vec<_>>();
+    venue_atm_values.sort_by(f64::total_cmp);
+    let venue_atm =
+        (!venue_atm_values.is_empty()).then(|| venue_atm_values[venue_atm_values.len() / 2]);
+    let atm_iv = venue_atm.unwrap_or_else(|| {
+        if near.is_empty() {
+            contracts.iter().map(|contract| contract.6).sum::<f64>() / contracts.len() as f64
+        } else {
+            near.iter().map(|contract| contract.6).sum::<f64>() / near.len() as f64
+        }
+    });
+    let smile_wing = contracts
+        .iter()
+        .filter(|contract| {
+            contract.2 == earliest
+                && contract.6 > 0.0
+                && forward != 0.0
+                && contract.3 / forward >= 0.7
+                && contract.3 / forward <= 1.3
+        })
+        .collect::<Vec<_>>();
+    let puts = smile_wing
+        .iter()
+        .filter(|contract| !contract.4 && contract.3 < forward)
+        .collect::<Vec<_>>();
+    let calls = smile_wing
+        .iter()
+        .filter(|contract| contract.4 && contract.3 > forward)
+        .collect::<Vec<_>>();
+    let tolerance = forward.abs() * 0.015;
+    let mut used_calls = std::collections::HashSet::new();
+    let matched_skews = puts
+        .iter()
+        .filter_map(|put| {
+            let put_distance = forward - put.3;
+            let best = calls
+                .iter()
+                .enumerate()
+                .filter(|(index, _)| !used_calls.contains(index))
+                .map(|(index, call)| (index, call, ((call.3 - forward) - put_distance).abs()))
+                .filter(|(_, _, distance_error)| *distance_error <= tolerance)
+                .min_by(|left, right| left.2.total_cmp(&right.2));
+            best.and_then(|(index, call, _)| used_calls.insert(index).then_some(put.6 - call.6))
+        })
+        .collect::<Vec<_>>();
+    let skew = if matched_skews.is_empty() {
+        None
+    } else {
+        Some(matched_skews.iter().sum::<f64>() / matched_skews.len() as f64)
+    };
+    let timestamp = contracts
+        .iter()
+        .map(|contract| contract.11)
+        .max()
+        .unwrap_or_else(Utc::now);
+    let surface_state = if atm_iv >= 0.8 {
+        "extreme-implied-volatility"
+    } else if skew.is_some_and(|value| value >= 0.05) {
+        "downside-put-skew"
+    } else if skew.is_some_and(|value| value <= -0.05) {
+        "upside-call-skew"
+    } else {
+        "balanced-volatility-surface"
+    };
+    let mut entities = Vec::new();
+    let mut aggregate = entity_with_context(
+        format!(
+            "{}-volatility-surface",
+            plugin_id.rsplit('.').next().unwrap_or(plugin_id)
+        ),
+        plugin_id,
+        context,
+        timestamp,
+        format!(
+            "OKX {} Options Volatility Surface",
+            context.theme.to_ascii_uppercase()
+        ),
+    );
+    let mut properties = shared_correlation_properties(context);
+    properties.insert("newsCategory".into(), json!("crypto-options-greeks"));
+    properties.insert("market".into(), json!("OKX crypto options"));
+    properties.insert("asset".into(), json!(context.theme.to_ascii_uppercase()));
+    properties.insert("optionSettlementFamily".into(), json!(settlement_family));
+    properties.insert("contractCount".into(), json!(contracts.len()));
+    properties.insert("nearestExpiry".into(), json!(earliest.to_string()));
+    properties.insert("forwardPrice".into(), json!(forward));
+    properties.insert("atmImpliedVolatility".into(), json!(round(atm_iv)));
+    properties.insert("putCallSkew".into(), json!(skew.map(round)));
+    properties.insert("volatilitySurfaceState".into(), json!(surface_state));
+    properties.insert("keyLevels".into(), json!([
+        {"type":"forward","label":"Nearest-expiry forward","value":forward,"unit":"USD"},
+        {"type":"expiry","label":"Nearest option expiry","value":earliest.to_string(),"unit":"date"},
+        {"type":"atm-iv","label":"Near-the-money implied volatility","value":round(atm_iv),"unit":"decimal"}
+    ]));
+    properties.insert("marketStructureAnalysis".into(), json!({
+        "alias":"MSA",
+        "scope":"OKX option volatility surface",
+        "trendState":surface_state,
+        "supportLevel":forward * (1.0 - atm_iv / 7.0),
+        "resistanceLevel":forward * (1.0 + atm_iv / 7.0),
+        "atmImpliedVolatility":round(atm_iv),
+        "putCallSkew":skew.map(round),
+        "interpretation":"ATM implied volatility approximates one-standard-deviation movement. The support/resistance estimates use one week of ATM volatility around the nearest forward as a tradable key-level envelope. OKX opt-summary provides Greeks and implied volatility but not open interest or trade volume."
+    }));
+    properties.insert(
+        "locationType".into(),
+        json!("crypto-options-volatility-surface"),
+    );
+    properties.insert("isEventLocation".into(), json!(false));
+    properties.insert(
+        "correlationKeys".into(),
+        json!([
+            "crypto",
+            "options",
+            "volatility",
+            "greeks",
+            format!("asset:{}", context.theme.to_ascii_lowercase()),
+            format!("ticker:{}", context.theme.to_ascii_lowercase())
+        ]),
+    );
+    properties.insert(
+        "relatedLayers".into(),
+        json!([
+            "earth.okx-crypto-swap-liquidity",
+            "earth.deribit-bitcoin-options",
+            "earth.deribit-ethereum-options",
+            "earth.deribit-bitcoin-orderbook-depth",
+            "earth.deribit-ethereum-orderbook-depth"
+        ]),
+    );
+    aggregate.properties = properties;
+    entities.push(aggregate);
+
+    contracts.sort_by(|left, right| {
+        let left_score = left.8.abs() * left.9.abs() * (1.0 - (left.7.abs() - 0.5).abs());
+        let right_score = right.8.abs() * right.9.abs() * (1.0 - (right.7.abs() - 0.5).abs());
+        right_score.total_cmp(&left_score)
+    });
+    for (
+        row,
+        instrument,
+        expiry,
+        strike,
+        is_call,
+        forward,
+        mark_iv,
+        delta,
+        gamma,
+        vega,
+        theta,
+        timestamp,
+    ) in contracts.into_iter().take(limit.saturating_sub(1))
+    {
+        let side = if is_call { "Call" } else { "Put" };
+        let mut entity = entity_with_context(
+            format!("okx-option-{}", instrument.to_ascii_lowercase()),
+            plugin_id,
+            context,
+            timestamp,
+            format!(
+                "OKX {} {} {} Option Greeks",
+                context.theme.to_ascii_uppercase(),
+                expiry,
+                side
+            ),
+        );
+        let bid_iv = as_f64(row.get("bidVol")).filter(|value| *value > 0.0);
+        let ask_iv = as_f64(row.get("askVol")).filter(|value| *value > 0.0);
+        let iv_spread = bid_iv
+            .zip(ask_iv)
+            .map(|(bid, ask)| ask - bid)
+            .filter(|value| *value >= 0.0);
+        let moneyness = if forward != 0.0 {
+            strike / forward
+        } else {
+            0.0
+        };
+        let state = if mark_iv >= 0.9 {
+            "extreme-implied-volatility"
+        } else if iv_spread.is_some_and(|value| value >= 0.08) {
+            "wide-volatility-spread"
+        } else if delta.abs() >= 0.65 {
+            "directional-delta-positioning"
+        } else {
+            "liquid-greeks-reference"
+        };
+        let mut properties = shared_correlation_properties(context);
+        properties.insert("newsCategory".into(), json!("crypto-options-greeks"));
+        properties.insert("market".into(), json!("OKX crypto options"));
+        properties.insert("asset".into(), json!(context.theme.to_ascii_uppercase()));
+        properties.insert("optionSettlementFamily".into(), json!(settlement_family));
+        properties.insert("instrumentName".into(), json!(instrument));
+        properties.insert("optionType".into(), json!(side));
+        properties.insert("expiryDate".into(), json!(expiry.to_string()));
+        properties.insert("strike".into(), json!(strike));
+        properties.insert("forwardPrice".into(), json!(forward));
+        properties.insert("moneyness".into(), json!(round(moneyness)));
+        properties.insert("markImpliedVolatility".into(), json!(round(mark_iv)));
+        properties.insert("bidImpliedVolatility".into(), json!(bid_iv));
+        properties.insert("askImpliedVolatility".into(), json!(ask_iv));
+        properties.insert("impliedVolatilitySpread".into(), json!(iv_spread));
+        properties.insert("delta".into(), json!(delta));
+        properties.insert("gamma".into(), json!(gamma));
+        properties.insert("vega".into(), json!(vega));
+        properties.insert("theta".into(), json!(theta));
+        properties.insert("optionsState".into(), json!(state));
+        properties.insert(
+            "keyLevels".into(),
+            json!([
+                {"type":"strike","label":"Option strike","value":strike,"unit":"USD"},
+                {"type":"forward","label":"Underlying forward","value":forward,"unit":"USD"},
+                {"type":"expiry","label":"Expiry date","value":expiry.to_string(),"unit":"date"}
+            ]),
+        );
+        properties.insert("marketStructureAnalysis".into(), json!({
+            "alias":"MSA",
+            "scope":"single OKX option Greeks surface point",
+            "trendState":state,
+            "supportLevel":strike.min(forward),
+            "resistanceLevel":strike.max(forward),
+            "delta":delta,
+            "gamma":gamma,
+            "vega":vega,
+            "theta":theta,
+            "interpretation":"Contract selection emphasizes high gamma/vega exposure near the money. Wide implied-volatility spreads indicate uncertain or fragile option liquidity; Greeks are venue snapshots and the public opt-summary endpoint does not provide open interest or volume."
+        }));
+        properties.insert("locationType".into(), json!("crypto-option-contract"));
+        properties.insert("isEventLocation".into(), json!(false));
+        properties.insert(
+            "correlationKeys".into(),
+            json!([
+                "crypto",
+                "options",
+                "volatility",
+                "greeks",
+                format!("asset:{}", context.theme.to_ascii_lowercase()),
+                format!("ticker:{}", context.theme.to_ascii_lowercase())
+            ]),
+        );
+        properties.insert(
+            "relatedLayers".into(),
+            json!([
+                "earth.okx-crypto-swap-liquidity",
+                "earth.deribit-bitcoin-options",
+                "earth.deribit-ethereum-options"
+            ]),
+        );
+        entity.properties = properties;
+        entities.push(entity);
+    }
+    entities
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

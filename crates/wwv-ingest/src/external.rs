@@ -33,6 +33,7 @@ use crate::isone::{
     parse_isone_single_source_contingency, parse_isone_transfer_capability,
     parse_isone_transmission_outages, parse_isone_zonal_load,
 };
+use crate::kucoin::parse_kucoin_futures_positioning;
 use crate::market_microstructure::{
     parse_coinbase_orderbook, parse_deribit_futures_term_structure, parse_deribit_options,
     parse_deribit_orderbook_depth, parse_deribit_perpetual, parse_deribit_volatility_index,
@@ -1158,6 +1159,20 @@ fn parser_for_manifest(manifest: &PluginManifest) -> Result<BytesParser, String>
                 IngestError::Malformed(format!("invalid MEXC futures JSON: {error}"))
             })?;
             Ok(parse_mexc_futures_positioning(
+                &payload, &plugin_id, &context, limit,
+            ))
+        }));
+    }
+
+    if format == "kucoin-futures-positioning" {
+        let context = context_from_metadata(manifest.source_metadata.as_ref()).ok_or_else(|| {
+            "kucoin-futures-positioning sources require x-wwv-source anchorLatitude and anchorLongitude".to_owned()
+        })?;
+        return Ok(Arc::new(move |bytes| {
+            let payload: Value = serde_json::from_slice(bytes).map_err(|error| {
+                IngestError::Malformed(format!("invalid KuCoin futures JSON: {error}"))
+            })?;
+            Ok(parse_kucoin_futures_positioning(
                 &payload, &plugin_id, &context, limit,
             ))
         }));

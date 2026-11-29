@@ -1,0 +1,59 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "kucoin-futures-positioning",
+    "method": "GET",
+    "pollInterval": 30000,
+    "url": "https://api-futures.kucoin.com/api/v1/contracts/active"
+  },
+  "description": "Live KuCoin USDT-perpetual funding, mark/index basis, contract-multiplier open interest, exact quote turnover, 24h ranges, key levels, MSA, and cross-exchange derivatives positioning across high-turnover crypto markets.",
+  "format": "declarative",
+  "id": "earth.kucoin-futures-positioning",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "KuCoin Futures Positioning",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 30
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "KuCoin Seychelles crypto derivatives market",
+    "anchorLatitude": -4.679,
+    "anchorLongitude": 55.492,
+    "assetClass": "crypto",
+    "correlationKeywords": [
+      "crypto",
+      "funding-rate",
+      "open-interest",
+      "perpetual-futures"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://api-futures.kucoin.com",
+    "license": "public exchange/market data API response",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.mexc-futures-positioning",
+      "earth.gateio-futures-positioning",
+      "earth.okx-crypto-swap-liquidity"
+    ],
+    "theme": "crypto",
+    "updateStrategy": "poll"
+  }
+}

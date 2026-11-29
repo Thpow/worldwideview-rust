@@ -1479,6 +1479,7 @@ mod tests {
 
     #[test]
     fn marketplace_token_is_signed_hs256_jwt() {
+        let _env = crate::TEST_ENV_LOCK.lock().expect("test env lock");
         std::env::set_var("BETTER_AUTH_SECRET", "test-marketplace-secret");
         let token = issue_marketplace_token("user-123").expect("token");
         let parts = token.split('.').collect::<Vec<_>>();
@@ -1494,6 +1495,7 @@ mod tests {
 
     #[test]
     fn credential_encryption_round_trips() {
+        let _env = crate::TEST_ENV_LOCK.lock().expect("test env lock");
         std::env::set_var("ENCRYPTION_MASTER_KEY", "test-master-key");
         let (version, salt, nonce, ciphertext) =
             encrypt_credential("secret-api-key").expect("encrypt");

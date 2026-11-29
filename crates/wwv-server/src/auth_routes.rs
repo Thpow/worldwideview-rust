@@ -8219,6 +8219,7 @@ mod tests {
 
     #[test]
     fn secure_session_cookie_uses_better_auth_prefix() {
+        let _env = crate::TEST_ENV_LOCK.lock().expect("test env lock");
         let cookie = session_cookie("token", true);
         let value = cookie
             .strip_prefix("__Secure-better-auth.session_token=")
@@ -8231,6 +8232,7 @@ mod tests {
 
     #[test]
     fn insecure_session_cookie_uses_plain_prefix() {
+        let _env = crate::TEST_ENV_LOCK.lock().expect("test env lock");
         let cookie = session_cookie("token", false);
         let value = cookie
             .strip_prefix("better-auth.session_token=")

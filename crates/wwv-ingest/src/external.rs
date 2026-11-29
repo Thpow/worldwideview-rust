@@ -29,7 +29,8 @@ use crate::isone::{
     parse_isone_transmission_outages, parse_isone_zonal_load,
 };
 use crate::market_microstructure::{
-    parse_coinbase_orderbook, parse_deribit_options, parse_ecb_fx, parse_kraken_orderbook,
+    parse_coinbase_orderbook, parse_deribit_options, parse_deribit_perpetual, parse_ecb_fx,
+    parse_kraken_orderbook, parse_kraken_perpetuals,
 };
 use crate::miso::parse_miso_hub_prices;
 use crate::miso_ace::parse_miso_area_control_error;
@@ -269,7 +270,12 @@ fn parser_for_manifest(manifest: &PluginManifest) -> Result<BytesParser, String>
 
     if matches!(
         format.as_str(),
-        "deribit-options" | "coinbase-orderbook" | "kraken-orderbook" | "ecb-fx"
+        "deribit-options"
+            | "deribit-perpetual"
+            | "coinbase-orderbook"
+            | "kraken-orderbook"
+            | "kraken-perpetuals"
+            | "ecb-fx"
     ) {
         let context =
             context_from_metadata(manifest.source_metadata.as_ref()).ok_or_else(|| {
@@ -280,6 +286,10 @@ fn parser_for_manifest(manifest: &PluginManifest) -> Result<BytesParser, String>
                 let payload: Value = serde_json::from_slice(bytes)
                     .map_err(|error| IngestError::Malformed(error.to_string()))?;
                 Ok(parse_deribit_options(&payload, &plugin_id, &context, limit))
+            } else if format == "deribit-perpetual" {
+                let payload: Value = serde_json::from_slice(bytes)
+                    .map_err(|error| IngestError::Malformed(error.to_string()))?;
+                Ok(parse_deribit_perpetual(&payload, &plugin_id, &context))
             } else if format == "coinbase-orderbook" {
                 let payload: Value = serde_json::from_slice(bytes)
                     .map_err(|error| IngestError::Malformed(error.to_string()))?;
@@ -288,6 +298,12 @@ fn parser_for_manifest(manifest: &PluginManifest) -> Result<BytesParser, String>
                 let payload: Value = serde_json::from_slice(bytes)
                     .map_err(|error| IngestError::Malformed(error.to_string()))?;
                 Ok(parse_kraken_orderbook(&payload, &plugin_id, &context))
+            } else if format == "kraken-perpetuals" {
+                let payload: Value = serde_json::from_slice(bytes)
+                    .map_err(|error| IngestError::Malformed(error.to_string()))?;
+                Ok(parse_kraken_perpetuals(
+                    &payload, &plugin_id, &context, limit,
+                ))
             } else {
                 Ok(parse_ecb_fx(&decode_xml_bytes(bytes), &plugin_id, &context))
             }

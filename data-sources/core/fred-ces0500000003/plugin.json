@@ -13,7 +13,7 @@
     "pollInterval": 21600000,
     "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CES0500000003"
   },
-  "description": "Official FRED CES0500000003 series for fred us average hourly earnings with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.",
+  "description": "Official FRED CES0500000003 series for fred total private average hourly earnings with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.",
   "format": "declarative",
   "id": "earth.fred-ces0500000003",
   "mcpCapabilities": [
@@ -22,7 +22,7 @@
     "news",
     "trading-correlation"
   ],
-  "name": "FRED US Average Hourly Earnings",
+  "name": "FRED Total Private Average Hourly Earnings",
   "rendering": {
     "clusterDistance": 48,
     "clusterEnabled": true,
@@ -42,17 +42,19 @@
     "anchorLongitude": -77.036,
     "assetClass": "macro",
     "correlationKeywords": [
-      "wages",
-      "labor",
-      "inflation"
+      "total-private-wages",
+      "labor-market",
+      "wage-pressure",
+      "hours-worked"
     ],
     "generatedBy": "tools/generate_core_sources.py",
     "homepage": "https://fred.stlouisfed.org/series/CES0500000003",
     "license": "FRED public graph data; series-specific source terms apply",
     "packageVersion": 1,
     "relatedLayers": [
+      "earth.fred-payems",
       "earth.fred-cpiaucsl",
-      "earth.fred-payems"
+      "earth.fred-uspriv"
     ],
     "theme": "labor",
     "updateStrategy": "poll"

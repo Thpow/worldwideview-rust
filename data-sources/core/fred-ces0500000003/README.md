@@ -1,8 +1,8 @@
-# FRED US Average Hourly Earnings
+# FRED Total Private Average Hourly Earnings
 
 WorldWideView Rust data-source package for `earth.fred-ces0500000003`.
 
-Official FRED CES0500000003 series for fred us average hourly earnings with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED CES0500000003 series for fred total private average hourly earnings with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/CES0500000003
 - Runtime contract: `plugin.json`

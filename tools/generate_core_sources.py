@@ -2725,6 +2725,41 @@ NEWS_AND_TRADING_SOURCES.extend([
     for series,name,keyword in NATIONAL_SECTOR_EMPLOYMENT_SPECS
 ])
 
+CES_WAGE_HOURS_SPECS = [
+    ("CES0500000003","FRED Total Private Average Hourly Earnings","total-private-wages"),
+    ("CES1000000003","FRED Mining and Logging Average Hourly Earnings","mining-logging-wages"),
+    ("CES2000000003","FRED Construction Average Hourly Earnings","construction-wages"),
+    ("CES3000000003","FRED Manufacturing Average Hourly Earnings","manufacturing-wages"),
+    ("CES4142000003","FRED Wholesale Trade Average Hourly Earnings","wholesale-trade-wages"),
+    ("CES4200000003","FRED Retail Trade Average Hourly Earnings","retail-trade-wages"),
+    ("CES4300000003","FRED Transportation and Warehousing Average Hourly Earnings","transportation-warehousing-wages"),
+    ("CES4422000003","FRED Utilities Average Hourly Earnings","utilities-wages"),
+    ("CES5000000003","FRED Information Average Hourly Earnings","information-wages"),
+    ("CES5500000003","FRED Financial Activities Average Hourly Earnings","financial-activities-wages"),
+    ("CES6000000003","FRED Professional and Business Services Average Hourly Earnings","professional-business-services-wages"),
+    ("CES6500000003","FRED Private Education and Health Services Average Hourly Earnings","private-education-health-services-wages"),
+    ("CES7000000003","FRED Leisure and Hospitality Average Hourly Earnings","leisure-hospitality-wages"),
+    ("CES8000000003","FRED Other Services Average Hourly Earnings","other-services-wages"),
+    ("AWHAETP","FRED Total Private Average Weekly Hours","total-private-hours"),
+    ("AWHAEMAL","FRED Mining and Logging Average Weekly Hours","mining-logging-hours"),
+    ("AWHAECON","FRED Construction Average Weekly Hours","construction-hours"),
+    ("AWHAEMAN","FRED Manufacturing Average Weekly Hours","manufacturing-hours"),
+    ("AWHAEWT","FRED Wholesale Trade Average Weekly Hours","wholesale-trade-hours"),
+    ("AWHAERT","FRED Retail Trade Average Weekly Hours","retail-trade-hours"),
+    ("AWHAETAW","FRED Transportation and Warehousing Average Weekly Hours","transportation-warehousing-hours"),
+    ("AWHAEUTIL","FRED Utilities Average Weekly Hours","utilities-hours"),
+    ("AWHAEINFO","FRED Information Average Weekly Hours","information-hours"),
+    ("AWHAEFA","FRED Financial Activities Average Weekly Hours","financial-activities-hours"),
+    ("AWHAEPBS","FRED Professional and Business Services Average Weekly Hours","professional-business-services-hours"),
+    ("AWHAEEHS","FRED Private Education and Health Services Average Weekly Hours","private-education-health-services-hours"),
+    ("AWHAELAH","FRED Leisure and Hospitality Average Weekly Hours","leisure-hospitality-hours"),
+    ("AWHAEOS","FRED Other Services Average Weekly Hours","other-services-hours"),
+]
+NEWS_AND_TRADING_SOURCES.extend([
+    fred_series_source(series,name,"labor","macro",[keyword,"labor-market","wage-pressure","hours-worked"],["earth.fred-payems","earth.fred-cpiaucsl","earth.fred-uspriv"],color="#fffbeb")
+    for series,name,keyword in CES_WAGE_HOURS_SPECS
+])
+
 REGIONAL_DEPTH_NEWS_SOURCES = [
     rss_news_source("earth.dw-world-news", "DW World News", "Deutsche Welle world headlines geocoded from explicit place mentions for European-perspective geopolitical and macro risk coverage.", "https://rss.dw.com/rdf/rss-en-world", "intelligence", "Berlin media center", 52.520, 13.405, "world-news", "macro-political-risk", ["world-news", "Europe", "geopolitics"], ["earth.bbc-world-news", "earth.gdelt-global-news-events"]),
     rss_news_source("earth.dw-business-news", "DW Business News", "Deutsche Welle business, trade, energy, labor, technology, and market headlines correlated with European macro exposure.", "https://rss.dw.com/rdf/rss-en-bus", "economic", "Berlin financial media center", 52.520, 13.405, "business-news", "multi-asset", ["business", "Europe", "trade", "energy"], ["earth.ecb-press", "earth.google-news-europe-markets"]),

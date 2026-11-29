@@ -21,6 +21,7 @@ use crate::finra::parse_finra_short_volume;
 use crate::fred::parse_fred_series;
 use crate::gateio::parse_gateio_futures_positioning;
 use crate::gdelt::parse_gdelt_events;
+use crate::htx::parse_htx_futures_positioning;
 use crate::ieso::{
     parse_ieso_adequacy, parse_ieso_da_intertie_lmp, parse_ieso_da_zonal_price,
     parse_ieso_fuel_mix, parse_ieso_intertie_flows, parse_ieso_rt_intertie_lmp,
@@ -1160,6 +1161,20 @@ fn parser_for_manifest(manifest: &PluginManifest) -> Result<BytesParser, String>
                 IngestError::Malformed(format!("invalid MEXC futures JSON: {error}"))
             })?;
             Ok(parse_mexc_futures_positioning(
+                &payload, &plugin_id, &context, limit,
+            ))
+        }));
+    }
+
+    if format == "htx-futures-positioning" {
+        let context = context_from_metadata(manifest.source_metadata.as_ref()).ok_or_else(|| {
+            "htx-futures-positioning sources require x-wwv-source anchorLatitude and anchorLongitude".to_owned()
+        })?;
+        return Ok(Arc::new(move |bytes| {
+            let payload: Value = serde_json::from_slice(bytes).map_err(|error| {
+                IngestError::Malformed(format!("invalid HTX futures JSON: {error}"))
+            })?;
+            Ok(parse_htx_futures_positioning(
                 &payload, &plugin_id, &context, limit,
             ))
         }));

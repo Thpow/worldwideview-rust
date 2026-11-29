@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://apps.bea.gov/rss/rss.xml"
+  },
+  "description": "US Bureau of Economic Analysis GDP, personal income, inflation, trade, corporate-profits, and regional economic releases relevant to rates, dollar, equities, and macro trading.",
+  "format": "declarative",
+  "id": "earth.bea-economic-releases",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "BEA Official Economic Releases",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Bureau of Economic Analysis Washington DC",
+    "anchorLatitude": 38.892,
+    "anchorLongitude": -77.023,
+    "assetClass": "multi-asset",
+    "correlationKeywords": [
+      "BEA",
+      "GDP",
+      "PCE",
+      "inflation",
+      "trade"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://apps.bea.gov",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.nasdaq-economic-events-today",
+      "earth.treasury-yield-curve",
+      "earth.fred-fedfunds"
+    ],
+    "theme": "macro-economic-data",
+    "updateStrategy": "poll"
+  }
+}

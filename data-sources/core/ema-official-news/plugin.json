@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://www.ema.europa.eu/en/news.xml"
+  },
+  "description": "European Medicines Agency official regulatory, safety, approval, and public-health announcements affecting European pharmaceutical, biotech, and healthcare markets.",
+  "format": "declarative",
+  "id": "earth.ema-official-news",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "EMA Official News",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "European Medicines Agency Amsterdam",
+    "anchorLatitude": 52.337,
+    "anchorLongitude": 4.872,
+    "assetClass": "healthcare-equities",
+    "correlationKeywords": [
+      "EMA",
+      "drug-approval",
+      "Europe",
+      "pharma",
+      "regulation"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.ema.europa.eu",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.fda-press-releases",
+      "earth.fca-press-releases",
+      "earth.esma-official-news"
+    ],
+    "theme": "healthcare-regulation",
+    "updateStrategy": "poll"
+  }
+}

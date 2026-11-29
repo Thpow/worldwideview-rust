@@ -3525,6 +3525,120 @@ NEWS_AND_TRADING_SOURCES.append(maritime_chokepoint_source(
     color='#38bdf8', poll_ms=300000, max_entities=200,
 ))
 NEWS_AND_TRADING_SOURCES.append(bab_ships_source())
+NEWS_AND_TRADING_SOURCES.append(maritime_chokepoint_source(
+    'earth.hormuz-zone-vessel-mix', 'Hormuz Zone Vessel Mix',
+    'Current vessel counts and aggregate deadweight tonnage by Hormuz monitoring zone and vessel class for congestion, convoy, and disruption analysis.', '/api/ships/by_zone', 'hormuz-zone-vessel-mix',
+    ['Hormuz', 'vessel-mix', 'shipping-congestion', 'tankers'], ['earth.hormuz-strait-live-traffic', 'earth.hormuz-24h-flow-summary'], 'Strait of Hormuz maritime chokepoint', 26.566, 56.25,
+    color='#22d3ee', poll_ms=300000, max_entities=250,
+))
+NEWS_AND_TRADING_SOURCES.append(maritime_chokepoint_source(
+    'earth.hormuz-crossing-type-mix', 'Hormuz Crossing Type Mix',
+    '24-hour directional Hormuz crossings by vessel type, count, aggregate tonnage, and average vessel size for tanker/dry-cargo flow decomposition.', '/api/crossings/by_type?hours=24', 'hormuz-crossing-type-mix',
+    ['Hormuz', 'crossing-mix', 'tankers', 'shipping-flow'], ['earth.hormuz-daily-crossing-categories', 'earth.hormuz-transit-crossings'], 'Strait of Hormuz maritime chokepoint', 26.566, 56.25,
+    color='#38bdf8', poll_ms=300000, max_entities=100,
+))
+NEWS_AND_TRADING_SOURCES.append(maritime_chokepoint_source(
+    'earth.hormuz-sanctions-exposure-summary', 'Hormuz Sanctions Exposure Summary',
+    'Current confirmed and possible sanctioned-vessel exposure around Hormuz, including 24-hour sightings, in-strait presence, and total listed entities.', '/api/sanctioned_vessels/summary?hours=24', 'hormuz-sanctions-summary',
+    ['sanctions', 'OFAC', 'dark-fleet', 'Hormuz'], ['earth.hormuz-sanctioned-vessels', 'earth.hormuz-sanctioned-vessel-trend'], 'Strait of Hormuz maritime chokepoint', 26.566, 56.25,
+    color='#991b1b', poll_ms=300000, max_entities=20,
+))
+NEWS_AND_TRADING_SOURCES.append(maritime_chokepoint_source(
+    'earth.fujairah-bypass-daily-exports', 'Fujairah Bypass Daily Exports',
+    'Daily estimated export barrels and tanker-call counts through the Fujairah bypass terminal, with oil-flow key levels and energy-market correlations.', '/api/bypass?hours=24', 'fujairah-bypass-daily',
+    ['Fujairah', 'oil-bypass', 'oil-exports', 'tankers'], ['earth.fujairah-bypass-tanker-calls', 'earth.hormuz-daily-oil-exports', 'earth.keylevels-wti-crude'], 'Fujairah oil export terminal', 25.2, 56.37,
+    color='#fb923c', poll_ms=3600000, max_entities=60,
+))
+NEWS_AND_TRADING_SOURCES.append(maritime_chokepoint_source(
+    'earth.fujairah-sts-daily-volumes', 'Fujairah STS Daily Volumes',
+    'Daily ship-to-ship transfer barrels and transfer counts around Fujairah/Khor Fakkan for dark-fleet and energy-logistics monitoring.', '/api/bypass?hours=24', 'fujairah-sts-daily',
+    ['Fujairah', 'ship-to-ship', 'STS', 'dark-fleet'], ['earth.fujairah-sts-transfers', 'earth.hormuz-sanctioned-vessels', 'earth.hormuz-daily-oil-exports'], 'Fujairah ship-to-ship transfer area', 25.14, 56.54,
+    color='#f97316', poll_ms=3600000, max_entities=60,
+))
+NEWS_AND_TRADING_SOURCES.append(maritime_chokepoint_source(
+    'earth.fujairah-sts-transfers', 'Fujairah Ship-to-Ship Transfers',
+    'Exact-location live and recent ship-to-ship transfer events around Fujairah/Khor Fakkan with vessel pairs, estimated barrels, duration, closest approach, open status, and sanctions exposure.', '/api/bypass?hours=24', 'fujairah-sts-transfers',
+    ['Fujairah', 'ship-to-ship', 'STS', 'dark-fleet'], ['earth.hormuz-sanctioned-vessels', 'earth.ukmto-maritime-security-incidents', 'earth.hormuz-crude-oil-tankers'], 'Fujairah ship-to-ship transfer area', 25.14, 56.54,
+    color='#dc2626', poll_ms=300000, max_entities=100,
+))
+NEWS_AND_TRADING_SOURCES.append(maritime_chokepoint_source(
+    'earth.inventory-us-commercial-crude', 'US Commercial Crude Inventories',
+    'Weekly US commercial crude-oil inventory history with sequential changes, regional scarcity signals, and WTI correlations.', '/api/inventories/series?key=eia/us/crude_commercial', 'energy-inventory-series',
+    ['energy-inventories', 'crude-oil', 'inventory-history'], ['earth.global-energy-inventory-monitor', 'earth.keylevels-wti-crude', 'earth.eia-weekly-crude-stocks'], 'Global energy inventory hubs', 20.0, 0.0,
+    color='#84cc16', poll_ms=86400000, max_entities=104,
+))
+NEWS_AND_TRADING_SOURCES.append(maritime_chokepoint_source(
+    'earth.inventory-us-cushing-crude', 'US Cushing Crude Inventories',
+    'Weekly Cushing crude-oil inventory history with sequential changes and WTI delivery-point scarcity correlations.', '/api/inventories/series?key=eia/us/cushing', 'energy-inventory-series',
+    ['energy-inventories', 'crude-oil', 'inventory-history'], ['earth.global-energy-inventory-monitor', 'earth.keylevels-wti-crude', 'earth.eia-weekly-crude-stocks'], 'Global energy inventory hubs', 20.0, 0.0,
+    color='#84cc16', poll_ms=86400000, max_entities=104,
+))
+NEWS_AND_TRADING_SOURCES.append(maritime_chokepoint_source(
+    'earth.inventory-us-distillate', 'US Distillate Inventories',
+    'Weekly US distillate inventory history with sequential changes and diesel/heating-oil scarcity correlations.', '/api/inventories/series?key=eia/us/distillate', 'energy-inventory-series',
+    ['energy-inventories', 'crude-oil', 'inventory-history'], ['earth.global-energy-inventory-monitor', 'earth.keylevels-wti-crude', 'earth.eia-weekly-crude-stocks'], 'Global energy inventory hubs', 20.0, 0.0,
+    color='#84cc16', poll_ms=86400000, max_entities=104,
+))
+NEWS_AND_TRADING_SOURCES.append(maritime_chokepoint_source(
+    'earth.inventory-us-gasoline', 'US Gasoline Inventories',
+    'Weekly US gasoline inventory history with sequential changes and refined-fuel scarcity correlations.', '/api/inventories/series?key=eia/us/gasoline', 'energy-inventory-series',
+    ['energy-inventories', 'crude-oil', 'inventory-history'], ['earth.global-energy-inventory-monitor', 'earth.keylevels-wti-crude', 'earth.eia-weekly-crude-stocks'], 'Global energy inventory hubs', 20.0, 0.0,
+    color='#84cc16', poll_ms=86400000, max_entities=104,
+))
+NEWS_AND_TRADING_SOURCES.append(maritime_chokepoint_source(
+    'earth.inventory-us-spr-crude', 'US Strategic Petroleum Reserve',
+    'Weekly US Strategic Petroleum Reserve inventory history with sequential changes and policy-supply correlations.', '/api/inventories/series?key=eia/us/spr', 'energy-inventory-series',
+    ['energy-inventories', 'crude-oil', 'inventory-history'], ['earth.global-energy-inventory-monitor', 'earth.keylevels-wti-crude', 'earth.eia-weekly-crude-stocks'], 'Global energy inventory hubs', 20.0, 0.0,
+    color='#84cc16', poll_ms=86400000, max_entities=104,
+))
+NEWS_AND_TRADING_SOURCES.append(maritime_chokepoint_source(
+    'earth.inventory-eu-crude', 'EU Crude Inventories',
+    'Monthly European Union crude-oil inventory history with sequential changes and regional energy-security correlations.', '/api/inventories/series?key=eurostat/eu/crude', 'energy-inventory-series',
+    ['energy-inventories', 'crude-oil', 'inventory-history'], ['earth.global-energy-inventory-monitor', 'earth.keylevels-wti-crude', 'earth.eia-weekly-crude-stocks'], 'Global energy inventory hubs', 20.0, 0.0,
+    color='#84cc16', poll_ms=86400000, max_entities=104,
+))
+NEWS_AND_TRADING_SOURCES.append(maritime_chokepoint_source(
+    'earth.inventory-eu-total-oil', 'EU Total Oil Inventories',
+    'Monthly European Union total-oil inventory history with sequential changes and regional fuel-security correlations.', '/api/inventories/series?key=eurostat/eu/oil_total', 'energy-inventory-series',
+    ['energy-inventories', 'crude-oil', 'inventory-history'], ['earth.global-energy-inventory-monitor', 'earth.keylevels-wti-crude', 'earth.eia-weekly-crude-stocks'], 'Global energy inventory hubs', 20.0, 0.0,
+    color='#84cc16', poll_ms=86400000, max_entities=104,
+))
+NEWS_AND_TRADING_SOURCES.append(maritime_chokepoint_source(
+    'earth.inventory-uk-crude', 'UK Crude Inventories',
+    'Monthly UK crude-oil inventory history with sequential changes and Brent-market correlations.', '/api/inventories/series?key=jodi/gb/crude', 'energy-inventory-series',
+    ['energy-inventories', 'crude-oil', 'inventory-history'], ['earth.global-energy-inventory-monitor', 'earth.keylevels-wti-crude', 'earth.eia-weekly-crude-stocks'], 'Global energy inventory hubs', 20.0, 0.0,
+    color='#84cc16', poll_ms=86400000, max_entities=104,
+))
+NEWS_AND_TRADING_SOURCES.append(maritime_chokepoint_source(
+    'earth.inventory-india-crude', 'India Crude Inventories',
+    'Monthly India crude-oil inventory history with sequential changes and Asian demand-security correlations.', '/api/inventories/series?key=jodi/in/crude', 'energy-inventory-series',
+    ['energy-inventories', 'crude-oil', 'inventory-history'], ['earth.global-energy-inventory-monitor', 'earth.keylevels-wti-crude', 'earth.eia-weekly-crude-stocks'], 'Global energy inventory hubs', 20.0, 0.0,
+    color='#84cc16', poll_ms=86400000, max_entities=104,
+))
+NEWS_AND_TRADING_SOURCES.append(maritime_chokepoint_source(
+    'earth.inventory-japan-crude-jodi', 'Japan Crude Inventories (JODI)',
+    'Monthly Japan crude-oil inventory history from JODI with sequential changes and Asian energy-security correlations.', '/api/inventories/series?key=jodi/jp/crude', 'energy-inventory-series',
+    ['energy-inventories', 'crude-oil', 'inventory-history'], ['earth.global-energy-inventory-monitor', 'earth.keylevels-wti-crude', 'earth.eia-weekly-crude-stocks'], 'Global energy inventory hubs', 20.0, 0.0,
+    color='#84cc16', poll_ms=86400000, max_entities=104,
+))
+NEWS_AND_TRADING_SOURCES.append(maritime_chokepoint_source(
+    'earth.inventory-south-korea-crude', 'South Korea Crude Inventories',
+    'Monthly South Korea crude-oil inventory history with sequential changes and Northeast Asia energy-security correlations.', '/api/inventories/series?key=jodi/kr/crude', 'energy-inventory-series',
+    ['energy-inventories', 'crude-oil', 'inventory-history'], ['earth.global-energy-inventory-monitor', 'earth.keylevels-wti-crude', 'earth.eia-weekly-crude-stocks'], 'Global energy inventory hubs', 20.0, 0.0,
+    color='#84cc16', poll_ms=86400000, max_entities=104,
+))
+NEWS_AND_TRADING_SOURCES.append(maritime_chokepoint_source(
+    'earth.inventory-saudi-crude', 'Saudi Arabia Crude Inventories',
+    'Monthly Saudi Arabia crude-oil inventory history with sequential changes and OPEC supply-buffer correlations.', '/api/inventories/series?key=jodi/sa/crude', 'energy-inventory-series',
+    ['energy-inventories', 'crude-oil', 'inventory-history'], ['earth.global-energy-inventory-monitor', 'earth.keylevels-wti-crude', 'earth.eia-weekly-crude-stocks'], 'Global energy inventory hubs', 20.0, 0.0,
+    color='#84cc16', poll_ms=86400000, max_entities=104,
+))
+NEWS_AND_TRADING_SOURCES.append(maritime_chokepoint_source(
+    'earth.inventory-japan-crude-paj', 'Japan Crude Inventories (PAJ)',
+    'Monthly Japan crude-oil inventory history from PAJ with sequential changes and refinery-demand correlations.', '/api/inventories/series?key=paj/jp/crude', 'energy-inventory-series',
+    ['energy-inventories', 'crude-oil', 'inventory-history'], ['earth.global-energy-inventory-monitor', 'earth.keylevels-wti-crude', 'earth.eia-weekly-crude-stocks'], 'Global energy inventory hubs', 20.0, 0.0,
+    color='#84cc16', poll_ms=86400000, max_entities=104,
+))
 SOURCES.extend(NEWS_AND_TRADING_SOURCES)
 
 

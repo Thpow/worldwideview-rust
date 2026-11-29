@@ -232,6 +232,14 @@ fn parse_daily_rows(
                 let total = number(row, "confirmed");
                 (day.clone(), format!("Hormuz sanctioned-vessel sightings {day}"), total, "confirmed sightings", "Daily confirmed and possible sanctioned-vessel sightings around Hormuz.")
             }
+            "fujairah-bypass-daily" => {
+                let total = number(row, "barrels");
+                (day.clone(), format!("Fujairah bypass exports {day}"), total, "barrels per day", "Daily Fujairah bypass-terminal export barrels and tanker-call counts.")
+            }
+            "fujairah-sts-daily" => {
+                let total = number(row, "barrels");
+                (day.clone(), format!("Fujairah STS transfer volume {day}"), total, "barrels per day", "Daily ship-to-ship transfer barrels and transfer counts around Fujairah/Khor Fakkan.")
+            }
             _ => return None,
         };
         let mut entity = make_entity(format!("{kind}-{id_suffix}"), plugin_id, context, timestamp, label);
@@ -273,6 +281,14 @@ fn parse_daily_rows(
             "hormuz-sanctioned-daily" => {
                 insert_number(&mut properties, row, "confirmed", "confirmedSightings");
                 insert_number(&mut properties, row, "possible", "possibleSightings");
+            }
+            "fujairah-bypass-daily" => {
+                insert_number(&mut properties, row, "barrels", "barrels");
+                insert_number(&mut properties, row, "calls", "tankerCalls");
+            }
+            "fujairah-sts-daily" => {
+                insert_number(&mut properties, row, "barrels", "barrels");
+                insert_number(&mut properties, row, "transfers", "transfers");
             }
             _ => {}
         }
@@ -423,6 +439,281 @@ fn parse_bypass_calls(
             "Fujairah bypass terminal tanker-call analysis using exact AIS position, estimated cargo barrels, vessel tonnage, and terminal dwell time.",
         );
         add_correlation_keys(&mut properties, &["fujairah".into(), "oil-bypass".into(), "energy-logistics".into()]);
+        entity.properties = properties;
+        Some(entity)
+    }).collect()
+}
+
+fn parse_zone_vessel_mix(
+    rows: &[Value],
+    plugin_id: &str,
+    context: &SourceContext,
+    limit: usize,
+) -> Vec<GeoEntity> {
+    rows.iter().take(limit).filter_map(|row| {
+        let zone = text(row.get("zone"))?;
+        let category = text(row.get("ship_category")).unwrap_or_else(|| "unknown".into());
+        let count = number(row, "count");
+        let mut entity = make_entity(
+            format!("zone-mix-{}-{}", zone, category.replace(' ', "-")),
+            plugin_id,
+            context,
+            Utc::now(),
+            format!("Hormuz {zone} {category} vessels"),
+        );
+        let mut properties = shared_correlation_properties(context);
+        properties.insert("newsCategory".into(), json!("maritime-chokepoint-vessel-mix"));
+        properties.insert("publisher".into(), json!("Strait of Hormuz Ship Monitor"));
+        properties.insert("zone".into(), json!(zone));
+        properties.insert("shipCategory".into(), json!(category));
+        insert_number(&mut properties, row, "count", "vesselCount");
+        insert_number(&mut properties, row, "total_dwt", "totalDeadweightTonnage");
+        finish_properties(
+            &mut properties,
+            count,
+            "vessels",
+            "Current vessel-count and aggregate-tonnage mix by Hormuz monitoring zone and vessel class.",
+        );
+        add_correlation_keys(&mut properties, &["hormuz-vessel-mix".into(), format!("zone:{zone}")]);
+        entity.properties = properties;
+        Some(entity)
+    }).collect()
+}
+
+fn parse_crossing_type_mix(
+    rows: &[Value],
+    plugin_id: &str,
+    context: &SourceContext,
+    limit: usize,
+) -> Vec<GeoEntity> {
+    rows.iter().take(limit).filter_map(|row| {
+        let direction = text(row.get("direction")).unwrap_or_else(|| "unknown".into());
+        let category = text(row.get("ship_category")).unwrap_or_else(|| "unknown".into());
+        let count = number(row, "count");
+        let mut entity = make_entity(
+            format!("crossing-type-{}-{}", direction, category.replace(' ', "-")),
+            plugin_id,
+            context,
+            Utc::now(),
+            format!("Hormuz {direction} {category} crossings"),
+        );
+        let mut properties = shared_correlation_properties(context);
+        properties.insert("newsCategory".into(), json!("maritime-chokepoint-flow"));
+        properties.insert("publisher".into(), json!("Strait of Hormuz Ship Monitor"));
+        properties.insert("direction".into(), json!(direction));
+        properties.insert("shipCategory".into(), json!(category));
+        insert_number(&mut properties, row, "count", "crossingCount");
+        insert_number(&mut properties, row, "total_dwt", "totalDeadweightTonnage");
+        insert_number(&mut properties, row, "avg_dwt", "averageDeadweightTonnage");
+        finish_properties(
+            &mut properties,
+            count,
+            "vessel crossings",
+            "24-hour directional Hormuz crossing mix by vessel class, count, aggregate tonnage, and average vessel size.",
+        );
+        add_correlation_keys(&mut properties, &["hormuz-crossing-mix".into(), format!("direction:{direction}")]);
+        entity.properties = properties;
+        Some(entity)
+    }).collect()
+}
+
+fn parse_sanctions_summary(
+    payload: &Value,
+    plugin_id: &str,
+    context: &SourceContext,
+) -> Vec<GeoEntity> {
+    let timestamp = text(payload.get("last_refreshed"))
+        .and_then(|value| parse_timestamp_str(&value))
+        .unwrap_or_else(Utc::now);
+    let total = number(payload, "total_listed");
+    let mut entity = make_entity(
+        "hormuz-sanctions-summary".into(),
+        plugin_id,
+        context,
+        timestamp,
+        "Hormuz sanctions exposure summary".into(),
+    );
+    let mut properties = shared_correlation_properties(context);
+    properties.insert("newsCategory".into(), json!("sanctions-maritime-risk"));
+    properties.insert(
+        "publisher".into(),
+        json!("Strait of Hormuz Ship Monitor / OpenSanctions"),
+    );
+    for key in [
+        "confirmed",
+        "possible",
+        "confirmed_24h",
+        "possible_24h",
+        "confirmed_in_strait",
+        "possible_in_strait",
+        "period_hours",
+        "total_listed",
+    ] {
+        insert_number(&mut properties, payload, key, &key.replace('_', "-"));
+    }
+    insert_text(&mut properties, payload, "source", "source");
+    finish_properties(
+        &mut properties,
+        total,
+        "listed entities",
+        "Sanctions-list exposure summary using confirmed/possible vessel matches, 24-hour sightings, in-strait presence, and total listed entities.",
+    );
+    add_correlation_keys(
+        &mut properties,
+        &[
+            "sanctions-risk".into(),
+            "dark-fleet".into(),
+            "hormuz-vessels".into(),
+        ],
+    );
+    entity.properties = properties;
+    vec![entity]
+}
+
+fn parse_sts_transfers(
+    payload: &Value,
+    plugin_id: &str,
+    context: &SourceContext,
+    limit: usize,
+) -> Vec<GeoEntity> {
+    let Some(transfers) = payload
+        .get("sts")
+        .and_then(|sts| sts.get("transfers"))
+        .and_then(Value::as_array)
+    else {
+        return vec![];
+    };
+    transfers.iter().take(limit).filter_map(|row| {
+        let latitude = number(row, "lat")?;
+        let longitude = number(row, "lon")?;
+        let giver = text(row.get("giver")).unwrap_or_else(|| "unknown".into());
+        let taker = text(row.get("taker")).unwrap_or_else(|| "unknown".into());
+        let start_ts = number(row, "start_ts").unwrap_or_default() as u64;
+        let small = row.get("small").cloned().unwrap_or(Value::Null);
+        let big = row.get("big").cloned().unwrap_or(Value::Null);
+        let small_name = text(small.get("name")).unwrap_or_else(|| "unknown vessel".into());
+        let big_name = text(big.get("name")).unwrap_or_else(|| "unknown vessel".into());
+        let timestamp = text(row.get("start"))
+            .and_then(|value| parse_timestamp_str(&value))
+            .unwrap_or_else(Utc::now);
+        let mut entity = make_entity(
+            format!("sts-{giver}-{taker}-{start_ts}"),
+            plugin_id,
+            context,
+            timestamp,
+            format!("{small_name} → {big_name} STS transfer"),
+        );
+        entity.latitude = latitude;
+        entity.longitude = longitude;
+        let mut properties = shared_correlation_properties(context);
+        properties.insert("newsCategory".into(), json!("ship-to-ship-transfer-risk"));
+        properties.insert("publisher".into(), json!("Strait of Hormuz Ship Monitor"));
+        for (source, target) in [
+            ("area", "area"), ("kind", "status"), ("start", "startTime"), ("end", "endTime"),
+        ] {
+            insert_text(&mut properties, row, source, target);
+        }
+        for (source, target) in [
+            ("barrels", "estimatedBarrels"), ("counted_barrels", "countedBarrels"), ("new_barrels", "newBarrels"),
+            ("hours", "transferHours"), ("closest_m", "closestApproachMeters"), ("polls", "observationPolls"),
+        ] {
+            insert_number(&mut properties, row, source, target);
+        }
+        for (prefix, vessel) in [("small", &small), ("big", &big)] {
+            for (source, target) in [
+                ("name", "Name"), ("mmsi", "Mmsi"), ("imo", "Imo"), ("flag", "Flag"), ("category", "Category"),
+            ] {
+                insert_text(&mut properties, vessel, source, &format!("{prefix}{target}"));
+            }
+            insert_number(&mut properties, vessel, "dwt", &format!("{prefix}Dwt"));
+            if let Some(value) = vessel.get("sanctioned") {
+                properties.insert(format!("{prefix}Sanctioned"), value.clone());
+            }
+        }
+        if let Some(value) = row.get("open").and_then(Value::as_bool) {
+            properties.insert("open".into(), json!(value));
+        }
+        if let Some(value) = row.get("counted_in").and_then(Value::as_array) {
+            properties.insert("countedIn".into(), json!(value));
+        }
+        finish_properties(
+            &mut properties,
+            number(row, "barrels"),
+            "estimated barrels",
+            "Exact-location ship-to-ship transfer analysis using vessel pairing, transfer barrels, closest approach, duration, open status, and sanctions exposure.",
+        );
+        add_correlation_keys(&mut properties, &["sts-transfer".into(), "dark-fleet-risk".into(), "fujairah".into()]);
+        entity.properties = properties;
+        Some(entity)
+    }).collect()
+}
+
+fn inventory_region_coordinates(key: &str, context: &SourceContext) -> (f64, f64, String) {
+    let region = key.split('/').nth(1).unwrap_or("global");
+    let (latitude, longitude) = match region {
+        "us" => (38.9, -77.0),
+        "eu" => (50.85, 4.35),
+        "gb" => (51.5, -0.12),
+        "in" => (28.61, 77.2),
+        "jp" => (35.68, 139.69),
+        "kr" => (37.56, 126.97),
+        "sa" => (24.71, 46.68),
+        _ => (context.latitude, context.longitude),
+    };
+    (latitude, longitude, region.into())
+}
+
+fn parse_inventory_series(
+    payload: &Value,
+    plugin_id: &str,
+    context: &SourceContext,
+    limit: usize,
+) -> Vec<GeoEntity> {
+    let Some(points) = payload.get("points").and_then(Value::as_array) else {
+        return vec![];
+    };
+    let key = text(payload.get("key")).unwrap_or_else(|| "energy-inventory".into());
+    let unit = text(payload.get("unit")).unwrap_or_else(|| "units".into());
+    let reversed = points.iter().rev().take(limit).collect::<Vec<_>>();
+    reversed.iter().enumerate().filter_map(|(index, row)| {
+        let date = text(row.get("date"))?;
+        let value = number(row, "value")?;
+        let timestamp = day_timestamp(&date).unwrap_or_else(Utc::now);
+        let (latitude, longitude, region) = inventory_region_coordinates(&key, context);
+        let mut entity = make_entity(
+            format!("{}-{date}", key.replace('/', "-")),
+            plugin_id,
+            context,
+            timestamp,
+            format!("{} inventory — {date}", key),
+        );
+        entity.latitude = latitude;
+        entity.longitude = longitude;
+        let mut properties = shared_correlation_properties(context);
+        properties.insert("newsCategory".into(), json!("energy-inventories"));
+        properties.insert("publisher".into(), json!("Strait of Hormuz Ship Monitor inventory aggregation"));
+        properties.insert("inventoryKey".into(), json!(key));
+        properties.insert("region".into(), json!(region));
+        properties.insert("unit".into(), json!(unit));
+        properties.insert("date".into(), json!(date));
+        properties.insert("value".into(), json!(value));
+        if let Some(previous) = reversed.get(index + 1).and_then(|row| number(row, "value")) {
+            properties.insert("previousValue".into(), json!(previous));
+            properties.insert("change".into(), json!(value - previous));
+            if previous != 0.0 {
+                properties.insert("changePercent".into(), json!((value - previous) / previous * 100.0));
+            }
+        }
+        if let Some(prelim) = row.get("prelim").and_then(Value::as_bool) {
+            properties.insert("preliminary".into(), json!(prelim));
+        }
+        finish_properties(
+            &mut properties,
+            Some(value),
+            &unit,
+            "Energy-inventory time-series level, sequential change, percent change, regional scarcity, and commodity-market correlation.",
+        );
+        add_correlation_keys(&mut properties, &["energy-inventories".into(), format!("inventory-key:{key}")]);
         entity.properties = properties;
         Some(entity)
     }).collect()
@@ -702,6 +993,28 @@ pub fn parse_maritime_chokepoint(
         "fujairah-bypass-calls" => parse_bypass_calls(payload, plugin_id, context, limit),
         "energy-inventory-summary" => parse_inventory_summary(payload, plugin_id, context, limit),
         "ukmto-incidents" => parse_ukmto_incidents(payload, plugin_id, context, limit),
+        "fujairah-bypass-daily" => payload
+            .get("days")
+            .and_then(Value::as_array)
+            .map(|rows| parse_daily_rows(rows, plugin_id, context, limit, dataset_kind))
+            .unwrap_or_default(),
+        "fujairah-sts-daily" => payload
+            .get("sts")
+            .and_then(|sts| sts.get("days"))
+            .and_then(Value::as_array)
+            .map(|rows| parse_daily_rows(rows, plugin_id, context, limit, dataset_kind))
+            .unwrap_or_default(),
+        "hormuz-zone-vessel-mix" => payload
+            .as_array()
+            .map(|rows| parse_zone_vessel_mix(rows, plugin_id, context, limit))
+            .unwrap_or_default(),
+        "hormuz-crossing-type-mix" => payload
+            .as_array()
+            .map(|rows| parse_crossing_type_mix(rows, plugin_id, context, limit))
+            .unwrap_or_default(),
+        "hormuz-sanctions-summary" => parse_sanctions_summary(payload, plugin_id, context),
+        "fujairah-sts-transfers" => parse_sts_transfers(payload, plugin_id, context, limit),
+        "energy-inventory-series" => parse_inventory_series(payload, plugin_id, context, limit),
         "bab-crossings" => payload
             .as_array()
             .map(|rows| parse_bab_crossings(rows, plugin_id, context, limit))

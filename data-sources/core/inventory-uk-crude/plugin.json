@@ -1,0 +1,59 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "maritime-chokepoint",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://hormuz.data-tracking.net/api/inventories/series?key=jodi/gb/crude"
+  },
+  "description": "Monthly UK crude-oil inventory history with sequential changes and Brent-market correlations.",
+  "format": "declarative",
+  "id": "earth.inventory-uk-crude",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "UK Crude Inventories",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 104
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Global energy inventory hubs",
+    "anchorLatitude": 20.0,
+    "anchorLongitude": 0.0,
+    "assetClass": "energy-logistics",
+    "correlationKeywords": [
+      "energy-inventories",
+      "crude-oil",
+      "inventory-history"
+    ],
+    "datasetKind": "energy-inventory-series",
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://hormuz.data-tracking.net/",
+    "license": "CC BY 4.0; UKMTO incident text under Open Government Licence v3.0",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.global-energy-inventory-monitor",
+      "earth.keylevels-wti-crude",
+      "earth.eia-weekly-crude-stocks"
+    ],
+    "theme": "maritime-chokepoints",
+    "updateStrategy": "poll"
+  }
+}

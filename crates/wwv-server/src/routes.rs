@@ -571,6 +571,17 @@ pub(crate) fn same_origin_browser_request(headers: &HeaderMap) -> bool {
     let Ok(url) = url::Url::parse(origin) else {
         return false;
     };
+    let Ok(host_url) = url::Url::parse(&format!("http://{host}")) else {
+        return false;
+    };
+    let host_name = host_url.host_str().unwrap_or_default();
+    let loopback_host = host_name.eq_ignore_ascii_case("localhost")
+        || host_name
+            .parse::<std::net::IpAddr>()
+            .is_ok_and(|address| address.is_loopback());
+    if !loopback_host {
+        return false;
+    }
     let mut authority = url.host_str().unwrap_or_default().to_ascii_lowercase();
     if let Some(port) = url.port() {
         authority.push(':');
@@ -1902,6 +1913,21 @@ mod tests {
             "https://evil.example".parse().unwrap(),
         );
         assert!(!super::same_origin_browser_request(&headers));
+        headers.insert(
+            axum::http::header::ORIGIN,
+            "http://127.0.0.1:8080".parse().unwrap(),
+        );
+        assert!(super::same_origin_browser_request(&headers));
+        headers.insert(
+            axum::http::header::HOST,
+            "loopback.evil.example:8080".parse().unwrap(),
+        );
+        headers.insert(
+            axum::http::header::ORIGIN,
+            "http://loopback.evil.example:8080".parse().unwrap(),
+        );
+        assert!(!super::same_origin_browser_request(&headers));
+        headers.insert(axum::http::header::HOST, "127.0.0.1:8080".parse().unwrap());
         headers.remove(axum::http::header::ORIGIN);
         assert!(!super::same_origin_browser_request(&headers));
     }

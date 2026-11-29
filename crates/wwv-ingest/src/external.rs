@@ -97,7 +97,7 @@ pub struct ExternalSource {
     pub package_path: PathBuf,
 }
 
-fn interpolate_env(raw: &str) -> Result<String, String> {
+fn interpolate_env(raw: &str, secrets: &mut Vec<String>) -> Result<String, String> {
     let mut output = String::new();
     let mut rest = raw;
     while let Some(start) = rest.find("${") {
@@ -109,6 +109,7 @@ fn interpolate_env(raw: &str) -> Result<String, String> {
         let name = &after[..end];
         let value =
             std::env::var(name).map_err(|_| format!("missing environment variable {name}"))?;
+        secrets.push(value.clone());
         output.push_str(&value);
         rest = &after[end + 1..];
     }
@@ -1504,25 +1505,26 @@ fn source_from_manifest(path: &Path, manifest: PluginManifest) -> Result<Externa
         .data_source
         .clone()
         .ok_or_else(|| "manifest has no dataSource".to_owned())?;
+    let mut secret_values: Vec<String> = Vec::new();
     if let Some(requirements) = &manifest.requires {
         for env_var in &requirements.env_vars {
-            if std::env::var(env_var)
-                .ok()
-                .filter(|value| !value.is_empty())
-                .is_none()
-            {
-                return Err(format!(
-                    "required environment variable {env_var} is not set"
-                ));
+            match std::env::var(env_var) {
+                Ok(value) if !value.is_empty() => secret_values.push(value),
+                _ => {
+                    return Err(format!(
+                        "required environment variable {env_var} is not set"
+                    ));
+                }
             }
         }
     }
-    let mut url = interpolate_env(&data_source.url)?;
+    let mut url = interpolate_env(&data_source.url, &mut secret_values)?;
     if let Some(auth) = &data_source.auth {
         if auth.auth_type == "query" {
             let value = std::env::var(&auth.env_var)
                 .map_err(|_| format!("missing auth environment variable {}", auth.env_var))?;
             if !value.is_empty() {
+                secret_values.push(value.clone());
                 let separator = if url.contains('?') { '&' } else { '?' };
                 url = format!(
                     "{url}{separator}{}={}",
@@ -1533,18 +1535,24 @@ fn source_from_manifest(path: &Path, manifest: PluginManifest) -> Result<Externa
         }
     }
     let parser = parser_for_manifest(&manifest)?;
-    let mut source = HttpSource::new(url, manifest.clone(), parser);
+    let mut headers_resolved: Vec<(String, String)> = Vec::new();
     if let Some(headers) = &data_source.headers {
         for (name, value) in headers {
-            source = source.with_header(name.clone(), interpolate_env(value)?);
+            headers_resolved.push((name.clone(), interpolate_env(value, &mut secret_values)?));
         }
     }
     if let Some(auth) = &data_source.auth {
         if auth.auth_type == "header" {
             let value = std::env::var(&auth.env_var)
                 .map_err(|_| format!("missing auth environment variable {}", auth.env_var))?;
-            source = source.with_header(auth.key.clone(), value);
+            secret_values.push(value.clone());
+            headers_resolved.push((auth.key.clone(), value));
         }
+    }
+    let mut source =
+        HttpSource::new(url, manifest.clone(), parser).with_secret_values(secret_values);
+    for (name, value) in headers_resolved {
+        source = source.with_header(name, value);
     }
     Ok(ExternalSource {
         source: Arc::new(source),

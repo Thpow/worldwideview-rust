@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """End-to-end email auth smoke against a running PostgreSQL-backed wwv-server."""
-import argparse,base64,http.cookiejar,json,sys,time,urllib.error,urllib.request
+import argparse,base64,http.cookiejar,json,sys,time,urllib.error,urllib.parse,urllib.request
 p=argparse.ArgumentParser();p.add_argument('--url',default='http://127.0.0.1:18099');a=p.parse_args()
 jar=http.cookiejar.CookieJar();op=urllib.request.build_opener(urllib.request.HTTPCookieProcessor(jar))
 def req(path,method='GET',body=None):
@@ -23,7 +23,22 @@ def raw_req(path,method='GET',body=None):
 checks=[]
 def check(name,ok,detail=''):checks.append({'name':name,'pass':bool(ok),'detail':detail})
 def header_location(h):return h.get('Location') or h.get('location','')
+
+def raw_form_req(path,form):
+ data=urllib.parse.urlencode(form).encode();r=urllib.request.Request(a.url+path,data=data,method='POST',headers={'Content-Type':'application/x-www-form-urlencoded','Origin':a.url})
+ try:
+  with no_redirect_op.open(r,timeout=15) as x:return x.status,dict(x.headers),x.read()
+ except urllib.error.HTTPError as e:return e.code,dict(e.headers),e.read()
+
+def raw_text_req(path,text):
+ r=urllib.request.Request(a.url+path,data=text.encode(),method='POST',headers={'Content-Type':'text/plain','Origin':a.url})
+ try:
+  with no_redirect_op.open(r,timeout=15) as x:return x.status,dict(x.headers),x.read()
+ except urllib.error.HTTPError as e:return e.code,dict(e.headers),e.read()
 email=f'wwv-smoke-{int(time.time()*1000)}@example.com';password='Sm0ke-Trail-923x'
+form_email=f'wwv-form-{int(time.time()*1000)}@example.com'
+s,h,raw=raw_form_req('/api/ba/sign-up/email',{'name':'Form Smoke','email':form_email,'password':password});payload=json.loads(raw or b'{}');check('email sign-up accepts form-encoded body',s==200 and payload.get('user',{}).get('email')==form_email,f'status={s}')
+s,h,raw=raw_text_req('/api/ba/sign-in/email','email=x');check('email sign-in rejects disallowed media type',s==415 and b'UNSUPPORTED_MEDIA_TYPE' in raw and b'text/plain' in raw,f'status={s}')
 s,b=req('/api/ba/sign-up/email','POST',{'name':'Smoke Test','email':email,'password':password});check('email sign-up creates session',s==200 and b.get('user',{}).get('email')==email and len(jar)>0,f'status={s}')
 s,b=req('/api/ba/session');check('session endpoint returns user',s==200 and b and b.get('user',{}).get('email')==email,f'status={s}')
 s,b=req('/api/v1/entities/search?q=quake');check('authenticated entity search authorized',s==200 and isinstance(b,dict),f'status={s}')
@@ -65,6 +80,8 @@ s,b=req('/api/ba/sign-out','POST',{});check('sign-out succeeds',s==200 and b.get
 s,b=req('/api/ba/session');check('sign-out invalidates session',s==200 and b is None,f'status={s}')
 s,b=req('/api/v1/entities/search?q=quake');check('protected API rejects signed-out session',s==401,f'status={s}')
 s,b=req('/api/ba/sign-in/email','POST',{'email':email,'password':password});check('email sign-in creates fresh session',s==200 and b.get('user',{}).get('email')==email,f'status={s}')
+s,h,raw=raw_form_req('/api/ba/sign-in/email',{'email':email,'password':password});payload=json.loads(raw or b'{}');check('email sign-in accepts form-encoded body',s==200 and payload.get('user',{}).get('email')==email,f'status={s}')
+s,h,raw=raw_form_req('/api/ba/sign-up/email',{'name':'Form Smoke'});check('email sign-up validates form-encoded body',s==400 and b'received undefined' in raw,f'status={s}')
 s,b=req('/api/ba/sign-in/email','POST',{'email':'not-an-email','password':password});check('email sign-in rejects invalid email shape',s==400 and b.get('code')=='INVALID_EMAIL',f'status={s}')
 s,h,raw=raw_req('/api/ba/update-user','POST',{'name':'Smoke Test Updated'});payload=json.loads(raw or b'{}');cookie=h.get('Set-Cookie') or h.get('set-cookie','');check('update-user refreshes session cookie',s==200 and payload.get('status') is True and 'better-auth.session_token=' in cookie,f'status={s}')
 s,b=req('/api/ba/update-user','POST',{'unknown':'ignored'});check('update-user ignores unknown-only input as no fields',s==400 and b.get('message')=='No fields to update',f'status={s}')

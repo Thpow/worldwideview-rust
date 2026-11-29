@@ -139,9 +139,14 @@ fn json_body_object(
 }
 
 fn parse_email_credentials(
-    body: &Value,
+    body: &Option<Value>,
     sign_up: bool,
 ) -> Result<EmailCredentials, (StatusCode, Json<Value>)> {
+    let Some(body) = body else {
+        return Err(validation_error(vec![
+            "[body] Invalid input: expected object, received undefined".to_owned(),
+        ]));
+    };
     let Some(object) = body.as_object() else {
         return Err(validation_error(vec![format!(
             "[body] Invalid input: expected object, received {}",
@@ -610,11 +615,65 @@ fn random_session_token() -> String {
         .collect()
 }
 
+fn parse_credential_media_body(
+    headers: &HeaderMap,
+    bytes: &axum::body::Bytes,
+) -> Result<Option<Value>, (StatusCode, Json<Value>)> {
+    const ALLOWED: &str = "application/x-www-form-urlencoded, application/json";
+    let content_type = headers
+        .get(header::CONTENT_TYPE)
+        .and_then(|value| value.to_str().ok())
+        .unwrap_or_default();
+    let media_type = content_type
+        .split(';')
+        .next()
+        .unwrap_or_default()
+        .trim()
+        .to_ascii_lowercase();
+    if media_type.is_empty() {
+        if bytes.is_empty() {
+            return Ok(None);
+        }
+        return Err(error(
+            StatusCode::UNSUPPORTED_MEDIA_TYPE,
+            "UNSUPPORTED_MEDIA_TYPE",
+            &format!("Content-Type is required. Allowed types: {ALLOWED}"),
+        ));
+    }
+    if media_type != "application/x-www-form-urlencoded" && media_type != "application/json" {
+        return Err(error(
+            StatusCode::UNSUPPORTED_MEDIA_TYPE,
+            "UNSUPPORTED_MEDIA_TYPE",
+            &format!("Content-Type \"{content_type}\" is not allowed. Allowed types: {ALLOWED}"),
+        ));
+    }
+    if bytes.is_empty() {
+        return Ok(None);
+    }
+    if media_type == "application/json" {
+        return serde_json::from_slice::<Value>(bytes)
+            .map(Some)
+            .map_err(|_| {
+                error(
+                    StatusCode::BAD_REQUEST,
+                    "BAD_REQUEST",
+                    "Invalid JSON in request body",
+                )
+            });
+    }
+    let mut object = serde_json::Map::new();
+    for (key, value) in url::form_urlencoded::parse(bytes) {
+        object.insert(key.into_owned(), Value::String(value.into_owned()));
+    }
+    Ok(Some(Value::Object(object)))
+}
+
 async fn sign_up_email(
     State(state): State<AppState>,
     headers: HeaderMap,
-    Json(raw_body): Json<Value>,
+    body_bytes: axum::body::Bytes,
 ) -> Result<Response, (StatusCode, Json<Value>)> {
+    let raw_body = parse_credential_media_body(&headers, &body_bytes)?;
     let body = parse_email_credentials(&raw_body, true)?;
     if resolve_server_edition() == wwv_core::Edition::Demo {
         return Err(error(
@@ -726,8 +785,9 @@ async fn sign_up_email(
 async fn sign_in_email(
     State(state): State<AppState>,
     headers: HeaderMap,
-    Json(raw_body): Json<Value>,
+    body_bytes: axum::body::Bytes,
 ) -> Result<Response, (StatusCode, Json<Value>)> {
+    let raw_body = parse_credential_media_body(&headers, &body_bytes)?;
     let body = parse_email_credentials(&raw_body, false)?;
     if !valid_email(&body.email) {
         return Err(error(

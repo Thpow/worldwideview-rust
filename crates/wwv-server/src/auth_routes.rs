@@ -5677,13 +5677,14 @@ async fn unlink_account(
     headers: HeaderMap,
     Json(body): Json<Value>,
 ) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
-    let Some(user_id) = authenticate_session(&state, &headers).await else {
-        return Err(error(
-            StatusCode::UNAUTHORIZED,
-            "UNAUTHORIZED",
-            "Unauthorized",
-        ));
-    };
+    let object = json_body_object(&body)?;
+    let mut issues = Vec::new();
+    let provider_value = required_string_field(object, "providerId", &mut issues);
+    let account_id_value = optional_string(object, "accountId", &mut issues);
+    if !issues.is_empty() {
+        return Err(validation_error(issues));
+    }
+    let user_id = authenticate_fresh_session(&state, &headers).await?;
     let db = database(&state)?;
     let count: i64 = sqlx::query_scalar(r#"SELECT count(*) FROM account WHERE "userId"=$1"#)
         .bind(&user_id)
@@ -5703,11 +5704,8 @@ async fn unlink_account(
             "You can't unlink your last account",
         ));
     }
-    let provider = body
-        .get("providerId")
-        .and_then(Value::as_str)
-        .unwrap_or_default();
-    let account_id = body.get("accountId").and_then(Value::as_str);
+    let provider = provider_value.as_deref().unwrap_or_default();
+    let account_id = account_id_value.as_deref();
     let deleted = if let Some(account_id) = account_id {
         sqlx::query(
             r#"DELETE FROM account WHERE "userId"=$1 AND "providerId"=$2 AND "accountId"=$3"#,
@@ -6325,19 +6323,19 @@ async fn reset_password(
     Ok(Json(json!({"status":true})))
 }
 
-async fn list_sessions(
-    State(state): State<AppState>,
-    headers: HeaderMap,
-) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
-    let Some(user_id) = authenticate_session(&state, &headers).await else {
+async fn authenticate_fresh_session(
+    state: &AppState,
+    headers: &HeaderMap,
+) -> Result<String, (StatusCode, Json<Value>)> {
+    let Some(user_id) = authenticate_session(state, headers).await else {
         return Err(error(
             StatusCode::UNAUTHORIZED,
             "UNAUTHORIZED",
             "Unauthorized",
         ));
     };
-    let db = database(&state)?;
-    let Some(token) = session_token_from_headers(&headers, state.secure_cookies) else {
+    let db = database(state)?;
+    let Some(token) = session_token_from_headers(headers, state.secure_cookies) else {
         return Err(error(
             StatusCode::UNAUTHORIZED,
             "UNAUTHORIZED",
@@ -6363,6 +6361,15 @@ async fn list_sessions(
             "Session is not fresh",
         ));
     }
+    Ok(user_id)
+}
+
+async fn list_sessions(
+    State(state): State<AppState>,
+    headers: HeaderMap,
+) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
+    let user_id = authenticate_fresh_session(&state, &headers).await?;
+    let db = database(&state)?;
     let rows: Vec<(String,String,String,chrono::DateTime<Utc>,Option<String>,Option<String>,Option<String>,chrono::DateTime<Utc>,chrono::DateTime<Utc>)> = sqlx::query_as(
         r#"SELECT id,"userId",token,"expiresAt","ipAddress","userAgent","activeOrganizationId","createdAt","updatedAt" FROM session WHERE "userId"=$1 AND "expiresAt">now() ORDER BY "createdAt" ASC"#,
     )

@@ -4346,6 +4346,46 @@ NEWS_AND_TRADING_SOURCES.append(rss_news_source(
     'Utility Dive utility regulation, grid reliability, power markets, renewables, transmission and electricity-policy news correlated with power prices, weather and infrastructure.', 'https://www.utilitydive.com/feeds/news/', 'economic', 'Washington energy policy center', 38.895, -77.036,
     'power-markets', 'energy-commodity', ['utilities', 'power-markets', 'grid', 'renewables'], ['earth.wri-power-plants', 'earth.elexon-gb-system-prices'], color='#f97316',
 ))
+NEWS_AND_TRADING_SOURCES.append(rss_news_source(
+    'earth.constructiondive-construction-news', 'Construction Dive News',
+    'US construction, infrastructure, labor, materials, project and contractor news correlated with housing, industrial equities, commodities and public spending.', 'https://www.constructiondive.com/feeds/news/', 'economic', 'Washington construction policy center', 38.895, -77.036,
+    'construction-industrial', 'industrial-equity', ['construction', 'infrastructure', 'materials', 'housing'], ['earth.fred-houst', 'earth.keylevels-industrials-xli'], color='#a3e635',
+))
+NEWS_AND_TRADING_SOURCES.append(rss_news_source(
+    'earth.manufacturingdive-industrial-news', 'Manufacturing Dive News',
+    'US manufacturing, factory investment, supply-chain, automation, labor and industrial-policy news correlated with production, sector ETFs and logistics.', 'https://www.manufacturingdive.com/feeds/news/', 'economic', 'Washington manufacturing policy center', 38.895, -77.036,
+    'manufacturing-industrial', 'industrial-equity', ['manufacturing', 'factories', 'supply-chain', 'automation'], ['earth.fred-indpro', 'earth.options-industrials-xli'], color='#a3e635',
+))
+NEWS_AND_TRADING_SOURCES.append(rss_news_source(
+    'earth.retaildive-consumer-news', 'Retail Dive Consumer News',
+    'US retail, e-commerce, consumer-demand, inventory, pricing and supply-chain news correlated with consumption, retail earnings and consumer-discretionary positioning.', 'https://www.retaildive.com/feeds/news/', 'economic', 'New York retail market', 40.706, -74.011,
+    'consumer-retail', 'consumer-equity', ['retail', 'e-commerce', 'consumer-demand', 'inventories'], ['earth.fred-rsafs', 'earth.options-discretionary-xly'], color='#f472b6',
+))
+NEWS_AND_TRADING_SOURCES.append(rss_news_source(
+    'earth.fooddive-food-news', 'Food Dive Food Industry News',
+    'US food manufacturing, grocery, input-cost, supply-chain, agriculture and consumer-staples news correlated with crop prices, inflation and consumer staples.', 'https://www.fooddive.com/feeds/news/', 'economic', 'New York food industry center', 40.706, -74.011,
+    'food-consumer', 'consumer-equity', ['food', 'groceries', 'agriculture', 'consumer-staples'], ['earth.fred-rsafs', 'earth.keylevels-corn'], color='#84cc16',
+))
+NEWS_AND_TRADING_SOURCES.append(rss_news_source(
+    'earth.biopharmadive-biotech-news', 'BioPharma Dive News',
+    'Biotech and pharmaceutical trial, approval, regulation, manufacturing and market news correlated with XBI/XLV positioning, FDA catalysts and healthcare volatility.', 'https://www.biopharmadive.com/feeds/news/', 'economic', 'Washington pharmaceutical policy center', 38.895, -77.036,
+    'biotech-pharma', 'healthcare-equity', ['biotech', 'pharma', 'FDA', 'drug-approvals'], ['earth.options-biotech-xbi', 'earth.options-healthcare-xlv'], color='#22d3ee',
+))
+NEWS_AND_TRADING_SOURCES.append(rss_news_source(
+    'earth.pharmatech-pharma-news', 'Pharmaceutical Technology News',
+    'Pharmaceutical Technology drug-development, manufacturing, regulation, trials and pharma-supply-chain news correlated with healthcare equities and FDA catalysts.', 'https://www.pharmaceutical-technology.com/feed/', 'economic', 'London pharmaceutical media center', 51.507, -0.128,
+    'pharma-manufacturing', 'healthcare-equity', ['pharmaceuticals', 'drug-development', 'manufacturing', 'regulation'], ['earth.biopharmadive-biotech-news', 'earth.options-healthcare-xlv'], color='#22d3ee',
+))
+NEWS_AND_TRADING_SOURCES.append(rss_news_source(
+    'earth.semiconductordigest-news', 'Semiconductor Digest News',
+    'Semiconductor Digest fabrication, packaging, equipment, materials and chip-supply-chain news correlated with semiconductor ETFs, Taiwan/Asia manufacturing and AI infrastructure.', 'https://www.semiconductor-digest.com/feed/', 'economic', 'Arizona semiconductor manufacturing hub', 33.448, -112.074,
+    'semiconductor-supply-chain', 'technology-equity', ['semiconductors', 'fabs', 'chip-equipment', 'supply-chain'], ['earth.options-semiconductor-smh', 'earth.google-news-semiconductor-technology'], color='#a3e635',
+))
+NEWS_AND_TRADING_SOURCES.append(rss_news_source(
+    'earth.eenewseurope-electronics-news', 'eeNews Europe Electronics News',
+    'European electronics, semiconductor, embedded-systems, power-electronics and chip-supply-chain news correlated with semiconductor manufacturing and industrial technology.', 'https://www.eenewseurope.com/en/feed/', 'economic', 'Brussels electronics media center', 50.85, 4.352,
+    'semiconductor-electronics', 'technology-equity', ['semiconductors', 'electronics', 'Europe', 'power-electronics'], ['earth.semiconductordigest-news', 'earth.options-semiconductor-soxx'], color='#a3e635',
+))
 SOURCES.extend(NEWS_AND_TRADING_SOURCES)
 
 

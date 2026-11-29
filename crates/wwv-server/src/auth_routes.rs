@@ -5374,7 +5374,7 @@ fn admin_session_cookie(value: &str, secure: bool) -> String {
     format!(
         "{}={}; Path=/; HttpOnly; SameSite=Lax{}",
         admin_cookie_name(secure),
-        signed_cookie_value(value),
+        sign_cookie_value(value),
         if secure { "; Secure" } else { "" }
     )
 }
@@ -5745,10 +5745,17 @@ async fn admin_impersonate_user(
     sqlx::query(r#"INSERT INTO session (id,"userId",token,"expiresAt","impersonatedBy") VALUES ($1,$2,$3,$4,$5)"#)
         .bind(&session_id).bind(target_id).bind(&token).bind(expires).bind(&actor_id).execute(db.pool()).await
         .map_err(|err| error(StatusCode::INTERNAL_SERVER_ERROR, "FAILED_TO_CREATE_USER", &err.to_string()))?;
+    let original_dont_remember = has_dont_remember_cookie(&headers, state.secure_cookies);
+    let admin_cookie_payload = if original_dont_remember {
+        format!("{admin_token}:true")
+    } else {
+        format!("{admin_token}:")
+    };
     let mut response_headers = HeaderMap::new();
     for value in [
-        session_cookie(&token, state.secure_cookies),
-        admin_session_cookie(&admin_token, state.secure_cookies),
+        session_cookie_with_memory(&token, state.secure_cookies, false),
+        dont_remember_cookie(state.secure_cookies),
+        admin_session_cookie(&admin_cookie_payload, state.secure_cookies),
     ] {
         response_headers.append(
             header::SET_COOKIE,
@@ -5801,13 +5808,17 @@ async fn admin_stop_impersonating(
         ));
     };
     let signed = cookie_value_named(&headers, admin_cookie_name(state.secure_cookies))
-        .and_then(|value| verify_signed_cookie_value(&value));
-    let Some(admin_token) = signed else {
+        .and_then(|value| verify_cookie_value(&value));
+    let Some(admin_payload) = signed else {
         return Err(error(
             StatusCode::INTERNAL_SERVER_ERROR,
             "FAILED_TO_FIND_ADMIN_SESSION",
             "Failed to find admin session",
         ));
+    };
+    let (admin_token, original_dont_remember) = match admin_payload.split_once(':') {
+        Some((token, marker)) => (token.to_owned(), !marker.is_empty()),
+        None => (admin_payload, false),
     };
     let admin_user = get_session_user(db.pool(), &admin_token)
         .await
@@ -5830,10 +5841,14 @@ async fn admin_stop_impersonating(
         .await
         .ok();
     let mut response_headers = HeaderMap::new();
-    for value in [
-        session_cookie(&admin_token, state.secure_cookies),
+    let mut cookies = vec![
+        session_cookie_with_memory(&admin_token, state.secure_cookies, !original_dont_remember),
         expired_admin_session_cookie(state.secure_cookies),
-    ] {
+    ];
+    if original_dont_remember {
+        cookies.push(dont_remember_cookie(state.secure_cookies));
+    }
+    for value in cookies {
         response_headers.append(
             header::SET_COOKIE,
             HeaderValue::from_str(&value).map_err(|_| {

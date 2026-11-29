@@ -52,6 +52,7 @@ pub mod scheduler;
 mod sec_company;
 mod sec_edgar;
 mod sec_ftd;
+mod space_weather;
 mod spp;
 pub mod support;
 pub mod treasury;

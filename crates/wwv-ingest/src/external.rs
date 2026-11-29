@@ -73,6 +73,7 @@ use crate::polymarket::parse_polymarket_markets;
 use crate::sec_company::parse_sec_company_facts;
 use crate::sec_edgar::{parse_sec_company_filings, parse_sec_current_filings_atom};
 use crate::sec_ftd::parse_sec_fails_to_deliver;
+use crate::space_weather::parse_space_weather;
 use crate::spp::parse_spp_realtime_prices;
 use crate::support::{
     parse_auto_csv, parse_csv_records, parse_json_bytes, BytesParser, CsvRecordMapping, HttpSource,
@@ -1508,6 +1509,33 @@ fn parser_for_manifest(manifest: &PluginManifest) -> Result<BytesParser, String>
             let payload: Value = serde_json::from_slice(bytes)
                 .map_err(|error| IngestError::Malformed(error.to_string()))?;
             Ok(parse_treasury_fiscal(
+                &payload,
+                &plugin_id,
+                &context,
+                &dataset_kind,
+                limit,
+            ))
+        }));
+    }
+
+    if format == "space-weather" {
+        let metadata = manifest.source_metadata.as_ref().ok_or_else(|| {
+            "space-weather sources require x-wwv-source anchorLatitude and anchorLongitude"
+                .to_owned()
+        })?;
+        let context = context_from_metadata(Some(metadata)).ok_or_else(|| {
+            "space-weather sources require x-wwv-source anchorLatitude and anchorLongitude"
+                .to_owned()
+        })?;
+        let dataset_kind = metadata
+            .get("datasetKind")
+            .and_then(Value::as_str)
+            .ok_or_else(|| "space-weather sources require datasetKind".to_owned())?
+            .to_owned();
+        return Ok(Arc::new(move |bytes| {
+            let payload: Value = serde_json::from_slice(bytes)
+                .map_err(|error| IngestError::Malformed(error.to_string()))?;
+            Ok(parse_space_weather(
                 &payload,
                 &plugin_id,
                 &context,

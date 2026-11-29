@@ -1,0 +1,59 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "space-weather",
+    "method": "GET",
+    "pollInterval": 300000,
+    "url": "https://services.swpc.noaa.gov/json/planetary_k_index_1m.json"
+  },
+  "description": "Live planetary K-index geomagnetic-storm conditions with current/estimated Kp, 24-hour maximum, storm level, power-grid and satellite-drag correlations.",
+  "format": "declarative",
+  "id": "earth.noaa-planetary-k-index",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "NOAA Planetary K-index",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 10
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "NOAA Space Weather Prediction Center",
+    "anchorLatitude": 40.0,
+    "anchorLongitude": -105.3,
+    "assetClass": "critical-infrastructure",
+    "correlationKeywords": [
+      "geomagnetic-storm",
+      "space-weather",
+      "power-grid",
+      "satellites"
+    ],
+    "datasetKind": "kp-index",
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.swpc.noaa.gov/",
+    "license": "NOAA public data",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.noaa-aurora-ovation",
+      "earth.wri-power-plants"
+    ],
+    "theme": "space-weather",
+    "updateStrategy": "poll"
+  }
+}

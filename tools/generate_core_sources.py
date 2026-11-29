@@ -3844,6 +3844,57 @@ NEWS_AND_TRADING_SOURCES.append(hazard_context_source(
     ['volcanoes', 'monitoring-network', 'natural-disaster', 'aviation-hazard'], ['earth.usgs-elevated-volcano-alerts', 'earth.nasa-eonet-events'], 'US volcano monitoring network', 38.0, -112.0,
     mapping_spec=mapping('vnum', 'latitude', 'longitude', label='volcano_name', altitude='elevation_meters'), homepage='https://www.usgs.gov/volcanoes',
 ))
+
+def space_weather_source(id_, name, description, url, dataset_kind, keywords, related_layers,
+                         color="#a855f7", max_entities=100):
+    source = contextualize(
+        manifest(id_, name, description, "infrastructure", url, "space-weather", 300000, color,
+                 max_entities, homepage="https://www.swpc.noaa.gov/", license_name="NOAA public data"),
+        "NOAA Space Weather Prediction Center", 40.0, -105.3,
+        "space-weather", "critical-infrastructure", keywords, related_layers,
+    )
+    source["x-wwv-source"]["datasetKind"] = dataset_kind
+    return source
+
+NEWS_AND_TRADING_SOURCES.append(space_weather_source(
+    'earth.noaa-goes-xray-flux', 'NOAA GOES X-ray Solar Flare Flux',
+    'Live GOES solar X-ray flux by energy band with flare class, seven-day maximum, radio-blackout and power-grid risk correlations.', 'https://services.swpc.noaa.gov/json/goes/primary/xrays-7-day.json', 'xray-flux',
+    ['solar-flare', 'space-weather', 'power-grid', 'radio-blackout'], ['earth.noaa-aurora-ovation', 'earth.wri-power-plants'], color='#f97316', max_entities=20,
+))
+NEWS_AND_TRADING_SOURCES.append(space_weather_source(
+    'earth.noaa-planetary-k-index', 'NOAA Planetary K-index',
+    'Live planetary K-index geomagnetic-storm conditions with current/estimated Kp, 24-hour maximum, storm level, power-grid and satellite-drag correlations.', 'https://services.swpc.noaa.gov/json/planetary_k_index_1m.json', 'kp-index',
+    ['geomagnetic-storm', 'space-weather', 'power-grid', 'satellites'], ['earth.noaa-aurora-ovation', 'earth.wri-power-plants'], color='#a855f7', max_entities=10,
+))
+NEWS_AND_TRADING_SOURCES.append(space_weather_source(
+    'earth.noaa-space-weather-alerts', 'NOAA Space Weather Alerts',
+    'Latest NOAA Space Weather Prediction Center alerts, warnings, watches, and threshold crossings affecting satellites, power grids, aviation, and radio communications.', 'https://services.swpc.noaa.gov/products/alerts.json', 'alerts',
+    ['space-weather', 'alerts', 'satellites', 'critical-infrastructure'], ['earth.noaa-planetary-k-index', 'earth.noaa-goes-xray-flux', 'earth.wri-power-plants'], color='#dc2626', max_entities=100,
+))
+NEWS_AND_TRADING_SOURCES.append(hazard_context_source(
+    'earth.nhc-active-tropical-cyclones', 'NHC Active Tropical Cyclones',
+    'Currently active Atlantic and Pacific tropical cyclones from the National Hurricane Center with classification, intensity, pressure, movement, exact position, and advisory-product metadata.', 'natural-disaster', 'https://www.nhc.noaa.gov/CurrentStorms.json', 'json-mapped', 300000, '#f97316', 100,
+    ['hurricanes', 'tropical-cyclones', 'energy-infrastructure', 'insurance'], ['earth.kalshi-hurricane-risk-markets', 'earth.noaa-nws-active-alerts'], 'Atlantic hurricane basin', 25.0, -75.0,
+    mapping_spec=mapping('id', 'latitudeNumeric', 'longitudeNumeric', label='name', timestamp='lastUpdate'), array_path='activeStorms', homepage='https://www.nhc.noaa.gov/',
+))
+NEWS_AND_TRADING_SOURCES.append(rss_news_source(
+    'earth.nhc-atlantic-tropical-outlook', 'NHC Atlantic Tropical Cyclone Outlook',
+    'National Hurricane Center Atlantic tropical cyclone outlooks, advisories, watches, warnings, and disturbance intelligence for energy, insurance, shipping, and disaster-risk correlation.', "https://www.nhc.noaa.gov/index-at.xml", "natural-disaster",
+    "NHC tropical basin", 25.0, -75.0, "tropical-cyclones", "insurance-risk",
+    ['hurricanes','tropical-cyclones','weather-risk','insurance'], ['earth.nhc-active-tropical-cyclones','earth.kalshi-hurricane-risk-markets','earth.noaa-nws-active-alerts'], color="#f97316",
+))
+NEWS_AND_TRADING_SOURCES.append(rss_news_source(
+    'earth.nhc-east-pacific-tropical-outlook', 'NHC East Pacific Tropical Cyclone Outlook',
+    'National Hurricane Center Eastern Pacific tropical cyclone outlooks, advisories, watches, warnings, and disturbance intelligence for Mexico/US West Coast risk correlation.', "https://www.nhc.noaa.gov/index-ep.xml", "natural-disaster",
+    "NHC tropical basin", 15.0, -110.0, "tropical-cyclones", "insurance-risk",
+    ['hurricanes','tropical-cyclones','weather-risk','insurance'], ['earth.nhc-active-tropical-cyclones','earth.kalshi-hurricane-risk-markets','earth.noaa-nws-active-alerts'], color="#f97316",
+))
+NEWS_AND_TRADING_SOURCES.append(rss_news_source(
+    'earth.nhc-central-pacific-tropical-outlook', 'NHC Central Pacific Tropical Cyclone Outlook',
+    'Central Pacific Hurricane Center tropical cyclone outlooks, advisories, watches, warnings, and disturbance intelligence for Hawaii and Pacific logistics risk correlation.', "https://www.nhc.noaa.gov/index-cp.xml", "natural-disaster",
+    "NHC tropical basin", 20.0, -157.0, "tropical-cyclones", "insurance-risk",
+    ['hurricanes','tropical-cyclones','weather-risk','insurance'], ['earth.nhc-active-tropical-cyclones','earth.kalshi-hurricane-risk-markets','earth.noaa-nws-active-alerts'], color="#f97316",
+))
 SOURCES.extend(NEWS_AND_TRADING_SOURCES)
 
 

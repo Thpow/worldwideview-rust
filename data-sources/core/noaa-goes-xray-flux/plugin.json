@@ -1,0 +1,59 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "space-weather",
+    "method": "GET",
+    "pollInterval": 300000,
+    "url": "https://services.swpc.noaa.gov/json/goes/primary/xrays-7-day.json"
+  },
+  "description": "Live GOES solar X-ray flux by energy band with flare class, seven-day maximum, radio-blackout and power-grid risk correlations.",
+  "format": "declarative",
+  "id": "earth.noaa-goes-xray-flux",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "NOAA GOES X-ray Solar Flare Flux",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 20
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "NOAA Space Weather Prediction Center",
+    "anchorLatitude": 40.0,
+    "anchorLongitude": -105.3,
+    "assetClass": "critical-infrastructure",
+    "correlationKeywords": [
+      "solar-flare",
+      "space-weather",
+      "power-grid",
+      "radio-blackout"
+    ],
+    "datasetKind": "xray-flux",
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.swpc.noaa.gov/",
+    "license": "NOAA public data",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.noaa-aurora-ovation",
+      "earth.wri-power-plants"
+    ],
+    "theme": "space-weather",
+    "updateStrategy": "poll"
+  }
+}

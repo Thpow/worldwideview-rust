@@ -1,0 +1,59 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://feeds.feedburner.com/FINRARuleFilings"
+  },
+  "description": "FINRA rule filings covering proposed market-structure, broker-dealer, transparency, reporting, and trading-rule changes relevant to equity and options microstructure.",
+  "format": "declarative",
+  "id": "earth.finra-rule-filings",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "FINRA Rule Filings",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "FINRA Washington DC",
+    "anchorLatitude": 38.897,
+    "anchorLongitude": -77.029,
+    "assetClass": "equities",
+    "correlationKeywords": [
+      "FINRA",
+      "rule-filings",
+      "market-structure",
+      "trading-rules"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https:/",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.finra-regulatory-notices",
+      "earth.sec-press-releases",
+      "earth.options-sp500-spy"
+    ],
+    "theme": "regulation",
+    "updateStrategy": "poll"
+  }
+}

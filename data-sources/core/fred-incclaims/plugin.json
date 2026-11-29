@@ -1,0 +1,62 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "fred-series",
+    "headers": {
+      "user-agent": "curl/8.0 (compatible; WorldWideView data integration)"
+    },
+    "method": "GET",
+    "pollInterval": 21600000,
+    "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=INCCLAIMS"
+  },
+  "description": "Official FRED INCCLAIMS series for fred indiana continued unemployment claims with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.",
+  "format": "declarative",
+  "id": "earth.fred-incclaims",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "FRED Indiana Continued Unemployment Claims",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 1
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Indiana state capital",
+    "anchorLatitude": 39.77,
+    "anchorLongitude": -86.16,
+    "assetClass": "macro",
+    "correlationKeywords": [
+      "Indiana",
+      "continued-claims",
+      "labor-market",
+      "regional-economy"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://fred.stlouisfed.org/series/INCCLAIMS",
+    "license": "FRED public graph data; series-specific source terms apply",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.fred-ccsa",
+      "earth.fred-iniclaims",
+      "earth.fred-inur"
+    ],
+    "theme": "labor",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,8 +1,8 @@
-# CFTC Official News
+# Blockworks Crypto News
 
-WorldWideView Rust data-source package for `earth.cftc-official-news`.
+WorldWideView Rust data-source package for `earth.blockworks-crypto-news`.
 
-Commodity Futures Trading Commission releases covering derivatives enforcement, market regulation, commodity positions, crypto, and futures-market integrity.
+Blockworks institutional crypto, macro, ETF, derivatives, and digital-asset market headlines for trading correlation.
 
 - Upstream: https:/
 - Runtime contract: `plugin.json`

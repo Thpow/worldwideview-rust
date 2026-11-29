@@ -6,23 +6,20 @@
   "category": "economic",
   "dataSource": {
     "format": "news-rss",
-    "headers": {
-      "user-agent": "curl/8.0 (compatible; WorldWideView data integration)"
-    },
     "method": "GET",
     "pollInterval": 900000,
-    "url": "https://www.cftc.gov/rss.xml"
+    "url": "https://blockworks.co/feed"
   },
-  "description": "Commodity Futures Trading Commission releases covering derivatives enforcement, market regulation, commodity positions, crypto, and futures-market integrity.",
+  "description": "Blockworks institutional crypto, macro, ETF, derivatives, and digital-asset market headlines for trading correlation.",
   "format": "declarative",
-  "id": "earth.cftc-official-news",
+  "id": "earth.blockworks-crypto-news",
   "mcpCapabilities": [
     "point-layer",
     "economic",
     "news",
     "trading-correlation"
   ],
-  "name": "CFTC Official News",
+  "name": "Blockworks Crypto News",
   "rendering": {
     "clusterDistance": 48,
     "clusterEnabled": true,
@@ -37,27 +34,27 @@
   "type": "data-layer",
   "version": "0.1.0",
   "x-wwv-source": {
-    "anchorLabel": "CFTC Washington DC",
-    "anchorLatitude": 38.897,
-    "anchorLongitude": -77.029,
-    "assetClass": "futures",
+    "anchorLabel": "New York crypto media center",
+    "anchorLatitude": 40.706,
+    "anchorLongitude": -74.011,
+    "assetClass": "crypto",
     "correlationKeywords": [
-      "CFTC",
+      "crypto",
+      "macro",
+      "ETF",
       "derivatives",
-      "futures",
-      "commodities",
-      "enforcement"
+      "institutions"
     ],
     "generatedBy": "tools/generate_core_sources.py",
     "homepage": "https:/",
     "license": "public RSS feed; article rights remain with publishers",
     "packageVersion": 1,
     "relatedLayers": [
-      "earth.cftc-bitcoin-positioning",
-      "earth.sec-press-releases",
-      "earth.options-sp500-spy"
+      "earth.deribit-bitcoin-perpetual",
+      "earth.deribit-btc-volatility-index",
+      "earth.edge-funding-arbitrage"
     ],
-    "theme": "regulation",
+    "theme": "crypto-news",
     "updateStrategy": "poll"
   }
 }

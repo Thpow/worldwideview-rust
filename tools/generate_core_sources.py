@@ -2759,6 +2759,27 @@ NEWS_AND_TRADING_SOURCES.extend([
     for series,name,keyword in CES_WAGE_HOURS_SPECS
 ])
 
+CES_WEEKLY_EARNINGS_SPECS = [
+    ("CES0500000011","FRED Total Private Average Weekly Earnings","total-private-weekly-earnings"),
+    ("CES1000000011","FRED Mining and Logging Average Weekly Earnings","mining-logging-weekly-earnings"),
+    ("CES2000000011","FRED Construction Average Weekly Earnings","construction-weekly-earnings"),
+    ("CES3000000011","FRED Manufacturing Average Weekly Earnings","manufacturing-weekly-earnings"),
+    ("CES4142000011","FRED Wholesale Trade Average Weekly Earnings","wholesale-trade-weekly-earnings"),
+    ("CES4200000011","FRED Retail Trade Average Weekly Earnings","retail-trade-weekly-earnings"),
+    ("CES4300000011","FRED Transportation and Warehousing Average Weekly Earnings","transportation-warehousing-weekly-earnings"),
+    ("CES4422000011","FRED Utilities Average Weekly Earnings","utilities-weekly-earnings"),
+    ("CES5000000011","FRED Information Average Weekly Earnings","information-weekly-earnings"),
+    ("CES5500000011","FRED Financial Activities Average Weekly Earnings","financial-activities-weekly-earnings"),
+    ("CES6000000011","FRED Professional and Business Services Average Weekly Earnings","professional-business-services-weekly-earnings"),
+    ("CES6500000011","FRED Private Education and Health Services Average Weekly Earnings","private-education-health-services-weekly-earnings"),
+    ("CES7000000011","FRED Leisure and Hospitality Average Weekly Earnings","leisure-hospitality-weekly-earnings"),
+    ("CES8000000011","FRED Other Services Average Weekly Earnings","other-services-weekly-earnings"),
+]
+NEWS_AND_TRADING_SOURCES.extend([
+    fred_series_source(series,name,"labor","macro",[keyword,"labor-market","wage-pressure","consumer-income"],["earth.fred-payems","earth.fred-cpiaucsl","earth.fred-uspriv"],color="#fefce8")
+    for series,name,keyword in CES_WEEKLY_EARNINGS_SPECS
+])
+
 REGIONAL_DEPTH_NEWS_SOURCES = [
     rss_news_source("earth.dw-world-news", "DW World News", "Deutsche Welle world headlines geocoded from explicit place mentions for European-perspective geopolitical and macro risk coverage.", "https://rss.dw.com/rdf/rss-en-world", "intelligence", "Berlin media center", 52.520, 13.405, "world-news", "macro-political-risk", ["world-news", "Europe", "geopolitics"], ["earth.bbc-world-news", "earth.gdelt-global-news-events"]),
     rss_news_source("earth.dw-business-news", "DW Business News", "Deutsche Welle business, trade, energy, labor, technology, and market headlines correlated with European macro exposure.", "https://rss.dw.com/rdf/rss-en-bus", "economic", "Berlin financial media center", 52.520, 13.405, "business-news", "multi-asset", ["business", "Europe", "trade", "energy"], ["earth.ecb-press", "earth.google-news-europe-markets"]),

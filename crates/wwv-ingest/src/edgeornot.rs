@@ -16,9 +16,13 @@ fn text(value: Option<&Value>) -> Option<&str> {
 }
 
 fn millis(value: Option<&Value>) -> Option<chrono::DateTime<Utc>> {
-    value
-        .and_then(Value::as_i64)
-        .and_then(chrono::DateTime::from_timestamp_millis)
+    let raw = value.and_then(Value::as_i64)?;
+    let milliseconds = if raw < 1_000_000_000_000 {
+        raw.checked_mul(1_000)?
+    } else {
+        raw
+    };
+    chrono::DateTime::from_timestamp_millis(milliseconds)
 }
 
 fn round2(value: f64) -> f64 {

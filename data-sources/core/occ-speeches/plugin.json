@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://www2.occ.gov/rss/occ-speeches.xml"
+  },
+  "description": "Office of the Comptroller of the Currency speeches covering banking supervision, financial inclusion, payments, digital assets, risk, and regulatory priorities.",
+  "format": "declarative",
+  "id": "earth.occ-speeches",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "OCC Speeches",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "OCC Washington DC",
+    "anchorLatitude": 38.897,
+    "anchorLongitude": -77.029,
+    "assetClass": "bank-equities",
+    "correlationKeywords": [
+      "OCC",
+      "speeches",
+      "banking",
+      "payments",
+      "digital-assets"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www2.occ.gov",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.occ-bulletins",
+      "earth.sec-speeches-statements",
+      "earth.options-financial-xlf"
+    ],
+    "theme": "banking-regulation",
+    "updateStrategy": "poll"
+  }
+}

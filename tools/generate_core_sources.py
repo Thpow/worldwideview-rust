@@ -4785,6 +4785,21 @@ INDUSTRIAL_COMMODITY_RSS_SPECS = [
 for row in INDUSTRIAL_COMMODITY_RSS_SPECS:
     NEWS_AND_TRADING_SOURCES.append(rss_news_source(*row))
 
+
+
+def openfda_enforcement_source(id_, name, description, endpoint, product_kind, keywords, related_layers, color):
+    url=f"https://api.fda.gov/{endpoint}/enforcement.json?limit=100&sort=report_date:desc"
+    source=contextualize(manifest(id_,name,description,"economic",url,"openfda-enforcement",3600000,color,100,homepage="https://open.fda.gov/apis/",license_name="US government public data"),"United States FDA regulatory center",38.897,-77.036,"product-recall-regulation","healthcare",keywords,related_layers)
+    source["x-wwv-source"]["productKind"]=product_kind
+    return source
+
+for row in [
+    ("earth.openfda-drug-enforcement", "openFDA Drug Recall Enforcement", "Latest FDA drug enforcement recalls with classification severity, firm, reason, distribution, termination status and healthcare/supply-chain trading correlation.", "drug", "drug", ["FDA", "drug-recalls", "pharmaceuticals", "healthcare"], ["earth.fda-recalls", "earth.fda-medwatch"], "#dc2626"),
+    ("earth.openfda-food-enforcement", "openFDA Food Recall Enforcement", "Latest FDA food enforcement recalls with classification severity, firm, reason, distribution, termination status and consumer/food-safety trading correlation.", "food", "food", ["FDA", "food-recalls", "food-safety", "consumer-staples"], ["earth.fda-recalls", "earth.grocerydive-food-retail-news"], "#f97316"),
+    ("earth.openfda-device-enforcement", "openFDA Medical Device Recall Enforcement", "Latest FDA medical-device enforcement recalls with classification severity, firm, reason, distribution, termination status and healthcare-equipment trading correlation.", "device", "medical-device", ["FDA", "medical-devices", "recalls", "healthcare"], ["earth.fda-medwatch", "earth.healthcaredive-healthcare-news"], "#7c3aed"),
+]:
+    NEWS_AND_TRADING_SOURCES.append(openfda_enforcement_source(*row))
+
 SOURCES.extend(NEWS_AND_TRADING_SOURCES)
 
 

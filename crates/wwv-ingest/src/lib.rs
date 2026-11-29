@@ -51,6 +51,7 @@ mod news_geo;
 mod noaa_coops;
 mod nyfed;
 mod nyiso;
+mod openfda_enforcement;
 mod openmeteo;
 mod polymarket;
 pub mod scheduler;

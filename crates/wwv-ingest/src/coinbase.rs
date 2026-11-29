@@ -160,8 +160,10 @@ pub fn parse_coinbase_spot_liquidity(
             timestamp,
             format!("{base} Coinbase Spot Liquidity"),
         );
+        let quote_currency = product.split('-').nth(1).unwrap_or("USD");
         let mut properties = base_properties(context);
         properties.insert("product".into(), json!(product));
+        properties.insert("priceUnit".into(), json!(quote_currency));
         properties.insert("asset".into(), json!(base));
         properties.insert("liquidityRank".into(), json!(rank + 1));
         properties.insert("lastPrice".into(), json!(last));
@@ -177,9 +179,9 @@ pub fn parse_coinbase_spot_liquidity(
         properties.insert(
             "keyLevels".into(),
             json!([
-                {"type":"day-low","label":"24h low","value":low,"unit":"USD"},
-                {"type":"day-open","label":"24h open","value":open,"unit":"USD"},
-                {"type":"day-high","label":"24h high","value":high,"unit":"USD"}
+                {"type":"day-low","label":"24h low","value":low,"unit":quote_currency},
+                {"type":"day-open","label":"24h open","value":open,"unit":quote_currency},
+                {"type":"day-high","label":"24h high","value":high,"unit":quote_currency}
             ]),
         );
         properties.insert("marketStructureAnalysis".into(),json!({"alias":"MSA","scope":"24h Coinbase spot price range and turnover","trendState":market_state,"supportLevel":low,"resistanceLevel":high,"midpoint":match (high,low){(Some(h),Some(l))=>Some((h+l)/2.0),_=>None},"rangePosition":range_position,"change24hPct":change_pct,"interpretation":"Uses 24-hour spot range/turnover for market-structure context; validate with order-book depth, derivatives positioning, and asset news before treating a range break as confirmation."}));

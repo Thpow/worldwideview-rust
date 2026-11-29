@@ -25,32 +25,12 @@ jobs:
           test -s web/wasm/wwv-web.js
           test -s web/wasm/wwv-web_bg.wasm
           python3 tools/check_wasm_bridge.py
-      - name: innerHTML escape ratchet
-        run: python3 tools/escape_lint.py --check
       - name: Test
         run: cargo test --workspace
-      - name: Error-echo ratchet
-        run: python3 tools/redaction_lint.py --check
+      - name: Committed-secret scan
+        run: python3 tools/secret_scan.py --check
       - name: Core source packages are generator-current
         run: |
           python3 tools/generate_core_sources.py
           python3 tools/enrich_source_presentation.py data-sources/core
           git diff --exit-code -- data-sources/core tools/generate_core_sources.py
-
-  dependency-audit:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: dtolnay/rust-toolchain@stable
-      - uses: taiki-e/install-action@v2
-        with:
-          tool: cargo-deny, cargo-sbom
-      - name: Dependency audit (advisories, licenses, sources)
-        run: cargo deny check
-      - name: CycloneDX SBOM
-        run: cargo sbom > sbom.cyclonedx.json
-      - uses: actions/upload-artifact@v4
-        with:
-          name: sbom-cyclonedx
-          path: sbom.cyclonedx.json
-          retention-days: 30

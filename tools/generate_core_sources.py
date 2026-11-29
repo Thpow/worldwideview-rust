@@ -4388,9 +4388,9 @@ NEWS_AND_TRADING_SOURCES.append(rss_news_source(
 ))
 
 def noaa_coops_source(id_, name, description, station, anchor_label, latitude, longitude,
-                      keywords, related_layers, color="#22d3ee", dataset_kind="water-level"):
-    url=("https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?product=water_level&date=latest&"
-         f"station={station}&time_zone=gmt&units=english&format=json&datum=MLLW")
+                      keywords, related_layers, color="#22d3ee", dataset_kind="water-level", product="water_level"):
+    url=(f"https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?product={product}&date=latest&"
+         f"station={station}&time_zone=gmt&units=english&format=json" + ("&datum=MLLW" if product == "water_level" else ""))
     source=contextualize(
         manifest(id_,name,description,"economic",url,"noaa-coops",300000,color,10,
                  homepage="https://tidesandcurrents.noaa.gov/",license_name="NOAA public data"),
@@ -4453,6 +4453,43 @@ NEWS_AND_TRADING_SOURCES.append(noaa_coops_source(
     'Live NOAA water-level observations at Honolulu for Hawaii port operations, Pacific shipping, coastal flooding and island logistics risk.', '1612340', 'Honolulu Harbor port', 21.3061, -157.865,
     ['Hawaii', 'Honolulu', 'Pacific-shipping', 'port'], ['earth.nhc-central-pacific-tropical-outlook', 'earth.hormuz-daily-gas-exports'],
 ))
+
+
+NOAA_PORT_ENVIRONMENT_STATIONS = [
+    ("newyork", "8518750", "New York Harbor The Battery", 40.7006, -74.0142, "earth.noaa-water-newyork-battery", {"water_temperature", "air_temperature", "air_pressure"}),
+    ("losangeles", "9410660", "Port of Los Angeles", 33.7199, -118.2728, "earth.noaa-water-losangeles", {"air_pressure"}),
+    ("galveston", "8771450", "Galveston Houston Ship Channel", 29.3108, -94.7939, "earth.noaa-water-galveston", {"water_temperature", "air_temperature", "wind", "air_pressure"}),
+    ("grandisle", "8761724", "Grand Isle Louisiana energy coast", 29.2634, -89.9567, "earth.noaa-water-grandisle", {"water_temperature", "air_temperature", "wind", "air_pressure"}),
+    ("miami", "8723214", "Miami Virginia Key port coast", 25.7314, -80.1618, "earth.noaa-water-miami", {"water_temperature", "air_temperature", "wind", "air_pressure"}),
+    ("savannah", "8670870", "Savannah Fort Pulaski port coast", 32.0346, -80.9022, "earth.noaa-water-savannah", {"water_temperature", "air_temperature", "wind", "air_pressure"}),
+    ("norfolk", "8638610", "Norfolk Sewells Point port coast", 36.9467, -76.3300, "earth.noaa-water-norfolk", {"water_temperature", "air_temperature", "air_pressure"}),
+    ("baltimore", "8574680", "Baltimore Chesapeake port", 39.2667, -76.5783, "earth.noaa-water-baltimore", {"water_temperature", "air_temperature", "wind", "air_pressure"}),
+    ("boston", "8443970", "Boston Harbor port", 42.3539, -71.0503, "earth.noaa-water-boston", {"air_temperature", "air_pressure"}),
+    ("seattle", "9447130", "Seattle Puget Sound port", 47.6026, -122.3393, "earth.noaa-water-seattle", {"air_pressure"}),
+    ("honolulu", "1612340", "Honolulu Harbor port", 21.3061, -157.8650, "earth.noaa-water-honolulu", {"water_temperature", "air_temperature", "wind", "air_pressure"}),
+]
+NOAA_PORT_ENVIRONMENT_PRODUCTS = [
+    ("water_temperature", "water-temperature", "Water Temperature", "water temperature affecting port biology, fog formation, storm intensity and coastal operations", "#06b6d4"),
+    ("air_temperature", "air-temperature", "Air Temperature", "air temperature affecting port labor, cargo handling, energy demand and coastal operations", "#f97316"),
+    ("wind", "wind", "Wind", "wind affecting vessel berthing, crane operations, port closures, aviation and coastal storm risk", "#a78bfa"),
+    ("air_pressure", "air-pressure", "Air Pressure", "barometric pressure affecting marine weather, storm development and coastal operations", "#64748b"),
+]
+for slug, station, anchor_label, latitude, longitude, water_layer, valid_products in NOAA_PORT_ENVIRONMENT_STATIONS:
+    port_name = anchor_label.split(" port", 1)[0].replace(" Harbor", "").replace(" coast", "")
+    for product, dataset_kind, product_label, product_meaning, product_color in NOAA_PORT_ENVIRONMENT_PRODUCTS:
+        if product not in valid_products:
+            continue
+        NEWS_AND_TRADING_SOURCES.append(noaa_coops_source(
+            f"earth.noaa-{dataset_kind}-{slug}",
+            f"NOAA {port_name} {product_label}",
+            f"Live NOAA {product_label.lower()} observations at {anchor_label} for {product_meaning}, with exact station coordinates, quality flags, MSA and shipping correlations.",
+            station, anchor_label, latitude, longitude,
+            [dataset_kind, "port", "marine-weather", "shipping"],
+            [water_layer, "earth.marinelink-shipping-news"],
+            color=product_color,
+            dataset_kind=dataset_kind, product=product,
+        ))
+
 SOURCES.extend(NEWS_AND_TRADING_SOURCES)
 
 

@@ -204,7 +204,26 @@ than open (silent bypass).
 8. Confirm upstream better-auth rate-limit parity for `/api/ba` sign-in;
    add a limiter only if upstream has one (R7).
 
-## Addendum 2 — frontend injection audit (positive)
+## Addendum 2 — MCP bridge & misc positives (session 3)
+
+- `/api/mcp` (SSE), `/api/mcp/invocations`, `/api/mcp/results`,
+  `/api/mcp/catalog` all require `authenticate_request`/API-key auth,
+  gate on demo mode, enforce per-identity sliding-window budgets, and
+  validate sessionId shape — clean.
+- `safe_fetch` streams response bodies with a hard size cap — no
+  unbounded-buffering / gzip-bomb path.
+- Marketplace plugin tickets are cached ~270s server-side with the API
+  key stored encrypted; ticket exchange errors return generic text.
+- Session cookies are host-only (no `Domain=`) with `Secure` +
+  `__Secure-` prefix under TLS — sibling-subdomain cookie scope is
+  correct; the residual was CSRF direction (R8), not cookie leakage.
+- `client_ip` rightmost-XFF + `WWV_TRUSTED_IP_HEADER` override existed
+  but forwarded headers were trusted unconditionally — fixed via R9
+  (`ConnectInfo` peer default). Note: R9 intentionally diverges from
+  upstream behavior for session `ipAddress` metadata — forwarded
+  headers now require `WWV_BEHIND_PROXY`/`WWV_TRUSTED_IP_HEADER`.
+
+## Addendum 3 — frontend injection audit (positive)
 
 Swept all ~40 `set_inner_html` call sites in `crates/wwv-web` plus the
 wasm-bindgen `eval`/`insertAdjacentHTML` glue. Finding: **no unescaped

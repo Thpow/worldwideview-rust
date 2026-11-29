@@ -62,12 +62,15 @@ fn observations_for_metric(
         .and_then(|facts| facts.get("us-gaap"))
         .or_else(|| facts.get("us-gaap"))?
         .as_object()?;
+    let mut best: Option<(String, String, Vec<Value>, String)> = None;
     for alias in aliases {
         let Some(metric) = gaap.get(*alias) else {
             continue;
         };
-        let units = metric.get("units")?.as_object()?;
-        let (unit, observations) = units
+        let Some(units) = metric.get("units").and_then(Value::as_object) else {
+            continue;
+        };
+        let Some((unit, observations)) = units
             .get("USD")
             .and_then(Value::as_array)
             .map(|rows| ("USD".to_owned(), rows.clone()))
@@ -75,12 +78,26 @@ fn observations_for_metric(
                 units.iter().next().and_then(|(unit, rows)| {
                     rows.as_array().map(|rows| (unit.clone(), rows.clone()))
                 })
-            })?;
-        if !observations.is_empty() {
-            return Some(((*alias).to_owned(), unit, observations));
+            })
+        else {
+            continue;
+        };
+        if observations.is_empty() {
+            continue;
+        }
+        let latest_end = observations
+            .iter()
+            .filter_map(|row| text(row.get("end")))
+            .max()
+            .unwrap_or_default();
+        let replace = best
+            .as_ref()
+            .is_none_or(|(_, _, _, current_end)| latest_end > *current_end);
+        if replace {
+            best = Some(((*alias).to_owned(), unit, observations, latest_end));
         }
     }
-    None
+    best.map(|(metric, unit, rows, _)| (metric, unit, rows))
 }
 
 fn dedupe_rows(rows: Vec<Value>) -> Vec<Value> {

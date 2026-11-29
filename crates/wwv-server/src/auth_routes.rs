@@ -5582,14 +5582,13 @@ async fn admin_ban_user(
 ) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
     let object = json_body_object(&body)?;
     let mut issues = Vec::new();
-    match object.get("data") {
-        Some(Value::Object(_)) => {}
-        Some(value) => issues.push(format!(
-            "[body.data] Invalid input: expected record, received {}",
-            zod_type(value)
-        )),
-        None => {
-            issues.push("[body.data] Invalid input: expected record, received undefined".to_owned())
+    optional_string(object, "banReason", &mut issues);
+    if let Some(value) = object.get("banExpiresIn") {
+        if !value.is_number() {
+            issues.push(format!(
+                "[body.banExpiresIn] Invalid input: expected number, received {}",
+                zod_type(value)
+            ));
         }
     }
     if !issues.is_empty() {
@@ -7424,6 +7423,21 @@ async fn admin_update_user(
     headers: HeaderMap,
     Json(body): Json<Value>,
 ) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
+    let object = json_body_object(&body)?;
+    let mut issues = Vec::new();
+    match object.get("data") {
+        Some(Value::Object(_)) => {}
+        Some(value) => issues.push(format!(
+            "[body.data] Invalid input: expected record, received {}",
+            zod_type(value)
+        )),
+        None => {
+            issues.push("[body.data] Invalid input: expected record, received undefined".to_owned())
+        }
+    }
+    if !issues.is_empty() {
+        return Err(validation_error(issues));
+    }
     let (actor_id, db) = require_admin_user(&state, &headers).await?;
     let user_id = body
         .get("userId")

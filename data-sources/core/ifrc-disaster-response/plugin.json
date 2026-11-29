@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://www.ifrc.org/rss.xml"
+  },
+  "description": "International Federation of Red Cross and Red Crescent disaster-response, emergency-appeal, climate, health, and humanitarian operations news for catastrophe and logistics-risk correlation.",
+  "format": "declarative",
+  "id": "earth.ifrc-disaster-response",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "IFRC Disaster Response News",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "IFRC Geneva humanitarian operations",
+    "anchorLatitude": 46.204,
+    "anchorLongitude": 6.143,
+    "assetClass": "macro-political-risk",
+    "correlationKeywords": [
+      "IFRC",
+      "Red-Cross",
+      "disaster-response",
+      "climate",
+      "health"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https:/",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.reliefweb-humanitarian-updates",
+      "earth.gdacs-alerts",
+      "earth.nasa-eonet-events"
+    ],
+    "theme": "disaster-response",
+    "updateStrategy": "poll"
+  }
+}

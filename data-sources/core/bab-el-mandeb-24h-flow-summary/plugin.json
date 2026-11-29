@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "maritime-chokepoint",
+    "method": "GET",
+    "pollInterval": 300000,
+    "url": "https://hormuz.data-tracking.net/api/bab/summary?hours=24"
+  },
+  "description": "Live 24-hour Bab el-Mandeb oil-flow barrels, northbound/southbound crossings, vessel counts, and Suez-route traffic intelligence.",
+  "format": "declarative",
+  "id": "earth.bab-el-mandeb-24h-flow-summary",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Bab el-Mandeb 24h Flow Summary",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 20
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Bab el-Mandeb maritime chokepoint",
+    "anchorLatitude": 12.58,
+    "anchorLongitude": 43.33,
+    "assetClass": "energy-logistics",
+    "correlationKeywords": [
+      "Bab-el-Mandeb",
+      "Red-Sea",
+      "oil-flow",
+      "Suez-route"
+    ],
+    "datasetKind": "bab-summary",
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://hormuz.data-tracking.net/",
+    "license": "CC BY 4.0; UKMTO incident text under Open Government Licence v3.0",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.bab-el-mandeb-live-ships",
+      "earth.ukmto-maritime-security-incidents",
+      "earth.keylevels-wti-crude"
+    ],
+    "theme": "maritime-chokepoints",
+    "updateStrategy": "poll"
+  }
+}

@@ -3404,6 +3404,127 @@ NEWS_AND_TRADING_SOURCES.append(hormuz_crossings_source(
     'Detected outbound vessel transits from the Persian Gulf toward the Gulf of Oman with crossing gaps, vessel class, tonnage, destination, and energy-logistics correlations.', '?direction=outbound',
     ['Hormuz', 'outbound-shipping', 'oil-shipping', 'maritime-chokepoint'], ['earth.hormuz-transit-crossings', 'earth.hormuz-crude-oil-tankers', 'earth.keylevels-wti-crude'], color='#f97316',
 ))
+
+def maritime_chokepoint_source(id_, name, description, path, dataset_kind, keywords,
+                               related_layers, anchor_label, latitude, longitude,
+                               color="#f97316", poll_ms=300000, max_entities=250):
+    source = contextualize(
+        manifest(
+            id_, name, description, "maritime", "https://hormuz.data-tracking.net" + path,
+            "maritime-chokepoint", poll_ms, color, max_entities,
+            homepage="https://hormuz.data-tracking.net/",
+            license_name="CC BY 4.0; UKMTO incident text under Open Government Licence v3.0",
+        ),
+        anchor_label, latitude, longitude,
+        "maritime-chokepoints", "energy-logistics", keywords, related_layers,
+    )
+    source["x-wwv-source"]["datasetKind"] = dataset_kind
+    return source
+
+
+def bab_ships_source():
+    return contextualize(
+        manifest(
+            "earth.bab-el-mandeb-live-ships", "Bab el-Mandeb Live Ships",
+            "Live AIS vessels across the Red Sea, Bab el-Mandeb, and Gulf of Aden monitoring zones with positions, speed, course, destination, flag, ship category, and Suez-route correlations.",
+            "maritime", "https://hormuz.data-tracking.net/api/bab/ships", "json-mapped", 300000,
+            "#38bdf8", 1000,
+            mapping=mapping("mmsi", "latitude", "longitude", label="name", timestamp="timestamp",
+                            altitude=None, heading="course", speed="speed"),
+            homepage="https://hormuz.data-tracking.net/bab-el-mandeb",
+            license_name="CC BY 4.0",
+        ),
+        "Bab el-Mandeb maritime chokepoint", 12.58, 43.33,
+        "maritime-chokepoints", "energy-logistics",
+        ["Bab-el-Mandeb", "Red-Sea", "Suez-route", "shipping"],
+        ["earth.hormuz-strait-live-traffic", "earth.ukmto-maritime-security-incidents", "earth.keylevels-wti-crude"],
+    )
+
+NEWS_AND_TRADING_SOURCES.append(maritime_chokepoint_source(
+    'earth.hormuz-24h-flow-summary', 'Hormuz 24h Flow Summary',
+    'Live 24-hour Hormuz oil-export barrels, crossing totals, vessel counts, and path distribution for energy-chokepoint trading intelligence.', '/api/summary?hours=24', 'hormuz-summary',
+    ['Hormuz', 'oil-flow', 'shipping', 'energy-chokepoint'], ['earth.hormuz-transit-crossings', 'earth.keylevels-wti-crude', 'earth.polymarket-oil-shipping-risk'], 'Strait of Hormuz maritime chokepoint', 26.566, 56.25,
+    color='#f97316', poll_ms=300000, max_entities=20,
+))
+NEWS_AND_TRADING_SOURCES.append(maritime_chokepoint_source(
+    'earth.hormuz-daily-oil-exports', 'Hormuz Daily Oil Exports',
+    'Daily Hormuz crude and petrochemical export barrels inferred from outbound tanker movements, with flow key levels and oil-market correlations.', '/api/oil_export/daily?days=30', 'hormuz-oil-daily',
+    ['Hormuz', 'oil-exports', 'tankers', 'crude-oil'], ['earth.hormuz-24h-flow-summary', 'earth.keylevels-wti-crude', 'earth.kalshi-wti-price-markets'], 'Strait of Hormuz maritime chokepoint', 26.566, 56.25,
+    color='#ef4444', poll_ms=3600000, max_entities=60,
+))
+NEWS_AND_TRADING_SOURCES.append(maritime_chokepoint_source(
+    'earth.hormuz-daily-gas-exports', 'Hormuz Daily LNG/LPG Exports',
+    'Daily Hormuz LNG and LPG export tonnage inferred from outbound gas-carrier movements, with gas-market correlations.', '/api/gas_export/daily?days=30', 'hormuz-gas-daily',
+    ['Hormuz', 'LNG', 'LPG', 'gas-exports'], ['earth.kalshi-naturalgas-price-markets', 'earth.keylevels-natural-gas', 'earth.hormuz-24h-flow-summary'], 'Strait of Hormuz maritime chokepoint', 26.566, 56.25,
+    color='#facc15', poll_ms=3600000, max_entities=60,
+))
+NEWS_AND_TRADING_SOURCES.append(maritime_chokepoint_source(
+    'earth.hormuz-daily-dry-cargo', 'Hormuz Daily Dry Cargo Flow',
+    'Daily dry-bulk, container, and general-cargo tonnage moving through Hormuz in both directions, with commodity and supply-chain correlations.', '/api/dry_cargo?hours=24', 'hormuz-dry-cargo-daily',
+    ['Hormuz', 'dry-bulk', 'containers', 'supply-chain'], ['earth.hormuz-bulk-carriers', 'earth.hormuz-container-ships', 'earth.freightwaves-logistics-news'], 'Strait of Hormuz maritime chokepoint', 26.566, 56.25,
+    color='#a16207', poll_ms=3600000, max_entities=60,
+))
+NEWS_AND_TRADING_SOURCES.append(maritime_chokepoint_source(
+    'earth.hormuz-daily-crossing-counts', 'Hormuz Daily Crossing Counts',
+    'Daily directional vessel-crossing counts through the Strait of Hormuz for traffic-throttling and disruption monitoring.', '/api/crossings/daily?days=30', 'hormuz-crossing-daily',
+    ['Hormuz', 'vessel-crossings', 'shipping-traffic', 'chokepoint'], ['earth.hormuz-transit-crossings', 'earth.hormuz-24h-flow-summary'], 'Strait of Hormuz maritime chokepoint', 26.566, 56.25,
+    color='#38bdf8', poll_ms=3600000, max_entities=120,
+))
+NEWS_AND_TRADING_SOURCES.append(maritime_chokepoint_source(
+    'earth.hormuz-daily-crossing-categories', 'Hormuz Daily Crossing Categories',
+    'Daily Hormuz crossing counts by vessel category and direction, separating tanker, bulk, container, cargo, and other traffic.', '/api/crossings/daily/by_cat?days=30', 'hormuz-crossing-category-daily',
+    ['Hormuz', 'vessel-crossings', 'tankers', 'shipping-mix'], ['earth.hormuz-daily-crossing-counts', 'earth.hormuz-crude-oil-tankers'], 'Strait of Hormuz maritime chokepoint', 26.566, 56.25,
+    color='#22d3ee', poll_ms=3600000, max_entities=500,
+))
+NEWS_AND_TRADING_SOURCES.append(maritime_chokepoint_source(
+    'earth.hormuz-sanctioned-vessels', 'Hormuz Sanctioned Vessels',
+    'Current sanctioned-vessel matches around Hormuz with OpenSanctions programs, confidence, vessel class, tonnage, and chokepoint presence.', '/api/sanctioned_vessels/list?hours=24', 'hormuz-sanctioned-vessels',
+    ['sanctions', 'OFAC', 'tankers', 'Hormuz'], ['earth.hormuz-crude-oil-tankers', 'earth.hormuz-24h-flow-summary', 'earth.polymarket-iran-regime-risk'], 'Strait of Hormuz maritime chokepoint', 26.566, 56.25,
+    color='#dc2626', poll_ms=300000, max_entities=200,
+))
+NEWS_AND_TRADING_SOURCES.append(maritime_chokepoint_source(
+    'earth.hormuz-sanctioned-vessel-trend', 'Hormuz Sanctioned Vessel Trend',
+    'Daily confirmed and possible sanctioned-vessel sightings around Hormuz for sanctions-evasion and dark-fleet risk monitoring.', '/api/sanctioned_vessels/daily?days=30', 'hormuz-sanctioned-daily',
+    ['sanctions', 'dark-fleet', 'tankers', 'Hormuz'], ['earth.hormuz-sanctioned-vessels', 'earth.hormuz-daily-oil-exports'], 'Strait of Hormuz maritime chokepoint', 26.566, 56.25,
+    color='#991b1b', poll_ms=3600000, max_entities=60,
+))
+NEWS_AND_TRADING_SOURCES.append(maritime_chokepoint_source(
+    'earth.fujairah-bypass-tanker-calls', 'Fujairah Bypass Tanker Calls',
+    'Live tanker calls at the Fujairah Habshan bypass terminal with exact AIS positions, estimated cargo barrels, vessel tonnage, status, and dwell time.', '/api/bypass?hours=24', 'fujairah-bypass-calls',
+    ['Fujairah', 'oil-bypass', 'tankers', 'energy-infrastructure'], ['earth.hormuz-daily-oil-exports', 'earth.keylevels-wti-crude', 'earth.hormuz-crude-oil-tankers'], 'Fujairah oil export terminal', 25.2, 56.37,
+    color='#fb923c', poll_ms=300000, max_entities=200,
+))
+NEWS_AND_TRADING_SOURCES.append(maritime_chokepoint_source(
+    'earth.global-energy-inventory-monitor', 'Global Energy Inventory Monitor',
+    'Aggregated US, European, UK, India, Japan, Korea, and Saudi crude/fuel inventory levels with latest changes and cross-region energy-market correlations.', '/api/inventories/summary', 'energy-inventory-summary',
+    ['energy-inventories', 'crude-oil', 'gasoline', 'distillate'], ['earth.eia-weekly-petroleum-balance', 'earth.keylevels-wti-crude', 'earth.keylevels-gasoline'], 'Global energy inventory hubs', 20.0, 0.0,
+    color='#84cc16', poll_ms=86400000, max_entities=50,
+))
+NEWS_AND_TRADING_SOURCES.append(maritime_chokepoint_source(
+    'earth.ukmto-maritime-security-incidents', 'UKMTO Maritime Security Incidents',
+    'Exact-location UKMTO maritime-security warnings, advisories, hijacks, suspicious activity, projectile incidents, and vessel-affecting events around the Gulf/Red Sea region.', '/api/incidents', 'ukmto-incidents',
+    ['UKMTO', 'maritime-security', 'Red-Sea', 'Hormuz'], ['earth.bab-el-mandeb-live-ships', 'earth.hormuz-strait-live-traffic', 'earth.polymarket-iran-conflict-risk'], 'Western Indian Ocean maritime security theater', 16.0, 48.0,
+    color='#dc2626', poll_ms=300000, max_entities=150,
+))
+NEWS_AND_TRADING_SOURCES.append(maritime_chokepoint_source(
+    'earth.bab-el-mandeb-24h-flow-summary', 'Bab el-Mandeb 24h Flow Summary',
+    'Live 24-hour Bab el-Mandeb oil-flow barrels, northbound/southbound crossings, vessel counts, and Suez-route traffic intelligence.', '/api/bab/summary?hours=24', 'bab-summary',
+    ['Bab-el-Mandeb', 'Red-Sea', 'oil-flow', 'Suez-route'], ['earth.bab-el-mandeb-live-ships', 'earth.ukmto-maritime-security-incidents', 'earth.keylevels-wti-crude'], 'Bab el-Mandeb maritime chokepoint', 12.58, 43.33,
+    color='#f97316', poll_ms=300000, max_entities=20,
+))
+NEWS_AND_TRADING_SOURCES.append(maritime_chokepoint_source(
+    'earth.bab-el-mandeb-daily-flows', 'Bab el-Mandeb Daily Flows',
+    'Daily Bab el-Mandeb oil barrels, gas tons, northbound/southbound crossings, vessel counts, and Suez-route traffic flow.', '/api/bab/daily?days=30', 'bab-daily',
+    ['Bab-el-Mandeb', 'Red-Sea', 'oil-flow', 'shipping-traffic'], ['earth.bab-el-mandeb-24h-flow-summary', 'earth.hormuz-daily-oil-exports'], 'Bab el-Mandeb maritime chokepoint', 12.58, 43.33,
+    color='#fb923c', poll_ms=3600000, max_entities=60,
+))
+NEWS_AND_TRADING_SOURCES.append(maritime_chokepoint_source(
+    'earth.bab-el-mandeb-crossings', 'Bab el-Mandeb Transit Crossings',
+    'Detected northbound and southbound vessel transits through Bab el-Mandeb with zone sequence, crossing gap, vessel class, tonnage, destination, and Suez-route correlations.', '/api/bab/crossings?hours=24', 'bab-crossings',
+    ['Bab-el-Mandeb', 'transit-crossings', 'Red-Sea', 'Suez-route'], ['earth.bab-el-mandeb-live-ships', 'earth.ukmto-maritime-security-incidents', 'earth.hormuz-transit-crossings'], 'Bab el-Mandeb maritime chokepoint', 12.58, 43.33,
+    color='#38bdf8', poll_ms=300000, max_entities=200,
+))
+NEWS_AND_TRADING_SOURCES.append(bab_ships_source())
 SOURCES.extend(NEWS_AND_TRADING_SOURCES)
 
 

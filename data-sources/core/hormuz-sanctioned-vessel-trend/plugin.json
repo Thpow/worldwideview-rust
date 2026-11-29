@@ -1,0 +1,59 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "maritime-chokepoint",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://hormuz.data-tracking.net/api/sanctioned_vessels/daily?days=30"
+  },
+  "description": "Daily confirmed and possible sanctioned-vessel sightings around Hormuz for sanctions-evasion and dark-fleet risk monitoring.",
+  "format": "declarative",
+  "id": "earth.hormuz-sanctioned-vessel-trend",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Hormuz Sanctioned Vessel Trend",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 60
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Strait of Hormuz maritime chokepoint",
+    "anchorLatitude": 26.566,
+    "anchorLongitude": 56.25,
+    "assetClass": "energy-logistics",
+    "correlationKeywords": [
+      "sanctions",
+      "dark-fleet",
+      "tankers",
+      "Hormuz"
+    ],
+    "datasetKind": "hormuz-sanctioned-daily",
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://hormuz.data-tracking.net/",
+    "license": "CC BY 4.0; UKMTO incident text under Open Government Licence v3.0",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.hormuz-sanctioned-vessels",
+      "earth.hormuz-daily-oil-exports"
+    ],
+    "theme": "maritime-chokepoints",
+    "updateStrategy": "poll"
+  }
+}

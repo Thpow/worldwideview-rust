@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "maritime-chokepoint",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://hormuz.data-tracking.net/api/gas_export/daily?days=30"
+  },
+  "description": "Daily Hormuz LNG and LPG export tonnage inferred from outbound gas-carrier movements, with gas-market correlations.",
+  "format": "declarative",
+  "id": "earth.hormuz-daily-gas-exports",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Hormuz Daily LNG/LPG Exports",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 60
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Strait of Hormuz maritime chokepoint",
+    "anchorLatitude": 26.566,
+    "anchorLongitude": 56.25,
+    "assetClass": "energy-logistics",
+    "correlationKeywords": [
+      "Hormuz",
+      "LNG",
+      "LPG",
+      "gas-exports"
+    ],
+    "datasetKind": "hormuz-gas-daily",
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://hormuz.data-tracking.net/",
+    "license": "CC BY 4.0; UKMTO incident text under Open Government Licence v3.0",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.kalshi-naturalgas-price-markets",
+      "earth.keylevels-natural-gas",
+      "earth.hormuz-24h-flow-summary"
+    ],
+    "theme": "maritime-chokepoints",
+    "updateStrategy": "poll"
+  }
+}

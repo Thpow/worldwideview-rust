@@ -26,6 +26,7 @@ mod isone;
 pub mod iss;
 mod kalshi;
 mod kucoin;
+mod maritime_chokepoint;
 mod market_microstructure;
 mod mexc;
 pub mod miso;

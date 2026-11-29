@@ -42,6 +42,7 @@ use crate::isone::{
 };
 use crate::kalshi::parse_kalshi_markets;
 use crate::kucoin::parse_kucoin_futures_positioning;
+use crate::maritime_chokepoint::parse_maritime_chokepoint;
 use crate::market_microstructure::{
     parse_coinbase_orderbook, parse_deribit_futures_term_structure, parse_deribit_options,
     parse_deribit_orderbook_depth, parse_deribit_perpetual, parse_deribit_volatility_index,
@@ -1505,6 +1506,33 @@ fn parser_for_manifest(manifest: &PluginManifest) -> Result<BytesParser, String>
             let payload: Value = serde_json::from_slice(bytes)
                 .map_err(|error| IngestError::Malformed(error.to_string()))?;
             Ok(parse_treasury_fiscal(
+                &payload,
+                &plugin_id,
+                &context,
+                &dataset_kind,
+                limit,
+            ))
+        }));
+    }
+
+    if format == "maritime-chokepoint" {
+        let metadata = manifest.source_metadata.as_ref().ok_or_else(|| {
+            "maritime-chokepoint sources require x-wwv-source anchorLatitude and anchorLongitude"
+                .to_owned()
+        })?;
+        let context = context_from_metadata(Some(metadata)).ok_or_else(|| {
+            "maritime-chokepoint sources require x-wwv-source anchorLatitude and anchorLongitude"
+                .to_owned()
+        })?;
+        let dataset_kind = metadata
+            .get("datasetKind")
+            .and_then(Value::as_str)
+            .ok_or_else(|| "maritime-chokepoint sources require datasetKind".to_owned())?
+            .to_owned();
+        return Ok(Arc::new(move |bytes| {
+            let payload: Value = serde_json::from_slice(bytes)
+                .map_err(|error| IngestError::Malformed(error.to_string()))?;
+            Ok(parse_maritime_chokepoint(
                 &payload,
                 &plugin_id,
                 &context,

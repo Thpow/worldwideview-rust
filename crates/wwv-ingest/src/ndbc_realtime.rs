@@ -10,10 +10,21 @@ fn numeric(parts: &[&str], index: usize) -> Option<f64> {
         .and_then(|value| value.parse::<f64>().ok())
 }
 
+fn first_numeric_with_time(
+    rows: &[(DateTime<Utc>, Vec<Option<f64>>)],
+    index: usize,
+) -> Option<(DateTime<Utc>, f64)> {
+    rows.iter().find_map(|(timestamp, values)| {
+        values
+            .get(index)
+            .copied()
+            .flatten()
+            .map(|value| (*timestamp, value))
+    })
+}
+
 fn first_numeric(rows: &[(DateTime<Utc>, Vec<Option<f64>>)], index: usize) -> Option<f64> {
-    rows.iter()
-        .filter_map(|(_, values)| values.get(index).copied().flatten())
-        .next()
+    first_numeric_with_time(rows, index).map(|(_, value)| value)
 }
 
 fn sample_interval_seconds(rows: &[(DateTime<Utc>, Vec<Option<f64>>)]) -> i64 {
@@ -32,11 +43,11 @@ fn numeric_near_time(
     rows: &[(DateTime<Utc>, Vec<Option<f64>>)],
     field_index: usize,
     seconds_ago: i64,
+    reference_time: DateTime<Utc>,
 ) -> Option<f64> {
-    let latest = rows.first()?.0;
-    let target = latest - Duration::seconds(seconds_ago);
+    let target = reference_time - Duration::seconds(seconds_ago);
     let interval = sample_interval_seconds(rows);
-    let tolerance = (interval * 3 / 2).max(300);
+    let tolerance = (interval / 2).max(300);
     rows.iter()
         .filter_map(|(timestamp, values)| {
             let distance = (*timestamp - target).num_seconds().abs();
@@ -51,6 +62,16 @@ fn numeric_near_time(
         })
         .min_by_key(|(distance, _)| *distance)
         .map(|(_, value)| value)
+}
+
+fn numeric_change_near_time(
+    rows: &[(DateTime<Utc>, Vec<Option<f64>>)],
+    field_index: usize,
+    seconds_ago: i64,
+) -> Option<f64> {
+    let (reference_time, latest) = first_numeric_with_time(rows, field_index)?;
+    numeric_near_time(rows, field_index, seconds_ago, reference_time)
+        .map(|baseline| latest - baseline)
 }
 
 pub fn parse_ndbc_realtime(
@@ -109,18 +130,10 @@ pub fn parse_ndbc_realtime(
     let wind_knots = wind_ms.map(|value| value * 1.94384);
     let gust_knots = gust_ms.map(|value| value * 1.94384);
     let wave_feet = wave_m.map(|value| value * 3.28084);
-    let pressure_change_1h = pressure_mb
-        .zip(numeric_near_time(&rows, 12, 3600))
-        .map(|(latest, prior)| latest - prior);
-    let pressure_change_6h = pressure_mb
-        .zip(numeric_near_time(&rows, 12, 21600))
-        .map(|(latest, prior)| latest - prior);
-    let wind_change_1h = wind_knots
-        .zip(numeric_near_time(&rows, 6, 3600).map(|value| value * 1.94384))
-        .map(|(latest, prior)| latest - prior);
-    let wave_change_1h = wave_m
-        .zip(numeric_near_time(&rows, 8, 3600))
-        .map(|(latest, prior)| latest - prior);
+    let pressure_change_1h = numeric_change_near_time(&rows, 12, 3600);
+    let pressure_change_6h = numeric_change_near_time(&rows, 12, 21600);
+    let wind_change_1h = numeric_change_near_time(&rows, 6, 3600).map(|value| value * 1.94384);
+    let wave_change_1h = numeric_change_near_time(&rows, 8, 3600);
     let risk_state = if wind_knots.is_some_and(|value| value >= 48.0)
         || wave_m.is_some_and(|value| value >= 6.0)
     {

@@ -90,8 +90,8 @@ The upstream application exposes roughly these API families. Each requires contr
 
 ## Security and production readiness
 
-- [ ] Threat model and trust-boundary documentation.
-- [ ] Secret redaction in logs and error paths.
+- [x] Threat model and trust-boundary documentation (see `docs/threat-model.md`).
+- [ ] Secret redaction in logs and error paths (audit in `docs/secret-redaction-audit.md` — findings R1–R3 open).
 - [ ] Dependency scanning and SBOM generation.
 - [ ] CSRF/CORS policy appropriate to deployment mode.
 - [ ] Request size limits and per-route timeouts.

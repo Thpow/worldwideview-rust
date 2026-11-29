@@ -3201,6 +3201,36 @@ NEWS_AND_TRADING_SOURCES.append(polymarket_source(
     'Washington maritime-risk monitoring center', 38.897, -77.036,
     ['oil-shipping', 'tankers', 'Houthis', 'prediction-markets'], ['earth.hellenic-shipping-news', 'earth.keylevels-wti-crude'],
 ))
+NEWS_AND_TRADING_SOURCES.append(polymarket_source(
+    'earth.polymarket-us-political-risk', 'Polymarket US Political Risk',
+    'Live US political-event prediction markets with probability levels, policy-risk correlations, liquidity, turnover, and MSA.', 102786,
+    'Washington political-risk center', 38.897, -77.036,
+    ['US-politics', 'policy-risk', 'elections', 'prediction-markets'], ['earth.sec-public-announcements', 'earth.polymarket-world-affairs-risk'],
+))
+NEWS_AND_TRADING_SOURCES.append(polymarket_source(
+    'earth.polymarket-us-primary-elections', 'Polymarket US Primary Election Markets',
+    'Live US primary-election prediction markets with probability levels, policy/governance correlations, liquidity, turnover, and MSA.', 902,
+    'Washington election-risk center', 38.897, -77.036,
+    ['primary-elections', 'US-politics', 'governance', 'prediction-markets'], ['earth.polymarket-us-political-risk', 'earth.google-news-central-banks-rates'],
+))
+NEWS_AND_TRADING_SOURCES.append(polymarket_source(
+    'earth.polymarket-congress-speaker-risk', 'Polymarket Congress Speaker Risk',
+    'Live congressional speaker/governance prediction markets with probability levels, fiscal-policy correlations, liquidity, turnover, and MSA.', 101616,
+    'Washington congressional-risk center', 38.897, -77.036,
+    ['Congress', 'Speaker', 'fiscal-policy', 'prediction-markets'], ['earth.treasury-debt-to-penny', 'earth.polymarket-us-political-risk'],
+))
+NEWS_AND_TRADING_SOURCES.append(polymarket_source(
+    'earth.polymarket-uk-political-risk', 'Polymarket UK Political Risk',
+    'Live UK cabinet and political-event prediction markets with probability levels, sterling/gilt correlations, liquidity, turnover, and MSA.', 100245,
+    'London political-risk center', 51.507, -0.128,
+    ['UK-politics', 'cabinet-risk', 'sterling', 'prediction-markets'], ['earth.keylevels-gbpusd', 'earth.cityam-uk-markets'],
+))
+NEWS_AND_TRADING_SOURCES.append(polymarket_source(
+    'earth.polymarket-spain-political-risk', 'Polymarket Spain Political Risk',
+    'Live Spain leadership and political-event prediction markets with probability levels, euro-area sovereign-risk correlations, liquidity, turnover, and MSA.', 1382,
+    'Madrid political-risk center', 40.416, -3.703,
+    ['Spain', 'political-risk', 'euro-area', 'prediction-markets'], ['earth.expansion-spain-markets', 'earth.ecb-euro-yield-10y'],
+))
 SOURCES.extend(NEWS_AND_TRADING_SOURCES)
 
 

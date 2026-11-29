@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "prediction-markets",
+  "dataSource": {
+    "format": "polymarket-markets",
+    "method": "GET",
+    "pollInterval": 300000,
+    "url": "https://gamma-api.polymarket.com/markets?active=true&closed=false&limit=100&tag_id=1382"
+  },
+  "description": "Live Spain leadership and political-event prediction markets with probability levels, euro-area sovereign-risk correlations, liquidity, turnover, and MSA.",
+  "format": "declarative",
+  "id": "earth.polymarket-spain-political-risk",
+  "mcpCapabilities": [
+    "point-layer",
+    "prediction-markets",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Polymarket Spain Political Risk",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Madrid political-risk center",
+    "anchorLatitude": 40.416,
+    "anchorLongitude": -3.703,
+    "assetClass": "macro-political-risk",
+    "correlationKeywords": [
+      "Spain",
+      "political-risk",
+      "euro-area",
+      "prediction-markets"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https:/",
+    "license": "Polymarket Gamma public API; market content rights remain with Polymarket",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.expansion-spain-markets",
+      "earth.ecb-euro-yield-10y"
+    ],
+    "theme": "prediction-markets",
+    "updateStrategy": "poll"
+  }
+}

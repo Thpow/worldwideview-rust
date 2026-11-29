@@ -9,6 +9,7 @@ fn canonical_bitfinex_asset(base: String) -> String {
     match base.as_str() {
         "UST" => "USDT".to_owned(),
         "UDC" => "USDC".to_owned(),
+        "ALG" => "ALGO".to_owned(),
         _ => base,
     }
 }

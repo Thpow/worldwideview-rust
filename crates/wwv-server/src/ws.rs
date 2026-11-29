@@ -41,14 +41,49 @@ fn stream_layer_entity_cap() -> usize {
         .unwrap_or(0)
 }
 
+/// FNV-1a over UTF-16 code units, matching the browser's deterministic
+/// entity-budget ordering so server-side caps remain stable across snapshots.
+fn stream_hash_id(id: &str) -> f64 {
+    let mut hash = 0x811c9dc5u32;
+    for unit in id.encode_utf16() {
+        hash ^= u32::from(unit);
+        hash = hash.wrapping_mul(0x01000193);
+    }
+    f64::from(hash) / 0x100000000u64 as f64
+}
+
+fn apply_stream_entity_cap(
+    entities: Vec<wwv_core::GeoEntity>,
+    cap: usize,
+) -> Vec<wwv_core::GeoEntity> {
+    if cap == 0 || entities.len() <= cap {
+        return entities;
+    }
+    let scores = entities
+        .iter()
+        .map(|entity| stream_hash_id(&entity.id))
+        .collect::<Vec<_>>();
+    let mut sorted = scores.clone();
+    sorted.sort_by(f64::total_cmp);
+    let threshold = sorted[cap - 1];
+    let mut kept = Vec::with_capacity(cap);
+    for (entity, score) in entities.into_iter().zip(scores) {
+        if kept.len() >= cap {
+            break;
+        }
+        if score <= threshold {
+            kept.push(entity);
+        }
+    }
+    kept
+}
+
 fn data_frame(state: &AppState, layer_id: &str) -> serde_json::Value {
-    let mut entities = state.store.layer_entities(layer_id);
+    let entities = state.store.layer_entities(layer_id);
     let total_count = entities.len();
     let cap = stream_layer_entity_cap();
     let truncated = cap > 0 && total_count > cap;
-    if truncated {
-        entities.truncate(cap);
-    }
+    let entities = apply_stream_entity_cap(entities, cap);
     json!({
         "type":"data",
         "pluginId":layer_id,

@@ -1,6 +1,6 @@
 use crate::support::valid_coordinates;
 use crate::yahoo::{entity_with_context, shared_correlation_properties, SourceContext};
-use chrono::{DateTime, NaiveDate, TimeZone, Utc};
+use chrono::{DateTime, Datelike, NaiveDate, TimeZone, Utc, Weekday};
 use chrono_tz::America::New_York;
 use serde_json::{json, Value};
 use wwv_core::GeoEntity;
@@ -103,13 +103,38 @@ fn percentile(rows: &[Row], close: f64) -> Option<f64> {
     Some((below as f64 / window.len() as f64) * 100.0)
 }
 
+fn fourth_thursday_november(year: i32) -> NaiveDate {
+    let mut date = NaiveDate::from_ymd_opt(year, 11, 1).unwrap();
+    while date.weekday() != Weekday::Thu {
+        date += chrono::Duration::days(1);
+    }
+    date + chrono::Duration::days(21)
+}
+
+fn is_scheduled_early_close(date: NaiveDate) -> bool {
+    let weekday = date.weekday();
+    let weekend = matches!(weekday, Weekday::Sat | Weekday::Sun);
+    !weekend
+        && (date == fourth_thursday_november(date.year()) + chrono::Duration::days(1)
+            || (date.month() == 12 && date.day() == 24)
+            || (date.month() == 7 && date.day() == 3))
+}
+
 fn close_time(date: NaiveDate) -> DateTime<Utc> {
+    let close_hour = if is_scheduled_early_close(date) {
+        13
+    } else {
+        16
+    };
     New_York
-        .from_local_datetime(&date.and_hms_opt(16, 0, 0).unwrap())
+        .from_local_datetime(&date.and_hms_opt(close_hour, 0, 0).unwrap())
         .single()
         .map(|timestamp| timestamp.with_timezone(&Utc))
         .unwrap_or_else(|| {
-            DateTime::from_naive_utc_and_offset(date.and_hms_opt(21, 0, 0).unwrap(), Utc)
+            DateTime::from_naive_utc_and_offset(
+                date.and_hms_opt(close_hour + 5, 0, 0).unwrap(),
+                Utc,
+            )
         })
 }
 

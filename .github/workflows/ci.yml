@@ -34,6 +34,19 @@ jobs:
           python3 tools/check_wasm_bridge.py
       - name: Test
         run: cargo test --workspace
+      - name: Error-echo ratchet
+        run: python3 tools/redaction_lint.py --check
+      - name: innerHTML escape ratchet
+        run: python3 tools/escape_lint.py --check
+      - name: Security smoke
+        run: |
+          cargo build -p wwv-server
+          WWV_DATA_SOURCE_DIRS=/nonexistent WWV_BIND=127.0.0.1:18099 ./target/debug/wwv-server &
+          for i in $(seq 1 90); do
+            curl -fsS -o /dev/null http://127.0.0.1:18099/api/public-config.js && break
+            sleep 1
+          done
+          python3 tools/security_smoke.py --url http://127.0.0.1:18099
       - name: Committed-secret scan
         run: python3 tools/secret_scan.py --check
       - name: Core source packages are generator-current
@@ -41,3 +54,21 @@ jobs:
           python3 tools/generate_core_sources.py
           python3 tools/enrich_source_presentation.py data-sources/core
           git diff --exit-code -- data-sources/core tools/generate_core_sources.py
+
+  dependency-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
+      - uses: taiki-e/install-action@073e1fd0bc889c9aee68dbaaa927cde1b5653a83 # v2
+        with:
+          tool: cargo-deny, cargo-sbom
+      - name: Dependency audit (advisories, licenses, sources)
+        run: cargo deny check
+      - name: CycloneDX SBOM
+        run: cargo sbom > sbom.cyclonedx.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: sbom-cyclonedx
+          path: sbom.cyclonedx.json
+          retention-days: 30

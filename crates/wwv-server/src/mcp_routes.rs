@@ -1876,33 +1876,205 @@ async fn mcp_post(
                     else {
                         return Ok(text_result(
                             id,
-                            json!({"success":false,"error":"Missing bounding box"}),
+                            json!({"success":false,"error":"Invalid bounding box: north/south/east/west must all be valid numbers"}),
                         ));
                     };
-                    let entities = state.store.region(
-                        BoundingBox {
-                            min_latitude: south,
-                            min_longitude: west,
-                            max_latitude: north,
-                            max_longitude: east,
-                        },
-                        None,
-                    );
+                    if north < south {
+                        return Ok(text_result(
+                            id,
+                            json!({"success":false,"error":"Invalid bounding box: north latitude must be greater than or equal to south latitude"}),
+                        ));
+                    }
+                    let is_antimeridian = east < west;
+                    let group_by = args.get("groupBy").and_then(Value::as_str);
+                    let cluster_resolution = args
+                        .get("clusterResolution")
+                        .and_then(Value::as_f64)
+                        .unwrap_or(4.0)
+                        .clamp(1.0, 10.0) as usize;
+                    let top_n = args
+                        .get("topN")
+                        .and_then(Value::as_u64)
+                        .unwrap_or(10)
+                        .clamp(1, 50) as usize;
+                    let single = args.get("pluginId").and_then(Value::as_str);
+                    let multi: Vec<String> = args
+                        .get("pluginIds")
+                        .and_then(Value::as_array)
+                        .map(|list| {
+                            list.iter()
+                                .filter_map(Value::as_str)
+                                .map(str::to_owned)
+                                .collect()
+                        })
+                        .unwrap_or_default();
+                    let target_plugins: Vec<String> = if let Some(single) = single {
+                        vec![single.to_owned()]
+                    } else if !multi.is_empty() {
+                        multi
+                    } else {
+                        state
+                            .manifests
+                            .iter()
+                            .map(|manifest| manifest.id.clone())
+                            .collect()
+                    };
+                    let mut matched: Vec<wwv_core::GeoEntity> = Vec::new();
                     let mut by_plugin: std::collections::BTreeMap<String, usize> =
                         Default::default();
-                    let mut altitudes = Vec::new();
-                    for entity in &entities {
-                        *by_plugin.entry(entity.plugin_id.clone()).or_default() += 1;
-                        if let Some(alt) = entity.altitude {
-                            altitudes.push(alt);
+                    let mut any_streaming = false;
+                    for plugin_id in &target_plugins {
+                        if !state.store.has_layer(plugin_id) {
+                            continue;
+                        }
+                        any_streaming = true;
+                        for entity in state.store.layer_entities(plugin_id) {
+                            if entity.latitude < south || entity.latitude > north {
+                                continue;
+                            }
+                            let in_lon = if is_antimeridian {
+                                entity.longitude >= west || entity.longitude <= east
+                            } else {
+                                entity.longitude >= west && entity.longitude <= east
+                            };
+                            if in_lon {
+                                *by_plugin.entry(entity.plugin_id.clone()).or_default() += 1;
+                                matched.push(entity);
+                            }
                         }
                     }
-                    let avg = (!altitudes.is_empty())
-                        .then(|| altitudes.iter().sum::<f64>() / altitudes.len() as f64);
-                    Ok(text_result(
-                        id,
-                        json!({"success":true,"region":{"north":north,"south":south,"east":east,"west":west},"entityCount":entities.len(),"pluginCounts":by_plugin,"averageAltitude":avg}),
-                    ))
+                    let bounds = json!({"north":north,"south":south,"east":east,"west":west});
+                    if !any_streaming {
+                        return Ok(text_result(
+                            id,
+                            json!({"success":true,"totalCount":0,"byPlugin":{},"clusters":[],"bounds":bounds,"emptyReason":"plugin_not_streaming"}),
+                        ));
+                    }
+                    if matched.is_empty() {
+                        return Ok(text_result(
+                            id,
+                            json!({"success":true,"totalCount":0,"byPlugin":{},"clusters":[],"bounds":bounds,"emptyReason":"no_data_matches"}),
+                        ));
+                    }
+                    let breakdown = group_by.map(|group_by| {
+                        let mut counts: std::collections::HashMap<String, usize> =
+                            Default::default();
+                        for entity in &matched {
+                            let value: Option<String> =
+                                if group_by == "plugin" || group_by == "pluginId" {
+                                    Some(entity.plugin_id.clone())
+                                } else if let Some(v) = entity.properties.get(group_by) {
+                                    Some(match v {
+                                        Value::String(t) => t.clone(),
+                                        other => other.to_string(),
+                                    })
+                                } else {
+                                    None
+                                };
+                            let key = value
+                                .map(|v| v.trim().to_owned())
+                                .filter(|v| !v.is_empty())
+                                .unwrap_or_else(|| "unknown".to_owned());
+                            *counts.entry(key).or_default() += 1;
+                        }
+                        let mut sorted: Vec<(String, usize)> = counts.into_iter().collect();
+                        sorted.sort_by(|a, b| b.1.cmp(&a.1));
+                        let mut breakdown = serde_json::Map::new();
+                        if sorted.len() > top_n {
+                            let other: usize = sorted[top_n..].iter().map(|(_, c)| c).sum();
+                            for (key, count) in sorted.iter().take(top_n) {
+                                breakdown.insert(key.clone(), json!(count));
+                            }
+                            if other > 0 {
+                                breakdown.insert(
+                                    "other".to_owned(),
+                                    json!(
+                                        breakdown.get("other").and_then(Value::as_u64).unwrap_or(0)
+                                            + other as u64
+                                    ),
+                                );
+                            }
+                        } else {
+                            for (key, count) in sorted {
+                                breakdown.insert(key, json!(count));
+                            }
+                        }
+                        Value::Object(breakdown)
+                    });
+                    let res = cluster_resolution;
+                    let lat_span = north - south;
+                    let lon_span = if is_antimeridian {
+                        360.0 - (west - east)
+                    } else {
+                        east - west
+                    };
+                    let lat_step = if lat_span > 0.0 {
+                        lat_span / res as f64
+                    } else {
+                        1.0
+                    };
+                    let lon_step = if lon_span > 0.0 {
+                        lon_span / res as f64
+                    } else {
+                        1.0
+                    };
+                    let normalize_lon = |lon: f64| {
+                        let mut l = (lon + 180.0).rem_euclid(360.0) - 180.0;
+                        if l == -180.0 && lon > 0.0 {
+                            l = 180.0;
+                        }
+                        l
+                    };
+                    let mut cells: std::collections::HashMap<
+                        (usize, usize),
+                        (
+                            Vec<f64>,
+                            Vec<f64>,
+                            std::collections::BTreeMap<String, usize>,
+                        ),
+                    > = Default::default();
+                    for entity in &matched {
+                        let r = (((entity.latitude - south) / lat_step).floor() as isize)
+                            .clamp(0, res as isize - 1) as usize;
+                        let mut lon_offset = entity.longitude - west;
+                        if is_antimeridian && lon_offset < 0.0 {
+                            lon_offset += 360.0;
+                        }
+                        let c = ((lon_offset / lon_step).floor() as isize)
+                            .clamp(0, res as isize - 1) as usize;
+                        let entry = cells.entry((r, c)).or_default();
+                        entry.0.push(entity.latitude);
+                        entry.1.push(entity.longitude);
+                        *entry.2.entry(entity.plugin_id.clone()).or_default() += 1;
+                    }
+                    let round4 = |v: f64| (v * 10000.0).round() / 10000.0;
+                    let mut clusters = Vec::new();
+                    for ((r, c), (lats, lons, cell_plugins)) in cells {
+                        let cell_south = south + r as f64 * lat_step;
+                        let cell_north = north.min(cell_south + lat_step);
+                        let cell_west = normalize_lon(west + c as f64 * lon_step);
+                        let cell_east = normalize_lon(west + (c + 1) as f64 * lon_step);
+                        let count = lats.len();
+                        let avg_lat = lats.iter().sum::<f64>() / count as f64;
+                        let avg_lon = lons.iter().sum::<f64>() / count as f64;
+                        clusters.push(json!({
+                            "cellId": format!("grid-{r}:{c}"),
+                            "center": {"lat": round4(avg_lat), "lon": round4(avg_lon)},
+                            "bounds": {"north": round4(cell_north), "south": round4(cell_south), "east": round4(cell_east), "west": round4(cell_west)},
+                            "count": count,
+                            "byPlugin": cell_plugins,
+                        }));
+                    }
+                    clusters.sort_by(|a, b| {
+                        b.get("count")
+                            .and_then(Value::as_u64)
+                            .cmp(&a.get("count").and_then(Value::as_u64))
+                    });
+                    let mut result = json!({"success":true,"totalCount":matched.len(),"byPlugin":by_plugin,"clusters":clusters,"bounds":bounds});
+                    if let Some(breakdown) = breakdown {
+                        result["breakdown"] = breakdown;
+                    }
+                    Ok(text_result(id, result))
                 }
                 "list_favorites" => {
                     let Some(db) = state.database.as_ref() else {

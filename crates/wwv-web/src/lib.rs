@@ -1956,6 +1956,7 @@ fn select_search_result(state: Rc<RefCell<FrontendState>>, result: SearchResultI
             select_entity(FrontendState::key(entity));
         }
     } else {
+        select_entity(String::new());
         spawn_local(async move {
             if let Ok(details) = fetch_json(&format!(
                 "/api/places/details?place_id={}",
@@ -1969,6 +1970,9 @@ fn select_search_result(state: Rc<RefCell<FrontendState>>, result: SearchResultI
                 let Some(lon) = details.get("lon").and_then(Value::as_f64) else {
                     return;
                 };
+                if lat == 0.0 || lon == 0.0 {
+                    return;
+                }
                 let types = details
                     .get("types")
                     .and_then(Value::as_array)
@@ -2137,10 +2141,6 @@ fn wire_search(state: &Rc<RefCell<FrontendState>>) {
                     return;
                 }
                 if !key_state.borrow().search_open || flat.is_empty() {
-                    if key == "Escape" {
-                        key_state.borrow_mut().search_open = false;
-                        render_search(&key_state.borrow());
-                    }
                     return;
                 }
                 if key == "ArrowDown" {
@@ -2198,6 +2198,33 @@ fn wire_search(state: &Rc<RefCell<FrontendState>>) {
         let _ =
             dropdown.add_event_listener_with_callback("click", onclick.as_ref().unchecked_ref());
         onclick.forget();
+        let hover_state = state.clone();
+        let onmouseover =
+            Closure::<dyn FnMut(web_sys::MouseEvent)>::new(move |event: web_sys::MouseEvent| {
+                let Some(target) = event
+                    .target()
+                    .and_then(|target| target.dyn_into::<web_sys::Element>().ok())
+                else {
+                    return;
+                };
+                let Ok(Some(button)) = target.closest("[data-search-index]") else {
+                    return;
+                };
+                let Some(index) = button
+                    .get_attribute("data-search-index")
+                    .and_then(|value| value.parse::<usize>().ok())
+                else {
+                    return;
+                };
+                let mut borrowed = hover_state.borrow_mut();
+                if borrowed.search_selected_index != index {
+                    borrowed.search_selected_index = index;
+                    render_search(&borrowed);
+                }
+            });
+        let _ = dropdown
+            .add_event_listener_with_callback("mouseover", onmouseover.as_ref().unchecked_ref());
+        onmouseover.forget();
     }
     let outside_state = state.clone();
     let outside =

@@ -492,14 +492,13 @@ pub fn parse_aemo_predispatch(
         if row.get(0) != Some("D") || row.get(1) != Some("PREDISPATCH") {
             continue;
         }
-        let Some(timestamp) = nem_timestamp(text(
-            &row,
-            if row.get(2) == Some("INTERCONNECTOR_SOLN") {
-                15
-            } else {
-                28
-            },
-        )) else {
+        let timestamp_index = match row.get(2) {
+            Some("REGION_PRICES") => 28,
+            Some("REGION_SOLUTION") => 66,
+            Some("INTERCONNECTOR_SOLN") => 15,
+            _ => continue,
+        };
+        let Some(timestamp) = nem_timestamp(text(&row, timestamp_index)) else {
             continue;
         };
         match row.get(2) {
@@ -510,7 +509,6 @@ pub fn parse_aemo_predispatch(
             }
             Some("REGION_SOLUTION") => {
                 if let Some(region) = text(&row, 6) {
-                    let timestamp = nem_timestamp(text(&row, 66)).unwrap_or(timestamp);
                     solutions.entry(region).or_default().push((timestamp, row));
                 }
             }

@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://reliefweb.int/updates/rss.xml"
+  },
+  "description": "ReliefWeb humanitarian disaster, conflict, food-security, displacement, and crisis-response updates for global risk, commodity, insurance, and logistics correlation.",
+  "format": "declarative",
+  "id": "earth.reliefweb-humanitarian-updates",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "ReliefWeb Humanitarian Updates",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "ReliefWeb Geneva humanitarian coordination",
+    "anchorLatitude": 46.204,
+    "anchorLongitude": 6.143,
+    "assetClass": "macro-political-risk",
+    "correlationKeywords": [
+      "humanitarian",
+      "disaster-response",
+      "food-security",
+      "displacement",
+      "conflict"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://reliefweb.int",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.gdacs-alerts",
+      "earth.nasa-eonet-events",
+      "earth.un-news"
+    ],
+    "theme": "humanitarian-risk",
+    "updateStrategy": "poll"
+  }
+}

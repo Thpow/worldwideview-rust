@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://tools.cdc.gov/api/v2/resources/media/132608.rss"
+  },
+  "description": "US Centers for Disease Control and Prevention online-newsroom media, outbreak, travel-health, and public-health security updates for healthcare-market and travel-risk correlation.",
+  "format": "declarative",
+  "id": "earth.cdc-health-security-news",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "CDC Health Security News",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fb7185",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/health.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "CDC Atlanta",
+    "anchorLatitude": 33.749,
+    "anchorLongitude": -84.388,
+    "assetClass": "healthcare-equities",
+    "correlationKeywords": [
+      "CDC",
+      "outbreak",
+      "public-health",
+      "travel-health",
+      "health-security"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://tools.cdc.gov/api/v2/resources",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.who-health-emergencies-news",
+      "earth.fda-medwatch",
+      "earth.keylevels-healthcare-xlv"
+    ],
+    "theme": "health-security",
+    "updateStrategy": "poll"
+  }
+}

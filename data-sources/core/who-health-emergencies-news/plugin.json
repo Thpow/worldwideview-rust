@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://www.afro.who.int/rss/featured-news.xml"
+  },
+  "description": "World Health Organization Regional Office for Africa current health, outbreak-response, public-health, and humanitarian news correlated with healthcare markets, travel risk, and humanitarian operations.",
+  "format": "declarative",
+  "id": "earth.who-health-emergencies-news",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "WHO Africa Health News",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fb7185",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/health.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "WHO Regional Office for Africa Brazzaville",
+    "anchorLatitude": -4.263,
+    "anchorLongitude": 15.242,
+    "assetClass": "healthcare-equities",
+    "correlationKeywords": [
+      "WHO",
+      "Africa",
+      "disease-outbreak",
+      "public-health",
+      "health-emergency"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.afro.who.int",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.fda-medwatch",
+      "earth.ema-official-news",
+      "earth.reliefweb-humanitarian-updates"
+    ],
+    "theme": "global-health",
+    "updateStrategy": "poll"
+  }
+}

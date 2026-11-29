@@ -629,12 +629,12 @@ impl EntitySource for HttpSource {
                     Err(IngestError::Http(error))
                         if error.status() == Some(reqwest::StatusCode::TOO_MANY_REQUESTS) =>
                     {
-                        tokio::time::sleep(std::time::Duration::from_secs(5)).await;
+                        tokio::time::sleep(std::time::Duration::from_secs(30)).await;
                         self.fetch_bytes(&page_url).await?
                     }
                     Err(error) => return Err(error),
                 };
-                tokio::time::sleep(std::time::Duration::from_millis(1500)).await;
+                tokio::time::sleep(std::time::Duration::from_secs(15)).await;
                 let page_rows: Vec<Value> =
                     serde_json::from_slice(&page_bytes).map_err(|error| {
                         IngestError::Malformed(format!(

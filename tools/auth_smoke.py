@@ -35,6 +35,14 @@ def raw_text_req(path,text):
  try:
   with no_redirect_op.open(r,timeout=15) as x:return x.status,dict(x.headers),x.read()
  except urllib.error.HTTPError as e:return e.code,dict(e.headers),e.read()
+
+def raw_stateless_req(path,body,extra_headers=None):
+ headers={'Content-Type':'application/json','Origin':a.url};headers.update(extra_headers or {})
+ r=urllib.request.Request(a.url+path,data=json.dumps(body).encode(),method='POST',headers=headers)
+ stateless=urllib.request.build_opener(NoRedirect)
+ try:
+  with stateless.open(r,timeout=15) as x:return x.status,dict(x.headers),x.read()
+ except urllib.error.HTTPError as e:return e.code,dict(e.headers),e.read()
 email=f'wwv-smoke-{int(time.time()*1000)}@example.com';password='Sm0ke-Trail-923x'
 form_email=f'wwv-form-{int(time.time()*1000)}@example.com'
 s,h,raw=raw_form_req('/api/ba/sign-up/email',{'name':'Form Smoke','email':form_email,'password':password});payload=json.loads(raw or b'{}');check('email sign-up accepts form-encoded body',s==200 and payload.get('user',{}).get('email')==form_email,f'status={s}')
@@ -95,6 +103,9 @@ s,h,raw=raw_req('/api/ba/sign-in/email?callbackURL=/one&callbackURL=/two','POST'
 s,h,raw=raw_req('/api/ba/sign-in/email','POST',{'email':email,'password':password,'callbackURL':'/signed-in'});loc=header_location(h);payload=json.loads(raw or b'{}');check('email sign-in accepts relative callbackURL',s==200 and loc=='/signed-in' and payload.get('redirect') is True,f'status={s} location={loc}')
 s,b=req('/api/ba/request-password-reset','POST',{'email':email,'redirectTo':'https://untrusted.example/reset'});check('password reset redirectTo is trusted-origin validated',s==403 and b.get('code')=='INVALID_REDIRECT_URL',f'status={s}')
 s,b=req('/api/ba/request-password-reset','POST',{'email':email,'redirectTo':'/reset'});check('password reset trusted redirect reaches disabled handler',s==400 and b.get('code')=='RESET_PASSWORD_DISABLED',f'status={s}')
+s,h,raw=raw_stateless_req('/api/ba/sign-in/email',{'email':email,'password':password},{'Sec-Fetch-Site':'cross-site','Sec-Fetch-Mode':'navigate','Sec-Fetch-Dest':'document'});check('credential endpoints block cross-site navigation after validation',s==403 and b'CROSS_SITE_NAVIGATION_LOGIN_BLOCKED' in raw,f'status={s}')
+s,h,raw=raw_stateless_req('/api/ba/sign-in/email',{'email':email},{'Sec-Fetch-Site':'cross-site','Sec-Fetch-Mode':'navigate','Sec-Fetch-Dest':'document'});check('credential schema validation precedes form csrf',s==400 and b'VALIDATION_ERROR' in raw,f'status={s}')
+s,h,raw=raw_stateless_req('/api/ba/request-password-reset',{'email':email},{'Sec-Fetch-Site':'cross-site','Sec-Fetch-Mode':'navigate','Sec-Fetch-Dest':'document'});check('non-credential mutations do not apply form csrf',s==400 and b'RESET_PASSWORD_DISABLED' in raw,f'status={s}')
 s,h,raw=raw_req('/api/ba/callback/google');loc=header_location(h);check('oauth callback missing state redirects to error',s==302 and 'error=state_not_found' in loc,f'status={s} location={loc}')
 s,h,raw=raw_req('/api/ba/callback/google?state=missing&code=abc');loc=header_location(h);check('oauth callback unknown state redirects mismatch',s==302 and 'error=state_mismatch' in loc,f'status={s} location={loc}')
 s,h,raw=raw_req('/api/ba/callback/google','POST',{'code':'abc','state':'body'});loc=header_location(h);check('oauth callback post redirects to get callback',s==302 and '/api/ba/callback/google?code=abc&state=body' in loc,f'status={s} location={loc}')

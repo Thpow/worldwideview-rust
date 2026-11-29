@@ -425,6 +425,66 @@ fn auth_error_response(status: StatusCode, code: &str, message: &str) -> Respons
     error(status, code, message).into_response()
 }
 
+fn validate_better_auth_origin(headers: &HeaderMap) -> Result<(), (StatusCode, Json<Value>)> {
+    let origin = headers
+        .get(header::ORIGIN)
+        .and_then(|value| value.to_str().ok())
+        .filter(|value| !value.is_empty())
+        .or_else(|| {
+            headers
+                .get(header::REFERER)
+                .and_then(|value| value.to_str().ok())
+        })
+        .unwrap_or_default();
+    if origin.is_empty() || origin == "null" {
+        return Err(error(
+            StatusCode::FORBIDDEN,
+            "MISSING_OR_NULL_ORIGIN",
+            "Missing or null Origin",
+        ));
+    }
+    if !trusted_origin(headers, origin) {
+        return Err(error(
+            StatusCode::FORBIDDEN,
+            "INVALID_ORIGIN",
+            "Invalid origin",
+        ));
+    }
+    Ok(())
+}
+
+fn enforce_form_csrf(headers: &HeaderMap) -> Result<(), (StatusCode, Json<Value>)> {
+    if headers.contains_key(header::COOKIE) {
+        return validate_better_auth_origin(headers);
+    }
+    let fetch_value = |name| {
+        headers
+            .get(name)
+            .and_then(|value| value.to_str().ok())
+            .unwrap_or_default()
+    };
+    let fetch_site = fetch_value("sec-fetch-site");
+    let fetch_mode = fetch_value("sec-fetch-mode");
+    let fetch_dest = fetch_value("sec-fetch-dest");
+    if !fetch_site.trim().is_empty()
+        || !fetch_mode.trim().is_empty()
+        || !fetch_dest.trim().is_empty()
+    {
+        if fetch_site == "cross-site" && fetch_mode == "navigate" {
+            return Err(error(
+                StatusCode::FORBIDDEN,
+                "CROSS_SITE_NAVIGATION_LOGIN_BLOCKED",
+                "Cross-site navigation login blocked",
+            ));
+        }
+        return validate_better_auth_origin(headers);
+    }
+    if headers.contains_key(header::ORIGIN) || headers.contains_key(header::REFERER) {
+        return validate_better_auth_origin(headers);
+    }
+    Ok(())
+}
+
 fn js_truthy(value: &Value) -> bool {
     match value {
         Value::Null => false,
@@ -522,41 +582,9 @@ pub(crate) async fn better_auth_origin_guard(request: Request, next: Next) -> Re
         axum::http::Method::GET | axum::http::Method::OPTIONS | axum::http::Method::HEAD
     );
     if !safe_method {
-        if !headers.contains_key(header::COOKIE) {
-            let fetch_site = headers
-                .get("sec-fetch-site")
-                .and_then(|value| value.to_str().ok())
-                .unwrap_or_default();
-            let fetch_mode = headers
-                .get("sec-fetch-mode")
-                .and_then(|value| value.to_str().ok())
-                .unwrap_or_default();
-            if fetch_site == "cross-site" && fetch_mode == "navigate" {
-                return auth_error_response(
-                    StatusCode::FORBIDDEN,
-                    "CROSS_SITE_NAVIGATION_LOGIN_BLOCKED",
-                    "Cross-site navigation login blocked",
-                );
-            }
-        } else {
-            let origin = headers
-                .get(header::ORIGIN)
-                .or_else(|| headers.get(header::REFERER))
-                .and_then(|value| value.to_str().ok())
-                .unwrap_or_default();
-            if origin.is_empty() || origin == "null" {
-                return auth_error_response(
-                    StatusCode::FORBIDDEN,
-                    "MISSING_OR_NULL_ORIGIN",
-                    "Missing or null Origin",
-                );
-            }
-            if !trusted_origin(&headers, origin) {
-                return auth_error_response(
-                    StatusCode::FORBIDDEN,
-                    "INVALID_ORIGIN",
-                    "Invalid origin",
-                );
+        if headers.contains_key(header::COOKIE) {
+            if let Err(err) = validate_better_auth_origin(&headers) {
+                return err.into_response();
             }
         }
 
@@ -807,6 +835,7 @@ async fn sign_up_email(
 ) -> Result<Response, (StatusCode, Json<Value>)> {
     let raw_body = parse_better_auth_media_body(&headers, &body_bytes, true)?;
     let body = parse_email_credentials(&raw_body, true)?;
+    enforce_form_csrf(&headers)?;
     if resolve_server_edition() == wwv_core::Edition::Demo {
         return Err(error(
             StatusCode::BAD_REQUEST,
@@ -921,6 +950,7 @@ async fn sign_in_email(
 ) -> Result<Response, (StatusCode, Json<Value>)> {
     let raw_body = parse_better_auth_media_body(&headers, &body_bytes, true)?;
     let body = parse_email_credentials(&raw_body, false)?;
+    enforce_form_csrf(&headers)?;
     if !valid_email(&body.email) {
         return Err(error(
             StatusCode::BAD_REQUEST,

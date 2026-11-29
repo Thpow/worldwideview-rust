@@ -2333,7 +2333,6 @@ FRED_SERIES_SPECS = [
     ("DGORDER", "FRED US Durable Goods Orders", "manufacturing", "macro", ['durable-goods', 'manufacturing', 'growth'], ['earth.fred-indpro', 'earth.fred-gdpc1']),
     ("CFNAI", "FRED Chicago Fed National Activity Index", "growth", "macro", ['growth', 'economic-activity', 'recession'], ['earth.fred-gdpc1', 'earth.fred-recprousm156n']),
     ("RECPROUSM156N", "FRED US Recession Probability", "growth", "macro", ['recession-probability', 'growth', 'macro-risk'], ['earth.fred-cfnai', 'earth.keylevels-sp500']),
-    ("CES0500000003", "FRED US Average Hourly Earnings", "labor", "macro", ['wages', 'labor', 'inflation'], ['earth.fred-cpiaucsl', 'earth.fred-payems']),
     ("U6RATE", "FRED US U-6 Underemployment Rate", "labor", "macro", ['labor', 'underemployment', 'employment'], ['earth.fred-unrate', 'earth.fred-payems']),
     ("CIVPART", "FRED US Labor Force Participation Rate", "labor", "macro", ['labor-force', 'employment', 'participation'], ['earth.fred-unrate', 'earth.fred-payems']),
     ("ECIALLCIV", "FRED Employment Cost Index", "labor", "macro", ['employment-cost', 'wages', 'inflation'], ['earth.fred-ces0500000003', 'earth.fred-cpiaucsl']),
@@ -2756,7 +2755,7 @@ CES_WAGE_HOURS_SPECS = [
     ("AWHAEOS","FRED Other Services Average Weekly Hours","other-services-hours"),
 ]
 NEWS_AND_TRADING_SOURCES.extend([
-    fred_series_source(series,name,"labor","macro",[keyword,"labor-market","wage-pressure","hours-worked"],["earth.fred-payems","earth.fred-cpiaucsl","earth.fred-uspriv"],color="#fffbeb")
+    fred_series_source(series,name,"labor","macro",[keyword,"labor-market","wage-pressure","hours-worked","inflation"],["earth.fred-payems","earth.fred-cpiaucsl","earth.fred-uspriv"],color="#fffbeb")
     for series,name,keyword in CES_WAGE_HOURS_SPECS
 ])
 

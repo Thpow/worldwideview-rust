@@ -10328,9 +10328,22 @@ fn apply_stream_event(state: Rc<RefCell<FrontendState>>, event: Value) {
                 .unwrap_or_default()
                 .replace('_', "-");
             if !layer.is_empty() && stream_layer_enabled(&state, &layer) {
-                state
-                    .borrow_mut()
-                    .replace_layer(&layer, entities_from_value(event.get("payload")));
+                let payload = event.get("payload");
+                let entity_rows = payload
+                    .filter(|payload| payload.is_array())
+                    .or_else(|| payload.and_then(|payload| payload.get("items")));
+                let fetched_at = payload
+                    .and_then(|payload| payload.get("fetchedAt"))
+                    .and_then(Value::as_str)
+                    .map(str::to_owned);
+                let mut borrowed = state.borrow_mut();
+                if let Some(fetched_at) = fetched_at {
+                    borrowed
+                        .store
+                        .set_layer_fetched_at(&layer, Some(fetched_at));
+                }
+                borrowed.replace_layer(&layer, entities_from_value(entity_rows));
+                drop(borrowed);
                 sync(&state);
             }
         }

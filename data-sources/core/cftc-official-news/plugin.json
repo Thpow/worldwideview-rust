@@ -1,0 +1,63 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "news-rss",
+    "headers": {
+      "User-Agent": "curl/8.0 (compatible; WorldWideView data integration)"
+    },
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://www.cftc.gov/rss.xml"
+  },
+  "description": "Commodity Futures Trading Commission releases covering derivatives enforcement, market regulation, commodity positions, crypto, and futures-market integrity.",
+  "format": "declarative",
+  "id": "earth.cftc-official-news",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "CFTC Official News",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "CFTC Washington DC",
+    "anchorLatitude": 38.897,
+    "anchorLongitude": -77.029,
+    "assetClass": "futures",
+    "correlationKeywords": [
+      "CFTC",
+      "derivatives",
+      "futures",
+      "commodities",
+      "enforcement"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https:/",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.cftc-bitcoin-positioning",
+      "earth.sec-press-releases",
+      "earth.options-sp500-spy"
+    ],
+    "theme": "regulation",
+    "updateStrategy": "poll"
+  }
+}

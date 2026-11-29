@@ -269,10 +269,12 @@ impl WorldPlugin for DeclarativePlugin {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use chrono::Utc;
     use serde_json::json;
     use std::collections::BTreeMap;
     use wwv_core::{
-        DataSourceConfig, FieldMapping, PluginFormat, PluginType, RenderingConfig, TrustTier,
+        DataSourceAuth, DataSourceConfig, FieldMapping, PluginFormat, PluginType, RenderingConfig,
+        TrustTier,
     };
 
     fn manifest() -> PluginManifest {
@@ -365,6 +367,116 @@ mod tests {
     }
 
     #[test]
+    // Mirrors upstream DeclarativePlugin.test.ts getPollingInterval cases.
+    #[test]
+    fn polling_interval_returns_manifest_and_default() {
+        let plugin = DeclarativePlugin::new(manifest());
+        assert_eq!(plugin.get_polling_interval(), 60_000);
+        let mut no_source = manifest();
+        no_source.data_source = None;
+        let plugin = DeclarativePlugin::new(no_source);
+        assert_eq!(plugin.get_polling_interval(), 30_000);
+    }
+
+    // Mirrors upstream getLayerConfig manifest rendering values.
+    #[test]
+    fn layer_config_returns_manifest_rendering_values() {
+        let plugin = DeclarativePlugin::new(manifest());
+        let config = plugin.get_layer_config();
+        assert_eq!(config.color, "#ff0000");
+        assert!(config.cluster_enabled);
+        assert_eq!(config.cluster_distance, 50);
+        assert_eq!(config.max_entities, Some(1000));
+    }
+
+    // Mirrors upstream "fetch returns empty array when no dataSource".
+    #[tokio::test]
+    async fn fetch_returns_empty_when_no_data_source() {
+        let mut no_source = manifest();
+        no_source.data_source = None;
+        let plugin = DeclarativePlugin::new(no_source);
+        let range = TimeRange {
+            start: Utc::now(),
+            end: Utc::now(),
+        };
+        assert!(plugin.fetch(&range).await.is_empty());
+    }
+
+    // Mirrors upstream "fetch uses query auth if specified" / "does not use
+    // query auth if envVar is missing". Unique env var name avoids shared-env
+    // races between parallel tests.
+    #[test]
+    fn build_url_appends_query_auth_and_skips_missing_env() {
+        std::env::set_var("WWV_SDK_TEST_QAUTH", "secret123");
+        let mut with_auth = manifest();
+        with_auth.data_source.as_mut().unwrap().auth = Some(DataSourceAuth {
+            auth_type: "query".into(),
+            key: "token".into(),
+            env_var: "WWV_SDK_TEST_QAUTH".into(),
+        });
+        let plugin = DeclarativePlugin::new(with_auth);
+        assert_eq!(
+            plugin.build_url("https://api.example.com/data?type=test"),
+            "https://api.example.com/data?type=test&token=secret123"
+        );
+
+        let mut missing = manifest();
+        missing.data_source.as_mut().unwrap().auth = Some(DataSourceAuth {
+            auth_type: "query".into(),
+            key: "token".into(),
+            env_var: "WWV_SDK_TEST_MISSING".into(),
+        });
+        let plugin = DeclarativePlugin::new(missing);
+        assert_eq!(
+            plugin.build_url("https://api.example.com/data"),
+            "https://api.example.com/data"
+        );
+        std::env::remove_var("WWV_SDK_TEST_QAUTH");
+    }
+
+    // Mirrors upstream "fetch uses header auth if specified" plus configured
+    // static headers.
+    #[test]
+    fn build_headers_applies_configured_and_env_auth() {
+        std::env::set_var("WWV_SDK_TEST_HAUTH", "bearer 123");
+        let mut with_auth = manifest();
+        let source = with_auth.data_source.as_mut().unwrap();
+        source.auth = Some(DataSourceAuth {
+            auth_type: "header".into(),
+            key: "Authorization".into(),
+            env_var: "WWV_SDK_TEST_HAUTH".into(),
+        });
+        source.headers = Some(BTreeMap::from([("X-Static".to_owned(), "yes".to_owned())]));
+        let plugin = DeclarativePlugin::new(with_auth);
+        let headers = plugin.build_headers();
+        assert_eq!(headers.get("authorization").unwrap(), "bearer 123");
+        assert_eq!(headers.get("x-static").unwrap(), "yes");
+        std::env::remove_var("WWV_SDK_TEST_HAUTH");
+    }
+
+    // Mirrors upstream "destroy clears context".
+    #[test]
+    fn destroy_clears_context() {
+        let mut plugin = DeclarativePlugin::new(manifest());
+        let range = TimeRange {
+            start: Utc::now(),
+            end: Utc::now(),
+        };
+        plugin.context = Some(PluginContext::local_test(range));
+        assert!(plugin.context.is_some());
+        plugin.destroy();
+        assert!(plugin.context.is_none());
+    }
+
+    // Mirrors upstream "fetch returns empty if mapping is missing".
+    #[test]
+    fn parse_response_returns_empty_when_mapping_missing() {
+        let mut no_mapping = manifest();
+        no_mapping.field_mapping = None;
+        let plugin = DeclarativePlugin::new(no_mapping);
+        assert!(plugin.parse_response(&json!({"features":[]})).is_empty());
+    }
+
     fn render_entity_matches_upstream_defaults() {
         let plugin = DeclarativePlugin::new(manifest());
         let entity = GeoEntity::new("e", "test-plugin", 1.0, 2.0, chrono::Utc::now());

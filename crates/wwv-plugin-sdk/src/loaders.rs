@@ -284,4 +284,156 @@ mod tests {
         assert_eq!(entities[0].latitude, 10.0);
         assert_eq!(entities[0].altitude, Some(5.0));
     }
+
+    // Mirrors upstream src/core/plugins/loaders/getNestedValue.test.ts.
+    #[test]
+    fn nested_value_resolves_simple_dot_and_top_level_paths() {
+        let data = json!({"a":{"b":{"c":42}},"name":"test"});
+        assert_eq!(get_nested_value(&data, "a.b.c"), Some(&json!(42)));
+        assert_eq!(get_nested_value(&data, "name"), Some(&json!("test")));
+        assert_eq!(
+            get_nested_value(&json!({"items":[10,20,30]}), "items[1]"),
+            Some(&json!(20))
+        );
+        assert_eq!(
+            get_nested_value(&json!({"properties":{"mag":"5.2"}}), "properties.mag"),
+            Some(&json!("5.2"))
+        );
+    }
+
+    #[test]
+    fn nested_value_returns_none_for_missing_null_or_empty() {
+        assert_eq!(get_nested_value(&json!({"a":1}), "a.b.c"), None);
+        assert_eq!(get_nested_value(&json!(null), "a.b"), None);
+        assert_eq!(get_nested_value(&json!({"a":1}), ""), None);
+    }
+
+    #[test]
+    fn nested_value_never_panics_on_arbitrary_paths() {
+        // Mini-fuzz mirroring the upstream fast-check property: any object shape
+        // and any path string must resolve without panicking.
+        let shapes = [
+            json!({"a":[1,{"b":null}]}),
+            json!([{"x":"y"}]),
+            json!("scalar"),
+            json!({}),
+        ];
+        for data in &shapes {
+            for path in [
+                "a[0].b",
+                "[",
+                "]",
+                "a..b",
+                "a[abc]",
+                "a[99999]",
+                ".",
+                "a.b.c.d.e",
+                "0",
+                "[0]",
+                "a[",
+                "a]",
+            ] {
+                let _ = get_nested_value(data, path);
+            }
+        }
+    }
+
+    // Mirrors upstream mapJsonToEntities.test.ts.
+    #[test]
+    fn json_mapping_returns_empty_for_non_array_path() {
+        let data = json!({"wrapper":{"items":"not-an-array"}});
+        assert!(
+            map_json_to_entities(&data, &mapping(), "plugin1", Some("wrapper.items")).is_empty()
+        );
+    }
+
+    #[test]
+    fn json_mapping_drops_non_finite_and_invalid_fields() {
+        let mut edge = mapping();
+        edge.speed = Some("speed".into());
+        edge.altitude = Some("alt".into());
+        edge.timestamp = Some("time".into());
+        let data = json!([{
+            "id":1,"lat":10.0,"lon":20.0,
+            "speed":null,"alt":"Infinity","time":"invalid-date"
+        }]);
+        let entities = map_json_to_entities(&data, &edge, "plugin1", None);
+        assert_eq!(entities.len(), 1);
+        assert_eq!(entities[0].speed, None);
+        assert_eq!(entities[0].altitude, None);
+        // invalid timestamp falls back to a valid Date (upstream: new Date())
+        assert!(entities[0].timestamp.timestamp_millis() > 0);
+    }
+
+    #[test]
+    fn json_mapping_skips_null_coordinates() {
+        let data = json!([{"id":3,"lat":null,"lon":20.0}]);
+        assert!(map_json_to_entities(&data, &mapping(), "plugin1", None).is_empty());
+    }
+
+    // Mirrors upstream mapGeoJsonToEntities.test.ts.
+    #[test]
+    fn geojson_mapping_falls_back_to_index_id_and_empty_properties() {
+        let data = json!({"features":[{
+            "geometry":{"coordinates":[174.0,-36.0]},"properties":{}
+        }]});
+        let entities = map_geojson_to_entities(&data, &mapping(), "plugin1");
+        assert_eq!(entities.len(), 1);
+        assert_eq!(entities[0].id, "plugin1-0");
+        assert!(entities[0].properties.is_empty());
+    }
+
+    #[test]
+    fn geojson_mapping_drops_non_finite_field_values() {
+        let mut edge = mapping();
+        edge.speed = Some("properties.speed".into());
+        edge.heading = Some("properties.heading".into());
+        edge.altitude = Some("properties.alt".into());
+        let data = json!({"features":[{
+            "id":"feat-2","geometry":{"coordinates":[174.0,-36.0]},
+            "properties":{"speed":null,"heading":"NaN","alt":"Infinity"}
+        }]});
+        let entities = map_geojson_to_entities(&data, &edge, "plugin1");
+        assert_eq!(entities.len(), 1);
+        assert_eq!(entities[0].speed, None);
+        assert_eq!(entities[0].heading, None);
+        // geometry coordinates[2] absent -> None, matching upstream `?? undefined`
+        assert_eq!(entities[0].altitude, None);
+    }
+
+    #[test]
+    fn geojson_mapping_falls_back_to_now_on_invalid_timestamp() {
+        let mut edge = mapping();
+        edge.timestamp = Some("properties.time1".into());
+        let data = json!({"features":[{
+            "geometry":{"coordinates":[174.0,-36.0]},
+            "properties":{"time1":"invalid-date","time2":null}
+        }]});
+        let entities = map_geojson_to_entities(&data, &edge, "plugin1");
+        assert_eq!(entities.len(), 1);
+        assert!(entities[0].timestamp.timestamp_millis() > 0);
+    }
+
+    #[test]
+    fn geojson_mapping_resolves_full_field_mapping() {
+        // Mirrors upstream's full-mapping case incl. custom properties.
+        let mut full = mapping();
+        full.speed = Some("properties.speed".into());
+        full.heading = Some("properties.heading".into());
+        full.timestamp = Some("properties.time".into());
+        full.label = Some("properties.label".into());
+        full.properties
+            .insert("custom".into(), "properties.speed".into());
+        let data = json!({"features":[{
+            "id":"feat-1","geometry":{"coordinates":[174.0,-36.0,10.0]},
+            "properties":{"speed":100,"heading":90,"time":"2026-05-14T00:00:00Z","label":"Test"}
+        }]});
+        let entities = map_geojson_to_entities(&data, &full, "plugin1");
+        assert_eq!(entities.len(), 1);
+        assert_eq!(entities[0].altitude, Some(10.0));
+        assert_eq!(entities[0].speed, Some(100.0));
+        assert_eq!(entities[0].heading, Some(90.0));
+        assert_eq!(entities[0].label.as_deref(), Some("Test"));
+        assert_eq!(entities[0].properties.get("custom"), Some(&json!(100)));
+    }
 }

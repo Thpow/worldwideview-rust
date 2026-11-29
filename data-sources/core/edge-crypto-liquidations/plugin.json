@@ -1,0 +1,59 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "edge-crypto-liquidations",
+    "method": "GET",
+    "pollInterval": 30000,
+    "url": "https://edgeornot.com/api/liquidations?hours=24"
+  },
+  "description": "Edge or Not aggregated Binance/Bybit liquidation intelligence: market and asset-level long/short forced-flow balances, cascade states, largest liquidations, key levels, MSA, and leverage correlations. Data: Edge or Not.",
+  "format": "declarative",
+  "id": "earth.edge-crypto-liquidations",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Crypto Liquidation Pressure",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 30
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Singapore crypto derivatives market",
+    "anchorLatitude": 1.352,
+    "anchorLongitude": 103.819,
+    "assetClass": "crypto",
+    "correlationKeywords": [
+      "crypto",
+      "liquidations",
+      "leverage",
+      "forced-flow"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://edgeornot.com",
+    "license": "public exchange/market data API response",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.deribit-bitcoin-perpetual",
+      "earth.kraken-crypto-perpetuals",
+      "earth.okx-crypto-swap-liquidity"
+    ],
+    "theme": "crypto",
+    "updateStrategy": "poll"
+  }
+}

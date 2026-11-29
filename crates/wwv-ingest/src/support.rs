@@ -510,7 +510,10 @@ impl EntitySource for HttpSource {
             || format == "isone-transmission-outages"
         {
             self.fetch_isone_csv_bytes().await?
-        } else if matches!(format.as_str(), "aemo-tradingis" | "aemo-dispatchis") {
+        } else if matches!(
+            format.as_str(),
+            "aemo-tradingis" | "aemo-dispatchis" | "aemo-predispatch"
+        ) {
             self.fetch_aemo_tradingis_bytes().await?
         } else if matches!(
             format.as_str(),

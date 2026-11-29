@@ -48,7 +48,7 @@ fn is_safe_tool_name(name: &str) -> bool {
             .all(|c| c.is_ascii_alphanumeric() || matches!(c, '-' | '_'))
 }
 
-fn entry_host_allowed(entry: &str) -> bool {
+pub(crate) fn entry_host_allowed(entry: &str) -> bool {
     let Ok(url) = Url::parse(entry) else {
         return false;
     };

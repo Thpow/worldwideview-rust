@@ -24,6 +24,10 @@ enum Commands {
     Publish(commands::publish::PublishArgs),
     /// Manage WWV CLI configuration
     Config(commands::config::ConfigArgs),
+    /// Build local plugins from local-plugins/ and hydrate web/plugins-local/
+    Sync(commands::sync::SyncArgs),
+    /// Watch local-plugins/ and re-run the sync pipeline on changes
+    Watch(commands::watch::WatchArgs),
     /// Validate a plugin manifest JSON file.
     ValidateManifest { path: String },
     /// Fetch one snapshot from a built-in public source.
@@ -47,6 +51,8 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         Commands::Create(args) => commands::create::run(args),
         Commands::Publish(args) => commands::publish::run(args),
         Commands::Config(args) => commands::config::run(args),
+        Commands::Sync(args) => commands::sync::run(args),
+        Commands::Watch(args) => commands::watch::run(args),
         Commands::ValidateManifest { path } => {
             let raw = std::fs::read_to_string(path)?;
             let manifest: wwv_core::PluginManifest = serde_json::from_str(&raw)?;

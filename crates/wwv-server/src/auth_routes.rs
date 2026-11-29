@@ -1692,7 +1692,7 @@ async fn get_auth_jwt(
     Ok(Json(json!({"token":token})))
 }
 
-#[derive(Debug, sqlx::FromRow)]
+#[derive(sqlx::FromRow)]
 struct BetterAuthApiKey {
     id: String,
     #[sqlx(rename = "userId")]
@@ -1735,6 +1735,17 @@ struct BetterAuthApiKey {
     last_request: Option<chrono::DateTime<Utc>>,
     #[sqlx(rename = "requestCount")]
     request_count: i32,
+}
+
+impl std::fmt::Debug for BetterAuthApiKey {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("BetterAuthApiKey")
+            .field("id", &self.id)
+            .field("user_id", &self.user_id)
+            .field("organization_id", &self.organization_id)
+            .field("key", &"[redacted]")
+            .finish_non_exhaustive()
+    }
 }
 
 const API_KEY_SELECT: &str = r#"SELECT id,"userId","organizationId","configId",name,key,start,prefix,metadata,"expiresAt",remaining,"refillAmount","refillInterval","rateLimitEnabled","rateLimitTimeWindow","rateLimitMax",permissions,enabled,"createdAt","updatedAt","lastUsedAt","referenceId","lastRefillAt","lastRequest","requestCount" FROM "apiKey""#;

@@ -99,7 +99,7 @@ The upstream application exposes roughly these API families. Each requires contr
 - [ ] Integration tests for every public route.
 - [ ] End-to-end browser test for globe render, stream reconnect, search, region query, camera command, and plugin lifecycle.
 - [ ] Load test with at least 100k entities and multiple concurrent WebSocket clients.
-- [ ] Docker production image and documented self-hosting path.
+- [x] Docker production image and documented self-hosting path (see `docs/self-hosting.md`; image lacks bundled `data-sources/` and `HEALTHCHECK`).
 
 ## SAS-inspired derivative gate
 

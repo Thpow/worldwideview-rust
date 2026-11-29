@@ -67,8 +67,26 @@ pub use usgs::UsgsEarthquakeSource;
 pub enum IngestError {
     #[error("HTTP request failed: {0}")]
     Http(#[from] reqwest::Error),
+    #[error("HTTP request failed: {message}")]
+    HttpRedacted {
+        status: Option<reqwest::StatusCode>,
+        message: String,
+    },
     #[error("source payload malformed: {0}")]
     Malformed(String),
+}
+
+impl IngestError {
+    /// Status code carried by HTTP failures, if any. Present on both the raw
+    /// and redacted variants so callers can make status-based decisions
+    /// without inspecting error text.
+    pub fn http_status(&self) -> Option<reqwest::StatusCode> {
+        match self {
+            IngestError::Http(error) => error.status(),
+            IngestError::HttpRedacted { status, .. } => *status,
+            _ => None,
+        }
+    }
 }
 
 #[async_trait]

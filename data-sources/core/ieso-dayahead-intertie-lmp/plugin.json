@@ -1,0 +1,68 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "energy",
+  "dataSource": {
+    "format": "ieso-da-intertie-lmp",
+    "headers": {
+      "accept": "application/xml,text/xml,*/*",
+      "user-agent": "WorldWideView-Rust/0.1"
+    },
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://reports-public.ieso.ca/public/DAHourlyIntertieLMP/PUB_DAHourlyIntertieLMP.xml"
+  },
+  "description": "Official IESO hourly day-ahead intertie energy LMPs across Quebec, New York, Michigan, Minnesota, and Manitoba interfaces with loss/congestion components, forward key levels, and market-structure analysis for power arbitrage trading.",
+  "format": "declarative",
+  "id": "earth.ieso-dayahead-intertie-lmp",
+  "mcpCapabilities": [
+    "point-layer",
+    "energy",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "IESO Day-Ahead Intertie Power Prices",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 18
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "IESO system operations",
+    "anchorLatitude": 43.653,
+    "anchorLongitude": -79.383,
+    "assetClass": "energy",
+    "correlationKeywords": [
+      "power",
+      "electricity",
+      "day-ahead",
+      "intertie",
+      "lmp",
+      "congestion",
+      "ontario",
+      "energy-trading"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://reports-public.ieso.ca/public/DAHourlyIntertieLMP/",
+    "license": "IESO public market data",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.ieso-realtime-intertie-lmp",
+      "earth.ieso-intertie-flows",
+      "earth.ieso-dayahead-zonal-power-price",
+      "earth.nyiso-real-time-power-prices"
+    ],
+    "theme": "power-markets",
+    "updateStrategy": "poll"
+  }
+}

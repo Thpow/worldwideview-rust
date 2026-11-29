@@ -1585,6 +1585,287 @@ pub fn parse_ieso_adequacy(
     entities
 }
 
+fn price_shape_state(low: Option<f64>, high: Option<f64>, max_ramp: Option<f64>) -> &'static str {
+    if low.is_some_and(|price| price < 0.0) {
+        "negative-dayahead-price"
+    } else if max_ramp.is_some_and(|ramp| ramp.abs() >= 30.0) {
+        "steep-dayahead-ramp"
+    } else if high.is_some_and(|price| price >= 100.0) {
+        "elevated-dayahead-price"
+    } else {
+        "normal-dayahead-price"
+    }
+}
+
+pub fn parse_ieso_da_zonal_price(
+    bytes: &[u8],
+    plugin_id: &str,
+    context: &SourceContext,
+    limit: usize,
+) -> Vec<GeoEntity> {
+    if !valid_coordinates(context.latitude, context.longitude) || limit == 0 {
+        return vec![];
+    }
+    let Ok(document) = roxmltree::Document::parse(std::str::from_utf8(bytes).unwrap_or_default())
+    else {
+        return vec![];
+    };
+    let Some(delivery_date) = document_text(&document, "DeliveryDate") else {
+        return vec![];
+    };
+    let mut rows = Vec::new();
+    for node in document
+        .descendants()
+        .filter(|node| node.is_element() && node.tag_name().name() == "HourlyPriceComponents")
+    {
+        let (Some(hour), Some(price)) = (
+            child_text(node, "PricingHour").and_then(|value| value.parse::<u32>().ok()),
+            parse_number(child_text(node, "ZonalPrice")),
+        ) else {
+            continue;
+        };
+        let Some(timestamp) = ieso_hour_timestamp(&delivery_date, hour) else {
+            continue;
+        };
+        rows.push((
+            hour,
+            timestamp,
+            price,
+            parse_number(child_text(node, "LossPriceCapped")),
+            parse_number(child_text(node, "CongestionPriceCapped")),
+        ));
+    }
+    rows.sort_by_key(|row| row.0);
+    rows.dedup_by_key(|row| row.0);
+    if rows.is_empty() {
+        return vec![];
+    }
+    let values = rows.iter().map(|row| row.2).collect::<Vec<_>>();
+    let (low, high, midpoint, average) = ieso_stats(&values);
+    let peak = rows.iter().max_by(|a, b| a.2.total_cmp(&b.2)).copied();
+    let trough = rows.iter().min_by(|a, b| a.2.total_cmp(&b.2)).cloned();
+    let Some(peak) = peak else { return vec![] };
+    let max_hourly_ramp = rows
+        .windows(2)
+        .filter(|pair| pair[1].0 == pair[0].0 + 1)
+        .map(|pair| pair[1].2 - pair[0].2)
+        .reduce(|a, b| if a.abs() >= b.abs() { a } else { b });
+    let state = price_shape_state(low, high, max_hourly_ramp);
+    let mut entity = entity_with_context(
+        format!("ieso-da-zonal-price-{delivery_date}"),
+        plugin_id,
+        context,
+        peak.1,
+        "IESO Day-Ahead Ontario Power Price".to_owned(),
+    );
+    let mut properties = shared_correlation_properties(context);
+    properties.insert("newsCategory".into(), json!("power-markets"));
+    properties.insert(
+        "market".into(),
+        json!("IESO day-ahead Ontario zonal energy price"),
+    );
+    properties.insert("deliveryDate".into(), json!(delivery_date));
+    properties.insert("priceState".into(), json!(state));
+    properties.insert("dayAheadLowPrice".into(), json!(low));
+    properties.insert("dayAheadHighPrice".into(), json!(high));
+    properties.insert("dayAheadMidpointPrice".into(), json!(midpoint));
+    properties.insert("dayAheadAveragePrice".into(), json!(average));
+    properties.insert("peakPrice".into(), json!(peak.2));
+    properties.insert("peakPriceHour".into(), json!(peak.0));
+    properties.insert("peakPriceTime".into(), json!(peak.1.to_rfc3339()));
+    properties.insert(
+        "troughPrice".into(),
+        json!(trough.as_ref().map(|row| row.2)),
+    );
+    properties.insert(
+        "troughPriceTime".into(),
+        json!(trough.as_ref().map(|row| row.1.to_rfc3339())),
+    );
+    properties.insert("peakLossPrice".into(), json!(peak.3));
+    properties.insert("peakCongestionPrice".into(), json!(peak.4));
+    properties.insert("maxHourlyPriceRamp".into(), json!(max_hourly_ramp));
+    properties.insert("keyLevels".into(), json!([{"type":"day-low","label":"Day-ahead price low","value":low,"unit":"CAD/MWh"},{"type":"day-midpoint","label":"Day-ahead price midpoint","value":midpoint,"unit":"CAD/MWh"},{"type":"peak-price","label":"Day-ahead peak price","value":peak.2,"unit":"CAD/MWh"},{"type":"day-high","label":"Day-ahead price high","value":high,"unit":"CAD/MWh"}]));
+    properties.insert("marketStructureAnalysis".into(), json!({"alias":"MSA","scope":"IESO hourly day-ahead Ontario power prices","trendState":state,"supportLevel":low,"resistanceLevel":high,"midpointLevel":midpoint,"peakPriceTime":peak.1.to_rfc3339(),"maxHourlyRamp":max_hourly_ramp,"interpretation":"Day-ahead Ontario power prices expose expected scarcity, congestion, ramping risk, and gas/power dispatch incentives before real-time trading."}));
+    properties.insert("timestampMeaning".into(), json!("Entity time is the delivery hour with the highest day-ahead zonal price. IESO report hours use fixed Eastern Standard Time (UTC-5) throughout the year and are converted to UTC."));
+    properties.insert("locationType".into(), json!("power-market-price"));
+    properties.insert("isEventLocation".into(), json!(false));
+    if let Some(keys) = properties
+        .get("correlationKeys")
+        .and_then(Value::as_array)
+        .cloned()
+    {
+        let mut keys = keys;
+        keys.push(json!("energy:ieso-power"));
+        keys.push(json!("market:canada-energy"));
+        keys.push(json!("theme:power-scarcity"));
+        keys.push(json!("fuel:natural-gas"));
+        properties.insert("correlationKeys".into(), json!(keys));
+    }
+    entity.properties = properties;
+    vec![entity]
+}
+
+pub fn parse_ieso_da_intertie_lmp(
+    bytes: &[u8],
+    plugin_id: &str,
+    context: &SourceContext,
+    limit: usize,
+) -> Vec<GeoEntity> {
+    if !valid_coordinates(context.latitude, context.longitude) || limit == 0 {
+        return vec![];
+    }
+    let Ok(document) = roxmltree::Document::parse(std::str::from_utf8(bytes).unwrap_or_default())
+    else {
+        return vec![];
+    };
+    let Some(delivery_date) = document_text(&document, "DeliveryDate") else {
+        return vec![];
+    };
+    let mut entities = Vec::new();
+    for price_node in document
+        .descendants()
+        .filter(|node| node.is_element() && node.tag_name().name() == "IntertieLMPrice")
+    {
+        if entities.len() >= limit {
+            break;
+        }
+        let Some(name) = child_text(price_node, "IntertiePLName") else {
+            continue;
+        };
+        let mut components: HashMap<String, HashMap<u32, (f64, Option<String>)>> = HashMap::new();
+        for component in price_node
+            .children()
+            .filter(|node| node.is_element() && node.tag_name().name() == "Components")
+        {
+            let Some(kind) = child_text(component, "LMPComponent") else {
+                continue;
+            };
+            for hour_node in component
+                .children()
+                .filter(|node| node.is_element() && node.tag_name().name() == "HourlyLMP")
+            {
+                let (Some(hour), Some(value)) = (
+                    child_text(hour_node, "DeliveryHour")
+                        .and_then(|value| value.parse::<u32>().ok()),
+                    parse_number(child_text(hour_node, "LMP")),
+                ) else {
+                    continue;
+                };
+                components
+                    .entry(kind.clone())
+                    .or_default()
+                    .insert(hour, (value, child_text(hour_node, "Flag")));
+            }
+        }
+        let Some(lmps) = components.get("Intertie LMP") else {
+            continue;
+        };
+        let mut rows = lmps
+            .iter()
+            .filter_map(|(hour, (price, flag))| {
+                ieso_hour_timestamp(&delivery_date, *hour)
+                    .map(|time| (*hour, time, *price, flag.clone()))
+            })
+            .collect::<Vec<_>>();
+        rows.sort_by_key(|row| row.0);
+        if rows.is_empty() {
+            continue;
+        }
+        let values = rows.iter().map(|row| row.2).collect::<Vec<_>>();
+        let (low, high, midpoint, average) = ieso_stats(&values);
+        let Some(peak) = rows.iter().max_by(|a, b| a.2.total_cmp(&b.2)).cloned() else {
+            continue;
+        };
+        let trough = rows.iter().min_by(|a, b| a.2.total_cmp(&b.2)).cloned();
+        let max_hourly_ramp = rows
+            .windows(2)
+            .filter(|pair| pair[1].0 == pair[0].0 + 1)
+            .map(|pair| pair[1].2 - pair[0].2)
+            .reduce(|a, b| if a.abs() >= b.abs() { a } else { b });
+        let empty = HashMap::new();
+        let losses = components.get("Energy Loss Price").unwrap_or(&empty);
+        let congestions = components.get("Energy Congestion Price").unwrap_or(&empty);
+        let external_congestions = components
+            .get("External Congestion Price")
+            .unwrap_or(&empty);
+        let nisl_prices = components
+            .get("Net Interchange Scheduling Limit (NISL) Price")
+            .unwrap_or(&empty);
+        let loss = losses.get(&peak.0).map(|row| row.0);
+        let energy_congestion = congestions.get(&peak.0).map(|row| row.0);
+        let external_congestion = external_congestions.get(&peak.0).map(|row| row.0);
+        let nisl_price = nisl_prices.get(&peak.0).map(|row| row.0);
+        let congestion = energy_congestion
+            .zip(external_congestion)
+            .map(|(left, right)| left + right)
+            .or(energy_congestion)
+            .or(external_congestion);
+        let state = price_shape_state(low, high, max_hourly_ramp);
+        let (location, lat, lon) = ieso_intertie_lmp_profile(&name);
+        let mut entity = entity_with_context(
+            format!("ieso-da-intertie-lmp-{}", slug(&name)),
+            plugin_id,
+            context,
+            peak.1,
+            format!("IESO {name} Day-Ahead Intertie LMP"),
+        );
+        entity.latitude = lat;
+        entity.longitude = lon;
+        let mut properties = shared_correlation_properties(context);
+        properties.insert("newsCategory".into(), json!("power-markets"));
+        properties.insert("market".into(), json!("IESO day-ahead intertie energy LMP"));
+        properties.insert("pricingLocation".into(), json!(name));
+        properties.insert("locationName".into(), json!(location));
+        properties.insert("deliveryDate".into(), json!(delivery_date));
+        properties.insert("priceState".into(), json!(state));
+        properties.insert("dayAheadLowPrice".into(), json!(low));
+        properties.insert("dayAheadHighPrice".into(), json!(high));
+        properties.insert("dayAheadMidpointPrice".into(), json!(midpoint));
+        properties.insert("dayAheadAveragePrice".into(), json!(average));
+        properties.insert("peakPrice".into(), json!(peak.2));
+        properties.insert("peakPriceHour".into(), json!(peak.0));
+        properties.insert("peakPriceTime".into(), json!(peak.1.to_rfc3339()));
+        properties.insert("peakPriceFlag".into(), json!(peak.3));
+        properties.insert(
+            "troughPrice".into(),
+            json!(trough.as_ref().map(|row| row.2)),
+        );
+        properties.insert(
+            "troughPriceTime".into(),
+            json!(trough.as_ref().map(|row| row.1.to_rfc3339())),
+        );
+        properties.insert("peakLossPrice".into(), json!(loss));
+        properties.insert("peakEnergyCongestionPrice".into(), json!(energy_congestion));
+        properties.insert(
+            "peakExternalCongestionPrice".into(),
+            json!(external_congestion),
+        );
+        properties.insert("peakNislPrice".into(), json!(nisl_price));
+        properties.insert("peakCongestionPrice".into(), json!(congestion));
+        properties.insert("maxHourlyPriceRamp".into(), json!(max_hourly_ramp));
+        properties.insert("keyLevels".into(), json!([{"type":"day-low","label":"Day-ahead LMP low","value":low,"unit":"CAD/MWh"},{"type":"day-midpoint","label":"Day-ahead LMP midpoint","value":midpoint,"unit":"CAD/MWh"},{"type":"peak-price","label":"Day-ahead peak LMP","value":peak.2,"unit":"CAD/MWh"},{"type":"day-high","label":"Day-ahead LMP high","value":high,"unit":"CAD/MWh"}]));
+        properties.insert("marketStructureAnalysis".into(), json!({"alias":"MSA","scope":"IESO hourly day-ahead intertie energy prices","trendState":state,"supportLevel":low,"resistanceLevel":high,"midpointLevel":midpoint,"peakPriceTime":peak.1.to_rfc3339(),"congestionPrice":congestion,"lossPrice":loss,"interpretation":"Day-ahead intertie LMPs expose forward Ontario power-arbitrage value, congestion rents, scarcity expectations, and price convergence or divergence with neighboring markets."}));
+        properties.insert("timestampMeaning".into(), json!("Entity time is the delivery hour with the highest day-ahead intertie LMP. IESO report hours use fixed Eastern Standard Time (UTC-5) throughout the year and are converted to UTC."));
+        properties.insert("locationType".into(), json!("power-intertie-price"));
+        properties.insert("isEventLocation".into(), json!(false));
+        if let Some(keys) = properties
+            .get("correlationKeys")
+            .and_then(Value::as_array)
+            .cloned()
+        {
+            let mut keys = keys;
+            keys.push(json!("energy:ieso-power"));
+            keys.push(json!("market:canada-energy"));
+            keys.push(json!("theme:power-transmission"));
+            keys.push(json!(format!("intertie:{}", slug(&name))));
+            properties.insert("correlationKeys".into(), json!(keys));
+        }
+        entity.properties = properties;
+        entities.push(entity);
+    }
+    entities
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -1694,6 +1975,37 @@ mod tests {
             nuclear.properties["adequacyState"],
             json!("outage-heavy-resource")
         );
+    }
+
+    #[test]
+    fn parses_dayahead_zonal_price_shape_and_peak_timestamp() {
+        let xml = br#"<Document><DocBody><DeliveryDate>2026-11-29</DeliveryDate><HourlyPriceComponents><PricingHour>1</PricingHour><ZonalPrice>30</ZonalPrice><LossPriceCapped>0.1</LossPriceCapped><CongestionPriceCapped>0</CongestionPriceCapped></HourlyPriceComponents><HourlyPriceComponents><PricingHour>2</PricingHour><ZonalPrice>90</ZonalPrice><LossPriceCapped>0.2</LossPriceCapped><CongestionPriceCapped>2</CongestionPriceCapped></HourlyPriceComponents><HourlyPriceComponents><PricingHour>3</PricingHour><ZonalPrice>60</ZonalPrice></HourlyPriceComponents></DocBody></Document>"#;
+        let entities = parse_ieso_da_zonal_price(xml, "test", &ctx(), 10);
+        assert_eq!(entities.len(), 1);
+        let entity = &entities[0];
+        assert_eq!(entity.timestamp.to_rfc3339(), "2026-11-29T07:00:00+00:00");
+        assert_eq!(entity.properties["peakPrice"], json!(90.0));
+        assert_eq!(entity.properties["dayAheadLowPrice"], json!(30.0));
+        assert_eq!(
+            entity.properties["priceState"],
+            json!("steep-dayahead-ramp")
+        );
+    }
+
+    #[test]
+    fn parses_dayahead_intertie_lmp_components_and_key_levels() {
+        let xml = br#"<Document><DocBody><DeliveryDate>2026-11-29</DeliveryDate><IntertieLMPrice><IntertiePLName>NY.ROSETON_NYSI:LMP</IntertiePLName><Components><LMPComponent>Intertie LMP</LMPComponent><HourlyLMP><DeliveryHour>1</DeliveryHour><LMP>40</LMP><Flag>DSO-RD</Flag></HourlyLMP><HourlyLMP><DeliveryHour>2</DeliveryHour><LMP>75</LMP><Flag>DSO-RD</Flag></HourlyLMP></Components><Components><LMPComponent>Energy Congestion Price</LMPComponent><HourlyLMP><DeliveryHour>2</DeliveryHour><LMP>3</LMP></HourlyLMP></Components><Components><LMPComponent>External Congestion Price</LMPComponent><HourlyLMP><DeliveryHour>2</DeliveryHour><LMP>4</LMP></HourlyLMP></Components></IntertieLMPrice></DocBody></Document>"#;
+        let entities = parse_ieso_da_intertie_lmp(xml, "test", &ctx(), 10);
+        assert_eq!(entities.len(), 1);
+        let entity = &entities[0];
+        assert_eq!(
+            entity.label.as_deref(),
+            Some("IESO NY.ROSETON_NYSI:LMP Day-Ahead Intertie LMP")
+        );
+        assert_eq!(entity.timestamp.to_rfc3339(), "2026-11-29T07:00:00+00:00");
+        assert_eq!(entity.properties["peakPrice"], json!(75.0));
+        assert_eq!(entity.properties["peakCongestionPrice"], json!(7.0));
+        assert_eq!(entity.properties["dayAheadLowPrice"], json!(40.0));
     }
 
     #[test]

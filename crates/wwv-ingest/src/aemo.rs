@@ -233,6 +233,221 @@ pub fn parse_aemo_tradingis(
     entities
 }
 
+pub fn parse_aemo_dispatchis(
+    bytes: &[u8],
+    plugin_id: &str,
+    context: &SourceContext,
+    limit: usize,
+) -> Vec<GeoEntity> {
+    if !valid_coordinates(context.latitude, context.longitude) || limit == 0 {
+        return vec![];
+    }
+    let mut reader = csv::ReaderBuilder::new()
+        .has_headers(false)
+        .flexible(true)
+        .from_reader(bytes);
+    let mut regions: HashMap<String, csv::StringRecord> = HashMap::new();
+    let mut interconnectors: HashMap<String, csv::StringRecord> = HashMap::new();
+    for row in reader.records().map_while(Result::ok) {
+        if row.get(0) != Some("D") || row.get(1) != Some("DISPATCH") {
+            continue;
+        }
+        match row.get(2) {
+            Some("REGIONSUM") => {
+                if let Some(region) = text(&row, 6) {
+                    regions.insert(region, row);
+                }
+            }
+            Some("INTERCONNECTORRES") => {
+                if let Some(id) = text(&row, 6) {
+                    interconnectors.insert(id, row);
+                }
+            }
+            _ => {}
+        }
+    }
+
+    let mut entities = Vec::new();
+    let mut regions = regions.into_iter().collect::<Vec<_>>();
+    regions.sort_by(|(left, _), (right, _)| left.cmp(right));
+    for (region, row) in regions {
+        if entities.len() >= limit {
+            break;
+        }
+        let Some(total_demand) = number(&row, 9) else {
+            continue;
+        };
+        let timestamp = nem_timestamp(text(&row, 4)).unwrap_or_else(Utc::now);
+        let available_generation = number(&row, 10);
+        let available_load = number(&row, 11);
+        let demand_forecast = number(&row, 12);
+        let dispatchable_generation = number(&row, 13);
+        let dispatchable_load = number(&row, 14);
+        let net_interchange = number(&row, 15);
+        let excess_generation = number(&row, 16);
+        let cleared_supply = number(&row, 69);
+        let intermittent_generation = number(&row, 104);
+        let solar_uigf = number(&row, 109);
+        let wind_uigf = number(&row, 110);
+        let solar_cleared = number(&row, 111);
+        let wind_cleared = number(&row, 112);
+        let storage_energy = number(&row, 124);
+        let storage_generation = number(&row, 127);
+        let storage_load = number(&row, 128);
+        let supply_margin = available_generation.map(|supply| supply - total_demand);
+        let reserve_margin_pct = supply_margin
+            .and_then(|margin| (total_demand != 0.0).then_some(margin / total_demand * 100.0));
+        let renewable_output = solar_cleared
+            .zip(wind_cleared)
+            .map(|(solar, wind)| solar + wind)
+            .or(solar_cleared)
+            .or(wind_cleared)
+            .or(intermittent_generation);
+        let renewable_share = renewable_output
+            .and_then(|output| (total_demand != 0.0).then_some(output / total_demand));
+        let state = if supply_margin.is_some_and(|margin| margin < 0.0) {
+            "supply-shortfall"
+        } else if reserve_margin_pct.is_some_and(|margin| margin < 10.0) {
+            "critical-reserve-margin"
+        } else if reserve_margin_pct.is_some_and(|margin| margin < 20.0) {
+            "tight-reserve-margin"
+        } else if renewable_share.is_some_and(|share| share >= 0.5) {
+            "high-renewable-penetration"
+        } else {
+            "normal-dispatch-balance"
+        };
+        let (location, lat, lon) = region_profile(&region);
+        let mut entity = entity_with_context(
+            format!("aemo-dispatch-region-{}", slug(&region)),
+            plugin_id,
+            context,
+            timestamp,
+            format!("AEMO {region} Dispatch Balance"),
+        );
+        entity.latitude = lat;
+        entity.longitude = lon;
+        let mut properties = shared_correlation_properties(context);
+        properties.insert("newsCategory".into(), json!("power-markets"));
+        properties.insert("market".into(), json!("AEMO NEM regional dispatch balance"));
+        properties.insert("regionId".into(), json!(region));
+        properties.insert("locationName".into(), json!(location));
+        properties.insert("totalDemandMw".into(), json!(total_demand));
+        properties.insert("availableGenerationMw".into(), json!(available_generation));
+        properties.insert("availableLoadMw".into(), json!(available_load));
+        properties.insert("demandForecastErrorMw".into(), json!(demand_forecast));
+        properties.insert(
+            "dispatchableGenerationMw".into(),
+            json!(dispatchable_generation),
+        );
+        properties.insert("dispatchableLoadMw".into(), json!(dispatchable_load));
+        properties.insert("netInterchangeMw".into(), json!(net_interchange));
+        properties.insert("excessGenerationMw".into(), json!(excess_generation));
+        properties.insert("clearedSupplyMw".into(), json!(cleared_supply));
+        properties.insert("supplyDemandMarginMw".into(), json!(supply_margin));
+        properties.insert("reserveMarginPct".into(), json!(reserve_margin_pct));
+        properties.insert("renewableOutputMw".into(), json!(renewable_output));
+        properties.insert("renewableShare".into(), json!(renewable_share));
+        properties.insert(
+            "intermittentGenerationMw".into(),
+            json!(intermittent_generation),
+        );
+        properties.insert("solarUigfMw".into(), json!(solar_uigf));
+        properties.insert("windUigfMw".into(), json!(wind_uigf));
+        properties.insert("solarClearedMw".into(), json!(solar_cleared));
+        properties.insert("windClearedMw".into(), json!(wind_cleared));
+        properties.insert("storageEnergyMwh".into(), json!(storage_energy));
+        properties.insert("storageGenerationMw".into(), json!(storage_generation));
+        properties.insert("storageLoadMw".into(), json!(storage_load));
+        properties.insert("dispatchState".into(), json!(state));
+        properties.insert("keyLevels".into(), json!([{"type":"total-demand","label":"Regional total demand","value":total_demand,"unit":"MW"},{"type":"available-generation","label":"Available generation","value":available_generation,"unit":"MW"},{"type":"renewable-output","label":"Cleared wind plus solar output","value":renewable_output,"unit":"MW"},{"type":"net-interchange","label":"Net interconnector support","value":net_interchange,"unit":"MW"}]));
+        properties.insert("marketStructureAnalysis".into(), json!({"alias":"MSA","scope":"AEMO five-minute regional dispatch balance","trendState":state,"supportLevel":total_demand,"resistanceLevel":available_generation,"reserveMarginPct":reserve_margin_pct,"renewableShare":renewable_share,"netInterchangeMw":net_interchange,"interpretation":"Regional dispatch balances expose real-time scarcity, renewable supply pressure, storage discharge, and interconnector dependence before or alongside power-price spikes."}));
+        properties.insert("timestampMeaning".into(), json!("AEMO settlement timestamps use fixed National Electricity Market time (UTC+10) and are converted to UTC."));
+        properties.insert("locationType".into(), json!("power-dispatch-balance"));
+        properties.insert("isEventLocation".into(), json!(false));
+        insert_power_correlations(&mut properties, &format!("region:{}", slug(&region)));
+        entity.properties = properties;
+        entities.push(entity);
+    }
+
+    let mut links = interconnectors.into_iter().collect::<Vec<_>>();
+    links.sort_by(|(left, _), (right, _)| left.cmp(right));
+    for (id, row) in links {
+        if entities.len() >= limit {
+            break;
+        }
+        let metered_flow = number(&row, 9);
+        let calculated_flow = number(&row, 10);
+        let Some(flow) = metered_flow.or(calculated_flow) else {
+            continue;
+        };
+        let timestamp = nem_timestamp(text(&row, 4)).unwrap_or_else(Utc::now);
+        let losses = number(&row, 11);
+        let marginal_value = number(&row, 12);
+        let violation_degree = number(&row, 13);
+        let export_limit = number(&row, 15);
+        let import_limit = number(&row, 16);
+        let directional_limit = if flow >= 0.0 {
+            export_limit.map(f64::abs)
+        } else {
+            import_limit.map(f64::abs)
+        };
+        let utilization =
+            directional_limit.and_then(|limit| (limit != 0.0).then_some(flow.abs() / limit));
+        let state = if violation_degree.is_some_and(|violation| violation != 0.0) {
+            "violating-interconnector-constraint"
+        } else if utilization.is_some_and(|value| value >= 0.95) {
+            "binding-interconnector-limit"
+        } else if utilization.is_some_and(|value| value >= 0.8) {
+            "congested-interconnector"
+        } else if flow < 0.0 {
+            "reverse-interconnector-flow"
+        } else {
+            "normal-interconnector-flow"
+        };
+        let (location, lat, lon) = interconnector_profile(&id);
+        let mut entity = entity_with_context(
+            format!("aemo-dispatch-interconnector-{}", slug(&id)),
+            plugin_id,
+            context,
+            timestamp,
+            format!("AEMO {id} Dispatch Interconnector"),
+        );
+        entity.latitude = lat;
+        entity.longitude = lon;
+        let mut properties = shared_correlation_properties(context);
+        properties.insert("newsCategory".into(), json!("power-markets"));
+        properties.insert(
+            "market".into(),
+            json!("AEMO NEM dispatch interconnector constraints"),
+        );
+        properties.insert("interconnectorId".into(), json!(id));
+        properties.insert("locationName".into(), json!(location));
+        properties.insert("meteredMwFlow".into(), json!(metered_flow));
+        properties.insert("mwFlow".into(), json!(calculated_flow));
+        properties.insert("currentFlowMw".into(), json!(flow));
+        properties.insert("mwLosses".into(), json!(losses));
+        properties.insert("marginalValueAudMwh".into(), json!(marginal_value));
+        properties.insert("violationDegreeMw".into(), json!(violation_degree));
+        properties.insert("exportLimitMw".into(), json!(export_limit));
+        properties.insert("importLimitMw".into(), json!(import_limit));
+        properties.insert("directionalLimitMw".into(), json!(directional_limit));
+        properties.insert("limitUtilization".into(), json!(utilization));
+        properties.insert("flowState".into(), json!(state));
+        properties.insert("keyLevels".into(), json!([{"type":"zero-flow","label":"Zero-flow boundary","value":0.0,"unit":"MW"},{"type":"current-flow","label":"Current signed interconnector flow","value":flow,"unit":"MW"},{"type":"directional-limit","label":"Directional transfer limit","value":directional_limit,"unit":"MW"},{"type":"marginal-value","label":"Constraint marginal value","value":marginal_value,"unit":"AUD/MWh"}]));
+        properties.insert("marketStructureAnalysis".into(), json!({"alias":"MSA","scope":"AEMO five-minute constrained interconnector flows","trendState":state,"supportLevel":0.0,"resistanceLevel":directional_limit,"currentFlowMw":flow,"limitUtilization":utilization,"marginalValue":marginal_value,"interpretation":"Interconnector limit utilization and marginal values reveal transmission congestion, regional power-arbitrage constraints, and the economic value of additional transfer capacity."}));
+        properties.insert("timestampMeaning".into(), json!("AEMO settlement timestamps use fixed National Electricity Market time (UTC+10) and are converted to UTC."));
+        properties.insert(
+            "locationType".into(),
+            json!("power-interconnector-constraint"),
+        );
+        properties.insert("isEventLocation".into(), json!(false));
+        insert_power_correlations(&mut properties, &format!("interconnector:{}", slug(&id)));
+        entity.properties = properties;
+        entities.push(entity);
+    }
+    entities
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -247,6 +462,35 @@ mod tests {
             keywords: vec![],
             related_layers: vec![],
         }
+    }
+
+    #[test]
+    fn parses_aemo_dispatch_balance_and_interconnector_limits() {
+        let data = br#"D,DISPATCH,REGIONSUM,9,"2026/11/29 11:15:00",1,NSW1,1,0,5000,8000,1000,0,6000,500,200,0
+D,DISPATCH,INTERCONNECTORRES,3,"2026/11/29 11:15:00",1,NSW1-QLD1,1,0,-100,-90,2,5,0,"2026/11/29 11:10:12",50,-120
+"#;
+        let entities = parse_aemo_dispatchis(data, "test", &ctx(), 10);
+        assert_eq!(entities.len(), 2);
+        let region = entities
+            .iter()
+            .find(|entity| entity.properties.get("regionId") == Some(&json!("NSW1")))
+            .unwrap();
+        assert_eq!(region.timestamp.to_rfc3339(), "2026-11-29T01:15:00+00:00");
+        assert_eq!(region.properties["supplyDemandMarginMw"], json!(3000.0));
+        assert_eq!(
+            region.properties["dispatchState"],
+            json!("normal-dispatch-balance")
+        );
+        let link = entities
+            .iter()
+            .find(|entity| entity.properties.get("interconnectorId") == Some(&json!("NSW1-QLD1")))
+            .unwrap();
+        assert_eq!(link.properties["currentFlowMw"], json!(-100.0));
+        assert_eq!(link.properties["directionalLimitMw"], json!(120.0));
+        assert_eq!(
+            link.properties["flowState"],
+            json!("congested-interconnector")
+        );
     }
 
     #[test]

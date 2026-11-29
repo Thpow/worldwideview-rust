@@ -850,8 +850,8 @@ async fn mcp_post(
             ))
         }
         "prompts/list" => Ok(Json(json!({"jsonrpc":"2.0","id":id,"result":{"prompts":[
-            {"name":"orient-globe","title":"Orient Globe","description":"Immediate orientation: active sessions, loaded layers, and camera state."},
-            {"name":"investigate","title":"Investigate a Place","description":"Step-numbered workflow for investigating a named place on the globe.","arguments":[{"name":"place","description":"Optional place name","required":false}]}
+            {"name":"orient-globe","title":"Orient Globe","description":"Returns active globe sessions, loaded layers, and camera state in one call. Call this first so you know which sessions exist and what each tab is showing before issuing any command tool."},
+            {"name":"investigate","title":"Investigate a Place","description":"Returns a step-numbered workflow for investigating a named place on the globe. Covers geocoding, plugin availability check, camera navigation, layer toggling, and entity querying. Provide a place name for a tailored guide, or omit for the generic template.","arguments":[{"name":"place","description":"Optional place name","required":false}]}
         ]}}))),
         "prompts/get" => {
             let name = body

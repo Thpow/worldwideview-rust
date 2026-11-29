@@ -171,3 +171,20 @@ this is a parity gap worth an upstream check before adding a limiter here.
    local/demo intentionally allow cross-origin frontends.
 8. Confirm upstream better-auth rate-limit parity for `/api/ba` sign-in;
    add a limiter only if upstream has one (R7).
+
+## Addendum 2 — frontend injection audit (positive)
+
+Swept all ~40 `set_inner_html` call sites in `crates/wwv-web` plus the
+wasm-bindgen `eval`/`insertAdjacentHTML` glue. Finding: **no unescaped
+attacker-controlled interpolation**. Every `format!` argument feeding
+inner_html is either `escape_html`-wrapped, a numeric/static literal, or
+an HTML string built from escaped parts (verified mechanically — zero
+suspicious args). `escape_html` covers `& < > " '`. External feed data
+(news titles, entity labels, plugin names, error strings) cannot inject
+markup into the WASM-rendered DOM. Follow-up candidate: a
+`format!`-arg lint asserting new interpolations stay escape-wrapped.
+
+Client-side `error` surfaces now also escape server error text
+(`ai-execution__error`, entity info cards), so even pre-redaction
+error payloads could not inject markup — a defense-in-depth positive
+for the R1–R3 fixes landing server-side.

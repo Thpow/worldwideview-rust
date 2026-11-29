@@ -30,26 +30,64 @@ pub fn parse_mexc_futures_positioning(
     if limit == 0 {
         return vec![];
     };
-    let mut rows = payload
+    let ticker_payload = payload.get("tickerPayload").unwrap_or(payload);
+    let contract_meta = payload
+        .get("contractPayload")
+        .and_then(|wrapper| wrapper.get("data"))
+        .and_then(Value::as_array)
+        .cloned()
+        .unwrap_or_default();
+    let mut rows = ticker_payload
         .get("data")
         .and_then(Value::as_array)
         .cloned()
         .unwrap_or_default()
         .into_iter()
-        .filter_map(|row| {
+        .filter_map(|mut row| {
             let symbol = row.get("symbol").and_then(Value::as_str)?.to_owned();
+            if let Some(meta) = contract_meta
+                .iter()
+                .find(|meta| meta.get("symbol").and_then(Value::as_str) == Some(symbol.as_str()))
+            {
+                if let (Some(object), Some(meta)) = (row.as_object_mut(), meta.as_object()) {
+                    for key in [
+                        "contractSize",
+                        "state",
+                        "apiAllowed",
+                        "isHidden",
+                        "preMarket",
+                    ] {
+                        if let Some(value) = meta.get(key) {
+                            object.insert(format!("meta_{key}"), value.clone());
+                        }
+                    }
+                }
+            }
             if !symbol.ends_with("_USDT") {
                 return None;
             };
+            if num(row.get("meta_state")).unwrap_or(0.0) != 0.0
+                || row.get("meta_apiAllowed").and_then(Value::as_bool) == Some(false)
+                || row.get("meta_isHidden").and_then(Value::as_bool) == Some(true)
+            {
+                return None;
+            }
             let base = symbol.strip_suffix("_USDT")?.replace('_', "");
             let last = num(row.get("lastPrice"))?;
             let volume_contracts = num(row.get("volume24")).unwrap_or(0.);
             let volume_usd = num(row.get("amount24")).unwrap_or(0.);
             let hold_contracts = num(row.get("holdVol")).unwrap_or(0.);
-            let contract_value = if volume_contracts > 0. {
-                volume_usd / volume_contracts
-            } else {
-                0.
+            let contract_size = num(row.get("meta_contractSize"));
+            let contract_value =
+                contract_size
+                    .map(|size| size * last)
+                    .or(if volume_contracts > 0. {
+                        Some(volume_usd / volume_contracts)
+                    } else {
+                        None
+                    });
+            let Some(contract_value) = contract_value else {
+                return None;
             };
             let oi_usd = hold_contracts * contract_value;
             if last <= 0. || volume_usd <= 0. || hold_contracts <= 0. || oi_usd <= 0. {
@@ -120,7 +158,7 @@ pub fn parse_mexc_futures_positioning(
     );
     p.insert("topMarketOpenInterestShare".into(), json!(concentration));
     p.insert("positioningState".into(), json!(state));
-    p.insert("openInterestSemantics".into(),json!("Open interest USD is estimated from held contracts times the current 24h quote-value-per-contract implied by amount24/volume24; held contract count is venue-reported."));
+    p.insert("openInterestSemantics".into(),json!("Open interest USD uses held contracts times venue-reported contract size and current price; if contract metadata is unavailable it falls back to the 24h quote-value-per-contract implied by amount24/volume24."));
     p.insert("keyLevels".into(),json!([{"type":"estimated-open-interest","label":"Tracked estimated open interest","value":round2(total_oi),"unit":"USD"},{"type":"volume","label":"Tracked 24h quote volume","value":round2(total_volume),"unit":"USD"},{"type":"weighted-funding","label":"OI-weighted funding rate","value":avg_funding*100.,"unit":"percent"}]));
     p.insert("marketStructureAnalysis".into(),json!({"alias":"MSA","scope":"MEXC USDT-perpetual positioning across high-turnover markets","trendState":state,"supportLevel":round2(total_volume),"resistanceLevel":round2(total_oi),"openInterestWeightedFundingRatePct":avg_funding*100.,"interpretation":"Positive OI-weighted funding indicates longs paying shorts and crowded long positioning; negative funding indicates shorts paying longs. Confirm with liquidations, basis, spot liquidity, and news before inferring reversal."}));
     p.insert(
@@ -204,7 +242,7 @@ pub fn parse_mexc_futures_positioning(
         ] {
             p.insert(k.into(), v);
         }
-        p.insert("openInterestSemantics".into(),json!("Held contracts are venue-reported; USD open interest is estimated using the current 24h quote-value-per-contract implied by amount24/volume24."));
+        p.insert("openInterestSemantics".into(),json!("Held contracts and contract size are venue-reported; USD open interest uses current price and falls back to implied 24h contract value only when metadata is unavailable."));
         p.insert("keyLevels".into(),json!([{"type":"day-low","label":"24h low","value":low,"unit":"USDT"},{"type":"fair-price","label":"Fair price","value":fair,"unit":"USDT"},{"type":"day-high","label":"24h high","value":high,"unit":"USDT"}]));
         p.insert("marketStructureAnalysis".into(),json!({"alias":"MSA","scope":"single-contract MEXC perpetual positioning","trendState":st,"supportLevel":low,"resistanceLevel":high,"midpoint":match(high,low){(Some(h),Some(l))=>Some((h+l)/2.),_=>None},"rangePosition":range_pos,"fundingRatePct":funding.map(|v|v*100.),"basisPct":basis_pct,"estimatedOpenInterestUsd":round2(oi_usd),"interpretation":"Funding, basis, open interest, spread, and range position describe leverage and liquidity pressure; use liquidation and spot-market confirmation before treating crowded positioning as a reversal signal."}));
         p.insert(
@@ -236,7 +274,7 @@ mod tests {
     }
     #[test]
     fn parses() {
-        let p = json!({"data":[{"symbol":"BTC_USDT","lastPrice":100.0,"bid1":99.0,"ask1":101.0,"volume24":1000.0,"amount24":10000.0,"holdVol":2000.0,"lower24Price":90.0,"high24Price":110.0,"riseFallRate":0.02,"indexPrice":99.0,"fairPrice":100.0,"fundingRate":0.001,"timestamp":1795923464132i64}]});
+        let p = json!({"contractPayload":{"data":[{"symbol":"BTC_USDT","contractSize":0.1,"state":0,"apiAllowed":true}]},"tickerPayload":{"data":[{"symbol":"BTC_USDT","lastPrice":100.0,"bid1":99.0,"ask1":101.0,"volume24":1000.0,"amount24":10000.0,"holdVol":2000.0,"lower24Price":90.0,"high24Price":110.0,"riseFallRate":0.02,"indexPrice":99.0,"fairPrice":100.0,"fundingRate":0.001,"timestamp":1795923464132i64}]}});
         let e = parse_mexc_futures_positioning(&p, "x", &c(), 2);
         assert_eq!(e.len(), 2);
         assert_eq!(e[1].properties["asset"], json!("BTC"));

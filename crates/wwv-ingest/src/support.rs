@@ -618,6 +618,26 @@ impl EntitySource for HttpSource {
             .map_err(|error| {
                 IngestError::Malformed(format!("failed to merge Gate.io payloads: {error}"))
             })?
+        } else if format == "mexc-futures-positioning" {
+            let tickers = self
+                .fetch_bytes(render_url_template(&self.url).as_ref())
+                .await?;
+            let contracts = self
+                .fetch_bytes("https://contract.mexc.com/api/v1/contract/detail")
+                .await?;
+            let tickers: Value = serde_json::from_slice(&tickers).map_err(|error| {
+                IngestError::Malformed(format!("invalid MEXC futures ticker JSON: {error}"))
+            })?;
+            let contracts: Value = serde_json::from_slice(&contracts).map_err(|error| {
+                IngestError::Malformed(format!("invalid MEXC contract detail JSON: {error}"))
+            })?;
+            serde_json::to_vec(&json!({
+                "tickerPayload": tickers,
+                "contractPayload": contracts
+            }))
+            .map_err(|error| {
+                IngestError::Malformed(format!("failed to merge MEXC payloads: {error}"))
+            })?
         } else if format == "sec-ftd" {
             self.fetch_sec_ftd_bytes().await?
         } else if matches!(

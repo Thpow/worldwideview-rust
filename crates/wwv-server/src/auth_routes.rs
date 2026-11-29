@@ -4779,6 +4779,87 @@ async fn admin_remove_user(
     Ok(Json(json!({"success":true})))
 }
 
+fn encode_uri_component(value: &str) -> String {
+    let mut out = String::new();
+    for byte in value.bytes() {
+        let ch = byte as char;
+        if ch.is_ascii_alphanumeric()
+            || matches!(ch, '-' | '_' | '.' | '!' | '~' | '*' | '\'' | '(' | ')')
+        {
+            out.push(ch);
+        } else {
+            out.push_str(&format!("%{byte:02X}"));
+        }
+    }
+    out
+}
+
+fn sanitize_error_html(input: &str) -> String {
+    let input = input
+        .replace('<', "&lt;")
+        .replace('>', "&gt;")
+        .replace('"', "&quot;")
+        .replace('\'', "&#39;");
+    let mut out = String::new();
+    let mut rest = input.as_str();
+    while let Some(pos) = rest.find('&') {
+        out.push_str(&rest[..pos]);
+        let tail = &rest[pos..];
+        let entity = tail[1..].find(';').map(|end| &tail[1..end + 1]);
+        let valid = entity.is_some_and(|entity| {
+            matches!(entity, "amp" | "lt" | "gt" | "quot" | "#39")
+                || (entity.starts_with("#x")
+                    && entity[2..].chars().all(|ch| ch.is_ascii_hexdigit()))
+                || (entity.starts_with('#') && entity[1..].chars().all(|ch| ch.is_ascii_digit()))
+        });
+        if valid {
+            out.push_str(&tail[..entity.map_or(1, |entity| entity.len() + 2)]);
+            rest = &tail[entity.map_or(1, |entity| entity.len() + 2)..];
+        } else {
+            out.push_str("&amp;");
+            rest = &tail[1..];
+        }
+    }
+    out.push_str(rest);
+    out
+}
+
+async fn better_auth_error_page(
+    axum::extract::Query(query): axum::extract::Query<std::collections::HashMap<String, String>>,
+) -> axum::response::Response {
+    let raw_code = query.get("error").map(String::as_str).unwrap_or("UNKNOWN");
+    let code = if !raw_code.is_empty()
+        && raw_code
+            .chars()
+            .all(|ch| ch.is_ascii_alphanumeric() || matches!(ch, '\'' | '_' | '-'))
+    {
+        raw_code
+    } else {
+        "UNKNOWN"
+    };
+    let mut redirect_query = format!("error={}", encode_uri_component(code));
+    if let Some(description) = query.get("error_description") {
+        redirect_query.push_str("&error_description=");
+        redirect_query.push_str(&encode_uri_component(description));
+    }
+    if std::env::var("NODE_ENV").unwrap_or_else(|_| "production".to_owned()) == "production" {
+        return axum::response::Redirect::temporary(&format!("/?{redirect_query}")).into_response();
+    }
+    let template = if query.contains_key("error_description") {
+        include_str!("error_page_template.html")
+    } else {
+        include_str!("error_page_template_no_description.html")
+    };
+    let sanitized_code = sanitize_error_html(code);
+    let encoded_code = encode_uri_component(code);
+    let mut html = template.replacen("CODEPLACEHOLDER", &sanitized_code, 1);
+    html = html.replace("CODEPLACEHOLDER", &encoded_code);
+    if let Some(description) = query.get("error_description") {
+        html = html.replace("DESCRIPTIONPLACEHOLDER", &sanitize_error_html(description));
+    }
+    axum::response::Html(html).into_response()
+}
+
 async fn social_provider_not_found() -> (StatusCode, Json<Value>) {
     error(
         StatusCode::NOT_FOUND,
@@ -6360,6 +6441,7 @@ pub fn auth_router() -> Router<AppState> {
             "/api/ba/organization/update-member-role",
             post(update_member_role),
         )
+        .route("/api/ba/error", get(better_auth_error_page))
         .route("/api/ba/sign-in/social", post(social_provider_not_found))
         .route("/api/ba/link-social", post(link_social_provider_not_found))
         .route(

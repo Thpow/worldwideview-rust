@@ -179,7 +179,17 @@ pub fn parse_nasdaq_trader_rss(
                 "nasdaq-market-operations-headline"
             }),
         );
-        insert_optional(&mut properties, "link", child_text(item, "link"));
+        insert_optional(
+            &mut properties,
+            "link",
+            child_text(item, "link").map(|link| {
+                link.replacen(
+                    "http://www.nasdaqtrader.com",
+                    "https://www.nasdaqtrader.com",
+                    1,
+                )
+            }),
+        );
         insert_optional(&mut properties, "alert", child_text(item, "Alert"));
         insert_optional(&mut properties, "markets", child_text(item, "Markets"));
         insert_optional(
@@ -201,7 +211,11 @@ pub fn parse_nasdaq_trader_rss(
         if is_halt {
             insert_optional(&mut properties, "symbol", symbol.clone());
             insert_optional(&mut properties, "issueName", issue_name);
-            insert_optional(&mut properties, "market", child_text(item, "Market"));
+            insert_optional(
+                &mut properties,
+                "market",
+                child_text(item, "Market").or_else(|| child_text(item, "Mkt")),
+            );
             insert_optional(
                 &mut properties,
                 "haltReasonCode",
@@ -272,7 +286,7 @@ pub fn parse_nasdaq_trader_rss(
                 "scope":"Nasdaq equity trading-halt microstructure",
                 "haltState":halt_state,
                 "reasonCode":child_text(item, "ReasonCode"),
-                "market":child_text(item, "Market"),
+                "market":child_text(item, "Market").or_else(|| child_text(item, "Mkt")),
                 "interpretation":"Trading halts are immediate liquidity, volatility, news-pending, and order-book disruption signals; correlate by ticker with equity, options, short-volume, fails-to-deliver, and market-news layers."
             }));
             properties.insert(
@@ -299,15 +313,34 @@ pub fn parse_nasdaq_trader_rss(
                 keys.push(json!("market-microstructure:trading-halt"));
             }
             if let Some(symbol) = symbol {
-                keys.push(json!(format!("ticker:{symbol}")));
-                keys.push(json!(format!("asset:{symbol}")));
+                keys.push(json!(format!("ticker:{}", symbol.to_ascii_lowercase())));
+                keys.push(json!(format!("asset:{}", symbol.to_ascii_lowercase())));
             }
             properties.insert("correlationKeys".into(), json!(keys));
         }
         entity.properties = properties;
         entities.push(entity);
     }
-    entities
+    let mut deduplicated: Vec<GeoEntity> = Vec::new();
+    for entity in entities {
+        if let Some(existing) = deduplicated
+            .iter_mut()
+            .find(|existing| existing.id == entity.id)
+        {
+            let existing_has_resumption = existing
+                .properties
+                .contains_key("resumptionTradeTimestampUtc");
+            let entity_has_resumption = entity
+                .properties
+                .contains_key("resumptionTradeTimestampUtc");
+            if entity_has_resumption || !existing_has_resumption {
+                *existing = entity;
+            }
+        } else {
+            deduplicated.push(entity);
+        }
+    }
+    deduplicated
 }
 
 #[cfg(test)]

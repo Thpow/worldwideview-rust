@@ -354,3 +354,4 @@ Do not make this repository public until these gaps are closed or explicitly acc
 - Aligned admin user creation and role mutation with upstream optional passwords, exact invalid-role/missing-user failures, full response shapes, and unchecked administrative password hashing.
 - Aligned administrative user updates and query validation with upstream exact role, password, email, ban-expiry, and invalid-search behavior.
 - Aligned administrative ban and unban behavior with upstream target validation, default reasons, full user responses, and transactional session revocation.
+- Aligned administrative password reset and user removal edge behavior with upstream length-only validation and missing-target failures.

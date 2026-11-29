@@ -223,14 +223,16 @@ async fn handle_socket(mut socket: WebSocket, state: AppState) {
                                 selective_mode = true;
                             }
                             if !plugin_id.is_empty() && action == "subscribe" {
-                                subscriptions.insert(plugin_id.clone());
-                                let frame = if state.store.has_layer(&plugin_id) {
-                                    data_frame(&state, &plugin_id)
-                                } else {
-                                    json!({"type":"status","pluginId":plugin_id,"status":"error"})
-                                };
-                                if socket.send(Message::Text(frame.to_string().into())).await.is_err() {
-                                    break;
+                                let newly_subscribed = subscriptions.insert(plugin_id.clone());
+                                if newly_subscribed {
+                                    let frame = if state.store.has_layer(&plugin_id) {
+                                        data_frame(&state, &plugin_id)
+                                    } else {
+                                        json!({"type":"status","pluginId":plugin_id,"status":"error"})
+                                    };
+                                    if socket.send(Message::Text(frame.to_string().into())).await.is_err() {
+                                        break;
+                                    }
                                 }
                                 if let Some(health) = state.seeder_health_snapshot().get(&plugin_id) {
                                     let status = json!({

@@ -3171,6 +3171,36 @@ NEWS_AND_TRADING_SOURCES.append(kalshi_source(
     'Miami hurricane-risk monitoring center', 25.761, -80.191,
     ['hurricanes', 'catastrophe-risk', 'insurance', 'prediction-markets'], ['earth.noaa-research-news', 'earth.keylevels-gasoline'],
 ))
+NEWS_AND_TRADING_SOURCES.append(polymarket_source(
+    'earth.polymarket-gaza-middleeast-risk', 'Polymarket Gaza & Abraham Accords Risk',
+    'Live Gaza/Abraham Accords geopolitical prediction markets with probability levels, regional-risk correlations, liquidity, turnover, and MSA.', 61,
+    'Washington Middle East policy center', 38.897, -77.036,
+    ['Gaza', 'Abraham-Accords', 'Middle-East', 'prediction-markets'], ['earth.middleeastmonitor-geopolitics', 'earth.polymarket-international-affairs'],
+))
+NEWS_AND_TRADING_SOURCES.append(polymarket_source(
+    'earth.polymarket-middleeast-leadership-risk', 'Polymarket Middle East Leadership Risk',
+    'Live Middle East leadership and regime-risk prediction markets with probability levels, oil/geopolitical correlations, and MSA.', 154,
+    'Washington Middle East policy center', 38.897, -77.036,
+    ['Middle-East', 'leadership-risk', 'geopolitics', 'prediction-markets'], ['earth.middleeastmonitor-geopolitics', 'earth.keylevels-wti-crude'],
+))
+NEWS_AND_TRADING_SOURCES.append(polymarket_source(
+    'earth.polymarket-iran-regime-risk', 'Polymarket Iran Regime Risk',
+    'Live Iran regime and escalation prediction markets with probability levels, oil/chokepoint correlations, liquidity, turnover, and MSA.', 78,
+    'Washington Iran policy center', 38.897, -77.036,
+    ['Iran', 'regime-risk', 'oil', 'prediction-markets'], ['earth.polymarket-iran-conflict-risk', 'earth.keylevels-wti-crude'],
+))
+NEWS_AND_TRADING_SOURCES.append(polymarket_source(
+    'earth.polymarket-ukraine-peace-risk', 'Polymarket Ukraine Peace Deal Risk',
+    'Live Ukraine peace-deal prediction markets with probability levels, European energy/grain correlations, liquidity, turnover, and MSA.', 103027,
+    'Washington Ukraine policy center', 38.897, -77.036,
+    ['Ukraine', 'Russia', 'peace-deal', 'prediction-markets'], ['earth.economist-europe-news', 'earth.keylevels-wheat'],
+))
+NEWS_AND_TRADING_SOURCES.append(polymarket_source(
+    'earth.polymarket-oil-shipping-risk', 'Polymarket Oil Shipping Risk',
+    'Live oil-tanker and shipping-disruption prediction markets with probability levels, maritime chokepoint correlations, liquidity, turnover, and MSA.', 103209,
+    'Washington maritime-risk monitoring center', 38.897, -77.036,
+    ['oil-shipping', 'tankers', 'Houthis', 'prediction-markets'], ['earth.hellenic-shipping-news', 'earth.keylevels-wti-crude'],
+))
 SOURCES.extend(NEWS_AND_TRADING_SOURCES)
 
 

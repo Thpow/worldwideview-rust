@@ -380,3 +380,4 @@ Do not make this repository public until these gaps are closed or explicitly acc
 - Aligned organization slug-check and deletion schema validation, including upstream empty-slug semantics.
 - Aligned organization member schema validation, nullable active-organization inputs, and current static cache-busting versions.
 - Aligned organization invitation schema validation, email grammar, empty-role behavior, and invitation action validation.
+- Aligned invitation lookup validation and the upstream user-invitation email-verification gate, including its unauthenticated/client-query errors.

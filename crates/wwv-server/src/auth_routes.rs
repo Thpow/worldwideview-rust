@@ -3413,6 +3413,11 @@ async fn get_invitation(
     headers: HeaderMap,
     axum::extract::Query(query): axum::extract::Query<HashMap<String, String>>,
 ) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
+    if !query.contains_key("id") {
+        return Err(validation_error(vec![
+            "[query.id] Invalid input: expected string, received undefined".to_owned(),
+        ]));
+    }
     let Some(user) = authenticate_session_user(&state, &headers).await else {
         return Err(error(
             StatusCode::UNAUTHORIZED,
@@ -3421,11 +3426,11 @@ async fn get_invitation(
         ));
     };
     let db = database(&state)?;
-    let Some(invitation_id) = query.get("id").filter(|value| !value.is_empty()) else {
+    let Some(invitation_id) = query.get("id") else {
         return Err(error(
             StatusCode::BAD_REQUEST,
             "BAD_REQUEST",
-            "Invitation ID is required",
+            "Invitation not found!",
         ));
     };
     let Some(row) = invitation_row_by_id(db.pool(), invitation_id).await else {
@@ -3699,22 +3704,32 @@ async fn list_invitations(
 async fn list_user_invitations(
     State(state): State<AppState>,
     headers: HeaderMap,
+    axum::extract::Query(query): axum::extract::Query<HashMap<String, String>>,
 ) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
-    let Some(user_id) = authenticate_session(&state, &headers).await else {
-        return Err(error(
-            StatusCode::UNAUTHORIZED,
-            "UNAUTHORIZED",
-            "Unauthorized",
-        ));
-    };
-    let db = database(&state)?;
-    let Some(email) = user_email_by_id(db.pool(), &user_id).await else {
+    if query.get("email").is_some_and(|value| !value.is_empty()) {
         return Err(error(
             StatusCode::BAD_REQUEST,
-            "USER_NOT_FOUND",
-            "User not found",
+            "BAD_REQUEST",
+            "User email cannot be passed for client side API calls.",
+        ));
+    }
+    let Some(user) = authenticate_session_user(&state, &headers).await else {
+        return Err(error(
+            StatusCode::BAD_REQUEST,
+            "BAD_REQUEST",
+            "Missing session headers, or email query parameter.",
         ));
     };
+    if !user.email_verified {
+        return Err(error(
+            StatusCode::FORBIDDEN,
+            "EMAIL_VERIFICATION_REQUIRED_FOR_INVITATION",
+            "Email verification required to view or list invitations for the session email",
+        ));
+    }
+    let user_id = user.id;
+    let email = user.email;
+    let db = database(&state)?;
     let rows: Vec<InvitationRow> = sqlx::query_as(r#"SELECT id,"organizationId",email,role,status,"expiresAt","inviterId" FROM invitation WHERE lower(email)=lower($1) AND status='pending' ORDER BY "expiresAt" DESC"#)
         .bind(email).fetch_all(db.pool()).await
         .map_err(|err| error(StatusCode::INTERNAL_SERVER_ERROR, "INVITATION_LIST_FAILED", &err.to_string()))?;

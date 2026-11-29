@@ -26,7 +26,7 @@ s,b=owner('/api/ba/organization/invite-member','POST',{'organizationId':org_id,'
 s,b=owner('/api/ba/organization/invite-member','POST',{'organizationId':org_id,'email':member_email,'role':'member','resend':True});check('resend refreshes pending invitation',s==200 and b.get('id')==invite_id,f'status={s}')
 s,b=owner('/api/ba/organization/list-invitations');check('owner lists organization invitations',s==200 and any(i.get('id')==invite_id for i in b),f'status={s}')
 s,b=member('/api/ba/sign-up/email','POST',{'name':'Member Smoke','email':member_email,'password':password});check('invitee signs up',s==200,f'status={s}')
-s,b=member('/api/ba/organization/list-user-invitations');check('invitee lists pending invitations',s==200 and any(i.get('id')==invite_id for i in b),f'status={s}')
+s,b=member('/api/ba/organization/list-user-invitations');check('unverified invitee list matches upstream verification gate',s==403 and b.get('code')=='EMAIL_VERIFICATION_REQUIRED_FOR_INVITATION',f'status={s}')
 s,b=member('/api/ba/organization/accept-invitation','POST',{'invitationId':invite_id});check('invitee accepts invitation',s==200 and b.get('invitation',{}).get('status')=='accepted' and b.get('member',{}).get('organizationId')==org_id,f'status={s}')
 s,b=member('/api/ba/organization/get-organization');check('accepted invitation activates organization',s==200 and b.get('id')==org_id,f'status={s}')
 s,b=owner('/api/ba/organization/list-members');check('organization lists owner and accepted member',s==200 and b.get('total')==2,f'status={s}')
@@ -46,7 +46,7 @@ s,b=member('/api/ba/organization/get-organization');check('removed member loses 
 s,b=owner('/api/ba/organization/invite-member','POST',{'organizationId':org_id,'email':reject_email,'role':'member'});reject_id=b.get('id','') if s==200 else '';check('owner creates rejectable invitation',s==200 and bool(reject_id),f'status={s}')
 s,b=rejecter('/api/ba/sign-up/email','POST',{'name':'Reject Smoke','email':reject_email,'password':password});check('rejecting invitee signs up',s==200,f'status={s}')
 s,b=rejecter('/api/ba/organization/reject-invitation','POST',{'invitationId':reject_id});check('invitee rejects invitation',s==200 and b.get('invitation',{}).get('status')=='rejected',f'status={s}')
-s,b=rejecter('/api/ba/organization/list-user-invitations');check('rejected invitation no longer pending',s==200 and not any(i.get('id')==reject_id for i in b),f'status={s}')
+s,b=rejecter('/api/ba/organization/list-user-invitations');check('rejected invitee list remains upstream verification gated',s==403 and b.get('code')=='EMAIL_VERIFICATION_REQUIRED_FOR_INVITATION',f'status={s}')
 s,b=owner('/api/ba/organization/invite-member','POST',{'organizationId':org_id,'email':f'org-cancel-{stamp}@example.com','role':'member'});cancel_id=b.get('id','') if s==200 else ''
 s,b=owner('/api/ba/organization/cancel-invitation','POST',{'invitationId':cancel_id});check('owner cancels pending invitation',s==200 and b.get('status')=='canceled',f'status={s}')
 out={'pass':all(x['pass'] for x in checks),'checks':checks};print(json.dumps(out,indent=2));sys.exit(0 if out['pass'] else 1)

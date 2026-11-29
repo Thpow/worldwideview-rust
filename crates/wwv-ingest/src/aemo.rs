@@ -651,7 +651,7 @@ pub fn parse_aemo_predispatch(
                 .max_by(|left, right| left.partial_cmp(right).unwrap_or(std::cmp::Ordering::Equal));
             solution_stats.insert(
                 "forwardDemandCurve".into(),
-                json!(forward_curve_points(&demand, 24)),
+                json!(forward_curve_points(&demand, usize::MAX)),
             );
             solution_stats.insert(
                 "peakForwardDemandMw".into(),
@@ -723,7 +723,7 @@ pub fn parse_aemo_predispatch(
         );
         properties.insert(
             "forwardPriceCurve".into(),
-            json!(forward_curve_points(&price_series, 24)),
+            json!(forward_curve_points(&price_series, usize::MAX)),
         );
         properties.insert("forwardCurveState".into(), json!(state));
         properties.insert("keyLevels".into(), json!([{"type":"forward-support","label":"Predispatch trough price","value":trough,"unit":"AUD/MWh"},{"type":"forward-resistance","label":"Predispatch peak price","value":peak,"unit":"AUD/MWh"},{"type":"forward-midpoint","label":"Predispatch midpoint","value":(peak+trough)/2.0,"unit":"AUD/MWh"},{"type":"forward-average","label":"Predispatch average price","value":average,"unit":"AUD/MWh"}]));
@@ -846,7 +846,7 @@ pub fn parse_aemo_predispatch(
                     .iter()
                     .map(|(timestamp, flow, _, _)| (*timestamp, *flow))
                     .collect::<Vec<_>>(),
-                24
+                usize::MAX
             )),
         );
         properties.insert("forwardCongestionState".into(), json!(state));

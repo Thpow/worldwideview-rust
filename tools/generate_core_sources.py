@@ -3279,6 +3279,24 @@ NEWS_AND_TRADING_SOURCES.append(kalshi_source(
     'Hawaii fuel-market center', 21.306, -157.858,
     ['Hawaii', 'gasoline', 'fuel-prices', 'prediction-markets'], ['earth.keylevels-gasoline','earth.oilprice-energy-news'],
 ))
+NEWS_AND_TRADING_SOURCES.append(kalshi_source(
+    'earth.kalshi-naturalgas-price-markets', 'Kalshi Natural Gas Price Markets',
+    'Live natural-gas close-price prediction markets with probability levels, energy correlations, liquidity, turnover, and MSA.', 'KXNATGASD',
+    'Henry Hub natural-gas center', 29.993, -92.007,
+    ['natural-gas', 'energy', 'commodities', 'prediction-markets'], ['earth.keylevels-natural-gas', 'earth.oilprice-energy-news'],
+))
+NEWS_AND_TRADING_SOURCES.append(kalshi_source(
+    'earth.kalshi-wti-price-markets', 'Kalshi WTI Crude Price Markets',
+    'Live WTI crude settlement prediction markets with probability levels, energy correlations, liquidity, turnover, and MSA.', 'KXWTI',
+    'New York energy market center', 40.706, -74.011,
+    ['WTI', 'crude-oil', 'commodities', 'prediction-markets'], ['earth.keylevels-wti-crude', 'earth.oilprice-energy-news'],
+))
+NEWS_AND_TRADING_SOURCES.append(kalshi_source(
+    'earth.kalshi-silver-price-markets', 'Kalshi Silver Price Markets',
+    'Live silver close-price prediction markets with probability levels, metals correlations, liquidity, turnover, and MSA.', 'KXSILVERD',
+    'New York metals market center', 40.706, -74.011,
+    ['silver', 'metals', 'commodities', 'prediction-markets'], ['earth.keylevels-etf-slv', 'earth.oilprice-energy-news'],
+))
 SOURCES.extend(NEWS_AND_TRADING_SOURCES)
 
 

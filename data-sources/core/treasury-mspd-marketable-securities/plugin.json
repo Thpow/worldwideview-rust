@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "fiscal-markets",
+  "dataSource": {
+    "format": "treasury-fiscal",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/debt/mspd/mspd_table_3_market?sort=-record_date&page%5Bsize%5D=150"
+  },
+  "description": "Monthly CUSIP-level marketable Treasury security detail with rates/yields, issue/maturity dates, issued/outstanding/redeemed amounts, rates key levels, MSA, and bond-market correlations.",
+  "format": "declarative",
+  "id": "earth.treasury-mspd-marketable-securities",
+  "mcpCapabilities": [
+    "point-layer",
+    "fiscal-markets",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Treasury Marketable Securities Detail",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 150
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "US Treasury Washington DC",
+    "anchorLatitude": 38.897,
+    "anchorLongitude": -77.036,
+    "assetClass": "rates-sovereign-liquidity",
+    "correlationKeywords": [
+      "Treasury",
+      "marketable-securities",
+      "bonds",
+      "rates"
+    ],
+    "datasetKind": "mspd-marketable",
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/debt",
+    "license": "US Treasury Fiscal Data public API; US government work/public data terms",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.treasury-mspd-securities-outstanding",
+      "earth.treasury-auction-results",
+      "earth.keylevels-treasury-tlt"
+    ],
+    "theme": "treasury-fiscal",
+    "updateStrategy": "poll"
+  }
+}

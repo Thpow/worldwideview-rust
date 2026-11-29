@@ -1,0 +1,59 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "fiscal-markets",
+  "dataSource": {
+    "format": "treasury-fiscal",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/mts/mts_table_6?sort=-record_date&page%5Bsize%5D=150"
+  },
+  "description": "Monthly official means of financing the federal deficit or deploying surplus with Treasury borrowing/investment flows, financing key levels, MSA, and rates correlations.",
+  "format": "declarative",
+  "id": "earth.treasury-monthly-financing",
+  "mcpCapabilities": [
+    "point-layer",
+    "fiscal-markets",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "US Monthly Budget Financing",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 150
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "US Treasury Washington DC",
+    "anchorLatitude": 38.897,
+    "anchorLongitude": -77.036,
+    "assetClass": "rates-sovereign-liquidity",
+    "correlationKeywords": [
+      "Treasury",
+      "budget-financing",
+      "borrowing",
+      "rates"
+    ],
+    "datasetKind": "mts-financing",
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting",
+    "license": "US Treasury Fiscal Data public API; US government work/public data terms",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.treasury-monthly-budget-summary",
+      "earth.treasury-dts-public-debt-transactions"
+    ],
+    "theme": "treasury-fiscal",
+    "updateStrategy": "poll"
+  }
+}

@@ -288,7 +288,6 @@ async fn unknown_better_auth_endpoint() -> StatusCode {
     StatusCode::NOT_FOUND
 }
 
-
 /// Request span that records the URI path only. Query strings carry secrets
 /// on several routes (`?url=`, `?token=`, OAuth `?code=`/`?state=`), so the
 /// tower-http default of logging the full URI would put them in logs
@@ -490,9 +489,7 @@ pub fn router(state: AppState) -> Router {
         Some((name, value)) => router.layer(SetResponseHeaderLayer::overriding(name, value)),
         None => router,
     };
-    router
-        .layer(CatchPanicLayer::new())
-        .with_state(state)
+    router.layer(CatchPanicLayer::new()).with_state(state)
 }
 
 const DEFAULT_CSP: &str = "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; img-src 'self' data: blob: https:; media-src 'self' blob: https:; connect-src 'self' ws: wss: https:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; frame-src 'self' https:; frame-ancestors 'self'; object-src 'none'; base-uri 'self'";

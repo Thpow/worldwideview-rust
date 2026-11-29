@@ -265,7 +265,7 @@ async fn unknown_better_auth_endpoint() -> StatusCode {
 }
 
 pub fn router(state: AppState) -> Router {
-    Router::new()
+    let router = Router::new()
         .merge(auth_router())
         .merge(user_router())
         .merge(alert_router())
@@ -363,28 +363,29 @@ pub fn router(state: AppState) -> Router {
         .layer(axum::middleware::from_fn_with_state(
             state.clone(),
             auth_gate,
-        ))
-        .layer(SetResponseHeaderLayer::overriding(
-            header::X_CONTENT_TYPE_OPTIONS,
-            HeaderValue::from_static("nosniff"),
-        ))
-        .layer(SetResponseHeaderLayer::overriding(
-            header::X_FRAME_OPTIONS,
-            HeaderValue::from_static("SAMEORIGIN"),
-        ))
-        .layer(SetResponseHeaderLayer::overriding(
-            header::REFERRER_POLICY,
-            HeaderValue::from_static("strict-origin-when-cross-origin"),
-        ))
-        .layer(SetResponseHeaderLayer::overriding(
-            header::HeaderName::from_static("permissions-policy"),
-            HeaderValue::from_static("camera=(), microphone=(), geolocation=()"),
-        ))
-        .layer(SetResponseHeaderLayer::overriding(
-            header::STRICT_TRANSPORT_SECURITY,
-            HeaderValue::from_static("max-age=31536000"),
-        ))
-        .with_state(state)
+        ));
+    let router = match csp_header() {
+        Some((name, value)) => router.layer(SetResponseHeaderLayer::overriding(name, value)),
+        None => router,
+    };
+    router.with_state(state)
+}
+
+const DEFAULT_CSP: &str = "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; img-src 'self' data: blob: https:; media-src 'self' blob: https:; connect-src 'self' ws: wss: https:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; frame-src 'self' https:; frame-ancestors 'self'; object-src 'none'; base-uri 'self'";
+
+fn csp_header() -> Option<(header::HeaderName, HeaderValue)> {
+    let policy = std::env::var("WWV_CSP").unwrap_or_else(|_| DEFAULT_CSP.to_string());
+    if policy.trim().is_empty() || policy.trim() == "off" {
+        return None;
+    }
+    let name = if std::env::var("WWV_CSP_ENFORCE").is_ok_and(|v| v == "true") {
+        header::CONTENT_SECURITY_POLICY
+    } else {
+        header::CONTENT_SECURITY_POLICY_REPORT_ONLY
+    };
+    HeaderValue::from_str(policy.trim())
+        .ok()
+        .map(|value| (name, value))
 }
 
 pub fn resolve_server_edition() -> wwv_core::Edition {

@@ -150,6 +150,14 @@ mod tests {
     }
 
     #[test]
+    fn prefers_district_of_columbia_over_columbia_cities() {
+        let locations = infer_locations("GDP release for the District of Columbia");
+        assert_eq!(
+            locations.first().map(|location| location.name.as_str()),
+            Some("Washington, D.C.")
+        );
+    }
+
     fn avoids_lowercase_common_word_false_positive() {
         assert!(!infer_locations("a turkey sandwich recipe")
             .iter()

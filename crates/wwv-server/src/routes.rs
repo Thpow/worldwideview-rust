@@ -36,6 +36,7 @@ use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
 use std::time::Duration;
 use tower::Layer as _;
+use tower_http::catch_panic::CatchPanicLayer;
 use tower_http::services::{ServeDir, ServeFile};
 use tower_http::set_header::SetResponseHeaderLayer;
 use tower_http::trace::TraceLayer;
@@ -265,7 +266,7 @@ async fn unknown_better_auth_endpoint() -> StatusCode {
 }
 
 pub fn router(state: AppState) -> Router {
-    let router = Router::new()
+    Router::new()
         .merge(auth_router())
         .merge(user_router())
         .merge(alert_router())
@@ -363,29 +364,9 @@ pub fn router(state: AppState) -> Router {
         .layer(axum::middleware::from_fn_with_state(
             state.clone(),
             auth_gate,
-        ));
-    let router = match csp_header() {
-        Some((name, value)) => router.layer(SetResponseHeaderLayer::overriding(name, value)),
-        None => router,
-    };
-    router.with_state(state)
-}
-
-const DEFAULT_CSP: &str = "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; img-src 'self' data: blob: https:; media-src 'self' blob: https:; connect-src 'self' ws: wss: https:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; frame-src 'self' https:; frame-ancestors 'self'; object-src 'none'; base-uri 'self'";
-
-fn csp_header() -> Option<(header::HeaderName, HeaderValue)> {
-    let policy = std::env::var("WWV_CSP").unwrap_or_else(|_| DEFAULT_CSP.to_string());
-    if policy.trim().is_empty() || policy.trim() == "off" {
-        return None;
-    }
-    let name = if std::env::var("WWV_CSP_ENFORCE").is_ok_and(|v| v == "true") {
-        header::CONTENT_SECURITY_POLICY
-    } else {
-        header::CONTENT_SECURITY_POLICY_REPORT_ONLY
-    };
-    HeaderValue::from_str(policy.trim())
-        .ok()
-        .map(|value| (name, value))
+        ))
+        .layer(CatchPanicLayer::new())
+        .with_state(state)
 }
 
 pub fn resolve_server_edition() -> wwv_core::Edition {

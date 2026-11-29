@@ -1629,23 +1629,31 @@ pub fn parse_okx_options_greeks(
                 && contract.3 / forward <= 1.3
         })
         .collect::<Vec<_>>();
-    let put_ivs = smile_wing
+    let puts = smile_wing
         .iter()
         .filter(|contract| !contract.4 && contract.3 < forward)
-        .map(|contract| contract.6)
         .collect::<Vec<_>>();
-    let call_ivs = smile_wing
+    let calls = smile_wing
         .iter()
         .filter(|contract| contract.4 && contract.3 > forward)
-        .map(|contract| contract.6)
         .collect::<Vec<_>>();
-    let skew = if put_ivs.is_empty() || call_ivs.is_empty() {
+    let tolerance = forward.abs() * 0.015;
+    let matched_skews = puts
+        .iter()
+        .filter_map(|put| {
+            let put_distance = forward - put.3;
+            calls
+                .iter()
+                .map(|call| (call, ((call.3 - forward) - put_distance).abs()))
+                .filter(|(_, distance_error)| *distance_error <= tolerance)
+                .min_by(|left, right| left.1.total_cmp(&right.1))
+                .map(|(call, _)| put.6 - call.6)
+        })
+        .collect::<Vec<_>>();
+    let skew = if matched_skews.is_empty() {
         None
     } else {
-        Some(
-            put_ivs.iter().sum::<f64>() / put_ivs.len() as f64
-                - call_ivs.iter().sum::<f64>() / call_ivs.len() as f64,
-        )
+        Some(matched_skews.iter().sum::<f64>() / matched_skews.len() as f64)
     };
     let timestamp = contracts
         .iter()

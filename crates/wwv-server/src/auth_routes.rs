@@ -4843,7 +4843,11 @@ async fn better_auth_error_page(
         redirect_query.push_str(&encode_uri_component(description));
     }
     if std::env::var("NODE_ENV").unwrap_or_else(|_| "production".to_owned()) == "production" {
-        return axum::response::Redirect::temporary(&format!("/?{redirect_query}")).into_response();
+        return (
+            StatusCode::FOUND,
+            [(header::LOCATION, format!("/?{redirect_query}"))],
+        )
+            .into_response();
     }
     let template = if query.contains_key("error_description") {
         include_str!("error_page_template.html")

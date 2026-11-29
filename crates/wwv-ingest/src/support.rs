@@ -591,7 +591,7 @@ fn render_url_template(url: &str) -> Cow<'_, str> {
     if rendered.contains("{yyyy-mm-dd-plus1d}") {
         rendered = rendered.replace(
             "{yyyy-mm-dd-plus1d}",
-            &(Utc::now().date_naive() + chrono::Duration::days(1))
+            &(Utc::now().with_timezone(&New_York).date_naive() + chrono::Duration::days(1))
                 .format("%Y-%m-%d")
                 .to_string(),
         );
@@ -599,7 +599,11 @@ fn render_url_template(url: &str) -> Cow<'_, str> {
     if rendered.contains("{yyyy-mm-dd}") {
         rendered = rendered.replace(
             "{yyyy-mm-dd}",
-            &Utc::now().date_naive().format("%Y-%m-%d").to_string(),
+            &Utc::now()
+                .with_timezone(&New_York)
+                .date_naive()
+                .format("%Y-%m-%d")
+                .to_string(),
         );
     }
     if rendered.contains("{caiso-date}") {

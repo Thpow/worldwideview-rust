@@ -1,6 +1,7 @@
 use crate::support::{parse_timestamp_str, valid_coordinates};
 use crate::yahoo::{entity_with_context, shared_correlation_properties, SourceContext};
 use chrono::{DateTime, Datelike, NaiveDate, NaiveDateTime, Utc};
+use chrono_tz::America::New_York;
 use serde_json::{json, Value};
 use wwv_core::GeoEntity;
 
@@ -363,6 +364,22 @@ fn calendar_timestamp(date: NaiveDate, time: Option<&str>) -> DateTime<Utc> {
     DateTime::from_naive_utc_and_offset(date.and_hms_opt(hour, minute, 0).unwrap(), Utc)
 }
 
+fn calendar_target_date(plugin_id: &str, fallback: NaiveDate) -> NaiveDate {
+    let today = Utc::now().with_timezone(&New_York).date_naive();
+    if plugin_id.ends_with("-tomorrow") {
+        today + chrono::Duration::days(1)
+    } else if plugin_id.ends_with("-today") {
+        today
+    } else {
+        fallback
+    }
+}
+
+fn eastern_calendar_timestamp(date: NaiveDate, time: Option<&str>) -> DateTime<Utc> {
+    time.and_then(|time| eastern_to_utc(date, &format!("{time}:00")))
+        .unwrap_or_else(|| calendar_timestamp(date, None))
+}
+
 fn money_number(value: Option<&Value>) -> Option<f64> {
     let raw = match value? {
         Value::Number(number) => return number.as_f64(),
@@ -611,10 +628,11 @@ pub fn parse_nasdaq_calendar(
             };
             let country = calendar_string(row, "country").unwrap_or("Global");
             let time = calendar_string(row, "gmt");
-            let timestamp = calendar_timestamp(asof, time);
+            let event_date = calendar_target_date(plugin_id, asof);
+            let timestamp = eastern_calendar_timestamp(event_date, time);
             let id = format!(
                 "economic-{}-{}-{}",
-                asof.format("%Y%m%d"),
+                event_date.format("%Y%m%d"),
                 time.unwrap_or("1200").replace(':', ""),
                 entities.len()
             );
@@ -628,8 +646,8 @@ pub fn parse_nasdaq_calendar(
             entity = finish_calendar_entity(entity, context, "macro-economic-calendar", None);
             insert_calendar_prop(&mut entity, "eventName", name);
             insert_calendar_prop(&mut entity, "country", country);
-            insert_calendar_prop(&mut entity, "eventDate", asof.to_string());
-            insert_calendar_prop(&mut entity, "gmtTime", time);
+            insert_calendar_prop(&mut entity, "eventDate", event_date.to_string());
+            insert_calendar_prop(&mut entity, "nasdaqDisplayedTimeEt", time);
             insert_calendar_prop(
                 &mut entity,
                 "actual",
@@ -686,10 +704,13 @@ pub fn parse_nasdaq_calendar(
                 .and_then(|value| value.get("rows"))
                 .and_then(Value::as_array);
             for row in rows.into_iter().flatten() {
-                let Some(symbol) = calendar_string(row, "proposedTickerSymbol") else {
+                let symbol = calendar_string(row, "proposedTickerSymbol");
+                let fallback =
+                    calendar_string(row, "companyName").or_else(|| calendar_string(row, "dealID"));
+                let Some(identifier) = symbol.or(fallback) else {
                     continue;
                 };
-                let company = calendar_string(row, "companyName").unwrap_or(symbol);
+                let company = calendar_string(row, "companyName").unwrap_or(identifier);
                 let date = calendar_string(row, "pricedDate")
                     .or_else(|| calendar_string(row, "expectedPriceDate"))
                     .or_else(|| calendar_string(row, "filedDate"))
@@ -697,13 +718,18 @@ pub fn parse_nasdaq_calendar(
                     .and_then(mmddyyyy)
                     .unwrap_or(asof);
                 let mut entity = entity_with_context(
-                    format!("ipo-{status}-{}-{symbol}", date.format("%Y%m%d")),
+                    format!("ipo-{status}-{}-{identifier}", date.format("%Y%m%d")),
                     plugin_id,
                     context,
                     calendar_timestamp(date, None),
-                    format!("{company} IPO {status} — {symbol}"),
+                    format!(
+                        "{company} IPO {status}{}",
+                        symbol
+                            .map(|value| format!(" — {value}"))
+                            .unwrap_or_default()
+                    ),
                 );
-                entity = finish_calendar_entity(entity, context, "ipo-calendar", Some(symbol));
+                entity = finish_calendar_entity(entity, context, "ipo-calendar", symbol);
                 insert_calendar_prop(&mut entity, "companyName", company);
                 insert_calendar_prop(&mut entity, "ipoStatus", status);
                 insert_calendar_prop(&mut entity, "eventDate", date.to_string());
@@ -746,14 +772,14 @@ pub fn parse_nasdaq_calendar(
                         "interpretation":"IPO supply, pricing, withdrawals, and filings signal risk appetite and can affect sector liquidity and comparables."
                     }),
                 );
-                push_calendar_keys(
-                    &mut entity.properties,
-                    vec![
-                        format!("ticker:{}", symbol.to_ascii_lowercase()),
-                        format!("event:ipo-{status}"),
-                        "event:equity-capital-markets".into(),
-                    ],
-                );
+                let mut keys = vec![
+                    format!("event:ipo-{status}"),
+                    "event:equity-capital-markets".into(),
+                ];
+                if let Some(symbol) = symbol {
+                    keys.push(format!("ticker:{}", symbol.to_ascii_lowercase()));
+                }
+                push_calendar_keys(&mut entity.properties, keys);
                 entities.push(entity);
                 if entities.len() >= limit {
                     return entities;

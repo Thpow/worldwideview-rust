@@ -570,14 +570,20 @@ async fn sign_in_email(
                     &err.to_string(),
                 )
             })?;
-    if banned.is_some_and(|(banned, expires)| {
-        banned && expires.is_none_or(|expires| expires > Utc::now())
-    }) {
-        return Err(error(
-            StatusCode::FORBIDDEN,
-            "BANNED_USER",
-            "User is banned",
-        ));
+    if let Some((true, expires)) = banned {
+        if expires.is_some_and(|expires| expires <= Utc::now()) {
+            sqlx::query(r#"UPDATE "user" SET banned=FALSE,"banReason"=NULL,"banExpires"=NULL,"updatedAt"=now() WHERE id=$1"#)
+                .bind(&user_id)
+                .execute(db.pool())
+                .await
+                .ok();
+        } else {
+            return Err(error(
+                StatusCode::FORBIDDEN,
+                "BANNED_USER",
+                "You have been banned from this application. Please contact support if you believe this is an error.",
+            ));
+        }
     }
     let token = random_session_token();
     let remember = body.remember_me != Some(false);
@@ -4121,6 +4127,39 @@ async fn require_admin_user(
     Ok((user_id, db))
 }
 
+fn admin_permission_allowed(role: &str, permissions: &serde_json::Map<String, Value>) -> bool {
+    const ADMIN_USER: &[&str] = &[
+        "create",
+        "list",
+        "set-role",
+        "ban",
+        "impersonate",
+        "delete",
+        "set-password",
+        "set-email",
+        "get",
+        "update",
+    ];
+    const ADMIN_SESSION: &[&str] = &["list", "revoke", "delete"];
+    let is_admin = role.split(',').any(|part| part.trim() == "admin");
+    permissions.iter().all(|(resource, actions)| {
+        let Some(actions) = actions.as_array() else {
+            return false;
+        };
+        actions.iter().all(|action| {
+            let Some(action) = action.as_str() else {
+                return false;
+            };
+            is_admin
+                && match resource.as_str() {
+                    "user" => ADMIN_USER.contains(&action),
+                    "session" => ADMIN_SESSION.contains(&action),
+                    _ => false,
+                }
+        })
+    })
+}
+
 fn admin_user_column(field: &str) -> Option<&'static str> {
     Some(match field {
         "id" => "id",
@@ -5374,7 +5413,7 @@ fn admin_session_cookie(value: &str, secure: bool) -> String {
     format!(
         "{}={}; Path=/; HttpOnly; SameSite=Lax{}",
         admin_cookie_name(secure),
-        signed_cookie_value(value),
+        sign_cookie_value(value),
         if secure { "; Secure" } else { "" }
     )
 }
@@ -5683,28 +5722,29 @@ async fn admin_has_permission(
     headers: HeaderMap,
     Json(body): Json<Value>,
 ) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
-    if body.get("permissions").is_none() {
+    let Some(permissions) = body.get("permissions").and_then(Value::as_object) else {
         return Err(error(
             StatusCode::BAD_REQUEST,
             "INVALID_PERMISSION_CHECK",
             "invalid permission check. no permission(s) were passed.",
         ));
-    }
-    let role = if let Some(user_id) = body.get("userId").and_then(Value::as_str) {
-        let db = database(&state)?;
-        user_row_by_id(db.pool(), user_id).await.map(|row| row.5)
-    } else if let Some(role) = body.get("role").and_then(Value::as_str) {
-        Some(role.to_owned())
-    } else if let Some(user_id) = authenticate_session(&state, &headers).await {
-        let db = database(&state)?;
-        user_row_by_id(db.pool(), &user_id).await.map(|row| row.5)
-    } else {
-        None
     };
-    let success = role
-        .as_deref()
-        .map(|role| role.split(',').any(|part| part.trim() == "admin"))
-        .unwrap_or(false);
+    let Some(user_id) = authenticate_session(&state, &headers).await else {
+        return Err(error(
+            StatusCode::UNAUTHORIZED,
+            "UNAUTHORIZED",
+            "Unauthorized",
+        ));
+    };
+    let db = database(&state)?;
+    let Some(row) = user_row_by_id(db.pool(), &user_id).await else {
+        return Err(error(
+            StatusCode::BAD_REQUEST,
+            "USER_NOT_FOUND",
+            "user not found",
+        ));
+    };
+    let success = admin_permission_allowed(&row.5, permissions);
     Ok(Json(json!({"error":null,"success":success})))
 }
 
@@ -5745,10 +5785,17 @@ async fn admin_impersonate_user(
     sqlx::query(r#"INSERT INTO session (id,"userId",token,"expiresAt","impersonatedBy") VALUES ($1,$2,$3,$4,$5)"#)
         .bind(&session_id).bind(target_id).bind(&token).bind(expires).bind(&actor_id).execute(db.pool()).await
         .map_err(|err| error(StatusCode::INTERNAL_SERVER_ERROR, "FAILED_TO_CREATE_USER", &err.to_string()))?;
+    let original_dont_remember = has_dont_remember_cookie(&headers, state.secure_cookies);
+    let admin_cookie_payload = if original_dont_remember {
+        format!("{admin_token}:true")
+    } else {
+        format!("{admin_token}:")
+    };
     let mut response_headers = HeaderMap::new();
     for value in [
-        session_cookie(&token, state.secure_cookies),
-        admin_session_cookie(&admin_token, state.secure_cookies),
+        session_cookie_with_memory(&token, state.secure_cookies, false),
+        dont_remember_cookie(state.secure_cookies),
+        admin_session_cookie(&admin_cookie_payload, state.secure_cookies),
     ] {
         response_headers.append(
             header::SET_COOKIE,
@@ -5801,13 +5848,17 @@ async fn admin_stop_impersonating(
         ));
     };
     let signed = cookie_value_named(&headers, admin_cookie_name(state.secure_cookies))
-        .and_then(|value| verify_signed_cookie_value(&value));
-    let Some(admin_token) = signed else {
+        .and_then(|value| verify_cookie_value(&value));
+    let Some(admin_payload) = signed else {
         return Err(error(
             StatusCode::INTERNAL_SERVER_ERROR,
             "FAILED_TO_FIND_ADMIN_SESSION",
             "Failed to find admin session",
         ));
+    };
+    let (admin_token, original_dont_remember) = match admin_payload.split_once(':') {
+        Some((token, marker)) => (token.to_owned(), !marker.is_empty()),
+        None => (admin_payload, false),
     };
     let admin_user = get_session_user(db.pool(), &admin_token)
         .await
@@ -5830,10 +5881,14 @@ async fn admin_stop_impersonating(
         .await
         .ok();
     let mut response_headers = HeaderMap::new();
-    for value in [
-        session_cookie(&admin_token, state.secure_cookies),
+    let mut cookies = vec![
+        session_cookie_with_memory(&admin_token, state.secure_cookies, !original_dont_remember),
         expired_admin_session_cookie(state.secure_cookies),
-    ] {
+    ];
+    if original_dont_remember {
+        cookies.push(dont_remember_cookie(state.secure_cookies));
+    }
+    for value in cookies {
         response_headers.append(
             header::SET_COOKIE,
             HeaderValue::from_str(&value).map_err(|_| {

@@ -1,3 +1,5 @@
+#![forbid(unsafe_code)]
+
 use std::time::Duration;
 use tracing::{info, warn};
 use wwv_core::{PluginCategory, PluginFormat, PluginManifest, PluginType, TrustTier};

@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://cryptoslate.com/feed/"
+  },
+  "description": "CryptoSlate crypto market, protocol, regulation, derivatives, and asset-specific headlines for cross-exchange correlation.",
+  "format": "declarative",
+  "id": "earth.cryptoslate-crypto-news",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "CryptoSlate Crypto News",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Seattle crypto media center",
+    "anchorLatitude": 47.606,
+    "anchorLongitude": -122.332,
+    "assetClass": "crypto",
+    "correlationKeywords": [
+      "crypto",
+      "markets",
+      "protocols",
+      "derivatives",
+      "regulation"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://cryptoslate.com",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.gateio-futures-positioning",
+      "earth.htx-futures-positioning",
+      "earth.edge-funding-arbitrage"
+    ],
+    "theme": "crypto-news",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://decrypt.co/feed"
+  },
+  "description": "Decrypt crypto asset, policy, market-structure, and technology headlines correlated with digital-asset positioning and risk events.",
+  "format": "declarative",
+  "id": "earth.decrypt-crypto-news",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Decrypt Crypto News",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "New York crypto media center",
+    "anchorLatitude": 40.706,
+    "anchorLongitude": -74.011,
+    "assetClass": "crypto",
+    "correlationKeywords": [
+      "crypto",
+      "bitcoin",
+      "ethereum",
+      "policy",
+      "markets"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https:/",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.edge-crypto-liquidations",
+      "earth.coinbase-spot-liquidity",
+      "earth.sec-press-releases"
+    ],
+    "theme": "crypto-news",
+    "updateStrategy": "poll"
+  }
+}

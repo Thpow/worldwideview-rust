@@ -1,0 +1,62 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://euobserver.com/rss"
+  },
+  "description": "EUobserver coverage of European Union policy, regulation, fiscal coordination, sanctions, energy security, migration, competition, and macro-political catalysts.",
+  "format": "declarative",
+  "id": "earth.euobserver-europe-policy",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "EUobserver Europe Policy News",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Brussels EU District",
+    "anchorLatitude": 50.8503,
+    "anchorLongitude": 4.3517,
+    "assetClass": "multi-asset",
+    "correlationKeywords": [
+      "EU",
+      "policy",
+      "regulation",
+      "fiscal-coordination",
+      "sanctions",
+      "energy-security",
+      "competition"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https:/",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.ft-alphaville-markets",
+      "earth.economist-finance-economics",
+      "earth.investing-market-news"
+    ],
+    "theme": "europe-markets",
+    "updateStrategy": "poll"
+  }
+}

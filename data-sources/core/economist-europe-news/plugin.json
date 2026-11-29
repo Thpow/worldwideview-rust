@@ -1,0 +1,62 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://www.economist.com/europe/rss.xml"
+  },
+  "description": "Economist Europe analysis of regional politics, security, fiscal policy, migration, energy, industrial competitiveness, and macro-financial transmission.",
+  "format": "declarative",
+  "id": "earth.economist-europe-news",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Economist Europe News",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "London Financial District",
+    "anchorLatitude": 51.5136,
+    "anchorLongitude": -0.098,
+    "assetClass": "multi-asset",
+    "correlationKeywords": [
+      "Europe",
+      "politics",
+      "security",
+      "fiscal-policy",
+      "migration",
+      "energy",
+      "industrial-competitiveness"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.economist.com",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.ft-alphaville-markets",
+      "earth.economist-finance-economics",
+      "earth.investing-market-news"
+    ],
+    "theme": "europe-markets",
+    "updateStrategy": "poll"
+  }
+}

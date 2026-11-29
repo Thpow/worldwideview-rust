@@ -571,7 +571,14 @@ pub(crate) fn same_origin_browser_request(headers: &HeaderMap) -> bool {
     let Ok(url) = url::Url::parse(origin) else {
         return false;
     };
-    let Ok(host_url) = url::Url::parse(&format!("{}://{host}", url.scheme())) else {
+    let forwarded_scheme = headers
+        .get("x-forwarded-proto")
+        .and_then(|value| value.to_str().ok())
+        .unwrap_or("http");
+    if url.scheme() != forwarded_scheme {
+        return false;
+    }
+    let Ok(host_url) = url::Url::parse(&format!("{}://{host}", forwarded_scheme)) else {
         return false;
     };
     let normalize_host = |host: &str| {
@@ -1933,6 +1940,8 @@ mod tests {
             axum::http::header::ORIGIN,
             "https://localhost".parse().unwrap(),
         );
+        assert!(!super::same_origin_browser_request(&headers));
+        headers.insert("x-forwarded-proto", "https".parse().unwrap());
         assert!(super::same_origin_browser_request(&headers));
         headers.insert(axum::http::header::HOST, "[::1]:8080".parse().unwrap());
         headers.insert(

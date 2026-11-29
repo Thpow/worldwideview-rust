@@ -1508,7 +1508,7 @@ mod tests {
         let header = base64url(br#"{"alg":"HS256","typ":"JWT"}"#);
         let payload = base64url(payload.to_string().as_bytes());
         let signing_input = format!("{header}.{payload}");
-        let mut mac = <HmacSha256 as Mac>::new_from_slice(secret.as_bytes()).expect("mac");
+        let mut mac = <HmacSha256 as KeyInit>::new_from_slice(secret.as_bytes()).expect("mac");
         mac.update(signing_input.as_bytes());
         format!(
             "{signing_input}.{}",

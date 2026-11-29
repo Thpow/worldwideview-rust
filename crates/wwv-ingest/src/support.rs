@@ -618,6 +618,31 @@ impl EntitySource for HttpSource {
             .map_err(|error| {
                 IngestError::Malformed(format!("failed to merge Gate.io payloads: {error}"))
             })?
+        } else if format == "coingecko-derivatives-positioning" {
+            let mut tickers = Vec::new();
+            for page in 1..=10 {
+                let page_bytes = self
+                    .fetch_bytes(&format!(
+                        "https://api.coingecko.com/api/v3/derivatives?per_page=250&page={page}"
+                    ))
+                    .await?;
+                let page_rows: Vec<Value> =
+                    serde_json::from_slice(&page_bytes).map_err(|error| {
+                        IngestError::Malformed(format!(
+                            "invalid CoinGecko derivatives JSON: {error}"
+                        ))
+                    })?;
+                let row_count = page_rows.len();
+                tickers.extend(page_rows);
+                if row_count < 250 {
+                    break;
+                }
+            }
+            serde_json::to_vec(&tickers).map_err(|error| {
+                IngestError::Malformed(format!(
+                    "failed to merge CoinGecko derivatives pages: {error}"
+                ))
+            })?
         } else if format == "htx-futures-positioning" {
             let tickers = self
                 .fetch_bytes(render_url_template(&self.url).as_ref())

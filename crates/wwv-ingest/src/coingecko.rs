@@ -149,17 +149,13 @@ pub fn parse_coingecko_derivatives_positioning(
             "elevated-positive-basis"
         } else if basis_pct.unwrap_or(0.) <= -0.15 {
             "elevated-negative-basis"
-        } else if spread_pct.unwrap_or(1.) >= 0.2 {
+        } else if spread_pct.is_some_and(|spread| spread >= 0.2) {
             "wide-spread-liquidity"
         } else {
             "balanced-perpetual-positioning"
         };
         let mut entity = entity_with_context(
-            format!(
-                "coingecko-perp-{}-{}",
-                exchange_slug,
-                asset.to_ascii_lowercase()
-            ),
+            format!("coingecko-perp-{}-{}", exchange_slug, slug(&symbol)),
             plugin_id,
             context,
             ts,
@@ -240,5 +236,13 @@ mod tests {
         assert!(!entities
             .iter()
             .any(|entity| entity.properties.get("asset") == Some(&json!("TSLA"))));
+        let duplicate_quote = json!([
+            {"market":"Binance (Futures)","symbol":"BTCUSDT","index_id":"BTC","rwa_id":null,"price":"100.0","contract_type":"perpetual","open_interest":100.0,"volume_24h":200.0,"last_traded_at":1795923464,"expired_at":null},
+            {"market":"Binance (Futures)","symbol":"BTCUSDC","index_id":"BTC","rwa_id":null,"price":"100.0","contract_type":"perpetual","open_interest":90.0,"volume_24h":100.0,"last_traded_at":1795923464,"expired_at":null}
+        ]);
+        let contracts =
+            parse_coingecko_derivatives_positioning(&duplicate_quote, "x", &context(), 3);
+        assert_eq!(contracts.len(), 3);
+        assert_ne!(contracts[1].id, contracts[2].id);
     }
 }

@@ -425,51 +425,199 @@ fn auth_error_response(status: StatusCode, code: &str, message: &str) -> Respons
     error(status, code, message).into_response()
 }
 
+fn validate_better_auth_origin(headers: &HeaderMap) -> Result<(), (StatusCode, Json<Value>)> {
+    let origin = headers
+        .get(header::ORIGIN)
+        .and_then(|value| value.to_str().ok())
+        .filter(|value| !value.is_empty())
+        .or_else(|| {
+            headers
+                .get(header::REFERER)
+                .and_then(|value| value.to_str().ok())
+        })
+        .unwrap_or_default();
+    if origin.is_empty() || origin == "null" {
+        return Err(error(
+            StatusCode::FORBIDDEN,
+            "MISSING_OR_NULL_ORIGIN",
+            "Missing or null Origin",
+        ));
+    }
+    if !trusted_origin(headers, origin) {
+        return Err(error(
+            StatusCode::FORBIDDEN,
+            "INVALID_ORIGIN",
+            "Invalid origin",
+        ));
+    }
+    Ok(())
+}
+
+fn enforce_form_csrf(headers: &HeaderMap) -> Result<(), (StatusCode, Json<Value>)> {
+    if headers.contains_key(header::COOKIE) {
+        return validate_better_auth_origin(headers);
+    }
+    let fetch_value = |name| {
+        headers
+            .get(name)
+            .and_then(|value| value.to_str().ok())
+            .unwrap_or_default()
+    };
+    let fetch_site = fetch_value("sec-fetch-site");
+    let fetch_mode = fetch_value("sec-fetch-mode");
+    let fetch_dest = fetch_value("sec-fetch-dest");
+    if !fetch_site.trim().is_empty()
+        || !fetch_mode.trim().is_empty()
+        || !fetch_dest.trim().is_empty()
+    {
+        if fetch_site == "cross-site" && fetch_mode == "navigate" {
+            return Err(error(
+                StatusCode::FORBIDDEN,
+                "CROSS_SITE_NAVIGATION_LOGIN_BLOCKED",
+                "Cross-site navigation login blocked",
+            ));
+        }
+        return validate_better_auth_origin(headers);
+    }
+    if headers.contains_key(header::ORIGIN) || headers.contains_key(header::REFERER) {
+        return validate_better_auth_origin(headers);
+    }
+    Ok(())
+}
+
+fn js_truthy(value: &Value) -> bool {
+    match value {
+        Value::Null => false,
+        Value::Bool(value) => *value,
+        Value::Number(value) => value.as_f64().is_some_and(|number| number != 0.0),
+        Value::String(value) => !value.is_empty(),
+        Value::Array(_) | Value::Object(_) => true,
+    }
+}
+
+fn invalid_trusted_url_response(label: &str) -> Response {
+    let code = match label {
+        "callbackURL" => "INVALID_CALLBACK_URL",
+        "redirectURL" => "INVALID_REDIRECT_URL",
+        "errorCallbackURL" => "INVALID_ERROR_CALLBACK_URL",
+        "newUserCallbackURL" => "INVALID_NEW_USER_CALLBACK_URL",
+        _ => "INVALID_URL",
+    };
+    auth_error_response(StatusCode::FORBIDDEN, code, &format!("Invalid {label}"))
+}
+
+fn validate_trusted_url_value(
+    headers: &HeaderMap,
+    value: &Value,
+    label: &str,
+) -> Result<(), Response> {
+    if !js_truthy(value) {
+        return Ok(());
+    }
+    let Value::String(url) = value else {
+        return Err((
+            StatusCode::BAD_REQUEST,
+            Json(json!({
+                "message": format!("Invalid {label}: expected a string")
+            })),
+        )
+            .into_response());
+    };
+    if !trusted_callback_url(headers, url) {
+        return Err(invalid_trusted_url_response(label));
+    }
+    Ok(())
+}
+
+fn query_values(query: &str) -> HashMap<String, Value> {
+    let mut grouped: HashMap<String, Vec<String>> = HashMap::new();
+    for (key, value) in url::form_urlencoded::parse(query.as_bytes()) {
+        grouped
+            .entry(key.into_owned())
+            .or_default()
+            .push(value.into_owned());
+    }
+    grouped
+        .into_iter()
+        .map(|(key, mut values)| {
+            let value = if values.len() == 1 {
+                Value::String(values.remove(0))
+            } else {
+                Value::Array(values.into_iter().map(Value::String).collect())
+            };
+            (key, value)
+        })
+        .collect()
+}
+
 pub(crate) async fn better_auth_origin_guard(request: Request, next: Next) -> Response {
     if !request.uri().path().starts_with("/api/ba/") {
         return next.run(request).await;
     }
-    if matches!(
-        *request.method(),
-        axum::http::Method::GET | axum::http::Method::OPTIONS | axum::http::Method::HEAD
-    ) {
-        return next.run(request).await;
-    }
-    let headers = request.headers();
-    if !headers.contains_key(header::COOKIE) {
-        let fetch_site = headers
-            .get("sec-fetch-site")
-            .and_then(|value| value.to_str().ok())
-            .unwrap_or_default();
-        let fetch_mode = headers
-            .get("sec-fetch-mode")
-            .and_then(|value| value.to_str().ok())
-            .unwrap_or_default();
-        if fetch_site == "cross-site" && fetch_mode == "navigate" {
+    let (parts, body) = request.into_parts();
+    let path = parts.uri.path().to_owned();
+    let method = parts.method.clone();
+    let headers = parts.headers.clone();
+    let query_string = parts.uri.query().unwrap_or_default().to_owned();
+    let bytes = match axum::body::to_bytes(body, 64 * 1024 * 1024).await {
+        Ok(bytes) => bytes,
+        Err(_) => {
             return auth_error_response(
-                StatusCode::FORBIDDEN,
-                "CROSS_SITE_NAVIGATION_LOGIN_BLOCKED",
-                "Cross-site navigation login blocked",
-            );
+                StatusCode::INTERNAL_SERVER_ERROR,
+                "INTERNAL_SERVER_ERROR",
+                "Failed to read request body",
+            )
         }
-        return next.run(request).await;
+    };
+    let parsed_body = match parse_better_auth_media_body(
+        &headers,
+        &bytes,
+        better_auth_allows_form_media(&path),
+    ) {
+        Ok(body) => body,
+        Err(err) => return err.into_response(),
+    };
+    let safe_method = matches!(
+        method,
+        axum::http::Method::GET | axum::http::Method::OPTIONS | axum::http::Method::HEAD
+    );
+    if !safe_method {
+        if headers.contains_key(header::COOKIE) {
+            if let Err(err) = validate_better_auth_origin(&headers) {
+                return err.into_response();
+            }
+        }
+
+        let query = query_values(&query_string);
+        let body_callback = parsed_body
+            .as_ref()
+            .and_then(|body| body.get("callbackURL"))
+            .filter(|value| js_truthy(value))
+            .cloned();
+        let callback_url = body_callback.or_else(|| query.get("callbackURL").cloned());
+        if let Some(value) = callback_url {
+            if let Err(response) = validate_trusted_url_value(&headers, &value, "callbackURL") {
+                return response;
+            }
+        }
+        for (field, label) in [
+            ("redirectTo", "redirectURL"),
+            ("errorCallbackURL", "errorCallbackURL"),
+            ("newUserCallbackURL", "newUserCallbackURL"),
+        ] {
+            if let Some(value) = parsed_body
+                .as_ref()
+                .and_then(|body| body.get(field))
+                .filter(|value| js_truthy(value))
+            {
+                if let Err(response) = validate_trusted_url_value(&headers, value, label) {
+                    return response;
+                }
+            }
+        }
     }
-    let origin = headers
-        .get(header::ORIGIN)
-        .or_else(|| headers.get(header::REFERER))
-        .and_then(|value| value.to_str().ok())
-        .unwrap_or_default();
-    if origin.is_empty() || origin == "null" {
-        return auth_error_response(
-            StatusCode::FORBIDDEN,
-            "MISSING_OR_NULL_ORIGIN",
-            "Missing or null Origin",
-        );
-    }
-    if !trusted_origin(headers, origin) {
-        return auth_error_response(StatusCode::FORBIDDEN, "INVALID_ORIGIN", "Invalid origin");
-    }
-    next.run(request).await
+    next.run(Request::from_parts(parts, axum::body::Body::from(bytes)))
+        .await
 }
 
 fn valid_relative_callback(url: &str) -> bool {
@@ -615,11 +763,22 @@ fn random_session_token() -> String {
         .collect()
 }
 
-fn parse_credential_media_body(
+fn better_auth_allows_form_media(path: &str) -> bool {
+    path == "/api/ba/sign-in/email"
+        || path == "/api/ba/sign-up/email"
+        || path.starts_with("/api/ba/callback/")
+}
+
+fn parse_better_auth_media_body(
     headers: &HeaderMap,
     bytes: &axum::body::Bytes,
+    allow_form: bool,
 ) -> Result<Option<Value>, (StatusCode, Json<Value>)> {
-    const ALLOWED: &str = "application/x-www-form-urlencoded, application/json";
+    let allowed = if allow_form {
+        "application/x-www-form-urlencoded, application/json"
+    } else {
+        "application/json"
+    };
     let content_type = headers
         .get(header::CONTENT_TYPE)
         .and_then(|value| value.to_str().ok())
@@ -637,14 +796,15 @@ fn parse_credential_media_body(
         return Err(error(
             StatusCode::UNSUPPORTED_MEDIA_TYPE,
             "UNSUPPORTED_MEDIA_TYPE",
-            &format!("Content-Type is required. Allowed types: {ALLOWED}"),
+            &format!("Content-Type is required. Allowed types: {allowed}"),
         ));
     }
-    if media_type != "application/x-www-form-urlencoded" && media_type != "application/json" {
+    let form_allowed = allow_form && media_type == "application/x-www-form-urlencoded";
+    if media_type != "application/json" && !form_allowed {
         return Err(error(
             StatusCode::UNSUPPORTED_MEDIA_TYPE,
             "UNSUPPORTED_MEDIA_TYPE",
-            &format!("Content-Type \"{content_type}\" is not allowed. Allowed types: {ALLOWED}"),
+            &format!("Content-Type \"{content_type}\" is not allowed. Allowed types: {allowed}"),
         ));
     }
     if bytes.is_empty() {
@@ -673,8 +833,9 @@ async fn sign_up_email(
     headers: HeaderMap,
     body_bytes: axum::body::Bytes,
 ) -> Result<Response, (StatusCode, Json<Value>)> {
-    let raw_body = parse_credential_media_body(&headers, &body_bytes)?;
+    let raw_body = parse_better_auth_media_body(&headers, &body_bytes, true)?;
     let body = parse_email_credentials(&raw_body, true)?;
+    enforce_form_csrf(&headers)?;
     if resolve_server_edition() == wwv_core::Edition::Demo {
         return Err(error(
             StatusCode::BAD_REQUEST,
@@ -787,8 +948,9 @@ async fn sign_in_email(
     headers: HeaderMap,
     body_bytes: axum::body::Bytes,
 ) -> Result<Response, (StatusCode, Json<Value>)> {
-    let raw_body = parse_credential_media_body(&headers, &body_bytes)?;
+    let raw_body = parse_better_auth_media_body(&headers, &body_bytes, true)?;
     let body = parse_email_credentials(&raw_body, false)?;
+    enforce_form_csrf(&headers)?;
     if !valid_email(&body.email) {
         return Err(error(
             StatusCode::BAD_REQUEST,

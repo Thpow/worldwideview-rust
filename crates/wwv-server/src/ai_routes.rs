@@ -53,6 +53,12 @@ async fn robinhood_intents(State(state): State<AppState>) -> Json<Value> {
 }
 
 async fn refresh(State(state): State<AppState>) -> (StatusCode, Json<Value>) {
+    if state.demo_mode {
+        return (
+            StatusCode::FORBIDDEN,
+            Json(json!({"error":"Not available in demo edition"})),
+        );
+    }
     tokio::spawn(async move {
         let _ = refresh_ai_intelligence(&state).await;
     });

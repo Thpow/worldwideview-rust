@@ -720,8 +720,8 @@ pub fn parse_aemo_predispatch(
         let flows = rows
             .iter()
             .filter_map(|(timestamp, row)| {
-                number(row, 9)
-                    .or_else(|| number(row, 10))
+                number(row, 10)
+                    .or_else(|| number(row, 9))
                     .map(|value| (*timestamp, value, number(row, 16), number(row, 17)))
             })
             .collect::<Vec<_>>();

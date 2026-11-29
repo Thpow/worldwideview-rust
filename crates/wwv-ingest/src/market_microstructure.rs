@@ -453,6 +453,11 @@ pub fn parse_deribit_perpetual(
     let high = stats.and_then(|value| as_f64(value.get("high")));
     let low = stats.and_then(|value| as_f64(value.get("low")));
     let volume = stats.and_then(|value| as_f64(value.get("volume")));
+    let asset_slug = match asset {
+        "BTC" => "bitcoin",
+        "ETH" => "ethereum",
+        _ => asset.to_ascii_lowercase().as_str(),
+    };
     let timestamp = result
         .get("timestamp")
         .and_then(Value::as_i64)
@@ -818,6 +823,11 @@ pub fn parse_deribit_volatility_index(
         "normal-implied-volatility"
     };
     let timestamp = chrono::DateTime::from_timestamp_millis(timestamp_ms).unwrap_or_else(Utc::now);
+    let asset_slug = match asset {
+        "BTC" => "bitcoin",
+        "ETH" => "ethereum",
+        _ => asset.to_ascii_lowercase().as_str(),
+    };
     let mut entity = entity_with_context(
         format!("deribit-dvol-{}", asset.to_ascii_lowercase()),
         plugin_id,
@@ -865,9 +875,8 @@ pub fn parse_deribit_volatility_index(
     properties.insert(
         "relatedLayers".into(),
         json!([
-            format!("ticker:{}", asset.to_ascii_lowercase()),
-            "earth.deribit-perpetuals",
-            "earth.deribit-orderbook-depth"
+            format!("earth.deribit-{asset_slug}-perpetual"),
+            format!("earth.deribit-{asset_slug}-orderbook-depth")
         ]),
     );
     entity.properties = properties;
@@ -998,9 +1007,8 @@ pub fn parse_deribit_orderbook_depth(
     properties.insert(
         "relatedLayers".into(),
         json!([
-            format!("ticker:{}", asset.to_ascii_lowercase()),
-            "earth.deribit-perpetuals",
-            "earth.kraken-perpetuals"
+            format!("earth.deribit-{asset_slug}-perpetual"),
+            "earth.kraken-crypto-perpetuals"
         ]),
     );
     entity.properties = properties;

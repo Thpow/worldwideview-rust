@@ -4120,32 +4120,172 @@ async fn require_admin_user(
     Ok((user_id, db))
 }
 
+fn admin_user_column(field: &str) -> Option<&'static str> {
+    Some(match field {
+        "id" => "id",
+        "name" => "name",
+        "email" => "email",
+        "emailVerified" => "\"emailVerified\"",
+        "image" => "image",
+        "role" => "role",
+        "banned" => "banned",
+        "banReason" => "\"banReason\"",
+        "banExpires" => "\"banExpires\"",
+        "createdAt" => "\"createdAt\"",
+        "updatedAt" => "\"updatedAt\"",
+        _ => return None,
+    })
+}
+
+fn append_admin_user_filters<'a>(
+    qb: &mut sqlx::QueryBuilder<'a, sqlx::Postgres>,
+    query: &'a std::collections::HashMap<String, String>,
+) -> Result<(), ()> {
+    let mut append_condition = |qb: &mut sqlx::QueryBuilder<'a, sqlx::Postgres>,
+                                field: &str,
+                                operator: &str,
+                                value: &'a str|
+     -> Result<(), ()> {
+        let Some(column) = admin_user_column(field) else {
+            return Err(());
+        };
+        qb.push(" AND ").push(column);
+        match operator {
+            "eq" => {
+                qb.push(" = ").push_bind(value);
+            }
+            "ne" => {
+                qb.push(" <> ").push_bind(value);
+            }
+            "lt" => {
+                qb.push(" < ").push_bind(value);
+            }
+            "lte" => {
+                qb.push(" <= ").push_bind(value);
+            }
+            "gt" => {
+                qb.push(" > ").push_bind(value);
+            }
+            "gte" => {
+                qb.push(" >= ").push_bind(value);
+            }
+            "in" => {
+                qb.push(" IN (").push_bind(value).push(")");
+            }
+            "not_in" => {
+                qb.push(" NOT IN (").push_bind(value).push(")");
+            }
+            "contains" => {
+                qb.push(" LIKE '%' || ").push_bind(value).push(" || '%'");
+            }
+            "starts_with" => {
+                qb.push(" LIKE ").push_bind(value).push(" || '%'");
+            }
+            "ends_with" => {
+                qb.push(" LIKE '%' || ").push_bind(value);
+            }
+            _ => return Err(()),
+        }
+        Ok(())
+    };
+    if let Some(value) = query.get("searchValue").filter(|value| !value.is_empty()) {
+        let field = query
+            .get("searchField")
+            .map(String::as_str)
+            .unwrap_or("email");
+        let operator = query
+            .get("searchOperator")
+            .map(String::as_str)
+            .unwrap_or("contains");
+        append_condition(qb, field, operator, value)?;
+    }
+    if let Some(value) = query.get("filterValue") {
+        let field = query
+            .get("filterField")
+            .map(String::as_str)
+            .unwrap_or("email");
+        let operator = query
+            .get("filterOperator")
+            .map(String::as_str)
+            .unwrap_or("eq");
+        append_condition(qb, field, operator, value)?;
+    }
+    Ok(())
+}
+
+fn admin_list_users_fallback() -> Json<Value> {
+    Json(json!({"users":[],"total":0}))
+}
+
 async fn admin_list_users(
     State(state): State<AppState>,
     headers: HeaderMap,
     axum::extract::Query(query): axum::extract::Query<std::collections::HashMap<String, String>>,
 ) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
     let (_, db) = require_admin_user(&state, &headers).await?;
-    let limit = query
+    let limit_number = query
         .get("limit")
         .and_then(|raw| raw.parse::<i64>().ok())
-        .unwrap_or(10)
-        .clamp(1, 100);
-    let offset = query
+        .filter(|value| *value != 0);
+    let offset_number = query
         .get("offset")
         .and_then(|raw| raw.parse::<i64>().ok())
-        .unwrap_or(0)
-        .max(0);
-    let total: i64 = sqlx::query_scalar(r#"SELECT count(*) FROM "user""#)
-        .fetch_one(db.pool())
-        .await
-        .unwrap_or(0);
-    let rows: Vec<AdminUserRow> = sqlx::query_as(r#"SELECT id,name,email,"emailVerified",image,role,banned,"banReason","banExpires","createdAt","updatedAt" FROM "user" ORDER BY "createdAt" DESC LIMIT $1 OFFSET $2"#)
-        .bind(limit).bind(offset).fetch_all(db.pool()).await
-        .map_err(|err| error(StatusCode::INTERNAL_SERVER_ERROR, "USER_LIST_FAILED", &err.to_string()))?;
-    Ok(Json(
-        json!({"users":rows.iter().map(admin_user_json).collect::<Vec<_>>(),"total":total,"limit":limit,"offset":offset}),
-    ))
+        .filter(|value| *value != 0);
+    let mut count_qb =
+        sqlx::QueryBuilder::<sqlx::Postgres>::new(r#"SELECT count(*) FROM "user" WHERE TRUE"#);
+    if append_admin_user_filters(&mut count_qb, &query).is_err() {
+        return Ok(admin_list_users_fallback());
+    }
+    let total: i64 = match count_qb.build_query_scalar().fetch_one(db.pool()).await {
+        Ok(total) => total,
+        Err(_) => return Ok(admin_list_users_fallback()),
+    };
+    let mut list_qb = sqlx::QueryBuilder::<sqlx::Postgres>::new(
+        r#"SELECT id,name,email,"emailVerified",image,role,banned,"banReason","banExpires","createdAt","updatedAt" FROM "user" WHERE TRUE"#,
+    );
+    if append_admin_user_filters(&mut list_qb, &query).is_err() {
+        return Ok(admin_list_users_fallback());
+    }
+    if let Some(sort_by) = query.get("sortBy") {
+        let Some(column) = admin_user_column(sort_by) else {
+            return Ok(admin_list_users_fallback());
+        };
+        let direction = match query
+            .get("sortDirection")
+            .map(String::as_str)
+            .unwrap_or("asc")
+        {
+            "asc" => "ASC",
+            "desc" => "DESC",
+            _ => return Ok(admin_list_users_fallback()),
+        };
+        list_qb
+            .push(" ORDER BY ")
+            .push(column)
+            .push(" ")
+            .push(direction);
+    } else {
+        list_qb.push(r#" ORDER BY "createdAt" ASC"#);
+    }
+    if let Some(limit) = limit_number {
+        list_qb.push(" LIMIT ").push_bind(limit);
+    }
+    if let Some(offset) = offset_number {
+        list_qb.push(" OFFSET ").push_bind(offset);
+    }
+    let rows: Vec<AdminUserRow> = match list_qb.build_query_as().fetch_all(db.pool()).await {
+        Ok(rows) => rows,
+        Err(_) => return Ok(admin_list_users_fallback()),
+    };
+    let mut response =
+        json!({"users":rows.iter().map(admin_user_json).collect::<Vec<_>>(),"total":total});
+    if let Some(limit) = limit_number {
+        response["limit"] = json!(limit);
+    }
+    if let Some(offset) = offset_number {
+        response["offset"] = json!(offset);
+    }
+    Ok(Json(response))
 }
 
 async fn admin_set_role(

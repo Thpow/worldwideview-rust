@@ -350,3 +350,4 @@ Do not make this repository public until these gaps are closed or explicitly acc
 - Aligned sign-out failure tolerance so session deletion errors do not prevent upstream success and cookie clearing behavior.
 - Aligned organization member-role updates, including exact invalid-role details, sole-owner self-demotion prevention, direct member responses, and expanded organization smoke coverage.
 - Aligned organization member-removal owner protections, permission ordering, exact comma-role owner counting, and owner-removal smoke coverage.
+- Aligned admin user listing search, filter, sort, pagination, response omission, and database-error fallback behavior, with updated admin smoke coverage.

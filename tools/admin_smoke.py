@@ -7,7 +7,7 @@ def check(name,ok,detail=''):checks.append({'name':name,'pass':bool(ok),'detail'
 def client():
  jar=http.cookiejar.CookieJar();op=urllib.request.build_opener(urllib.request.HTTPCookieProcessor(jar))
  def req(path,method='GET',body=None):
-  data=None if body is None else json.dumps(body).encode();r=urllib.request.Request(a.url+path,data=data,method=method,headers={'Content-Type':'application/json'})
+  data=None if body is None else json.dumps(body).encode();r=urllib.request.Request(a.url+path,data=data,method=method,headers={'Content-Type':'application/json','Origin':a.url})
   try:
    with op.open(r,timeout=15) as x:return x.status,json.loads(x.read() or b'null')
   except urllib.error.HTTPError as e:
@@ -18,7 +18,7 @@ def client():
  return req
 def promote(email):
  sql=f'UPDATE "user" SET role=\'admin\' WHERE email=\'{email}\''
- r=subprocess.run(['docker','exec','wwv-pg-test','psql','-U','postgres','-d','wwv','-c',sql],capture_output=True,text=True)
+ r=subprocess.run(['docker','exec','wwv-pg-test','psql','-U','postgres','-d','wwv_authtest','-c',sql],capture_output=True,text=True)
  return r.returncode==0
 stamp=int(time.time()*1000);password='Sm0ke-Trail-923x';admin_email=f'admin-smoke-{stamp}@example.com';target_email=f'admin-target-{stamp}@example.com'
 admin=client();target=client();plain=client()
@@ -27,6 +27,8 @@ check('local test database can promote admin',promote(admin_email))
 s,b=admin('/api/ba/admin/list-users');check('promoted admin lists users',s==200 and isinstance(b.get('users'),list),f'status={s}')
 admin_id=next((u.get('id') for u in b.get('users',[]) if u.get('email')==admin_email),'') if s==200 else ''
 s,b=admin('/api/ba/admin/create-user','POST',{'name':'Target Smoke','email':target_email,'password':password,'role':'user'});check('admin creates target user',s==200 and b.get('user',{}).get('email')==target_email,f'status={s}');target_id=b.get('user',{}).get('id','') if s==200 else ''
+s,b=admin('/api/ba/admin/list-users?searchField=email&searchOperator=contains&searchValue='+urllib.parse.quote(target_email));check('admin user search filters results',s==200 and b.get('total')==1 and b.get('users',[{}])[0].get('email')==target_email and 'limit' not in b and 'offset' not in b,f'status={s}')
+s,b=admin('/api/ba/admin/list-users?filterField=email&filterOperator=eq&filterValue='+urllib.parse.quote(target_email)+'&limit=5&offset=0&sortBy=email&sortDirection=asc');check('admin user filter/sort/pagination shape',s==200 and b.get('total')==1 and b.get('limit')==5 and 'offset' not in b and b.get('users',[{}])[0].get('email')==target_email,f'status={s}')
 s,b=admin('/api/ba/admin/set-role','POST',{'userId':target_id,'role':'user'});check('admin sets target role',s==200 and b.get('user',{}).get('role')=='user',f'status={s}')
 s,b=target('/api/ba/sign-in/email','POST',{'email':target_email,'password':password});check('target signs in before ban',s==200,f'status={s}')
 s,b=admin('/api/ba/admin/list-user-sessions','POST',{'userId':target_id});check('admin lists target sessions',s==200 and len(b.get('sessions',[]))>=1,f'status={s}');session_token=b.get('sessions',[{}])[0].get('token','') if s==200 else ''

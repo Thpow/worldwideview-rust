@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "nws-weather",
+    "method": "GET",
+    "pollInterval": 1800000,
+    "url": "https://api.weather.gov/gridpoints/FWD/89,104/forecast"
+  },
+  "description": "National Weather Service seven-day forecast for the ERCOT Texas power-demand hub with cooling/heating degree implications, storm risk, grid stress, natural-gas and power correlations.",
+  "format": "declarative",
+  "id": "earth.nws-ercot-texas-weather",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "ERCOT Texas Power-Demand Weather Forecast",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 14
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "ERCOT Texas power-demand hub",
+    "anchorLatitude": 32.78,
+    "anchorLongitude": -96.8,
+    "assetClass": "energy-commodity",
+    "correlationKeywords": [
+      "ERCOT",
+      "power",
+      "natural-gas",
+      "cooling-demand"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.weather.gov/",
+    "license": "US government public data",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.keylevels-natural-gas",
+      "earth.ercot-system-demand"
+    ],
+    "theme": "commodity-weather",
+    "updateStrategy": "poll"
+  }
+}

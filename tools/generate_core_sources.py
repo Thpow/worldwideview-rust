@@ -3895,6 +3895,65 @@ NEWS_AND_TRADING_SOURCES.append(rss_news_source(
     "NHC tropical basin", 20.0, -157.0, "tropical-cyclones", "insurance-risk",
     ['hurricanes','tropical-cyclones','weather-risk','insurance'], ['earth.nhc-active-tropical-cyclones','earth.kalshi-hurricane-risk-markets','earth.noaa-nws-active-alerts'], color="#f97316",
 ))
+
+def nws_weather_source(id_, name, description, anchor_label, latitude, longitude, grid_url,
+                       asset_class, keywords, related_layers, color="#60a5fa"):
+    return contextualize(
+        manifest(id_, name, description, "economic", grid_url, "nws-weather", 1800000, color, 14,
+                 homepage="https://www.weather.gov/", license_name="US government public data"),
+        anchor_label, latitude, longitude, "commodity-weather", asset_class, keywords, related_layers,
+    )
+
+NEWS_AND_TRADING_SOURCES.append(nws_weather_source(
+    'earth.nws-iowa-corn-weather', 'Iowa Corn Belt Weather Forecast',
+    'National Weather Service seven-day forecast for the Iowa Corn Belt crop-production hub with temperature, precipitation probability, storm/freeze/heat risk, crop exposure, and agricultural correlations.', 'Iowa Corn Belt crop hub', 41.58, -93.62,
+    'https://api.weather.gov/gridpoints/DMX/73,49/forecast', 'agricultural-commodity', ['corn', 'soybeans', 'crop-weather', 'agriculture'], ['earth.keylevels-corn', 'earth.usda-nass-news'], color='#84cc16',
+))
+NEWS_AND_TRADING_SOURCES.append(nws_weather_source(
+    'earth.nws-kansas-wheat-weather', 'Kansas Wheat Belt Weather Forecast',
+    'National Weather Service seven-day forecast for the Kansas wheat-production hub with temperature, precipitation probability, storm/freeze/heat risk, crop exposure, and wheat-market correlations.', 'Kansas wheat production hub', 37.69, -97.34,
+    'https://api.weather.gov/gridpoints/ICT/62,34/forecast', 'agricultural-commodity', ['wheat', 'crop-weather', 'agriculture', 'freeze-risk'], ['earth.keylevels-wheat', 'earth.usda-nass-news'], color='#facc15',
+))
+NEWS_AND_TRADING_SOURCES.append(nws_weather_source(
+    'earth.nws-ercot-texas-weather', 'ERCOT Texas Power-Demand Weather Forecast',
+    'National Weather Service seven-day forecast for the ERCOT Texas power-demand hub with cooling/heating degree implications, storm risk, grid stress, natural-gas and power correlations.', 'ERCOT Texas power-demand hub', 32.78, -96.8,
+    'https://api.weather.gov/gridpoints/FWD/89,104/forecast', 'energy-commodity', ['ERCOT', 'power', 'natural-gas', 'cooling-demand'], ['earth.keylevels-natural-gas', 'earth.ercot-system-demand'], color='#f97316',
+))
+NEWS_AND_TRADING_SOURCES.append(nws_weather_source(
+    'earth.nws-pjm-chicago-weather', 'PJM Chicago Power-Demand Weather Forecast',
+    'National Weather Service seven-day forecast for the Chicago/PJM power-demand hub with heating/cooling implications, storm disruption risk, power and natural-gas correlations.', 'Chicago PJM power-demand hub', 41.88, -87.63,
+    'https://api.weather.gov/gridpoints/LOT/76,73/forecast', 'energy-commodity', ['PJM', 'power', 'natural-gas', 'heating-demand'], ['earth.keylevels-natural-gas', 'earth.wri-power-plants'], color='#60a5fa',
+))
+NEWS_AND_TRADING_SOURCES.append(nws_weather_source(
+    'earth.nws-california-power-weather', 'California Power-Demand Weather Forecast',
+    'National Weather Service seven-day forecast for California power-demand and solar/grid operations with heat, wildfire-weather, cooling-demand, hydro and grid-stress correlations.', 'California power-demand hub', 38.58, -121.49,
+    'https://api.weather.gov/gridpoints/STO/41,68/forecast', 'energy-commodity', ['California', 'power', 'solar', 'cooling-demand'], ['earth.caiso-demand-net-demand', 'earth.wri-power-plants'], color='#f97316',
+))
+NEWS_AND_TRADING_SOURCES.append(nws_weather_source(
+    'earth.nws-florida-citrus-weather', 'Florida Citrus Weather Forecast',
+    'National Weather Service seven-day forecast for Florida citrus production with freeze, hurricane, heat, precipitation, crop damage and juice/soft-commodity correlations.', 'Florida citrus production hub', 28.54, -81.38,
+    'https://api.weather.gov/gridpoints/MLB/26,68/forecast', 'agricultural-commodity', ['orange-juice', 'citrus', 'freeze-risk', 'crop-weather'], ['earth.nhc-active-tropical-cyclones', 'earth.usda-nass-news'], color='#fb923c',
+))
+NEWS_AND_TRADING_SOURCES.append(nws_weather_source(
+    'earth.nws-gulf-energy-weather', 'US Gulf Energy Infrastructure Weather Forecast',
+    'National Weather Service seven-day forecast for Houston/Gulf Coast energy infrastructure with hurricane, flood, heat, refinery disruption, shipping and crude-oil correlations.', 'US Gulf energy infrastructure hub', 29.76, -95.37,
+    'https://api.weather.gov/gridpoints/HGX/63,95/forecast', 'energy-commodity', ['hurricanes', 'refineries', 'crude-oil', 'natural-gas'], ['earth.nhc-active-tropical-cyclones', 'earth.keylevels-wti-crude', 'earth.hormuz-oil-products-tankers'], color='#ef4444',
+))
+NEWS_AND_TRADING_SOURCES.append(nws_weather_source(
+    'earth.nws-southeast-feed-weather', 'US Southeast Feed-Crop Weather Forecast',
+    'National Weather Service seven-day forecast for the Southeast feed/poultry production region with heat, storm, precipitation and agricultural-demand correlations.', 'US Southeast feed production hub', 33.75, -84.39,
+    'https://api.weather.gov/gridpoints/FFC/51,87/forecast', 'agricultural-commodity', ['corn', 'soybeans', 'poultry-feed', 'crop-weather'], ['earth.nws-iowa-corn-weather', 'earth.usda-nass-news'], color='#84cc16',
+))
+NEWS_AND_TRADING_SOURCES.append(nws_weather_source(
+    'earth.nws-northeast-heating-weather', 'US Northeast Heating-Demand Weather Forecast',
+    'National Weather Service seven-day forecast for the New York/Northeast heating-demand hub with freeze, heating-degree implications, natural-gas, power and transportation-disruption correlations.', 'New York Northeast heating-demand hub', 40.71, -74.01,
+    'https://api.weather.gov/gridpoints/OKX/33,42/forecast', 'energy-commodity', ['heating-demand', 'natural-gas', 'power', 'winter-storm'], ['earth.keylevels-natural-gas', 'earth.noaa-nws-active-alerts'], color='#60a5fa',
+))
+NEWS_AND_TRADING_SOURCES.append(nws_weather_source(
+    'earth.nws-pnw-wheat-weather', 'Pacific Northwest Wheat Weather Forecast',
+    'National Weather Service seven-day forecast for Pacific Northwest wheat/river logistics with heat, freeze, precipitation, river disruption and crop-export correlations.', 'Pacific Northwest wheat and river logistics hub', 45.52, -122.68,
+    'https://api.weather.gov/gridpoints/PQR/113,104/forecast', 'agricultural-commodity', ['wheat', 'crop-weather', 'river-logistics', 'exports'], ['earth.keylevels-wheat', 'earth.usda-nass-news'], color='#facc15',
+))
 SOURCES.extend(NEWS_AND_TRADING_SOURCES)
 
 

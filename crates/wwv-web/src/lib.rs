@@ -469,6 +469,9 @@ thread_local! {
     static MARKETPLACE_LAST_SYNC_MS: Cell<f64> = const { Cell::new(0.0) };
     static APP_STATE: RefCell<Option<Rc<RefCell<FrontendState>>>> = const { RefCell::new(None) };
     static STREAM_RECONNECT_ATTEMPTS: RefCell<u32> = const { RefCell::new(0) };
+    static STREAM_RECONNECT_TIMER: Cell<i32> = const { Cell::new(0) };
+    static STREAM_STABLE_TIMER: Cell<i32> = const { Cell::new(0) };
+    static STREAM_PAGE_FROZEN: Cell<bool> = const { Cell::new(false) };
     static MAIN_STREAM_SOCKET: RefCell<Option<web_sys::WebSocket>> = const { RefCell::new(None) };
     static COMMAND_EVENT_SOURCE: RefCell<Option<web_sys::EventSource>> = const { RefCell::new(None) };
     static GLOBE_SESSION_ID: RefCell<Option<String>> = const { RefCell::new(None) };
@@ -10417,7 +10420,104 @@ fn subscribe_active_main_stream_layers(state: &Rc<RefCell<FrontendState>>) {
     }
 }
 
+fn clear_main_stream_timer(slot: &'static std::thread::LocalKey<Cell<i32>>) {
+    let timer = slot.with(|slot| slot.replace(0));
+    if timer != 0 {
+        if let Some(window) = web_sys::window() {
+            window.clear_timeout_with_handle(timer);
+        }
+    }
+}
+
+fn clear_main_stream_reconnect_timer() {
+    clear_main_stream_timer(&STREAM_RECONNECT_TIMER);
+}
+
+fn clear_main_stream_stable_timer() {
+    clear_main_stream_timer(&STREAM_STABLE_TIMER);
+}
+
+fn page_transition_persisted(event: &web_sys::Event) -> bool {
+    js_sys::Reflect::get(event.as_ref(), &JsValue::from_str("persisted"))
+        .ok()
+        .and_then(|value| value.as_bool())
+        .unwrap_or(false)
+}
+
+fn restore_main_stream(state: Rc<RefCell<FrontendState>>) {
+    STREAM_PAGE_FROZEN.with(|slot| slot.set(false));
+    STREAM_RECONNECT_ATTEMPTS.with(|attempts| *attempts.borrow_mut() = 0);
+    clear_main_stream_reconnect_timer();
+    connect(state);
+}
+
+fn wire_main_stream_lifecycle(state: &Rc<RefCell<FrontendState>>) {
+    let Some(window) = web_sys::window() else {
+        return;
+    };
+    let pagehide_state = state.clone();
+    let on_pagehide = Closure::<dyn FnMut(web_sys::Event)>::new(move |event| {
+        if !page_transition_persisted(&event) {
+            return;
+        }
+        STREAM_PAGE_FROZEN.with(|slot| slot.set(true));
+        clear_main_stream_reconnect_timer();
+        clear_main_stream_stable_timer();
+        MAIN_STREAM_SOCKET.with(|slot| {
+            if let Some(socket) = slot.borrow().as_ref() {
+                if matches!(
+                    socket.ready_state(),
+                    web_sys::WebSocket::CONNECTING | web_sys::WebSocket::OPEN
+                ) {
+                    socket.close().ok();
+                }
+            }
+        });
+        let _ = &pagehide_state;
+    });
+    let _ =
+        window.add_event_listener_with_callback("pagehide", on_pagehide.as_ref().unchecked_ref());
+    on_pagehide.forget();
+
+    let pageshow_state = state.clone();
+    let on_pageshow = Closure::<dyn FnMut(web_sys::Event)>::new(move |event| {
+        if page_transition_persisted(&event) {
+            restore_main_stream(pageshow_state.clone());
+        }
+    });
+    let _ =
+        window.add_event_listener_with_callback("pageshow", on_pageshow.as_ref().unchecked_ref());
+    on_pageshow.forget();
+
+    let visibility_state = state.clone();
+    let on_visibility = Closure::<dyn FnMut(web_sys::Event)>::new(move |_| {
+        let visible =
+            js_sys::Reflect::get(document().as_ref(), &JsValue::from_str("visibilityState"))
+                .ok()
+                .and_then(|value| value.as_string())
+                .is_some_and(|value| value == "visible");
+        if visible {
+            restore_main_stream(visibility_state.clone());
+        }
+    });
+    let _ = document().add_event_listener_with_callback(
+        "visibilitychange",
+        on_visibility.as_ref().unchecked_ref(),
+    );
+    on_visibility.forget();
+}
+
 fn connect(state: Rc<RefCell<FrontendState>>) {
+    if MAIN_STREAM_SOCKET.with(|slot| {
+        slot.borrow().as_ref().is_some_and(|socket| {
+            matches!(
+                socket.ready_state(),
+                web_sys::WebSocket::CONNECTING | web_sys::WebSocket::OPEN
+            )
+        })
+    }) {
+        return;
+    }
     let Some(window) = web_sys::window() else {
         return;
     };
@@ -10442,12 +10542,15 @@ fn connect(state: Rc<RefCell<FrontendState>>) {
         let reset = Closure::<dyn FnMut()>::once(move || {
             STREAM_RECONNECT_ATTEMPTS.with(|attempts| *attempts.borrow_mut() = 0);
         });
-        let _ = web_sys::window()
+        if let Ok(timer) = web_sys::window()
             .expect("window")
             .set_timeout_with_callback_and_timeout_and_arguments_0(
                 reset.as_ref().unchecked_ref(),
                 ws_protocol::STABLE_CONNECTION_MS as i32,
-            );
+            )
+        {
+            STREAM_STABLE_TIMER.with(|slot| slot.set(timer));
+        }
         reset.forget();
     });
     socket.set_onopen(Some(on_open.as_ref().unchecked_ref()));
@@ -10467,23 +10570,43 @@ fn connect(state: Rc<RefCell<FrontendState>>) {
     on_message.forget();
 
     let reconnect_state = state.clone();
+    let close_socket = socket.clone();
     let on_close = Closure::<dyn FnMut()>::new(move || {
+        let is_current = MAIN_STREAM_SOCKET.with(|slot| {
+            slot.borrow()
+                .as_ref()
+                .is_some_and(|current| js_sys::Object::is(current.as_ref(), close_socket.as_ref()))
+        });
+        if !is_current {
+            return;
+        }
         MAIN_STREAM_SOCKET.with(|slot| *slot.borrow_mut() = None);
+        clear_main_stream_stable_timer();
         set_connection(false);
+        if STREAM_PAGE_FROZEN.with(|slot| slot.get()) {
+            return;
+        }
         let retry_state = reconnect_state.clone();
-        let closure = Closure::<dyn FnMut()>::once(move || connect(retry_state));
+        let closure = Closure::<dyn FnMut()>::once(move || {
+            STREAM_RECONNECT_TIMER.with(|slot| slot.set(0));
+            connect(retry_state);
+        });
         let attempts = STREAM_RECONNECT_ATTEMPTS.with(|attempts| {
             let mut attempts = attempts.borrow_mut();
+            let current = *attempts;
             *attempts += 1;
-            *attempts
+            current
         });
         let delay = ws_protocol::reconnect_delay_ms(attempts, js_sys::Math::random());
-        let _ = web_sys::window()
+        if let Ok(timer) = web_sys::window()
             .unwrap()
             .set_timeout_with_callback_and_timeout_and_arguments_0(
                 closure.as_ref().unchecked_ref(),
                 delay as i32,
-            );
+            )
+        {
+            STREAM_RECONNECT_TIMER.with(|slot| slot.set(timer));
+        }
         closure.forget();
     });
     socket.set_onclose(Some(on_close.as_ref().unchecked_ref()));
@@ -11359,6 +11482,7 @@ pub fn start() {
     wire_header_time_window(&state);
     render_timeline(&state.borrow());
     schedule_timeline_tick(state.clone());
+    wire_main_stream_lifecycle(&state);
     connect(state);
 }
 

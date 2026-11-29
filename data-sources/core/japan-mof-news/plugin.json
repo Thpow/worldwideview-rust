@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://www.mof.go.jp/english/news.rss"
+  },
+  "description": "Japan Ministry of Finance official news covering debt management, JGB issuance, fiscal policy, foreign-exchange operations, customs, taxation, and international finance.",
+  "format": "declarative",
+  "id": "earth.japan-mof-news",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Japan Ministry of Finance News",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Japan Ministry of Finance Tokyo",
+    "anchorLatitude": 35.676,
+    "anchorLongitude": 139.65,
+    "assetClass": "japan-rates",
+    "correlationKeywords": [
+      "Japan",
+      "MOF",
+      "JGBs",
+      "fiscal-policy",
+      "foreign-exchange",
+      "taxation"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.mof.go.jp",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.bank-of-japan-news",
+      "earth.keylevels-dollar-yen",
+      "earth.fsa-japan-en-news"
+    ],
+    "theme": "sovereign-fiscal-policy",
+    "updateStrategy": "poll"
+  }
+}

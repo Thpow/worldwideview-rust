@@ -4,6 +4,7 @@ use crate::caiso::{
 };
 use crate::cboe::parse_cboe_daily_options_statistics;
 use crate::cftc::{parse_cftc_cot, parse_cftc_socrata};
+use crate::edgeornot::{parse_edge_crypto_liquidations, parse_edge_funding_arbitrage};
 use crate::elexon::{
     parse_elexon_generation_mix, parse_elexon_market_index, parse_elexon_system_prices,
 };
@@ -1109,6 +1110,35 @@ fn parser_for_manifest(manifest: &PluginManifest) -> Result<BytesParser, String>
                 IngestError::Malformed(format!("invalid JSON payload: {error}"))
             })?;
             Ok(parse_okx_swap_liquidity(
+                &payload, &plugin_id, &context, limit,
+            ))
+        }));
+    }
+
+    if format == "edge-crypto-liquidations" {
+        let context =
+            context_from_metadata(manifest.source_metadata.as_ref()).ok_or_else(|| {
+                "edge-crypto-liquidations sources require x-wwv-source anchorLatitude and anchorLongitude".to_owned()
+            })?;
+        return Ok(Arc::new(move |bytes| {
+            let payload: Value = serde_json::from_slice(bytes).map_err(|error| {
+                IngestError::Malformed(format!("invalid Edge liquidation JSON: {error}"))
+            })?;
+            Ok(parse_edge_crypto_liquidations(
+                &payload, &plugin_id, &context, limit,
+            ))
+        }));
+    }
+    if format == "edge-funding-arbitrage" {
+        let context =
+            context_from_metadata(manifest.source_metadata.as_ref()).ok_or_else(|| {
+                "edge-funding-arbitrage sources require x-wwv-source anchorLatitude and anchorLongitude".to_owned()
+            })?;
+        return Ok(Arc::new(move |bytes| {
+            let payload: Value = serde_json::from_slice(bytes).map_err(|error| {
+                IngestError::Malformed(format!("invalid Edge funding JSON: {error}"))
+            })?;
+            Ok(parse_edge_funding_arbitrage(
                 &payload, &plugin_id, &context, limit,
             ))
         }));

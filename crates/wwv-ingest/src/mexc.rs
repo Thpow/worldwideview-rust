@@ -1,0 +1,245 @@
+use crate::yahoo::{entity_with_context, shared_correlation_properties, SourceContext};
+use chrono::Utc;
+use serde_json::{json, Value};
+use wwv_core::GeoEntity;
+fn num(v: Option<&Value>) -> Option<f64> {
+    v.and_then(|x| x.as_f64().or_else(|| x.as_str()?.parse().ok()))
+}
+fn round2(v: f64) -> f64 {
+    (v * 100.).round() / 100.
+}
+fn props(context: &SourceContext) -> serde_json::Map<String, Value> {
+    let mut p = shared_correlation_properties(context);
+    p.insert(
+        "newsCategory".into(),
+        json!("crypto-derivatives-positioning"),
+    );
+    p.insert("locationType".into(), json!("crypto-derivatives-exchange"));
+    p.insert("isEventLocation".into(), json!(false));
+    p.insert("market".into(), json!("MEXC USDT perpetual futures"));
+    p.insert("dataCredit".into(), json!("Data: MEXC public market data"));
+    p
+}
+/// Parse MEXC perpetual futures tickers into funding, basis, open-interest, and liquidity positioning.
+pub fn parse_mexc_futures_positioning(
+    payload: &Value,
+    plugin_id: &str,
+    context: &SourceContext,
+    limit: usize,
+) -> Vec<GeoEntity> {
+    if limit == 0 {
+        return vec![];
+    };
+    let mut rows = payload
+        .get("data")
+        .and_then(Value::as_array)
+        .cloned()
+        .unwrap_or_default()
+        .into_iter()
+        .filter_map(|row| {
+            let symbol = row.get("symbol").and_then(Value::as_str)?.to_owned();
+            if !symbol.ends_with("_USDT") {
+                return None;
+            };
+            let base = symbol.strip_suffix("_USDT")?.replace('_', "");
+            let last = num(row.get("lastPrice"))?;
+            let volume_contracts = num(row.get("volume24")).unwrap_or(0.);
+            let volume_usd = num(row.get("amount24")).unwrap_or(0.);
+            let hold_contracts = num(row.get("holdVol")).unwrap_or(0.);
+            let contract_value = if volume_contracts > 0. {
+                volume_usd / volume_contracts
+            } else {
+                0.
+            };
+            let oi_usd = hold_contracts * contract_value;
+            if last <= 0. || volume_usd <= 0. || hold_contracts <= 0. || oi_usd <= 0. {
+                return None;
+            }
+            let ts = num(row.get("timestamp"))
+                .and_then(|v| chrono::DateTime::from_timestamp_millis(v as i64))
+                .unwrap_or_else(Utc::now);
+            Some((
+                symbol,
+                base,
+                last,
+                volume_contracts,
+                volume_usd,
+                hold_contracts,
+                oi_usd,
+                ts,
+                row,
+            ))
+        })
+        .collect::<Vec<_>>();
+    rows.sort_by(|a, b| b.4.total_cmp(&a.4));
+    rows.truncate(limit.saturating_sub(1));
+    if rows.is_empty() {
+        return vec![];
+    }
+    let total_volume: f64 = rows.iter().map(|r| r.4).sum();
+    let total_oi: f64 = rows.iter().map(|r| r.6).sum();
+    let weighted = rows
+        .iter()
+        .map(|r| (num(r.8.get("fundingRate")).unwrap_or(0.) * r.6, r.6))
+        .fold((0., 0.), |a, x| (a.0 + x.0, a.1 + x.1));
+    let avg_funding = if weighted.1 > 0. {
+        weighted.0 / weighted.1
+    } else {
+        0.
+    };
+    let concentration = rows.first().map(|r| r.6 / total_oi).unwrap_or(0.);
+    let state = if avg_funding >= 0.0005 {
+        "crowded-long-funding"
+    } else if avg_funding <= -0.0005 {
+        "crowded-short-funding"
+    } else if concentration >= 0.35 {
+        "concentrated-open-interest"
+    } else {
+        "balanced-futures-positioning"
+    };
+    let ts = rows.iter().map(|r| r.7).max().unwrap_or_else(Utc::now);
+    let mut out = Vec::new();
+    let mut aggregate = entity_with_context(
+        "mexc-futures-positioning-market".into(),
+        plugin_id,
+        context,
+        ts,
+        "MEXC Futures Positioning".into(),
+    );
+    let mut p = props(context);
+    p.insert("trackedMarketCount".into(), json!(rows.len()));
+    p.insert("tracked24hVolumeUsd".into(), json!(round2(total_volume)));
+    p.insert(
+        "trackedEstimatedOpenInterestUsd".into(),
+        json!(round2(total_oi)),
+    );
+    p.insert("openInterestWeightedFundingRate".into(), json!(avg_funding));
+    p.insert(
+        "openInterestWeightedFundingRatePct".into(),
+        json!(avg_funding * 100.),
+    );
+    p.insert("topMarketOpenInterestShare".into(), json!(concentration));
+    p.insert("positioningState".into(), json!(state));
+    p.insert("openInterestSemantics".into(),json!("Open interest USD is estimated from held contracts times the current 24h quote-value-per-contract implied by amount24/volume24; held contract count is venue-reported."));
+    p.insert("keyLevels".into(),json!([{"type":"estimated-open-interest","label":"Tracked estimated open interest","value":round2(total_oi),"unit":"USD"},{"type":"volume","label":"Tracked 24h quote volume","value":round2(total_volume),"unit":"USD"},{"type":"weighted-funding","label":"OI-weighted funding rate","value":avg_funding*100.,"unit":"percent"}]));
+    p.insert("marketStructureAnalysis".into(),json!({"alias":"MSA","scope":"MEXC USDT-perpetual positioning across high-turnover markets","trendState":state,"supportLevel":round2(total_volume),"resistanceLevel":round2(total_oi),"openInterestWeightedFundingRatePct":avg_funding*100.,"interpretation":"Positive OI-weighted funding indicates longs paying shorts and crowded long positioning; negative funding indicates shorts paying longs. Confirm with liquidations, basis, spot liquidity, and news before inferring reversal."}));
+    p.insert(
+        "correlationKeys".into(),
+        json!([
+            "crypto",
+            "funding-rate",
+            "open-interest",
+            "perpetual-futures",
+            "exchange:mexc"
+        ]),
+    );
+    aggregate.properties = p;
+    out.push(aggregate);
+    for (
+        rank,
+        (symbol, base, last, volume_contracts, volume_usd, hold_contracts, oi_usd, ts, row),
+    ) in rows.into_iter().enumerate()
+    {
+        let funding = num(row.get("fundingRate"));
+        let index = num(row.get("indexPrice"));
+        let fair = num(row.get("fairPrice"));
+        let high = num(row.get("high24Price"));
+        let low = num(row.get("lower24Price"));
+        let bid = num(row.get("bid1"));
+        let ask = num(row.get("ask1"));
+        let change = num(row.get("riseFallRate")).map(|v| v * 100.);
+        let basis_pct = index
+            .filter(|v| *v > 0.)
+            .map(|v| (fair.unwrap_or(last) / v - 1.) * 100.);
+        let spread_pct = match (bid, ask) {
+            (Some(b), Some(a)) if b > 0. => Some((a - b) / b * 100.),
+            _ => None,
+        };
+        let range_pos = match (high, low) {
+            (Some(h), Some(l)) if h > l => Some((last - l) / (h - l)),
+            _ => None,
+        };
+        let st = if funding.unwrap_or(0.) >= 0.0005 {
+            "crowded-long-funding"
+        } else if funding.unwrap_or(0.) <= -0.0005 {
+            "crowded-short-funding"
+        } else if basis_pct.unwrap_or(0.) >= 0.15 {
+            "elevated-positive-basis"
+        } else if basis_pct.unwrap_or(0.) <= -0.15 {
+            "elevated-negative-basis"
+        } else {
+            "balanced-perpetual-positioning"
+        };
+        let mut e = entity_with_context(
+            format!("mexc-perp-{}", base.to_ascii_lowercase()),
+            plugin_id,
+            context,
+            ts,
+            format!("{base} MEXC Perpetual Positioning"),
+        );
+        let mut p = props(context);
+        for (k, v) in [
+            ("symbol", json!(symbol)),
+            ("asset", json!(base)),
+            ("liquidityRank", json!(rank + 1)),
+            ("lastPrice", json!(last)),
+            ("indexPrice", json!(index)),
+            ("fairPrice", json!(fair)),
+            ("basisPct", json!(basis_pct)),
+            ("fundingRate", json!(funding)),
+            ("fundingRatePct", json!(funding.map(|v| v * 100.))),
+            ("openInterestContracts", json!(hold_contracts)),
+            ("estimatedOpenInterestUsd", json!(round2(oi_usd))),
+            ("volumeContracts24h", json!(volume_contracts)),
+            ("volumeUsd24h", json!(round2(volume_usd))),
+            ("change24hPct", json!(change)),
+            ("high24h", json!(high)),
+            ("low24h", json!(low)),
+            ("bid", json!(bid)),
+            ("ask", json!(ask)),
+            ("spreadPct", json!(spread_pct)),
+            ("rangePosition", json!(range_pos)),
+            ("positioningState", json!(st)),
+            ("priceUnit", json!("USDT")),
+        ] {
+            p.insert(k.into(), v);
+        }
+        p.insert("openInterestSemantics".into(),json!("Held contracts are venue-reported; USD open interest is estimated using the current 24h quote-value-per-contract implied by amount24/volume24."));
+        p.insert("keyLevels".into(),json!([{"type":"day-low","label":"24h low","value":low,"unit":"USDT"},{"type":"fair-price","label":"Fair price","value":fair,"unit":"USDT"},{"type":"day-high","label":"24h high","value":high,"unit":"USDT"}]));
+        p.insert("marketStructureAnalysis".into(),json!({"alias":"MSA","scope":"single-contract MEXC perpetual positioning","trendState":st,"supportLevel":low,"resistanceLevel":high,"midpoint":match(high,low){(Some(h),Some(l))=>Some((h+l)/2.),_=>None},"rangePosition":range_pos,"fundingRatePct":funding.map(|v|v*100.),"basisPct":basis_pct,"estimatedOpenInterestUsd":round2(oi_usd),"interpretation":"Funding, basis, open interest, spread, and range position describe leverage and liquidity pressure; use liquidation and spot-market confirmation before treating crowded positioning as a reversal signal."}));
+        p.insert(
+            "correlationKeys".into(),
+            json!([
+                "exchange:mexc",
+                format!("asset:{}", base.to_ascii_lowercase()),
+                format!("ticker:{}", base.to_ascii_lowercase())
+            ]),
+        );
+        e.properties = p;
+        out.push(e)
+    }
+    out
+}
+#[cfg(test)]
+mod tests {
+    use super::*;
+    fn c() -> SourceContext {
+        SourceContext {
+            latitude: -4.619,
+            longitude: 55.451,
+            anchor_label: "MEXC Seychelles crypto derivatives market".into(),
+            theme: "crypto".into(),
+            asset_class: "crypto".into(),
+            keywords: vec![],
+            related_layers: vec![],
+        }
+    }
+    #[test]
+    fn parses() {
+        let p = json!({"data":[{"symbol":"BTC_USDT","lastPrice":100.0,"bid1":99.0,"ask1":101.0,"volume24":1000.0,"amount24":10000.0,"holdVol":2000.0,"lower24Price":90.0,"high24Price":110.0,"riseFallRate":0.02,"indexPrice":99.0,"fairPrice":100.0,"fundingRate":0.001,"timestamp":1795923464132i64}]});
+        let e = parse_mexc_futures_positioning(&p, "x", &c(), 2);
+        assert_eq!(e.len(), 2);
+        assert_eq!(e[1].properties["asset"], json!("BTC"));
+        assert_eq!(e[1].properties["estimatedOpenInterestUsd"], json!(20000.0));
+    }
+}

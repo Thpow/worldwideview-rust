@@ -382,3 +382,4 @@ Do not make this repository public until these gaps are closed or explicitly acc
 - Aligned organization invitation schema validation, email grammar, empty-role behavior, and invitation action validation.
 - Aligned invitation lookup validation and the upstream user-invitation email-verification gate, including its unauthenticated/client-query errors.
 - Aligned auth and persistence JSON timestamp serialization with JavaScript millisecond-precision Date output.
+- Scoped dense-cluster grid groups by plugin id so separate layers do not merge into shared upstream stack keys.

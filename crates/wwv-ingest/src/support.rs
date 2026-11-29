@@ -621,11 +621,20 @@ impl EntitySource for HttpSource {
         } else if format == "coingecko-derivatives-positioning" {
             let mut tickers = Vec::new();
             for page in 1..=10 {
-                let page_bytes = self
-                    .fetch_bytes(&format!(
-                        "https://api.coingecko.com/api/v3/derivatives?per_page=250&page={page}"
-                    ))
-                    .await?;
+                let page_url = format!(
+                    "https://api.coingecko.com/api/v3/derivatives?per_page=250&page={page}"
+                );
+                let page_bytes = match self.fetch_bytes(&page_url).await {
+                    Ok(bytes) => bytes,
+                    Err(IngestError::Http(error))
+                        if error.status() == Some(reqwest::StatusCode::TOO_MANY_REQUESTS) =>
+                    {
+                        tokio::time::sleep(std::time::Duration::from_secs(5)).await;
+                        self.fetch_bytes(&page_url).await?
+                    }
+                    Err(error) => return Err(error),
+                };
+                tokio::time::sleep(std::time::Duration::from_millis(1500)).await;
                 let page_rows: Vec<Value> =
                     serde_json::from_slice(&page_bytes).map_err(|error| {
                         IngestError::Malformed(format!(

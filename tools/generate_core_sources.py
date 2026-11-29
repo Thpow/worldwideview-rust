@@ -2884,8 +2884,21 @@ ECI_DETAIL_WAGE_SPECS = [
     ("CIU2020000000234I","FRED West North Central Census Division Wages and Salaries Employment Cost Index","west-north-central-division-wages-eci"),
     ("CIU2020000000249I","FRED Pacific Census Division Wages and Salaries Employment Cost Index","pacific-division-wages-eci"),
 ]
+ECI_CENSUS_WAGE_ANCHORS = {
+    "CIU2020000000210I":("Northeast Census Region",41.5,-75.5),
+    "CIU2020000000220I":("South Census Region",34.746,-92.289),
+    "CIU2020000000230I":("Midwest Census Region",40.0,-89.2),
+    "CIU2020000000240I":("West Census Region",39.5,-116.8),
+    "CIU2020000000225I":("South Atlantic Census Division",34.5,-80.5),
+    "CIU2020000000227I":("West South Central Census Division",32.776,-96.797),
+    "CIU2020000000234I":("West North Central Census Division",41.256,-95.934),
+    "CIU2020000000249I":("Pacific Census Division",36.7,-119.8),
+}
+def eci_detail_wage_anchor(series):
+    return ECI_CENSUS_WAGE_ANCHORS.get(series,("Federal Reserve Washington DC",38.895,-77.036))
+
 NEWS_AND_TRADING_SOURCES.extend([
-    fred_series_source(series,name,"labor","macro",["ECI",keyword,"employment-cost","wage-pressure","inflation"],["earth.fred-eciallciv","earth.fred-eciwag","earth.fred-cpiaucsl"],color="#fffbeb")
+    fred_series_source(series,name,"labor","macro",["ECI",keyword,"employment-cost","wage-pressure","inflation"],["earth.fred-eciallciv","earth.fred-eciwag","earth.fred-cpiaucsl"],anchor_label=eci_detail_wage_anchor(series)[0],latitude=eci_detail_wage_anchor(series)[1],longitude=eci_detail_wage_anchor(series)[2],color="#fffbeb")
     for series,name,keyword in ECI_DETAIL_WAGE_SPECS
 ])
 

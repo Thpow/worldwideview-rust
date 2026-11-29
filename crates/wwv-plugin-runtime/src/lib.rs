@@ -319,6 +319,45 @@ pub struct ManagedPlugin {
     pub context: PluginContext,
 }
 
+/// Mirrors `routes.rs::normalize_engine_base_url`: strips a `/stream` suffix
+/// and maps ws(s) scheme to http(s) so plugin contexts get the REST base.
+fn normalize_engine_base_url(raw: &str) -> String {
+    let trimmed = raw.trim().trim_end_matches('/');
+    let lower = trimmed.to_ascii_lowercase();
+    let http = if lower.starts_with("wss://") {
+        format!("https://{}", &trimmed[6..])
+    } else if lower.starts_with("ws://") {
+        format!("http://{}", &trimmed[5..])
+    } else {
+        trimmed.to_owned()
+    };
+    http.strip_suffix("/stream")
+        .map(str::to_owned)
+        .unwrap_or(http)
+}
+
+/// Mirrors upstream `resolveEngineUrl`'s env chain for plugin contexts:
+/// `WWV_DATA_ENGINE_URL` → `NEXT_PUBLIC_WWV_PLUGIN_DATA_ENGINE_URL` →
+/// `http://localhost:{NEXT_PUBLIC_WWV_LOCAL_ENGINE_PORT|5000}` — the same
+/// chain `routes.rs::engine_url` uses for server-side engine probing.
+fn plugin_engine_url() -> String {
+    if let Ok(raw) = std::env::var("WWV_DATA_ENGINE_URL") {
+        if !raw.trim().is_empty() {
+            return normalize_engine_base_url(&raw);
+        }
+    }
+    if let Ok(raw) = std::env::var("NEXT_PUBLIC_WWV_PLUGIN_DATA_ENGINE_URL") {
+        if !raw.trim().is_empty() {
+            return normalize_engine_base_url(&raw);
+        }
+    }
+    let port = std::env::var("NEXT_PUBLIC_WWV_LOCAL_ENGINE_PORT")
+        .ok()
+        .filter(|value| !value.trim().is_empty())
+        .unwrap_or_else(|| "5000".into());
+    format!("http://localhost:{port}")
+}
+
 fn emit_data_update(
     state: &Arc<RwLock<ManagedState>>,
     cache: &CacheLayer,
@@ -390,8 +429,8 @@ impl PluginManager {
         let state_for_update = state.clone();
         let cache_age = self.cache_max_age;
         let context = PluginContext {
-            api_base_url: "http://localhost:5000".into(),
-            get_engine_url: Arc::new(|| "http://localhost:5000".into()),
+            api_base_url: plugin_engine_url(),
+            get_engine_url: Arc::new(plugin_engine_url),
             env: std::env::vars()
                 .filter(|(key, _)| key.starts_with("NEXT_PUBLIC_WWV_PLUGIN_"))
                 .map(|(key, value)| (key.replace("NEXT_PUBLIC_WWV_PLUGIN_", ""), value))
@@ -1100,5 +1139,39 @@ mod tests {
             }
         }
         assert!(saw_update);
+    }
+
+    // Mirrors upstream resolveEngineUrl's env chain: WWV_DATA_ENGINE_URL
+    // outranks NEXT_PUBLIC_WWV_PLUGIN_DATA_ENGINE_URL, ws(s) schemes map to
+    // http(s), /stream suffixes strip, and the local port falls back to 5000.
+    #[test]
+    fn plugin_engine_url_resolves_env_chain() {
+        let saved: Vec<(&str, Option<String>)> = [
+            "WWV_DATA_ENGINE_URL",
+            "NEXT_PUBLIC_WWV_PLUGIN_DATA_ENGINE_URL",
+            "NEXT_PUBLIC_WWV_LOCAL_ENGINE_PORT",
+        ]
+        .iter()
+        .map(|key| (*key, std::env::var(key).ok()))
+        .collect();
+        for (key, _) in &saved {
+            std::env::remove_var(key);
+        }
+        assert_eq!(plugin_engine_url(), "http://localhost:5000");
+        std::env::set_var("NEXT_PUBLIC_WWV_LOCAL_ENGINE_PORT", "7000");
+        assert_eq!(plugin_engine_url(), "http://localhost:7000");
+        std::env::set_var(
+            "NEXT_PUBLIC_WWV_PLUGIN_DATA_ENGINE_URL",
+            "wss://engine.example/stream",
+        );
+        assert_eq!(plugin_engine_url(), "https://engine.example");
+        std::env::set_var("WWV_DATA_ENGINE_URL", "http://127.0.0.1:9000/");
+        assert_eq!(plugin_engine_url(), "http://127.0.0.1:9000");
+        for (key, value) in saved {
+            match value {
+                Some(value) => std::env::set_var(key, value),
+                None => std::env::remove_var(key),
+            }
+        }
     }
 }

@@ -4121,6 +4121,39 @@ async fn require_admin_user(
     Ok((user_id, db))
 }
 
+fn admin_permission_allowed(role: &str, permissions: &serde_json::Map<String, Value>) -> bool {
+    const ADMIN_USER: &[&str] = &[
+        "create",
+        "list",
+        "set-role",
+        "ban",
+        "impersonate",
+        "delete",
+        "set-password",
+        "set-email",
+        "get",
+        "update",
+    ];
+    const ADMIN_SESSION: &[&str] = &["list", "revoke", "delete"];
+    let is_admin = role.split(',').any(|part| part.trim() == "admin");
+    permissions.iter().all(|(resource, actions)| {
+        let Some(actions) = actions.as_array() else {
+            return false;
+        };
+        actions.iter().all(|action| {
+            let Some(action) = action.as_str() else {
+                return false;
+            };
+            is_admin
+                && match resource.as_str() {
+                    "user" => ADMIN_USER.contains(&action),
+                    "session" => ADMIN_SESSION.contains(&action),
+                    _ => false,
+                }
+        })
+    })
+}
+
 fn admin_user_column(field: &str) -> Option<&'static str> {
     Some(match field {
         "id" => "id",
@@ -5683,28 +5716,29 @@ async fn admin_has_permission(
     headers: HeaderMap,
     Json(body): Json<Value>,
 ) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
-    if body.get("permissions").is_none() {
+    let Some(permissions) = body.get("permissions").and_then(Value::as_object) else {
         return Err(error(
             StatusCode::BAD_REQUEST,
             "INVALID_PERMISSION_CHECK",
             "invalid permission check. no permission(s) were passed.",
         ));
-    }
-    let role = if let Some(user_id) = body.get("userId").and_then(Value::as_str) {
-        let db = database(&state)?;
-        user_row_by_id(db.pool(), user_id).await.map(|row| row.5)
-    } else if let Some(role) = body.get("role").and_then(Value::as_str) {
-        Some(role.to_owned())
-    } else if let Some(user_id) = authenticate_session(&state, &headers).await {
-        let db = database(&state)?;
-        user_row_by_id(db.pool(), &user_id).await.map(|row| row.5)
-    } else {
-        None
     };
-    let success = role
-        .as_deref()
-        .map(|role| role.split(',').any(|part| part.trim() == "admin"))
-        .unwrap_or(false);
+    let Some(user_id) = authenticate_session(&state, &headers).await else {
+        return Err(error(
+            StatusCode::UNAUTHORIZED,
+            "UNAUTHORIZED",
+            "Unauthorized",
+        ));
+    };
+    let db = database(&state)?;
+    let Some(row) = user_row_by_id(db.pool(), &user_id).await else {
+        return Err(error(
+            StatusCode::BAD_REQUEST,
+            "USER_NOT_FOUND",
+            "user not found",
+        ));
+    };
+    let success = admin_permission_allowed(&row.5, permissions);
     Ok(Json(json!({"error":null,"success":success})))
 }
 

@@ -242,7 +242,7 @@ pub fn parse_bitget_futures_positioning(
             p.insert(k.into(), v);
         }
         p.insert("openInterestSemantics".into(),json!("Open interest USDT uses venue-reported holdingAmount base units times current price; usdtVolume is venue-reported USDT quote turnover."));
-        p.insert("keyLevels".into(),json!([{"type":"day-low","label":"24h low","value":low,"unit":"USDTT"},{"type":"index-price","label":"Index price","value":index,"unit":"USDTT"},{"type":"day-high","label":"24h high","value":high,"unit":"USDTT"}]));
+        p.insert("keyLevels".into(),json!([{"type":"day-low","label":"24h low","value":low,"unit":"USDT"},{"type":"index-price","label":"Index price","value":index,"unit":"USDT"},{"type":"day-high","label":"24h high","value":high,"unit":"USDT"}]));
         p.insert("marketStructureAnalysis".into(),json!({"alias":"MSA","scope":"single-contract Bitget perpetual positioning","trendState":st,"supportLevel":low,"resistanceLevel":high,"midpoint":match(high,low){(Some(h),Some(l))=>Some((h+l)/2.),_=>None},"rangePosition":range_pos,"fundingRatePct":raw_funding.map(|v|v*100.),"normalizedFundingRate8hPct":funding.map(|v|v*100.),"basisPct":basis_pct,"estimatedOpenInterestUsdt":round2(oi_usd),"interpretation":"Funding, basis, open interest, and range position describe leverage and liquidity pressure; use liquidation and spot-market confirmation before treating crowded positioning as a reversal signal."}));
         p.insert(
             "correlationKeys".into(),

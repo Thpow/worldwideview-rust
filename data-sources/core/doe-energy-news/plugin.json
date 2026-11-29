@@ -1,0 +1,62 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://www.energy.gov/rss/news.xml"
+  },
+  "description": "US Department of Energy general news covering energy security, grid infrastructure, nuclear, critical minerals, hydrogen, batteries, renewables, and industrial-policy catalysts.",
+  "format": "declarative",
+  "id": "earth.doe-energy-news",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Department of Energy News",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "US Department of Energy Washington DC",
+    "anchorLatitude": 38.886,
+    "anchorLongitude": -77.022,
+    "assetClass": "commodities",
+    "correlationKeywords": [
+      "energy-security",
+      "grid",
+      "nuclear",
+      "critical-minerals",
+      "hydrogen",
+      "batteries",
+      "renewables"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.energy.gov",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.doe-press-releases",
+      "earth.eia-today-energy",
+      "earth.worldbank-imports-gdp"
+    ],
+    "theme": "energy-commodities",
+    "updateStrategy": "poll"
+  }
+}

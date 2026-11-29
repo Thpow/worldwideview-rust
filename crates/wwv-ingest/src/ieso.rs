@@ -360,7 +360,7 @@ fn ieso_interval_timestamp(date: &str, hour: u32, interval: u32) -> Option<DateT
     }
     let naive = date.and_hms_opt(0, 0, 0)?
         + chrono::Duration::hours((hour - 1) as i64)
-        + chrono::Duration::minutes(interval as i64 * 5);
+        + chrono::Duration::minutes((interval - 1) as i64 * 5);
     let eastern_standard = FixedOffset::west_opt(5 * 60 * 60)?;
     Some(
         eastern_standard
@@ -689,7 +689,9 @@ pub fn parse_ieso_intertie_flows(
 }
 
 fn ieso_intertie_lmp_profile(name: &str) -> (&str, f64, f64) {
-    if name.starts_with("PQ.") {
+    if name == "MB.SEVENSISTERS_MBSK:LMP" {
+        ("Manitoba-Saskatchewan interface", 49.0, -101.4)
+    } else if name.starts_with("PQ.") {
         ("Quebec interface", 45.5, -73.6)
     } else if name.starts_with("MB.") {
         ("Manitoba interface", 49.9, -97.1)
@@ -772,8 +774,21 @@ pub fn parse_ieso_rt_intertie_lmp(
         let empty = HashMap::new();
         let losses = components.get("Energy Loss Price").unwrap_or(&empty);
         let congestions = components.get("Energy Congestion Price").unwrap_or(&empty);
+        let external_congestions = components
+            .get("External Congestion Price")
+            .unwrap_or(&empty);
+        let nisl_prices = components
+            .get("Net Interchange Scheduling Limit (NISL) Price")
+            .unwrap_or(&empty);
         let loss = losses.get(&latest_interval).copied();
-        let congestion = congestions.get(&latest_interval).copied();
+        let energy_congestion = congestions.get(&latest_interval).copied();
+        let external_congestion = external_congestions.get(&latest_interval).copied();
+        let nisl_price = nisl_prices.get(&latest_interval).copied();
+        let congestion = energy_congestion
+            .zip(external_congestion)
+            .map(|(a, b)| a + b)
+            .or(energy_congestion)
+            .or(external_congestion);
         let values = rows.iter().map(|r| r.2).collect::<Vec<_>>();
         let (low, high, midpoint, average) = ieso_stats(&values);
         let range_position = low
@@ -805,6 +820,15 @@ pub fn parse_ieso_rt_intertie_lmp(
         properties.insert("locationName".into(), json!(location));
         properties.insert("latestLmp".into(), json!(latest_lmp));
         properties.insert("latestLossPrice".into(), json!(loss));
+        properties.insert(
+            "latestEnergyCongestionPrice".into(),
+            json!(energy_congestion),
+        );
+        properties.insert(
+            "latestExternalCongestionPrice".into(),
+            json!(external_congestion),
+        );
+        properties.insert("latestNislPrice".into(), json!(nisl_price));
         properties.insert("latestCongestionPrice".into(), json!(congestion));
         properties.insert("deliveryHour".into(), json!(hour));
         properties.insert("deliveryInterval".into(), json!(latest_interval));

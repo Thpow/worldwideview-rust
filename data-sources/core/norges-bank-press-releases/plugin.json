@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://www.norges-bank.no/en/rss-feeds/Press-releases---Norges-Bank/"
+  },
+  "description": "Norges Bank press releases covering monetary policy, financial stability, balance-sheet operations, and Norwegian financial-system decisions for krone and energy-market correlation.",
+  "format": "declarative",
+  "id": "earth.norges-bank-press-releases",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Norges Bank Policy Releases",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Norges Bank Oslo",
+    "anchorLatitude": 59.913,
+    "anchorLongitude": 10.752,
+    "assetClass": "rates",
+    "correlationKeywords": [
+      "Norges-Bank",
+      "Norway",
+      "krone",
+      "interest-rates",
+      "energy"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.norges-bank.no/en/rss-feeds",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.cftc-wti-crude-positioning",
+      "earth.ecb-press",
+      "earth.google-news-energy-commodities"
+    ],
+    "theme": "central-banks",
+    "updateStrategy": "poll"
+  }
+}

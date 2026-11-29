@@ -275,6 +275,9 @@ fn string_list(entity: &wwv_core::GeoEntity, key: &str) -> Vec<String> {
 }
 
 fn item_identity(entity: &wwv_core::GeoEntity) -> String {
+    if let Some(key) = entity.properties.get("newsItemKey").and_then(Value::as_str) {
+        return key.to_owned();
+    }
     entity
         .properties
         .get("link")

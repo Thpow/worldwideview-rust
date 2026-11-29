@@ -1,0 +1,59 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://www.snb.ch/public/rss/en/pressrel"
+  },
+  "description": "Swiss National Bank press releases, monetary-policy decisions, financial-ledger work, and official announcements for Swiss-franc and European rates correlation.",
+  "format": "declarative",
+  "id": "earth.snb-press-releases",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Swiss National Bank Policy Releases",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Swiss National Bank Zurich",
+    "anchorLatitude": 47.376,
+    "anchorLongitude": 8.541,
+    "assetClass": "rates",
+    "correlationKeywords": [
+      "SNB",
+      "Swiss-franc",
+      "Switzerland",
+      "interest-rates"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.snb.ch/public/rss",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.cftc-swiss-franc-positioning",
+      "earth.ecb-press",
+      "earth.keylevels-euro-usd"
+    ],
+    "theme": "central-banks",
+    "updateStrategy": "poll"
+  }
+}

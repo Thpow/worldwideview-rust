@@ -5747,14 +5747,6 @@ async fn change_password(
     headers: HeaderMap,
     Json(body): Json<Value>,
 ) -> Result<(HeaderMap, Json<Value>), (StatusCode, Json<Value>)> {
-    let Some(user_id) = authenticate_session(&state, &headers).await else {
-        return Err(error(
-            StatusCode::UNAUTHORIZED,
-            "UNAUTHORIZED",
-            "Unauthorized",
-        ));
-    };
-    let db = database(&state)?;
     let object = json_body_object(&body)?;
     let mut issues = Vec::new();
     let new_password_value = required_string_field(object, "newPassword", &mut issues);
@@ -5763,6 +5755,14 @@ async fn change_password(
     if !issues.is_empty() {
         return Err(validation_error(issues));
     }
+    let Some(user_id) = authenticate_session(&state, &headers).await else {
+        return Err(error(
+            StatusCode::UNAUTHORIZED,
+            "UNAUTHORIZED",
+            "Unauthorized",
+        ));
+    };
+    let db = database(&state)?;
     let new_password = new_password_value.as_deref().unwrap_or_default();
     let current_password = current_password_value.as_deref().unwrap_or_default();
     if js_string_length(new_password) < 8 {
@@ -5893,6 +5893,12 @@ async fn update_session(
     headers: HeaderMap,
     Json(body): Json<Value>,
 ) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
+    if !body.is_object() || body.is_array() {
+        return Err(validation_error(vec![format!(
+            "[body] Invalid input: expected record, received {}",
+            zod_type(&body)
+        )]));
+    }
     let Some(_) = authenticate_session(&state, &headers).await else {
         return Err(error(
             StatusCode::UNAUTHORIZED,

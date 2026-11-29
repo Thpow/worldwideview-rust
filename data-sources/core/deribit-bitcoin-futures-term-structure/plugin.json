@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "deribit-futures-term-structure",
+    "method": "GET",
+    "pollInterval": 10000,
+    "url": "https://www.deribit.com/api/v2/public/get_book_summary_by_currency?currency=BTC&kind=future"
+  },
+  "description": "Live Deribit BTC dated-futures curve versus perpetual reference: contango/backwardation, front/back basis, annualized carry, expiry-level open interest/volume, key levels, and MSA.",
+  "format": "declarative",
+  "id": "earth.deribit-bitcoin-futures-term-structure",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Deribit Bitcoin Futures Term Structure",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 30
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Dubai crypto derivatives market",
+    "anchorLatitude": 25.204,
+    "anchorLongitude": 55.271,
+    "assetClass": "crypto",
+    "correlationKeywords": [
+      "Bitcoin",
+      "futures",
+      "term-structure",
+      "basis",
+      "carry"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.deribit.com",
+    "license": "public exchange/market data API response",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.deribit-bitcoin-perpetual",
+      "earth.deribit-bitcoin-dvol-volatility",
+      "earth.deribit-bitcoin-orderbook-depth"
+    ],
+    "theme": "btc",
+    "updateStrategy": "poll"
+  }
+}

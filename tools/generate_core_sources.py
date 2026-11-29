@@ -5530,6 +5530,17 @@ NEWS_AND_TRADING_SOURCES.extend([
     for series,name,anchor,latitude,longitude,theme,color,keywords in GROWTH_CREDIT_ACTIVITY_SPECS
 ])
 
+STATE_HOUSING_INVENTORY_STATES=[row for row in FRED_STATE_UNEMPLOYMENT_SPECS if row[0]!="DC"]
+NEWS_AND_TRADING_SOURCES.extend([
+    fred_series_source(metric+state,f"FRED {state_name} {metric_name}",theme,asset,keywords+[state_name,"state-housing","real-estate"],METRO_HOUSING_RELATED+[f"earth.fred-{state.lower()}sthpi"],anchor_label=f"{state_name} housing market",latitude=latitude,longitude=longitude,color=color)
+    for state,state_name,capital,latitude,longitude in STATE_HOUSING_INVENTORY_STATES
+    for metric,metric_name,theme,asset,color,keywords in METRO_HOUSING_METRICS
+])
+NEWS_AND_TRADING_SOURCES.extend([
+    fred_series_source(metric+"US",f"FRED United States {metric_name}",theme,asset,keywords+["United States","national-housing","real-estate"],METRO_HOUSING_RELATED,anchor_label="United States housing market",latitude=39.828,longitude=-98.579,color=color)
+    for metric,metric_name,theme,asset,color,keywords in METRO_HOUSING_METRICS
+])
+
 SOURCES.extend(NEWS_AND_TRADING_SOURCES)
 
 

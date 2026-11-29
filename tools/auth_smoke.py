@@ -79,4 +79,7 @@ s,h,raw=raw_req('/api/ba/callback/google','POST',{'code':None});check('oauth cal
 s,b=req('/api/ba/sign-out','POST',{});check('cleanup sign-out succeeds',s==200,f'status={s}')
 s,b=req('/api/ba/revoke-session','POST',{});check('revoke-session validation precedes authentication',s==400 and b.get('code')=='VALIDATION_ERROR',f'status={s}')
 s,b=req('/api/ba/revoke-session','POST',{'token':''});check('revoke-session valid shape then requires authentication',s==401,f'status={s}')
+s,b=req('/api/ba/change-password','POST',{});check('change-password validation precedes authentication',s==400 and b.get('code')=='VALIDATION_ERROR',f'status={s}')
+s,b=req('/api/ba/unlink-account','POST',{});check('unlink-account validation precedes authentication',s==400 and b.get('code')=='VALIDATION_ERROR',f'status={s}')
+s,b=req('/api/ba/unlink-account','POST',{'providerId':'credential'});check('unlink-account valid shape then requires authentication',s==401,f'status={s}')
 out={'pass':all(x['pass'] for x in checks),'checks':checks};print(json.dumps(out,indent=2));sys.exit(0 if out['pass'] else 1)

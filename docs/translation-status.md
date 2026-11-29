@@ -392,3 +392,5 @@ Do not make this repository public until these gaps are closed or explicitly acc
 - Matched upstream revoke-session schema validation and empty-token no-op semantics, including exact null/missing-token validation failures.
 - Matched upstream update-user behavior for ignored unknown fields and session-cookie renewal after profile mutation.
 - Matched better-call validation ordering so malformed revoke-session bodies fail schema validation before authentication.
+- Matched better-call validation-before-authentication ordering for password changes and update-session record validation.
+- Matched upstream unlink-account validation precedence, optional-account schema behavior, and twenty-four-hour fresh-session enforcement.

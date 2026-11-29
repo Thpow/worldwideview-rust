@@ -4779,6 +4779,160 @@ async fn admin_remove_user(
     Ok(Json(json!({"success":true})))
 }
 
+async fn social_provider_not_found() -> (StatusCode, Json<Value>) {
+    error(
+        StatusCode::NOT_FOUND,
+        "PROVIDER_NOT_FOUND",
+        "Provider not found",
+    )
+}
+
+async fn link_social_provider_not_found(
+    State(state): State<AppState>,
+    headers: HeaderMap,
+) -> (StatusCode, Json<Value>) {
+    if authenticate_session(&state, &headers).await.is_none() {
+        return error(StatusCode::UNAUTHORIZED, "UNAUTHORIZED", "Unauthorized");
+    }
+    social_provider_not_found().await
+}
+
+async fn oauth_provider_not_supported(
+    State(state): State<AppState>,
+    headers: HeaderMap,
+    Json(body): Json<Value>,
+) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
+    if authenticate_session(&state, &headers).await.is_none() {
+        return Err(error(
+            StatusCode::UNAUTHORIZED,
+            "UNAUTHORIZED",
+            "Unauthorized",
+        ));
+    }
+    let provider = body
+        .get("providerId")
+        .and_then(Value::as_str)
+        .unwrap_or_default();
+    Err(error(
+        StatusCode::BAD_REQUEST,
+        "PROVIDER_NOT_SUPPORTED",
+        &format!("Provider {provider} is not supported."),
+    ))
+}
+
+async fn account_info(
+    State(state): State<AppState>,
+    headers: HeaderMap,
+    axum::extract::Query(query): axum::extract::Query<std::collections::HashMap<String, String>>,
+) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
+    let Some(user_id) = authenticate_session(&state, &headers).await else {
+        return Err(error(
+            StatusCode::UNAUTHORIZED,
+            "UNAUTHORIZED",
+            "Unauthorized",
+        ));
+    };
+    let db = database(&state)?;
+    if let Some(account_id) = query.get("accountId") {
+        let provider: Option<String> = sqlx::query_scalar(
+            r#"SELECT "providerId" FROM account WHERE "userId"=$1 AND "accountId"=$2 LIMIT 1"#,
+        )
+        .bind(&user_id)
+        .bind(account_id)
+        .fetch_optional(db.pool())
+        .await
+        .map_err(|err| {
+            error(
+                StatusCode::INTERNAL_SERVER_ERROR,
+                "ACCOUNT_LOOKUP_FAILED",
+                &err.to_string(),
+            )
+        })?;
+        if provider.is_some() {
+            return Err(error(
+                StatusCode::BAD_REQUEST,
+                "PROVIDER_NOT_CONFIGURED",
+                "Account is not associated with a configured social provider.",
+            ));
+        }
+    }
+    Err(error(
+        StatusCode::BAD_REQUEST,
+        "ACCOUNT_NOT_FOUND",
+        "Account not found",
+    ))
+}
+
+async fn unlink_account(
+    State(state): State<AppState>,
+    headers: HeaderMap,
+    Json(body): Json<Value>,
+) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
+    let Some(user_id) = authenticate_session(&state, &headers).await else {
+        return Err(error(
+            StatusCode::UNAUTHORIZED,
+            "UNAUTHORIZED",
+            "Unauthorized",
+        ));
+    };
+    let db = database(&state)?;
+    let count: i64 = sqlx::query_scalar(r#"SELECT count(*) FROM account WHERE "userId"=$1"#)
+        .bind(&user_id)
+        .fetch_one(db.pool())
+        .await
+        .map_err(|err| {
+            error(
+                StatusCode::INTERNAL_SERVER_ERROR,
+                "ACCOUNT_LOOKUP_FAILED",
+                &err.to_string(),
+            )
+        })?;
+    if count == 1 {
+        return Err(error(
+            StatusCode::BAD_REQUEST,
+            "FAILED_TO_UNLINK_LAST_ACCOUNT",
+            "You can't unlink your last account",
+        ));
+    }
+    let provider = body
+        .get("providerId")
+        .and_then(Value::as_str)
+        .unwrap_or_default();
+    let account_id = body.get("accountId").and_then(Value::as_str);
+    let deleted = if let Some(account_id) = account_id {
+        sqlx::query(
+            r#"DELETE FROM account WHERE "userId"=$1 AND "providerId"=$2 AND "accountId"=$3"#,
+        )
+        .bind(&user_id)
+        .bind(provider)
+        .bind(account_id)
+        .execute(db.pool())
+        .await
+    } else {
+        sqlx::query(r#"DELETE FROM account WHERE "userId"=$1 AND "providerId"=$2"#)
+            .bind(&user_id)
+            .bind(provider)
+            .execute(db.pool())
+            .await
+    }
+    .map_err(|err| {
+        error(
+            StatusCode::INTERNAL_SERVER_ERROR,
+            "ACCOUNT_DELETE_FAILED",
+            &err.to_string(),
+        )
+    })?
+    .rows_affected();
+    if deleted == 0 {
+        return Err(error(
+            StatusCode::BAD_REQUEST,
+            "ACCOUNT_NOT_FOUND",
+            "Account not found",
+        ));
+    }
+    Ok(Json(json!({"status":true})))
+}
+
 async fn change_password(
     State(state): State<AppState>,
     headers: HeaderMap,
@@ -6206,6 +6360,15 @@ pub fn auth_router() -> Router<AppState> {
             "/api/ba/organization/update-member-role",
             post(update_member_role),
         )
+        .route("/api/ba/sign-in/social", post(social_provider_not_found))
+        .route("/api/ba/link-social", post(link_social_provider_not_found))
+        .route(
+            "/api/ba/get-access-token",
+            post(oauth_provider_not_supported),
+        )
+        .route("/api/ba/refresh-token", post(oauth_provider_not_supported))
+        .route("/api/ba/account-info", get(account_info))
+        .route("/api/ba/unlink-account", post(unlink_account))
         .route("/api/ba/admin/list-users", get(admin_list_users))
         .route("/api/ba/admin/set-role", post(admin_set_role))
         .route("/api/ba/admin/create-user", post(admin_create_user))

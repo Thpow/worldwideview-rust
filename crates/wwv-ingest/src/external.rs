@@ -56,7 +56,7 @@ use crate::miso_outages::parse_miso_generation_outages;
 use crate::miso_regional_transfer::parse_miso_regional_transfer;
 use crate::miso_renewables::parse_miso_renewables;
 use crate::miso_reserve_margin::parse_miso_reserve_margin;
-use crate::nasdaq::parse_nasdaq_trader_rss;
+use crate::nasdaq::{parse_nasdaq_calendar, parse_nasdaq_trader_rss};
 use crate::news::parse_news_rss;
 use crate::nyfed::{
     parse_nyfed_reference_rates, parse_nyfed_reverse_repo, parse_nyfed_soma_holdings,
@@ -1317,6 +1317,19 @@ fn parser_for_manifest(manifest: &PluginManifest) -> Result<BytesParser, String>
             let payload: Value = serde_json::from_slice(bytes)
                 .map_err(|error| IngestError::Malformed(error.to_string()))?;
             Ok(parse_cboe_volatility(&payload, &plugin_id, &context))
+        }));
+    }
+
+    if format == "nasdaq-calendar" {
+        let context =
+            context_from_metadata(manifest.source_metadata.as_ref()).ok_or_else(|| {
+                "nasdaq-calendar sources require x-wwv-source anchorLatitude and anchorLongitude"
+                    .to_owned()
+            })?;
+        return Ok(Arc::new(move |bytes| {
+            let payload: Value = serde_json::from_slice(bytes)
+                .map_err(|error| IngestError::Malformed(error.to_string()))?;
+            Ok(parse_nasdaq_calendar(&payload, &plugin_id, &context, limit))
         }));
     }
 

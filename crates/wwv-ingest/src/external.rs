@@ -49,6 +49,7 @@ use crate::nyfed::{
 };
 use crate::nyiso::{parse_nyiso_fuel_mix, parse_nyiso_lbmp, parse_nyiso_load_forecast};
 use crate::sec_edgar::{parse_sec_company_filings, parse_sec_current_filings_atom};
+use crate::sec_ftd::parse_sec_fails_to_deliver;
 use crate::spp::parse_spp_realtime_prices;
 use crate::support::{
     parse_auto_csv, parse_csv_records, parse_json_bytes, BytesParser, CsvRecordMapping, HttpSource,
@@ -1048,6 +1049,18 @@ fn parser_for_manifest(manifest: &PluginManifest) -> Result<BytesParser, String>
             })?;
             Ok(parse_treasury_auctions(
                 &payload, &plugin_id, &context, limit,
+            ))
+        }));
+    }
+
+    if format == "sec-ftd" {
+        let context =
+            context_from_metadata(manifest.source_metadata.as_ref()).ok_or_else(|| {
+                "sec-ftd sources require x-wwv-source anchorLatitude and anchorLongitude".to_owned()
+            })?;
+        return Ok(Arc::new(move |bytes| {
+            Ok(parse_sec_fails_to_deliver(
+                bytes, &plugin_id, &context, limit,
             ))
         }));
     }

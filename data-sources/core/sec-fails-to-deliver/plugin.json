@@ -1,0 +1,65 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "market",
+  "dataSource": {
+    "format": "sec-ftd",
+    "headers": {
+      "accept": "text/html,application/zip,text/plain",
+      "user-agent": "WorldWideView-Rust/0.1 research@worldwideview.invalid"
+    },
+    "method": "GET",
+    "pollInterval": 21600000,
+    "url": "https://www.sec.gov/data-research/sec-markets-data/fails-deliver-data"
+  },
+  "description": "Official SEC NSCC fails-to-deliver settlement balances: aggregate market settlement stress, top failed securities, dollar exposure, concentration, daily balance momentum, key levels, MSA, and short-selling correlations.",
+  "format": "declarative",
+  "id": "earth.sec-fails-to-deliver",
+  "mcpCapabilities": [
+    "point-layer",
+    "market",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "SEC Market Fails-To-Deliver",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 31
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "US Securities and Exchange Commission Washington DC",
+    "anchorLatitude": 38.8977,
+    "anchorLongitude": -77.0365,
+    "assetClass": "equities",
+    "correlationKeywords": [
+      "SEC",
+      "fails-to-deliver",
+      "settlement-risk",
+      "short-selling",
+      "borrow-scarcity",
+      "market-microstructure"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.sec.gov/data-research/sec-markets-data/fails-deliver-data",
+    "license": "SEC public data",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.finra-short-sale-volume",
+      "earth.sec-edgar-filings",
+      "earth.cboe-options-statistics"
+    ],
+    "theme": "settlement-risk",
+    "updateStrategy": "poll"
+  }
+}

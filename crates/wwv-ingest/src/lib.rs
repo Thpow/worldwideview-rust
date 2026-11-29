@@ -30,6 +30,7 @@ mod nyfed;
 mod nyiso;
 pub mod scheduler;
 mod sec_edgar;
+mod sec_ftd;
 mod spp;
 pub mod support;
 pub mod treasury;

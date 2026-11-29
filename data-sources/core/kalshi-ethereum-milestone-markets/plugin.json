@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "prediction-markets",
+  "dataSource": {
+    "format": "kalshi-markets",
+    "method": "GET",
+    "pollInterval": 300000,
+    "url": "https://api.elections.kalshi.com/trade-api/v2/markets?status=open&limit=100&series_ticker=KXETHABOVE3000BY"
+  },
+  "description": "Live regulated Ethereum price-milestone prediction markets with probability levels, crypto positioning, and macro-liquidity correlations.",
+  "format": "declarative",
+  "id": "earth.kalshi-ethereum-milestone-markets",
+  "mcpCapabilities": [
+    "point-layer",
+    "prediction-markets",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Kalshi Ethereum Milestone Markets",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "New York digital-asset market center",
+    "anchorLatitude": 40.706,
+    "anchorLongitude": -74.011,
+    "assetClass": "macro-political-risk",
+    "correlationKeywords": [
+      "Ethereum",
+      "price-milestones",
+      "crypto",
+      "prediction-markets"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://api.elections.kalshi.com/trade-api",
+    "license": "Kalshi public market-data API; market content rights remain with Kalshi",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.keylevels-ethereum-etha",
+      "earth.kalshi-ethereum-markets"
+    ],
+    "theme": "prediction-markets",
+    "updateStrategy": "poll"
+  }
+}

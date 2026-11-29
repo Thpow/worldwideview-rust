@@ -3099,6 +3099,78 @@ NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
     'Walmart Bentonville headquarters', 36.372, -94.208,
     ['WMT', 'Walmart', 'fundamentals', 'consumer-retail'], ['earth.keylevels-etf-spy', 'earth.options-sp500-spy'],
 ))
+NEWS_AND_TRADING_SOURCES.append(kalshi_source(
+    'earth.kalshi-gold-silver-relative-value', 'Kalshi Gold vs Silver Relative Value',
+    'Live regulated gold-versus-silver relative-performance prediction markets with probability levels, spreads, open interest, and metals correlations.', 'KXGOLDVSSILVER',
+    'New York metals market center', 40.706, -74.011,
+    ['gold', 'silver', 'relative-value', 'prediction-markets'], ['earth.keylevels-etf-gld', 'earth.keylevels-etf-slv'],
+))
+NEWS_AND_TRADING_SOURCES.append(kalshi_source(
+    'earth.kalshi-bitcoin-gold-relative-value', 'Kalshi Bitcoin vs Gold Relative Value',
+    'Live regulated Bitcoin-versus-gold performance markets with probability key levels, liquidity, turnover, and macro-asset correlations.', 'KXBTCVSGOLD',
+    'New York digital-asset market center', 40.706, -74.011,
+    ['Bitcoin', 'gold', 'relative-value', 'prediction-markets'], ['earth.keylevels-bitcoin', 'earth.keylevels-etf-gld'],
+))
+NEWS_AND_TRADING_SOURCES.append(kalshi_source(
+    'earth.kalshi-dollar-gold-relative-value', 'Kalshi Dollar vs Gold Relative Value',
+    'Live regulated dollar-index-versus-gold performance markets with probability levels and macro/FX correlations.', 'KXDXYVSGOLD',
+    'New York macro-asset market center', 40.706, -74.011,
+    ['DXY', 'gold', 'dollar', 'prediction-markets'], ['earth.keylevels-etf-gld', 'earth.keylevels-euro-usd'],
+))
+NEWS_AND_TRADING_SOURCES.append(kalshi_source(
+    'earth.kalshi-sp500-breadth-relative-value', 'Kalshi S&P 500 Breadth Relative Value',
+    'Live regulated S&P 500 cap-weight versus equal-weight performance markets with breadth/key-level and equity-structure correlations.', 'KXINXVSINXEW',
+    'New York equity-index center', 40.706, -74.011,
+    ['SP500', 'market-breadth', 'equal-weight', 'prediction-markets'], ['earth.keylevels-etf-spy', 'earth.options-sp500-spy'],
+))
+NEWS_AND_TRADING_SOURCES.append(kalshi_source(
+    'earth.kalshi-nasdaq100-direction', 'Kalshi Nasdaq-100 Direction Markets',
+    'Live regulated Nasdaq-100 positive/negative close prediction markets with probability key levels and tech-equity correlations.', 'KXNASDAQ100POS',
+    'New York equity-index center', 40.706, -74.011,
+    ['Nasdaq100', 'equities', 'direction', 'prediction-markets'], ['earth.keylevels-etf-qqq', 'earth.options-nasdaq-qqq'],
+))
+NEWS_AND_TRADING_SOURCES.append(kalshi_source(
+    'earth.kalshi-nasdaq100-drawdown', 'Kalshi Nasdaq-100 Drawdown Markets',
+    'Live regulated Nasdaq-100 monthly minimum/drawdown prediction markets with probability levels and volatility-risk correlations.', 'KXNASDAQ100MINMON',
+    'New York equity-index center', 40.706, -74.011,
+    ['Nasdaq100', 'drawdown', 'volatility', 'prediction-markets'], ['earth.keylevels-etf-qqq', 'earth.cboe-volatility-term-structure'],
+))
+NEWS_AND_TRADING_SOURCES.append(kalshi_source(
+    'earth.kalshi-treasury-30y-event-yields', 'Kalshi 30Y Treasury Yield Event Markets',
+    'Live regulated 30-year Treasury yield event prediction markets with probability levels, long-end rates correlations, and MSA.', 'KX30YRRATEEVENT',
+    'Washington rates-risk monitoring center', 38.897, -77.036,
+    ['Treasury', '30Y-yield', 'interest-rates', 'prediction-markets'], ['earth.keylevels-treasury-tlt', 'earth.treasury-auction-results'],
+))
+NEWS_AND_TRADING_SOURCES.append(kalshi_source(
+    'earth.kalshi-tesla-delivery-kpi', 'Kalshi Tesla Delivery KPI Markets',
+    'Live regulated Tesla delivery/production KPI prediction markets with probability key levels, earnings-event correlations, and positioning context.', 'KXTSLA',
+    'Tesla Austin headquarters', 30.267, -97.743,
+    ['Tesla', 'deliveries', 'earnings', 'prediction-markets'], ['earth.sec-tesla-fundamentals', 'earth.keylevels-tesla', 'earth.options-tesla'],
+))
+NEWS_AND_TRADING_SOURCES.append(kalshi_source(
+    'earth.kalshi-copper-price-markets', 'Kalshi Copper Price Markets',
+    'Live regulated daily copper-price prediction markets with probability levels, industrial-metals correlations, and open-interest context.', 'KXCOPPERD',
+    'New York metals market center', 40.706, -74.011,
+    ['copper', 'metals', 'commodities', 'prediction-markets'], ['earth.keylevels-copper', 'earth.miningcom-global-news'],
+))
+NEWS_AND_TRADING_SOURCES.append(kalshi_source(
+    'earth.kalshi-bitcoin-milestone-markets', 'Kalshi Bitcoin Milestone Markets',
+    'Live regulated Bitcoin price-milestone prediction markets with probability levels, crypto positioning, and macro-liquidity correlations.', 'KXBTC2026250',
+    'New York digital-asset market center', 40.706, -74.011,
+    ['Bitcoin', 'price-milestones', 'crypto', 'prediction-markets'], ['earth.keylevels-bitcoin', 'earth.kalshi-bitcoin-markets'],
+))
+NEWS_AND_TRADING_SOURCES.append(kalshi_source(
+    'earth.kalshi-ethereum-milestone-markets', 'Kalshi Ethereum Milestone Markets',
+    'Live regulated Ethereum price-milestone prediction markets with probability levels, crypto positioning, and macro-liquidity correlations.', 'KXETHABOVE3000BY',
+    'New York digital-asset market center', 40.706, -74.011,
+    ['Ethereum', 'price-milestones', 'crypto', 'prediction-markets'], ['earth.keylevels-ethereum-etha', 'earth.kalshi-ethereum-markets'],
+))
+NEWS_AND_TRADING_SOURCES.append(kalshi_source(
+    'earth.kalshi-hurricane-risk-markets', 'Kalshi Hurricane Risk Markets',
+    'Live regulated hurricane-count and catastrophe-risk prediction markets with probability levels, insurance/energy/agriculture correlations, and seasonal risk context.', 'KXHURRICANE',
+    'Miami hurricane-risk monitoring center', 25.761, -80.191,
+    ['hurricanes', 'catastrophe-risk', 'insurance', 'prediction-markets'], ['earth.noaa-research-news', 'earth.keylevels-gasoline'],
+))
 SOURCES.extend(NEWS_AND_TRADING_SOURCES)
 
 

@@ -226,6 +226,180 @@ async fn mcp_get_and_delete_are_auth_gated_with_streaming_headers() {
 }
 
 #[tokio::test]
+async fn globe_state_is_public_and_reports_entity_summary() {
+    let state = test_state();
+    state.store.upsert(GeoEntity::new(
+        "eq-1",
+        "earthquakes",
+        35.0,
+        -78.0,
+        Utc::now(),
+    ));
+    let response = router(state)
+        .oneshot(
+            Request::builder()
+                .uri("/api/globe/state")
+                .body(Body::empty())
+                .unwrap(),
+        )
+        .await
+        .unwrap();
+    assert_eq!(response.status(), StatusCode::OK);
+    let body = to_bytes(response.into_body(), usize::MAX).await.unwrap();
+    let json: serde_json::Value = serde_json::from_slice(&body).unwrap();
+    assert_eq!(json["entities"]["total_entities"], 1);
+    assert_eq!(json["entities"]["layers"]["earthquakes"], 1);
+    assert_eq!(json["layers"][0]["id"], "earthquakes");
+    assert!(json["uptimeSeconds"].is_number());
+    assert!(json["commandLogSize"].is_number());
+}
+
+#[tokio::test]
+async fn globe_state_write_requires_authenticated_session() {
+    // The /api/globe prefix passes the outer gate, but the write handler
+    // authenticates internally; without a valid session both anonymous
+    // and cookie-shaped requests are rejected.
+    for headers in [
+        vec![("content-type", "application/json")],
+        vec![
+            ("content-type", "application/json"),
+            ("cookie", "better-auth.session_token=test"),
+        ],
+    ] {
+        let mut builder = Request::builder().method("POST").uri("/api/globe/state");
+        for (name, value) in headers {
+            builder = builder.header(name, value);
+        }
+        let response = router(test_state())
+            .oneshot(builder.body(Body::from("{}")).unwrap())
+            .await
+            .unwrap();
+        assert_eq!(response.status(), StatusCode::UNAUTHORIZED);
+    }
+}
+
+#[tokio::test]
+async fn health_reports_seeder_health_without_authentication() {
+    let response = router(test_state())
+        .oneshot(
+            Request::builder()
+                .uri("/api/health")
+                .body(Body::empty())
+                .unwrap(),
+        )
+        .await
+        .unwrap();
+    // 503 without a database by design; the contract surface here is the
+    // presence of the status/checks/seederHealth fields.
+    assert_eq!(response.status(), StatusCode::SERVICE_UNAVAILABLE);
+    let body = to_bytes(response.into_body(), usize::MAX).await.unwrap();
+    let json: serde_json::Value = serde_json::from_slice(&body).unwrap();
+    assert!(json["status"].is_string());
+    assert!(json["checks"]["db"].is_boolean());
+    assert!(json["seederHealth"].is_object() || json["seederHealth"].is_array());
+    assert_eq!(json["version"], env!("CARGO_PKG_VERSION"));
+}
+
+#[tokio::test]
+async fn readiness_reports_entity_summary_without_authentication() {
+    let state = test_state();
+    state.store.upsert(GeoEntity::new(
+        "eq-1",
+        "earthquakes",
+        35.0,
+        -78.0,
+        Utc::now(),
+    ));
+    let response = router(state)
+        .oneshot(
+            Request::builder()
+                .uri("/api/health/readiness")
+                .body(Body::empty())
+                .unwrap(),
+        )
+        .await
+        .unwrap();
+    assert_eq!(response.status(), StatusCode::SERVICE_UNAVAILABLE);
+    let body = to_bytes(response.into_body(), usize::MAX).await.unwrap();
+    let json: serde_json::Value = serde_json::from_slice(&body).unwrap();
+    assert_eq!(json["entities"]["total_entities"], 1);
+    assert!(json["checks"]["demoAuth"].is_boolean());
+    assert!(json["uptimeSeconds"].is_number());
+}
+
+#[tokio::test]
+async fn unknown_better_auth_paths_return_not_found() {
+    for path in ["/api/ba", "/api/ba/definitely-not-real"] {
+        let response = router(test_state())
+            .oneshot(Request::builder().uri(path).body(Body::empty()).unwrap())
+            .await
+            .unwrap();
+        assert_eq!(response.status(), StatusCode::NOT_FOUND);
+    }
+}
+
+#[tokio::test]
+async fn stream_endpoint_requires_session_shaped_cookie() {
+    let response = router(test_state())
+        .oneshot(
+            Request::builder()
+                .uri("/api/stream")
+                .body(Body::empty())
+                .unwrap(),
+        )
+        .await
+        .unwrap();
+    assert_eq!(response.status(), StatusCode::UNAUTHORIZED);
+}
+
+#[tokio::test]
+async fn globe_commands_requires_authenticated_drain() {
+    // /api/globe is a public gate prefix, but the drain handler
+    // authenticates internally.
+    let response = router(test_state())
+        .oneshot(
+            Request::builder()
+                .uri("/api/globe/commands?sessionId=00000000-0000-0000-0000-000000000000")
+                .body(Body::empty())
+                .unwrap(),
+        )
+        .await
+        .unwrap();
+    assert_eq!(response.status(), StatusCode::UNAUTHORIZED);
+}
+
+#[tokio::test]
+async fn data_source_catalog_requires_session_cookie() {
+    for (path, expected) in [
+        ("/api/data-sources/catalog", StatusCode::UNAUTHORIZED),
+        ("/api/earthquake", StatusCode::UNAUTHORIZED),
+        ("/api/iss", StatusCode::UNAUTHORIZED),
+        ("/api/iss/positions", StatusCode::UNAUTHORIZED),
+    ] {
+        let response = router(test_state())
+            .oneshot(Request::builder().uri(path).body(Body::empty()).unwrap())
+            .await
+            .unwrap();
+        assert_eq!(response.status(), expected, "path {path}");
+    }
+}
+
+#[tokio::test]
+async fn options_preflight_passes_the_auth_gate() {
+    let response = router(test_state())
+        .oneshot(
+            Request::builder()
+                .method("OPTIONS")
+                .uri("/api/layers")
+                .body(Body::empty())
+                .unwrap(),
+        )
+        .await
+        .unwrap();
+    assert_ne!(response.status(), StatusCode::UNAUTHORIZED);
+}
+
+#[tokio::test]
 async fn setup_status_reflects_marketplace_cors() {
     for method in ["GET", "OPTIONS"] {
         let response = router(test_state())

@@ -96,7 +96,12 @@ The upstream application exposes roughly these API families. Each requires contr
 - [ ] CSRF/CORS policy appropriate to deployment mode.
 - [ ] Request size limits and per-route timeouts.
 - [ ] WebSocket authentication and tenant isolation.
-- [ ] Integration tests for every public route.
+- [x] Integration tests for every public route.
+      (`crates/wwv-server/tests/api.rs` covers the unauthenticated
+      surface end-to-end: /api/health, /api/health/readiness,
+      /api/globe/state read+write gating, /api/globe/commands,
+      /api/public-config.js, /api/ba unknowns, /api/stream, entity
+      search/region/summary auth gating, OPTIONS preflight.)
 - [ ] End-to-end browser test for globe render, stream reconnect, search, region query, camera command, and plugin lifecycle.
 - [ ] Load test with at least 100k entities and multiple concurrent WebSocket clients.
 - [ ] Docker production image and documented self-hosting path.

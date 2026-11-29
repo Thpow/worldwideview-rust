@@ -613,9 +613,63 @@ fn validate_query_string_field(
     }
 }
 
+fn better_auth_dynamic_route(path: &str, prefix: &str) -> bool {
+    path.strip_prefix(prefix)
+        .is_some_and(|segment| !segment.is_empty() && !segment.contains('/'))
+}
+
+fn better_auth_get_route(path: &str) -> bool {
+    matches!(
+        path,
+        "/api/ba/get-session"
+            | "/api/ba/verify-email"
+            | "/api/ba/list-sessions"
+            | "/api/ba/delete-user/callback"
+            | "/api/ba/list-accounts"
+            | "/api/ba/ok"
+            | "/api/ba/session"
+            | "/api/ba/jwks"
+            | "/api/ba/token"
+            | "/api/ba/one-time-token/generate"
+            | "/api/ba/organization/list"
+            | "/api/ba/organization/get-organization"
+            | "/api/ba/organization/get-full-organization"
+            | "/api/ba/organization/list-members"
+            | "/api/ba/organization/get-invitation"
+            | "/api/ba/organization/list-invitations"
+            | "/api/ba/organization/list-user-invitations"
+            | "/api/ba/organization/get-active-member"
+            | "/api/ba/organization/get-active-member-role"
+            | "/api/ba/error"
+            | "/api/ba/account-info"
+            | "/api/ba/admin/list-users"
+            | "/api/ba/admin/get-user"
+            | "/api/ba/api-key/get"
+            | "/api/ba/api-key/list"
+    ) || better_auth_dynamic_route(path, "/api/ba/reset-password/")
+        || better_auth_dynamic_route(path, "/api/ba/callback/")
+}
+
+fn better_auth_post_route_on_get_path(path: &str) -> bool {
+    path == "/api/ba/get-session" || better_auth_dynamic_route(path, "/api/ba/callback/")
+}
+
+// better-call resolves exact methods before body parsing; unlike axum, GET does not imply HEAD.
+fn better_auth_method_allowed(path: &str, method: &axum::http::Method) -> bool {
+    let get_route = better_auth_get_route(path);
+    match *method {
+        axum::http::Method::GET => get_route,
+        axum::http::Method::POST => !get_route || better_auth_post_route_on_get_path(path),
+        _ => false,
+    }
+}
+
 pub(crate) async fn better_auth_origin_guard(request: Request, next: Next) -> Response {
     if !request.uri().path().starts_with("/api/ba/") {
         return next.run(request).await;
+    }
+    if !better_auth_method_allowed(request.uri().path(), request.method()) {
+        return StatusCode::NOT_FOUND.into_response();
     }
     let (parts, body) = request.into_parts();
     let path = parts.uri.path().to_owned();

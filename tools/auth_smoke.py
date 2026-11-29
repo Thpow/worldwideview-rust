@@ -43,6 +43,12 @@ def raw_stateless_req(path,body,extra_headers=None):
  try:
   with stateless.open(r,timeout=15) as x:return x.status,dict(x.headers),x.read()
  except urllib.error.HTTPError as e:return e.code,dict(e.headers),e.read()
+
+def raw_method_req(path,method):
+ r=urllib.request.Request(a.url+path,method=method,headers={'Origin':a.url})
+ try:
+  with no_redirect_op.open(r,timeout=15) as x:return x.status,dict(x.headers),x.read()
+ except urllib.error.HTTPError as e:return e.code,dict(e.headers),e.read()
 email=f'wwv-smoke-{int(time.time()*1000)}@example.com';password='Sm0ke-Trail-923x'
 form_email=f'wwv-form-{int(time.time()*1000)}@example.com'
 s,h,raw=raw_form_req('/api/ba/sign-up/email',{'name':'Form Smoke','email':form_email,'password':password});payload=json.loads(raw or b'{}');check('email sign-up accepts form-encoded body',s==200 and payload.get('user',{}).get('email')==form_email,f'status={s}')
@@ -116,6 +122,10 @@ s,h,raw=raw_req('/api/ba/callback/google','POST',{'code':None});check('oauth cal
 s,h,raw=raw_req('/api/ba/callback/google?code=one&code=two');check('oauth callback duplicate query fields validate as arrays',s==400 and b'[query.code] Invalid input: expected string, received array' in raw,f'status={s} body={raw[:100]!r}')
 s,h,raw=raw_req('/api/ba/organization/get-invitation?id=one&id=two');check('get-invitation duplicate id validates as array',s==400 and b'[query.id] Invalid input: expected string, received array' in raw,f'status={s} body={raw[:100]!r}')
 s,h,raw=raw_req('/api/ba/organization/list-user-invitations?email=a%40example.com&email=b%40example.com');check('list-user-invitations duplicate email validates as array',s==400 and b'[query.email] Invalid input: expected string, received array' in raw,f'status={s} body={raw[:100]!r}')
+s,h,raw=raw_method_req('/api/ba/get-session','HEAD');check('better-auth get route rejects head method as not found',s==404 and raw==b'',f'status={s} body={raw[:80]!r}')
+s,h,raw=raw_method_req('/api/ba/verify-email','POST');check('better-auth get-only route rejects post as not found',s==404 and raw==b'',f'status={s} body={raw[:80]!r}')
+s,h,raw=raw_method_req('/api/ba/sign-out','GET');check('better-auth post-only route rejects get as not found',s==404 and raw==b'',f'status={s} body={raw[:80]!r}')
+s,h,raw=raw_method_req('/api/ba/sign-out','OPTIONS');check('better-auth route rejects options as not found',s==404 and raw==b'',f'status={s} body={raw[:80]!r}')
 s,b=req('/api/ba/sign-out','POST',{});check('cleanup sign-out succeeds',s==200,f'status={s}')
 s,b=req('/api/ba/revoke-session','POST',{});check('revoke-session validation precedes authentication',s==400 and b.get('code')=='VALIDATION_ERROR',f'status={s}')
 s,b=req('/api/ba/revoke-session','POST',{'token':''});check('revoke-session valid shape then requires authentication',s==401,f'status={s}')

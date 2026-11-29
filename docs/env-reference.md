@@ -46,10 +46,11 @@ marked **[secret]** — never log or echo them (see
 | `NEXT_PUBLIC_GOOGLE_MAPS_API_KEY` / `GOOGLE_MAPS_API_KEY` | Google tiles **[secret]** |
 | `OPENWEATHERMAP_API_KEY` | Weather proxy key **[secret]** |
 | `WSDOT_API_KEY` | WSDOT traffic key **[secret]** |
-| `MARKETPLACE_URL` / `NEXT_PUBLIC_MARKETPLACE_URL` | Marketplace base URL |
+| `MARKETPLACE_URL` / `NEXT_PUBLIC_WWV_MARKETPLACE_URL` | Marketplace base URL |
 | `MARKETPLACE_API_KEY` | Marketplace ticket auth **[secret]** |
 | `NEXT_PUBLIC_HUB_REDIRECT_URL` | Cloud hub redirect |
 | `FEEDBACK_WEBHOOK_URL` | Feedback relay webhook **[secret]** |
+| `GLITCHTIP_SERVER_URL` / `GLITCHTIP_PROJECT_ID` / `GLITCHTIP_SECRET_KEY` | Client error-reporting relay (Sentry-tunnel pattern) **[secret]** |
 | `WWV_ISS_URL` / `WWV_USGS_URL` | Override default feed endpoints |
 
 ## Ingest / sources
@@ -57,6 +58,7 @@ marked **[secret]** — never log or echo them (see
 | Var | Default | Purpose |
 | --- | --- | --- |
 | `WWV_ENABLE_LIVE_INGEST` | off | Master switch for public feed polling |
+| `WWV_LOADTEST_ENTITIES` | — | Synthetic entity source for load tests |
 | `WWV_DATA_SOURCE_DIRS` | `data-sources` | Source package search roots (colon/semicolon list) |
 | `WWV_DATA_SOURCE_PROFILE` | `core` | Source profile selection |
 | `WWV_ENABLED_SOURCES` / `WWV_DISABLED_SOURCES` | — | Source allow/deny lists |
@@ -76,7 +78,9 @@ marked **[secret]** — never log or echo them (see
 | Var | Default | Purpose |
 | --- | --- | --- |
 | `PROXY_HOST_ALLOWLIST` | — | Extra hosts allowed for outbound proxy fetches |
+| `WWV_BEHIND_PROXY` | off | Honor `X-Forwarded-For`/`X-Real-IP` for client IP (rate limits, session metadata) |
 | `WWV_PROXY_ALLOW_LOCAL` | off | Allow private/loopback targets (dev cameras) |
+| `WWV_ENGINE_URL` | — | Engine WebSocket URL override for `wwv-ci-probe` |
 | `WWV_DATA_ENGINE_URL` / `NEXT_PUBLIC_WWV_PLUGIN_DATA_ENGINE_URL` | — | Local plugin data engine endpoint |
 | `NEXT_PUBLIC_WWV_LOCAL_ENGINE_PORT` (`5000`) / `NEXT_PUBLIC_WWV_LOCAL_ENGINE_BLOCKLIST` | — | Local engine discovery |
 | `WWV_ENGINE_DISCOVERY_TIMEOUT_MS` | `2000` | Engine probe timeout |
@@ -98,14 +102,14 @@ marked **[secret]** — never log or echo them (see
 | --- | --- |
 | `MCP_INVOCATIONS_WINDOW_MS` | MCP invocation limiter window |
 
-## Pending (open hardening PRs)
+## Request guards / hardening
 
-| Var | PR | Purpose |
+| Var | Default | Purpose |
 | --- | --- | --- |
-| `WWV_MAX_BODY_BYTES` | #133 | Request body cap (default 2 MB) |
-| `WWV_REQUEST_TIMEOUT_MS` | #133 | Per-route timeout (default 600000 ms) |
-| `WWV_CSP` / `WWV_CSP_ENFORCE` | #136 | CSP override / enforce vs report-only |
-| `WWV_LOADTEST_ENTITIES` | #129 | Synthetic entity source for load tests |
-| `WWV_BEHIND_PROXY` | #171 | Honor X-Forwarded-For/X-Real-IP for client IP |
+| `WWV_MAX_BODY_BYTES` | `2097152` | Request body cap for buffered extractors |
+| `WWV_REQUEST_TIMEOUT_MS` | `600000` | Per-route handler timeout (streaming endpoints exempt) |
+| `WWV_CSP` | report-only policy | Content-Security-Policy override (`off`/`""` disables) |
+| `WWV_CSP_ENFORCE` | off | Emit `Content-Security-Policy` instead of `…-Report-Only` |
+| `WWV_WS_READY_ENTITY_CAP` | `0` (unbounded) | Max entities in the initial WebSocket `ready` snapshot |
 
 See `docs/threat-model.md` for which vars cross trust boundaries.

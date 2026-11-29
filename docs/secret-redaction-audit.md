@@ -67,7 +67,7 @@ credentials server-side in any captured response/log pipeline, and
 (unpinned client, narrower private-host check — no v6 ULA/link-local, no
 post-DNS IP check).
 
-### R3 — MEDIUM: raw `sqlx::Error` text returned to clients
+### R3 — MEDIUM: raw `sqlx::Error` text returned to clients — FIXED in PR #157
 
 ~30 `auth_routes.rs` sites map `err.to_string()` (sqlx errors among them)
 into the JSON `message` field — `USER_LOOKUP_FAILED`, `SIGN_UP_FAILED`,

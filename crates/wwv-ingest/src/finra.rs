@@ -138,7 +138,7 @@ pub fn parse_finra_short_volume(
             let mut keys = keys;
             keys.push(json!("finra:short-volume"));
             if let Some(symbol) = symbol {
-                keys.push(json!(format!("ticker:{symbol}")))
+                keys.push(json!(format!("ticker:{}", symbol.to_ascii_lowercase())))
             }
             properties.insert("correlationKeys".into(), json!(keys));
         }

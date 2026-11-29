@@ -128,7 +128,7 @@ pub fn parse_sec_company_filings(
             properties.insert(
                 "correlationKeys".to_string(),
                 json!([
-                    format!("ticker:{ticker}"),
+                    format!("ticker:{}", ticker.to_ascii_lowercase()),
                     format!("sec-form:{form}"),
                     format!("theme:{}", context.theme),
                     format!("asset-class:{}", context.asset_class),

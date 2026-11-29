@@ -45,7 +45,17 @@ pub fn parse_bitfinex_spot_liquidity(
             if !symbol.starts_with('t') || !symbol.ends_with("USD") {
                 return None;
             }
-            let base = symbol[1..symbol.len() - 3].replace(':', "");
+            let body = &symbol[1..];
+            let (base, quote) = if let Some((base, quote)) = body.split_once(':') {
+                (base.to_owned(), quote)
+            } else if body.len() > 3 {
+                (body[..body.len() - 3].to_owned(), &body[body.len() - 3..])
+            } else {
+                return None;
+            };
+            if quote != "USD" {
+                return None;
+            }
             if matches!(
                 base.as_str(),
                 "EUR" | "GBP" | "JPY" | "USD" | "USDC" | "USDT" | "DAI" | "EURC" | "PYUSD"

@@ -422,3 +422,4 @@ Do not make this repository public until these gaps are closed or explicitly acc
 - Matched api-key update userId coercion and matching-session acceptance semantics.
 - Matched one-time-token verify expired-session cookie ordering.
 - Matched api-key list numeric query coercion and integer validation semantics.
+- Restored verify-password route with validation-before-session ordering.

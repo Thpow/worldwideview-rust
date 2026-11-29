@@ -7816,6 +7816,12 @@ async fn verify_user_password(
     headers: HeaderMap,
     Json(body): Json<Value>,
 ) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
+    let object = json_body_object(&body)?;
+    let mut issues = Vec::new();
+    let password_value = required_string_field(object, "password", &mut issues);
+    if !issues.is_empty() {
+        return Err(validation_error(issues));
+    }
     let Some(user_id) = authenticate_session(&state, &headers).await else {
         return Err(error(
             StatusCode::UNAUTHORIZED,
@@ -7823,10 +7829,7 @@ async fn verify_user_password(
             "Unauthorized",
         ));
     };
-    let password = body
-        .get("password")
-        .and_then(Value::as_str)
-        .unwrap_or_default();
+    let password = password_value.as_deref().unwrap_or_default();
     let db = database(&state)?;
     let existing: Option<String> = sqlx::query_scalar(
         r#"SELECT password FROM account WHERE "userId"=$1 AND "providerId"='credential'"#,
@@ -7919,6 +7922,7 @@ pub fn auth_router() -> Router<AppState> {
         )
         .route("/api/ba/sign-out", post(sign_out))
         .route("/api/ba/change-password", post(change_password))
+        .route("/api/ba/verify-password", post(verify_user_password))
         .route(
             "/api/ba/request-password-reset",
             post(request_password_reset),

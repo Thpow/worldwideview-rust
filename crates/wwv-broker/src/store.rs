@@ -3,7 +3,6 @@ use aes_gcm::{Aes256Gcm, KeyInit, Nonce};
 use base64::engine::general_purpose::STANDARD as BASE64;
 use base64::Engine;
 use chrono::{DateTime, Utc};
-use rand::RngCore;
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 use sqlx::PgPool;
@@ -29,8 +28,8 @@ pub fn encrypt_secret(plain_text: &str) -> Result<(String, String, String), Stri
     let key = encryption_key()?;
     let mut salt = [0u8; 16];
     let mut nonce_bytes = [0u8; 12];
-    rand::rng().fill_bytes(&mut salt);
-    rand::rng().fill_bytes(&mut nonce_bytes);
+    rand::fill(&mut salt);
+    rand::fill(&mut nonce_bytes);
     let cipher = Aes256Gcm::new_from_slice(&key).map_err(|_| "invalid encryption key")?;
     let encrypted = cipher
         .encrypt(Nonce::from_slice(&nonce_bytes), plain_text.as_bytes())

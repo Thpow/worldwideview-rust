@@ -2,7 +2,7 @@ use crate::state::AppState;
 use axum::http::{HeaderMap, Method, StatusCode};
 use axum::response::Json;
 use chrono::{Duration, Utc};
-use hmac::{Hmac, Mac};
+use hmac::{Hmac, KeyInit, Mac};
 use serde_json::{json, Value};
 use sha2::{Digest, Sha256};
 

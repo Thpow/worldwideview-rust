@@ -1,8 +1,8 @@
 use base64::engine::general_purpose::URL_SAFE_NO_PAD;
+use rand::RngExt;
 use base64::Engine;
 use chrono::{DateTime, Utc};
-use hmac::{Hmac, Mac};
-use rand::RngCore;
+use hmac::{Hmac, KeyInit, Mac};
 use serde::{Deserialize, Serialize};
 use sha2::Sha256;
 use sqlx::{FromRow, PgPool};
@@ -15,7 +15,7 @@ pub fn generate_better_auth_id() -> String {
     let mut rng = rand::rng();
     (0..32)
         .map(|_| {
-            let index = rand::Rng::random_range(&mut rng, 0..CHARSET.len());
+            let index = rng.random_range(0..CHARSET.len());
             CHARSET[index] as char
         })
         .collect()
@@ -102,9 +102,9 @@ impl ApiKeySigner {
 
     pub fn generate_api_key(&self) -> GeneratedKey {
         let mut prefix_bytes = [0u8; 6];
-        rand::rng().fill_bytes(&mut prefix_bytes);
+        rand::fill(&mut prefix_bytes);
         let mut secret_bytes = [0u8; 32];
-        rand::rng().fill_bytes(&mut secret_bytes);
+        rand::fill(&mut secret_bytes);
         let prefix = format!("wwv_{}", URL_SAFE_NO_PAD.encode(prefix_bytes));
         let secret = URL_SAFE_NO_PAD.encode(secret_bytes);
         let hashed_secret = self.hmac_hex(&secret);
@@ -370,7 +370,7 @@ pub fn evaluate_password_strength(password: &str) -> (u8, String) {
 
 fn scrypt_password_hash(password: &str, salt_hex: &str) -> Result<String, CredentialError> {
     let salt = hex::decode(salt_hex).map_err(|_| CredentialError::PasswordKdf)?;
-    let params = scrypt::Params::new(14, 16, 1, 64).map_err(|_| CredentialError::PasswordKdf)?;
+    let params = scrypt::Params::new(14, 16, 1).map_err(|_| CredentialError::PasswordKdf)?;
     let normalized = password.nfkc().collect::<String>();
     let mut key = [0u8; 64];
     scrypt::scrypt(normalized.as_bytes(), &salt, &params, &mut key)
@@ -380,7 +380,7 @@ fn scrypt_password_hash(password: &str, salt_hex: &str) -> Result<String, Creden
 
 pub fn hash_password_unchecked(password: &str) -> Result<String, CredentialError> {
     let mut salt = [0u8; 16];
-    rand::rng().fill_bytes(&mut salt);
+    rand::fill(&mut salt);
     let salt_hex = hex::encode(salt);
     Ok(format!(
         "{salt_hex}:{}",

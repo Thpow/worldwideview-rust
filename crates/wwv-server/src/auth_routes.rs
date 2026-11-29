@@ -3,6 +3,7 @@ use crate::rate_limit::{enforce_rate_limit, key_verify_limiter};
 use crate::resolve_server_edition;
 use crate::state::AppState;
 use aes_gcm::{aead::Aead, Aes256Gcm, KeyInit, Nonce};
+use rand::RngExt;
 use axum::extract::{Request, State};
 use axum::http::{header, HeaderMap, HeaderValue, StatusCode};
 use axum::middleware::Next;
@@ -16,7 +17,6 @@ use base64::{
 use chrono::{Duration, Utc};
 use ed25519_dalek::{Signer, SigningKey};
 use hmac::{Hmac, Mac};
-use rand::RngCore;
 use serde::Deserialize;
 use serde_json::{json, Value};
 use sha2::Sha256;
@@ -309,7 +309,7 @@ fn better_auth_secret() -> String {
 
 fn sign_cookie_value(value: &str) -> String {
     type HmacSha256 = Hmac<Sha256>;
-    let mut mac = <HmacSha256 as Mac>::new_from_slice(better_auth_secret().as_bytes())
+    let mut mac = <HmacSha256 as KeyInit>::new_from_slice(better_auth_secret().as_bytes())
         .expect("HMAC accepts arbitrary key lengths");
     mac.update(value.as_bytes());
     let signature = BASE64_STANDARD.encode(mac.finalize().into_bytes());
@@ -320,7 +320,7 @@ fn verify_cookie_value(value: &str) -> Option<String> {
     type HmacSha256 = Hmac<Sha256>;
     let (raw, signature) = value.rsplit_once('.')?;
     let expected = BASE64_STANDARD.decode(signature).ok()?;
-    let mut mac = <HmacSha256 as Mac>::new_from_slice(better_auth_secret().as_bytes())
+    let mut mac = <HmacSha256 as KeyInit>::new_from_slice(better_auth_secret().as_bytes())
         .expect("HMAC accepts arbitrary key lengths");
     mac.update(raw.as_bytes());
     mac.verify_slice(&expected).ok()?;
@@ -951,7 +951,7 @@ fn random_session_token() -> String {
     let mut rng = rand::rng();
     (0..32)
         .map(|_| {
-            let index = rand::Rng::random_range(&mut rng, 0..CHARSET.len());
+            let index = rng.random_range(0..CHARSET.len());
             CHARSET[index] as char
         })
         .collect()
@@ -1470,8 +1470,8 @@ fn encrypt_jwk_private(plaintext: &str) -> Result<String, String> {
         .expect("encryption key checked");
     let mut salt = [0u8; 16];
     let mut nonce_bytes = [0u8; 12];
-    rand::rng().fill_bytes(&mut salt);
-    rand::rng().fill_bytes(&mut nonce_bytes);
+    rand::fill(&mut salt);
+    rand::fill(&mut nonce_bytes);
     let mut key = [0u8; 32];
     pbkdf2::pbkdf2_hmac::<sha2::Sha256>(master.as_bytes(), &salt, 100_000, &mut key);
     let cipher = Aes256Gcm::new_from_slice(&key).map_err(|_| "invalid encryption key")?;
@@ -1544,7 +1544,7 @@ async fn ensure_jwks_key(
         row
     } else {
         let mut seed = [0u8; 32];
-        rand::rng().fill_bytes(&mut seed);
+        rand::fill(&mut seed);
         let signing = SigningKey::from_bytes(&seed);
         let verifying = signing.verifying_key();
         let kid = generate_better_auth_id();
@@ -1792,7 +1792,7 @@ fn api_key_json(row: &BetterAuthApiKey, plaintext_key: Option<&str>) -> Value {
 fn random_api_key(prefix: Option<&str>) -> String {
     const LETTERS: &[u8] = b"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
     let mut bytes = [0u8; 64];
-    rand::rng().fill_bytes(&mut bytes);
+    rand::fill(&mut bytes);
     let body: String = bytes
         .iter()
         .map(|byte| LETTERS[(*byte as usize) % LETTERS.len()] as char)
@@ -2469,7 +2469,7 @@ async fn claim_better_auth_api_key_usage(
 fn random_one_time_token() -> String {
     const CHARSET: &[u8] = b"abcdefghijklmnopqrstuvwxyz0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ-_";
     let mut bytes = [0u8; 32];
-    rand::rng().fill_bytes(&mut bytes);
+    rand::fill(&mut bytes);
     bytes
         .iter()
         .map(|byte| CHARSET[(*byte as usize) % CHARSET.len()] as char)
@@ -6414,7 +6414,7 @@ fn verify_email_token(token: &str) -> Result<String, &'static str> {
         return Err("INVALID_TOKEN");
     }
     type HmacSha256 = Hmac<Sha256>;
-    let mut mac = <HmacSha256 as Mac>::new_from_slice(better_auth_secret().as_bytes())
+    let mut mac = <HmacSha256 as KeyInit>::new_from_slice(better_auth_secret().as_bytes())
         .map_err(|_| "INVALID_TOKEN")?;
     mac.update(format!("{header_part}.{payload_part}").as_bytes());
     let signature = URL_SAFE_NO_PAD
@@ -6855,9 +6855,9 @@ fn auth_secret() -> String {
 }
 
 fn signed_cookie_value(value: &str) -> String {
-    use hmac::{Hmac, Mac};
+    use hmac::{Hmac, KeyInit, Mac};
     use sha2::Sha256;
-    let mut mac = <Hmac<Sha256> as Mac>::new_from_slice(auth_secret().as_bytes()).expect("hmac");
+    let mut mac = <Hmac<Sha256> as KeyInit>::new_from_slice(auth_secret().as_bytes()).expect("hmac");
     mac.update(value.as_bytes());
     format!("{}.{}", value, hex::encode(mac.finalize().into_bytes()))
 }

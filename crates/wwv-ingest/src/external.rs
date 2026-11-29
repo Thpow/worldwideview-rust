@@ -184,7 +184,7 @@ pub(crate) fn extract_archive_bytes(
             let file = archive.by_index(index).map_err(|error| {
                 IngestError::Malformed(format!("invalid {archive_kind} entry: {error}"))
             })?;
-            let name = file.name().to_ascii_lowercase();
+            let name = file.name().unwrap_or_default().to_ascii_lowercase();
             if !name.ends_with(extension) {
                 continue;
             }

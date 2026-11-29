@@ -18,7 +18,6 @@ use axum::Router;
 use base64::engine::general_purpose::{STANDARD as BASE64, URL_SAFE_NO_PAD as BASE64URL};
 use base64::Engine;
 use hmac::{Hmac, Mac};
-use rand::RngCore;
 use serde_json::{json, Value};
 use sha2::{Digest, Sha256};
 use std::collections::{HashMap, HashSet};
@@ -172,7 +171,7 @@ fn verify_marketplace_token(token: &str) -> Option<String> {
         )
     };
     let signing_input = format!("{header}.{payload}");
-    let mut mac = <HmacSha256 as Mac>::new_from_slice(secret.as_bytes()).ok()?;
+    let mut mac = <HmacSha256 as KeyInit>::new_from_slice(secret.as_bytes()).ok()?;
     mac.update(signing_input.as_bytes());
     let signature = BASE64URL.decode(signature).ok()?;
     mac.verify_slice(&signature).ok()?;
@@ -233,7 +232,7 @@ fn base64url(data: &[u8]) -> String {
 
 fn random_urlsafe(byte_len: usize) -> String {
     let mut bytes = vec![0u8; byte_len];
-    rand::rng().fill_bytes(&mut bytes);
+    rand::fill(&mut bytes);
     base64url(&bytes)
 }
 
@@ -338,8 +337,8 @@ pub(crate) fn encrypt_credential(
         .map_err(|_| "ENCRYPTION_MASTER_KEY env var is required".to_owned())?;
     let mut salt = [0u8; 16];
     let mut nonce_bytes = [0u8; 12];
-    rand::rng().fill_bytes(&mut salt);
-    rand::rng().fill_bytes(&mut nonce_bytes);
+    rand::fill(&mut salt);
+    rand::fill(&mut nonce_bytes);
     let mut key = [0u8; 32];
     pbkdf2::pbkdf2_hmac::<Sha256>(master.as_bytes(), &salt, 100_000, &mut key);
     let cipher = Aes256Gcm::new_from_slice(&key).map_err(|_| "invalid encryption key")?;
@@ -609,7 +608,7 @@ fn issue_marketplace_token(user_id: &str) -> Result<String, String> {
     );
     let signing_input = format!("{header}.{payload}");
     let mut mac =
-        <HmacSha256 as Mac>::new_from_slice(secret.as_bytes()).map_err(|_| "invalid secret")?;
+        <HmacSha256 as KeyInit>::new_from_slice(secret.as_bytes()).map_err(|_| "invalid secret")?;
     mac.update(signing_input.as_bytes());
     Ok(format!(
         "{signing_input}.{}",

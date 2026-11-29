@@ -8,7 +8,6 @@ pub use store::{PgBrokerStore, RobinhoodCredential};
 use base64::engine::general_purpose::URL_SAFE_NO_PAD;
 use base64::Engine;
 use chrono::{DateTime, Utc};
-use rand::RngCore;
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
 use sha2::{Digest, Sha256};
@@ -744,8 +743,8 @@ impl BrokerRuntime {
     pub async fn begin_robinhood_oauth(&self, redirect_uri: String) -> Result<OAuthBegin, String> {
         let mut state_bytes = [0u8; 24];
         let mut verifier_bytes = [0u8; 48];
-        rand::rng().fill_bytes(&mut state_bytes);
-        rand::rng().fill_bytes(&mut verifier_bytes);
+        rand::fill(&mut state_bytes);
+        rand::fill(&mut verifier_bytes);
         let state = URL_SAFE_NO_PAD.encode(state_bytes);
         let verifier = URL_SAFE_NO_PAD.encode(verifier_bytes);
         let challenge = URL_SAFE_NO_PAD.encode(Sha256::digest(verifier.as_bytes()));

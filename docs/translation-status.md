@@ -363,3 +363,4 @@ Do not make this repository public until these gaps are closed or explicitly acc
 - Aligned password-change length validation, administrative-strength bypass, and revoked-session cookie memory behavior with upstream.
 - Aligned Better Auth sign-up and reset-password hashing with the upstream length-only behavior because the configured password validator is not invoked by Better Auth 1.6.
 - Removed HTTP exposure of the upstream server-only Better Auth verify-password endpoint, preserving catch-all 404 behavior.
+- Corrected the Better Auth production error redirect to upstream HTTP 302 semantics.

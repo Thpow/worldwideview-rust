@@ -5457,6 +5457,31 @@ NEWS_AND_TRADING_SOURCES.extend([
     for series,name,anchor,latitude,longitude,theme,color,keywords in REGIONAL_FED_SURVEY_SPECS
 ])
 
+REGIONAL_ACTIVITY_DETAIL_SPECS = [
+    ("NOCDISA066MSFRBNY","FRED New York Empire Manufacturing Current New Orders","New York Fed District",40.713,-74.006,"empire-new-orders","#22c55e",["Empire-State","regional-Fed","manufacturing","new-orders"]),
+    ("NOFDISA066MSFRBNY","FRED New York Empire Manufacturing Future New Orders","New York Fed District",40.713,-74.006,"empire-future-orders","#86efac",["Empire-State","regional-Fed","manufacturing","future-orders"]),
+    ("PPCDISA066MSFRBNY","FRED New York Empire Manufacturing Prices Paid","New York Fed District",40.713,-74.006,"empire-input-prices","#ef4444",["Empire-State","regional-Fed","manufacturing","input-prices","inflation"]),
+    ("NECDISA066MSFRBNY","FRED New York Empire Manufacturing Employment","New York Fed District",40.713,-74.006,"empire-employment","#38bdf8",["Empire-State","regional-Fed","manufacturing","employment"]),
+    ("DTCDISA066MSFRBNY","FRED New York Empire Manufacturing Delivery Time","New York Fed District",40.713,-74.006,"empire-supply-chain","#f97316",["Empire-State","regional-Fed","manufacturing","supply-chain","delivery-times"]),
+    ("NOCDFSA066MSFRBPHI","FRED Philadelphia Fed Manufacturing New Orders","Philadelphia Fed District",39.953,-75.165,"philly-fed-new-orders","#22c55e",["Philadelphia-Fed","regional-Fed","manufacturing","new-orders"]),
+    ("PPCDFSA066MSFRBPHI","FRED Philadelphia Fed Manufacturing Prices Paid","Philadelphia Fed District",39.953,-75.165,"philly-fed-input-prices","#ef4444",["Philadelphia-Fed","regional-Fed","manufacturing","input-prices","inflation"]),
+    ("NECDFSA066MSFRBPHI","FRED Philadelphia Fed Manufacturing Employment","Philadelphia Fed District",39.953,-75.165,"philly-fed-employment","#38bdf8",["Philadelphia-Fed","regional-Fed","manufacturing","employment"]),
+    ("SHCDFSA066MSFRBPHI","FRED Philadelphia Fed Manufacturing Shipments","Philadelphia Fed District",39.953,-75.165,"philly-fed-shipments","#06b6d4",["Philadelphia-Fed","regional-Fed","manufacturing","shipments"]),
+    ("AWBNDIF066MSFRBPHI","FRED Philadelphia Fed Manufacturing Average Workweek","Philadelphia Fed District",39.953,-75.165,"philly-fed-workweek","#facc15",["Philadelphia-Fed","regional-Fed","manufacturing","workweek","labor"]),
+    ("NFBNDIF066MSFRBPHI","FRED Philadelphia Fed Manufacturing Full-Time Employment","Philadelphia Fed District",39.953,-75.165,"philly-fed-fulltime-employment","#60a5fa",["Philadelphia-Fed","regional-Fed","manufacturing","employment"]),
+    ("CFNAI","FRED Chicago Fed National Activity Index","Chicago Fed District",41.878,-87.630,"national-activity","#a78bfa",["Chicago-Fed","CFNAI","national-activity","growth"]),
+    ("CFNAIDIFF","FRED Chicago Fed National Activity Diffusion Index","Chicago Fed District",41.878,-87.630,"national-activity-diffusion","#c4b5fd",["Chicago-Fed","CFNAI","diffusion-index","growth"]),
+    ("CFNAIMA3","FRED Chicago Fed National Activity 3-Month Average","Chicago Fed District",41.878,-87.630,"national-activity-trend","#8b5cf6",["Chicago-Fed","CFNAI","moving-average","growth"]),
+    ("CFSBCACTIVITYMFG","FRED Chicago Fed Manufacturing Activity Index","Chicago Fed District",41.878,-87.630,"chicago-manufacturing-activity","#818cf8",["Chicago-Fed","regional-Fed","manufacturing","activity"]),
+    ("FRBKCLMCILA","FRED Kansas City Fed Labor Activity Level","Kansas City Fed District",39.099,-94.579,"kc-labor-activity","#fbbf24",["Kansas-City-Fed","labor-market","activity","employment"]),
+    ("FRBKCLMCIM","FRED Kansas City Fed Labor Momentum","Kansas City Fed District",39.099,-94.579,"kc-labor-momentum","#fde68a",["Kansas-City-Fed","labor-market","momentum","employment"]),
+]
+REGIONAL_ACTIVITY_RELATED=["earth.fred-payems","earth.fred-indpro","earth.fred-umcsent","earth.fred-cpiaucsl","earth.fred-nfci"]
+NEWS_AND_TRADING_SOURCES.extend([
+    fred_series_source(series,name,theme,"macro",keywords+["survey","trading-signal"],REGIONAL_ACTIVITY_RELATED,anchor_label=anchor,latitude=latitude,longitude=longitude,color=color)
+    for series,name,anchor,latitude,longitude,theme,color,keywords in REGIONAL_ACTIVITY_DETAIL_SPECS
+])
+
 SOURCES.extend(NEWS_AND_TRADING_SOURCES)
 
 

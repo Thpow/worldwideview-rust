@@ -66,6 +66,8 @@ s,b=req('/api/ba/session');check('sign-out invalidates session',s==200 and b is 
 s,b=req('/api/v1/entities/search?q=quake');check('protected API rejects signed-out session',s==401,f'status={s}')
 s,b=req('/api/ba/sign-in/email','POST',{'email':email,'password':password});check('email sign-in creates fresh session',s==200 and b.get('user',{}).get('email')==email,f'status={s}')
 s,b=req('/api/ba/sign-in/email','POST',{'email':'not-an-email','password':password});check('email sign-in rejects invalid email shape',s==400 and b.get('code')=='INVALID_EMAIL',f'status={s}')
+s,h,raw=raw_req('/api/ba/update-user','POST',{'name':'Smoke Test Updated'});payload=json.loads(raw or b'{}');cookie=h.get('Set-Cookie') or h.get('set-cookie','');check('update-user refreshes session cookie',s==200 and payload.get('status') is True and 'better-auth.session_token=' in cookie,f'status={s}')
+s,b=req('/api/ba/update-user','POST',{'unknown':'ignored'});check('update-user ignores unknown-only input as no fields',s==400 and b.get('message')=='No fields to update',f'status={s}')
 s,b=req('/api/ba/revoke-session','POST',{'token':''});check('revoke-session accepts empty token as upstream no-op',s==200 and b.get('status') is True,f'status={s}')
 s,b=req('/api/ba/revoke-session','POST',{});check('revoke-session validates missing token',s==400 and b.get('code')=='VALIDATION_ERROR' and 'received undefined' in b.get('message',''),f'status={s}')
 s,b=req('/api/ba/revoke-session','POST',{'token':None});check('revoke-session rejects null token',s==400 and 'received null' in b.get('message',''),f'status={s}')

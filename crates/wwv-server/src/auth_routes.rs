@@ -7003,7 +7003,7 @@ async fn update_user(
     State(state): State<AppState>,
     headers: HeaderMap,
     Json(body): Json<Value>,
-) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
+) -> Result<Response, (StatusCode, Json<Value>)> {
     if body.is_array() {
         return Err(error(
             StatusCode::BAD_REQUEST,
@@ -7080,7 +7080,23 @@ async fn update_user(
                 )
             })?;
     }
-    Ok(Json(json!({"status":true})))
+    let mut response = Json(json!({"status":true})).into_response();
+    if let Some(token) = session_token_from_headers(&headers, state.secure_cookies) {
+        let dont_remember = has_dont_remember_cookie(&headers, state.secure_cookies);
+        if let Ok(value) = HeaderValue::from_str(&session_cookie_with_memory(
+            &token,
+            state.secure_cookies,
+            !dont_remember,
+        )) {
+            response.headers_mut().append(header::SET_COOKIE, value);
+        }
+        if dont_remember {
+            if let Ok(value) = HeaderValue::from_str(&dont_remember_cookie(state.secure_cookies)) {
+                response.headers_mut().append(header::SET_COOKIE, value);
+            }
+        }
+    }
+    Ok(response)
 }
 
 async fn list_accounts(

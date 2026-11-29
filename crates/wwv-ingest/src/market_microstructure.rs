@@ -432,6 +432,257 @@ pub fn parse_kraken_orderbook(
     .collect()
 }
 
+/// Parse Deribit perpetual-futures funding, basis, open interest, and liquidity state.
+pub fn parse_deribit_perpetual(
+    payload: &Value,
+    plugin_id: &str,
+    context: &SourceContext,
+) -> Vec<GeoEntity> {
+    let Some(result) = payload.get("result").and_then(Value::as_object) else {
+        return vec![];
+    };
+    let Some(instrument) = result.get("instrument_name").and_then(Value::as_str) else {
+        return vec![];
+    };
+    let asset = instrument.split('-').next().unwrap_or(instrument);
+    let mark_price = as_f64(result.get("mark_price"));
+    let index_price = as_f64(result.get("index_price"));
+    let funding_8h = as_f64(result.get("funding_8h"));
+    let open_interest = as_f64(result.get("open_interest"));
+    let stats = result.get("stats").and_then(Value::as_object);
+    let high = stats.and_then(|value| as_f64(value.get("high")));
+    let low = stats.and_then(|value| as_f64(value.get("low")));
+    let volume = stats.and_then(|value| as_f64(value.get("volume")));
+    let timestamp = result
+        .get("timestamp")
+        .and_then(Value::as_i64)
+        .and_then(chrono::DateTime::from_timestamp_millis)
+        .unwrap_or_else(Utc::now);
+    let basis = mark_price
+        .zip(index_price)
+        .map(|(mark, index)| mark - index);
+    let basis_pct = mark_price
+        .zip(index_price)
+        .and_then(|(mark, index)| (index != 0.0).then_some((mark - index) / index * 100.0));
+    let funding_8h_pct = funding_8h.map(|funding| funding * 100.0);
+    let annualized_funding_pct = funding_8h.map(|funding| funding * 1095.0 * 100.0);
+    let state = if funding_8h.is_some_and(|funding| funding >= 0.0001) {
+        "crowded-long-funding"
+    } else if funding_8h.is_some_and(|funding| funding <= -0.0001) {
+        "crowded-short-funding"
+    } else if basis_pct.is_some_and(|basis| basis.abs() >= 0.1) {
+        "elevated-perpetual-basis"
+    } else {
+        "normal-perpetual-positioning"
+    };
+    let mut entity = entity_with_context(
+        format!("deribit-perpetual-{}", asset.to_ascii_lowercase()),
+        plugin_id,
+        context,
+        timestamp,
+        format!("Deribit {asset} Perpetual Positioning"),
+    );
+    let mut properties = shared_correlation_properties(context);
+    properties.insert("newsCategory".into(), json!("crypto-derivatives"));
+    properties.insert("market".into(), json!("Deribit perpetual futures"));
+    properties.insert("asset".into(), json!(asset));
+    properties.insert("instrumentName".into(), json!(instrument));
+    properties.insert("markPrice".into(), json!(mark_price));
+    properties.insert("indexPrice".into(), json!(index_price));
+    properties.insert("perpetualBasis".into(), json!(basis));
+    properties.insert("perpetualBasisPct".into(), json!(basis_pct));
+    properties.insert("funding8h".into(), json!(funding_8h));
+    properties.insert("funding8hPct".into(), json!(funding_8h_pct));
+    properties.insert("annualizedFundingPct".into(), json!(annualized_funding_pct));
+    properties.insert("openInterest".into(), json!(open_interest));
+    properties.insert("volume24h".into(), json!(volume));
+    properties.insert("high24h".into(), json!(high));
+    properties.insert("low24h".into(), json!(low));
+    properties.insert("positioningState".into(), json!(state));
+    properties.insert(
+        "keyLevels".into(),
+        json!([
+            {"type":"24h-support","label":"24-hour low","value":low,"unit":"USD"},
+            {"type":"24h-resistance","label":"24-hour high","value":high,"unit":"USD"},
+            {"type":"mark-price","label":"Perpetual mark price","value":mark_price,"unit":"USD"},
+            {"type":"index-price","label":"Spot index price","value":index_price,"unit":"USD"}
+        ]),
+    );
+    properties.insert("marketStructureAnalysis".into(), json!({
+        "alias":"MSA",
+        "scope":"live crypto perpetual positioning",
+        "trendState":state,
+        "supportLevel":low,
+        "resistanceLevel":high,
+        "funding8hPct":funding_8h_pct,
+        "annualizedFundingPct":annualized_funding_pct,
+        "perpetualBasisPct":basis_pct,
+        "openInterest":open_interest,
+        "interpretation":"Positive funding indicates longs paying shorts; negative funding indicates shorts paying longs. Extreme funding, basis, and rising open interest often mark crowded positioning and liquidation risk."
+    }));
+    properties.insert("locationType".into(), json!("crypto-perpetual-positioning"));
+    properties.insert("isEventLocation".into(), json!(false));
+    properties.insert(
+        "correlationKeys".into(),
+        json!([
+            "crypto",
+            "derivatives",
+            "perpetual-futures",
+            format!("asset:{}", asset.to_ascii_lowercase())
+        ]),
+    );
+    properties.insert(
+        "relatedLayers".into(),
+        json!([
+            format!("asset:{}", asset.to_ascii_lowercase()),
+            "theme:crypto-volatility",
+            "theme:liquidation-risk"
+        ]),
+    );
+    entity.properties = properties;
+    vec![entity]
+}
+
+/// Parse Kraken Futures perpetual tickers into ranked positioning/liquidity entities.
+pub fn parse_kraken_perpetuals(
+    payload: &Value,
+    plugin_id: &str,
+    context: &SourceContext,
+    limit: usize,
+) -> Vec<GeoEntity> {
+    if limit == 0 {
+        return vec![];
+    }
+    let Some(tickers) = payload.get("tickers").and_then(Value::as_array) else {
+        return vec![];
+    };
+    let mut rows = tickers
+        .iter()
+        .filter(|ticker| {
+            ticker.get("tag").and_then(Value::as_str) == Some("perpetual")
+                && ticker.get("suspended").and_then(Value::as_bool) != Some(true)
+        })
+        .collect::<Vec<_>>();
+    rows.sort_by(|left, right| {
+        as_f64(right.get("volumeQuote"))
+            .unwrap_or(0.0)
+            .total_cmp(&as_f64(left.get("volumeQuote")).unwrap_or(0.0))
+    });
+    rows.into_iter()
+        .take(limit)
+        .enumerate()
+        .filter_map(|(rank, ticker)| {
+            let symbol = ticker.get("symbol")?.as_str()?;
+            let pair = ticker.get("pair").and_then(Value::as_str).unwrap_or(symbol);
+            let raw_asset = pair.split(':').next().unwrap_or(symbol);
+            let asset = if raw_asset == "XBT" { "BTC" } else { raw_asset };
+            let mark_price = as_f64(ticker.get("markPrice"));
+            let index_price = as_f64(ticker.get("indexPrice"));
+            let bid = as_f64(ticker.get("bid"));
+            let ask = as_f64(ticker.get("ask"));
+            let midpoint = bid.zip(ask).map(|(bid, ask)| (bid + ask) / 2.0);
+            let spread_bps = bid.zip(ask).zip(midpoint).and_then(|((bid, ask), midpoint)| {
+                (midpoint != 0.0).then_some((ask - bid) / midpoint * 10000.0)
+            });
+            let basis_pct = mark_price.zip(index_price).and_then(|(mark, index)| {
+                (index != 0.0).then_some((mark - index) / index * 100.0)
+            });
+            let funding_rate = as_f64(ticker.get("fundingRate"));
+            let funding_prediction = as_f64(ticker.get("fundingRatePrediction"));
+            let relative_funding_rate = as_f64(ticker.get("relativeFundingRate"));
+            let relative_funding_prediction = as_f64(ticker.get("relativeFundingRatePrediction"));
+            let open_interest = as_f64(ticker.get("openInterest"));
+            let volume = as_f64(ticker.get("vol24h"));
+            let volume_quote = as_f64(ticker.get("volumeQuote"));
+            let high = as_f64(ticker.get("high24h"));
+            let low = as_f64(ticker.get("low24h"));
+            let open_24h = as_f64(ticker.get("open24h"));
+            let change_24h_pct = as_f64(ticker.get("change24h"));
+            let timestamp = ticker
+                .get("lastTime")
+                .and_then(Value::as_str)
+                .and_then(|value| chrono::DateTime::parse_from_rfc3339(value).ok())
+                .map(|value| value.with_timezone(&Utc))
+                .unwrap_or_else(Utc::now);
+            let state = if relative_funding_rate.is_some_and(|funding| funding >= 0.0001) {
+                "crowded-long-funding"
+            } else if relative_funding_rate.is_some_and(|funding| funding <= -0.0001) {
+                "crowded-short-funding"
+            } else if spread_bps.is_some_and(|spread| spread >= 25.0) {
+                "thin-perpetual-liquidity"
+            } else if basis_pct.is_some_and(|basis| basis.abs() >= 0.1) {
+                "elevated-perpetual-basis"
+            } else {
+                "normal-perpetual-positioning"
+            };
+            let mut entity = entity_with_context(
+                format!("kraken-perpetual-{}", asset.to_ascii_lowercase()),
+                plugin_id,
+                context,
+                timestamp,
+                format!("Kraken {asset} Perpetual Positioning"),
+            );
+            let mut properties = shared_correlation_properties(context);
+            properties.insert("newsCategory".into(), json!("crypto-derivatives"));
+            properties.insert("market".into(), json!("Kraken Futures perpetual futures"));
+            properties.insert("asset".into(), json!(asset));
+            properties.insert("symbol".into(), json!(symbol));
+            properties.insert("pair".into(), json!(pair));
+            properties.insert("liquidityRank".into(), json!(rank + 1));
+            properties.insert("markPrice".into(), json!(mark_price));
+            properties.insert("indexPrice".into(), json!(index_price));
+            properties.insert("bid".into(), json!(bid));
+            properties.insert("ask".into(), json!(ask));
+            properties.insert("midpoint".into(), json!(midpoint));
+            properties.insert("spreadBps".into(), json!(spread_bps));
+            properties.insert("perpetualBasisPct".into(), json!(basis_pct));
+            properties.insert("fundingRate".into(), json!(funding_rate));
+            properties.insert("fundingRatePrediction".into(), json!(funding_prediction));
+            properties.insert("relativeFundingRate".into(), json!(relative_funding_rate));
+            properties.insert("relativeFundingRatePrediction".into(), json!(relative_funding_prediction));
+            properties.insert("openInterest".into(), json!(open_interest));
+            properties.insert("volume24h".into(), json!(volume));
+            properties.insert("volumeQuote24h".into(), json!(volume_quote));
+            properties.insert("open24h".into(), json!(open_24h));
+            properties.insert("change24hPct".into(), json!(change_24h_pct));
+            properties.insert("high24h".into(), json!(high));
+            properties.insert("low24h".into(), json!(low));
+            properties.insert("positioningState".into(), json!(state));
+            properties.insert("keyLevels".into(), json!([
+                {"type":"24h-support","label":"24-hour low","value":low,"unit":"USD"},
+                {"type":"24h-resistance","label":"24-hour high","value":high,"unit":"USD"},
+                {"type":"mark-price","label":"Perpetual mark price","value":mark_price,"unit":"USD"},
+                {"type":"index-price","label":"Spot index price","value":index_price,"unit":"USD"}
+            ]));
+            properties.insert("marketStructureAnalysis".into(), json!({
+                "alias":"MSA",
+                "scope":"cross-asset crypto perpetual positioning",
+                "trendState":state,
+                "supportLevel":low,
+                "resistanceLevel":high,
+                "fundingRate":funding_rate,
+                "relativeFundingRate":relative_funding_rate,
+                "perpetualBasisPct":basis_pct,
+                "openInterest":open_interest,
+                "volumeQuote24h":volume_quote,
+                "interpretation":"Funding sign reveals crowded directional positioning, while spread, basis, volume, and open interest expose liquidation risk and executable perpetual-market liquidity."
+            }));
+            properties.insert("locationType".into(), json!("crypto-perpetual-positioning"));
+            properties.insert("isEventLocation".into(), json!(false));
+            properties.insert("correlationKeys".into(), json!([
+                "crypto", "derivatives", "perpetual-futures", format!("asset:{}", asset.to_ascii_lowercase())
+            ]));
+            properties.insert("relatedLayers".into(), json!([
+                format!("asset:{}", asset.to_ascii_lowercase()),
+                "theme:crypto-volatility",
+                "theme:liquidation-risk"
+            ]));
+            entity.properties = properties;
+            Some(entity)
+        })
+        .collect()
+}
+
 /// Parse ECB euro foreign-exchange reference rates.
 pub fn parse_ecb_fx(xml: &str, plugin_id: &str, context: &SourceContext) -> Vec<GeoEntity> {
     let Ok(document) = roxmltree::Document::parse(xml) else {
@@ -539,6 +790,47 @@ mod tests {
         assert_eq!(date.to_string(), "2026-12-01");
         assert_eq!(strike, 60000.0);
         assert!(is_call);
+    }
+
+    #[test]
+    fn deribit_perpetual_calculates_funding_basis_and_state() {
+        let payload = json!({
+            "result": {
+                "instrument_name":"BTC-PERPETUAL",
+                "timestamp":1795915873291i64,
+                "mark_price":59150.0,
+                "index_price":59100.0,
+                "funding_8h":0.0002,
+                "open_interest":812668610.0,
+                "stats":{"high":60000.0,"low":58000.0,"volume":1000.0}
+            }
+        });
+        let entities = parse_deribit_perpetual(&payload, "test.perp", &context());
+        assert_eq!(entities.len(), 1);
+        assert_eq!(
+            entities[0].properties["positioningState"],
+            json!("crowded-long-funding")
+        );
+        assert_eq!(entities[0].properties["annualizedFundingPct"], json!(21.9));
+    }
+
+    #[test]
+    fn kraken_perpetuals_rank_liquidity_and_normalize_bitcoin() {
+        let payload = json!({
+            "tickers":[
+                {"symbol":"PF_ETHUSD","tag":"perpetual","pair":"ETH:USD","lastTime":"2026-11-29T01:30:00Z","markPrice":1600.0,"indexPrice":1601.0,"bid":1599.0,"ask":1601.0,"vol24h":10.0,"volumeQuote":16000.0,"openInterest":100.0,"high24h":1700.0,"low24h":1500.0,"relativeFundingRate":0.0,"suspended":false},
+                {"symbol":"PF_XBTUSD","tag":"perpetual","pair":"XBT:USD","lastTime":"2026-11-29T01:30:00Z","markPrice":60000.0,"indexPrice":59900.0,"bid":59990.0,"ask":60010.0,"vol24h":2.0,"volumeQuote":120000.0,"openInterest":500.0,"high24h":61000.0,"low24h":59000.0,"relativeFundingRate":0.0002,"suspended":false},
+                {"symbol":"FF_SOLUSD_261225","tag":"month","pair":"SOL:USD","volumeQuote":999999.0}
+            ]
+        });
+        let entities = parse_kraken_perpetuals(&payload, "test.kraken-perp", &context(), 10);
+        assert_eq!(entities.len(), 2);
+        assert_eq!(entities[0].properties["asset"], json!("BTC"));
+        assert_eq!(entities[0].properties["liquidityRank"], json!(1));
+        assert_eq!(
+            entities[0].properties["positioningState"],
+            json!("crowded-long-funding")
+        );
     }
 
     #[test]

@@ -4608,6 +4608,34 @@ NDBC_REALTIME_STATIONS = [
 for station, latitude, longitude, anchor_label in NDBC_REALTIME_STATIONS:
     NEWS_AND_TRADING_SOURCES.append(ndbc_realtime_source(station, latitude, longitude, anchor_label))
 
+
+
+def federal_register_source(id_, name, description, agency_slug, agency_focus, keywords, related_layers, color="#7c3aed"):
+    url=(f"https://www.federalregister.gov/api/v1/documents.json?per_page=50&order=newest&conditions%5Bagencies%5D%5B%5D={agency_slug}")
+    source=contextualize(
+        manifest(id_,name,description,"economic",url,"federal-register",3600000,color,50,
+                 homepage="https://www.federalregister.gov/developers/documentation/api/v1",license_name="US government public data"),
+        "Washington DC Federal Register",38.897,-77.036,"regulatory-policy","multi-asset",keywords,related_layers)
+    source["x-wwv-source"]["agencyFocus"]=agency_focus
+    return source
+
+FEDERAL_REGISTER_AGENCIES = [
+    ("earth.federal-register-sec", "Federal Register SEC Documents", "Official SEC Federal Register rules, proposed rules, notices and regulatory actions for securities-market structure, disclosure, trading and enforcement-risk correlation.", "securities-and-exchange-commission", "securities-regulation", ["SEC", "securities", "market-structure", "disclosure"], ["earth.sec-congressional-testimony", "earth.gdacs-alerts"], "#7c3aed"),
+    ("earth.federal-register-cftc", "Federal Register CFTC Documents", "Official CFTC Federal Register rules, proposed rules and notices for futures, derivatives, event-contract, clearing and commodity-market correlation.", "commodity-futures-trading-commission", "derivatives-regulation", ["CFTC", "derivatives", "futures", "event-contracts"], ["earth.cftc-wti-crude-positioning", "earth.gdacs-alerts"], "#8b5cf6"),
+    ("earth.federal-register-federal-reserve", "Federal Register Federal Reserve Documents", "Official Federal Reserve Federal Register rules, notices and regulatory actions for banking, liquidity, rates and financial-system correlation.", "federal-reserve-system", "banking-monetary-regulation", ["Federal-Reserve", "banking", "liquidity", "rates"], ["earth.federal-reserve-press", "earth.fred-t10y2y"], "#4f46e5"),
+    ("earth.federal-register-treasury", "Federal Register Treasury Documents", "Official Treasury Federal Register rules, notices, sanctions-adjacent actions and debt-market regulatory documents for rates, banking and sovereign-risk correlation.", "treasury-department", "treasury-regulation", ["Treasury", "debt-market", "sanctions", "banking"], ["earth.treasury-auction-results", "earth.treasury-tga-cash-flows"], "#334155"),
+    ("earth.federal-register-commerce", "Federal Register Commerce Documents", "Official Commerce Department Federal Register rules and notices for trade controls, tariffs, export restrictions, industrial policy and supply-chain correlation.", "commerce-department", "trade-industrial-policy", ["Commerce", "tariffs", "export-controls", "supply-chain"], ["earth.google-news-world-markets", "earth.gdelt-global-news-events"], "#ea580c"),
+    ("earth.federal-register-energy", "Federal Register Energy Documents", "Official Energy Department Federal Register rules and notices for energy infrastructure, strategic reserves, grid, LNG, efficiency and commodity-policy correlation.", "energy-department", "energy-policy", ["energy", "DOE", "LNG", "grid", "strategic-reserve"], ["earth.doe-energy-news", "earth.eia-weekly-petroleum-balance"], "#f59e0b"),
+    ("earth.federal-register-epa", "Federal Register EPA Documents", "Official EPA Federal Register rules and notices for emissions, power generation, fuels, chemicals, environmental compliance and industrial-cost correlation.", "environmental-protection-agency", "environmental-regulation", ["EPA", "emissions", "power", "chemicals", "environment"], ["earth.eia-weekly-petroleum-balance", "earth.google-news-energy-commodities"], "#16a34a"),
+    ("earth.federal-register-fda", "Federal Register FDA Documents", "Official FDA Federal Register rules and notices for drug, device, food, tobacco and healthcare regulatory-risk correlation.", "food-and-drug-administration", "healthcare-regulation", ["FDA", "drugs", "medical-devices", "food-safety"], ["earth.fda-press-releases", "earth.fda-recalls"], "#dc2626"),
+    ("earth.federal-register-usda", "Federal Register USDA Documents", "Official USDA Federal Register rules and notices for crop, livestock, food, farm-support, trade and agricultural-commodity correlation.", "agriculture-department", "agriculture-policy", ["USDA", "crops", "livestock", "farm-support", "food"], ["earth.usda-nass-news", "earth.google-news-agriculture-food"], "#65a30d"),
+    ("earth.federal-register-transportation", "Federal Register Transportation Documents", "Official Transportation Department Federal Register rules and notices for aviation, rail, trucking, maritime, pipeline, safety and logistics correlation.", "transportation-department", "transportation-regulation", ["DOT", "aviation", "rail", "trucking", "pipeline"], ["earth.faa-press-releases", "earth.freightwaves-logistics-news"], "#0284c7"),
+    ("earth.federal-register-labor", "Federal Register Labor Documents", "Official Labor Department Federal Register rules and notices for wages, workplace safety, labor costs, strikes and employment-policy correlation.", "labor-department", "labor-regulation", ["labor", "wages", "workplace-safety", "employment"], ["earth.worldbank-unemployment", "earth.gdelt-global-news-events"], "#9333ea"),
+    ("earth.federal-register-interior", "Federal Register Interior Documents", "Official Interior Department Federal Register rules and notices for federal lands, offshore energy, mining, water, wildlife and resource-permitting correlation.", "interior-department", "natural-resources-policy", ["Interior", "offshore-energy", "mining", "federal-lands", "water"], ["earth.usgs-mrds-mineral-sites", "earth.usgs-mrds-mineral-sites"], "#b45309"),
+]
+for row in FEDERAL_REGISTER_AGENCIES:
+    NEWS_AND_TRADING_SOURCES.append(federal_register_source(*row))
+
 SOURCES.extend(NEWS_AND_TRADING_SOURCES)
 
 

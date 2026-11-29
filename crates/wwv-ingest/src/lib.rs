@@ -17,6 +17,7 @@ mod energy;
 mod ercot;
 pub mod external;
 mod faa;
+mod federal_register;
 mod finra;
 pub mod fred;
 pub mod gateio;

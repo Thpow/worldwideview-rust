@@ -1,0 +1,59 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "federal-register",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://www.federalregister.gov/api/v1/documents.json?per_page=50&order=newest&conditions%5Bagencies%5D%5B%5D=federal-reserve-system"
+  },
+  "description": "Official Federal Reserve Federal Register rules, notices and regulatory actions for banking, liquidity, rates and financial-system correlation.",
+  "format": "declarative",
+  "id": "earth.federal-register-federal-reserve",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Federal Register Federal Reserve Documents",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 50
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "agencyFocus": "banking-monetary-regulation",
+    "anchorLabel": "Washington DC Federal Register",
+    "anchorLatitude": 38.897,
+    "anchorLongitude": -77.036,
+    "assetClass": "multi-asset",
+    "correlationKeywords": [
+      "Federal-Reserve",
+      "banking",
+      "liquidity",
+      "rates"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.federalregister.gov/developers/documentation/api/v1",
+    "license": "US government public data",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.federal-reserve-press",
+      "earth.fred-t10y2y"
+    ],
+    "theme": "regulatory-policy",
+    "updateStrategy": "poll"
+  }
+}

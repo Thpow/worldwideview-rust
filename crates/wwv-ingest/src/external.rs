@@ -23,6 +23,7 @@ use crate::ercot::{
     parse_ercot_realtime_prices, parse_ercot_supply_demand, parse_ercot_system_demand,
 };
 use crate::faa::parse_faa_airport_events;
+use crate::federal_register::parse_federal_register;
 use crate::finra::parse_finra_short_volume;
 use crate::fred::parse_fred_series;
 use crate::gateio::parse_gateio_futures_positioning;
@@ -1517,6 +1518,33 @@ fn parser_for_manifest(manifest: &PluginManifest) -> Result<BytesParser, String>
                 &plugin_id,
                 &context,
                 &dataset_kind,
+                limit,
+            ))
+        }));
+    }
+
+    if format == "federal-register" {
+        let metadata = manifest.source_metadata.as_ref().ok_or_else(|| {
+            "federal-register sources require x-wwv-source anchorLatitude and anchorLongitude"
+                .to_owned()
+        })?;
+        let context = context_from_metadata(Some(metadata)).ok_or_else(|| {
+            "federal-register sources require x-wwv-source anchorLatitude and anchorLongitude"
+                .to_owned()
+        })?;
+        let agency_focus = metadata
+            .get("agencyFocus")
+            .and_then(Value::as_str)
+            .unwrap_or("regulatory")
+            .to_owned();
+        return Ok(Arc::new(move |bytes| {
+            let payload: Value = serde_json::from_slice(bytes)
+                .map_err(|error| IngestError::Malformed(error.to_string()))?;
+            Ok(parse_federal_register(
+                &payload,
+                &plugin_id,
+                &context,
+                &agency_focus,
                 limit,
             ))
         }));

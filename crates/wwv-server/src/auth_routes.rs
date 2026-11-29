@@ -2479,6 +2479,20 @@ async fn set_active_organization(
     headers: HeaderMap,
     Json(body): Json<Value>,
 ) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
+    let object = json_body_object(&body)?;
+    let mut issues = Vec::new();
+    if let Some(value) = object.get("organizationId") {
+        if !value.is_null() && !value.is_string() {
+            issues.push(format!(
+                "[body.organizationId] Invalid input: expected string, received {}",
+                zod_type(value)
+            ));
+        }
+    }
+    optional_string(object, "organizationSlug", &mut issues);
+    if !issues.is_empty() {
+        return Err(validation_error(issues));
+    }
     let Some(user) = authenticate_session(&state, &headers).await else {
         return Err(error(
             StatusCode::UNAUTHORIZED,
@@ -2898,6 +2912,34 @@ async fn list_organization_members(
     headers: HeaderMap,
     axum::extract::Query(query): axum::extract::Query<std::collections::HashMap<String, String>>,
 ) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
+    let mut issues = Vec::new();
+    if let Some(value) = query.get("sortDirection") {
+        if !matches!(value.as_str(), "asc" | "desc") {
+            issues.push(
+                r#"[query.sortDirection] Invalid option: expected one of "asc"|"desc""#.to_owned(),
+            );
+        }
+    }
+    if let Some(value) = query.get("filterOperator") {
+        if !matches!(
+            value.as_str(),
+            "eq" | "ne"
+                | "lt"
+                | "lte"
+                | "gt"
+                | "gte"
+                | "in"
+                | "not_in"
+                | "contains"
+                | "starts_with"
+                | "ends_with"
+        ) {
+            issues.push(r#"[query.filterOperator] Invalid option: expected one of "eq"|"ne"|"lt"|"lte"|"gt"|"gte"|"in"|"not_in"|"contains"|"starts_with"|"ends_with""#.to_owned());
+        }
+    }
+    if !issues.is_empty() {
+        return Err(validation_error(issues));
+    }
     let (user_id, token, db) = organization_session_context(&state, &headers).await?;
     let Some(organization_id) =
         resolve_member_query_organization(db.pool(), &token, &query).await?
@@ -3226,16 +3268,18 @@ async fn leave_organization(
     headers: HeaderMap,
     Json(body): Json<Value>,
 ) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
+    let object = json_body_object(&body)?;
+    let mut issues = Vec::new();
+    required_string_field(object, "organizationId", &mut issues);
+    if !issues.is_empty() {
+        return Err(validation_error(issues));
+    }
     let (user_id, token, db) = organization_session_context(&state, &headers).await?;
-    let Some(organization_id) = body
-        .get("organizationId")
-        .and_then(Value::as_str)
-        .filter(|value| !value.is_empty())
-    else {
+    let Some(organization_id) = body.get("organizationId").and_then(Value::as_str) else {
         return Err(error(
             StatusCode::BAD_REQUEST,
-            "BAD_REQUEST",
-            "organizationId is required",
+            "MEMBER_NOT_FOUND",
+            "Member not found",
         ));
     };
     let member: Option<(String, String, String, String, chrono::DateTime<Utc>, String, String, Option<String>)> = sqlx::query_as(
@@ -4085,6 +4129,13 @@ async fn remove_member(
     headers: HeaderMap,
     Json(body): Json<Value>,
 ) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
+    let object = json_body_object(&body)?;
+    let mut issues = Vec::new();
+    required_string_field(object, "memberIdOrEmail", &mut issues);
+    optional_string(object, "organizationId", &mut issues);
+    if !issues.is_empty() {
+        return Err(validation_error(issues));
+    }
     let (user_id, token, db) = organization_session_context(&state, &headers).await?;
     let Some(organization_id) = resolve_organization_id(
         db.pool(),
@@ -4206,6 +4257,18 @@ async fn update_member_role(
     headers: HeaderMap,
     Json(body): Json<Value>,
 ) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
+    let object = json_body_object(&body)?;
+    let mut issues = Vec::new();
+    match object.get("role") {
+        Some(Value::String(_)) => {}
+        Some(Value::Array(values)) if values.iter().all(Value::is_string) => {}
+        _ => issues.push("[body.role] Invalid input".to_owned()),
+    }
+    required_string_field(object, "memberId", &mut issues);
+    optional_string(object, "organizationId", &mut issues);
+    if !issues.is_empty() {
+        return Err(validation_error(issues));
+    }
     let (user_id, token, db) = organization_session_context(&state, &headers).await?;
     let Some(organization_id) = resolve_organization_id(
         db.pool(),

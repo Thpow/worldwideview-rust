@@ -144,3 +144,27 @@ pub async fn safe_bytes(
     }
     Ok((status, content_type, body.freeze()))
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    // Mirrors upstream src/lib/security/ssrf.spec.ts isPrivateIP assertions.
+    #[test]
+    fn private_ips_are_detected() {
+        for ip in [
+            "127.0.0.1",
+            "10.0.0.1",
+            "192.168.1.1",
+            "172.16.0.1",
+            "::1",
+            "0.0.0.0",
+            "169.254.169.254", // AWS/GCP metadata
+        ] {
+            assert!(is_private_ip(ip.parse().unwrap()), "{ip} should be private");
+        }
+        for ip in ["8.8.8.8", "1.1.1.1"] {
+            assert!(!is_private_ip(ip.parse().unwrap()), "{ip} should be public");
+        }
+    }
+}

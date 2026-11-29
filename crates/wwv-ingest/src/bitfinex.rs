@@ -5,6 +5,13 @@ use wwv_core::GeoEntity;
 fn num(v: Option<&Value>) -> Option<f64> {
     v.and_then(Value::as_f64)
 }
+fn canonical_bitfinex_asset(base: String) -> String {
+    match base.as_str() {
+        "UST" => "USDT".to_owned(),
+        "UDC" => "USDC".to_owned(),
+        _ => base,
+    }
+}
 fn round2(v: f64) -> f64 {
     (v * 100.).round() / 100.
 }
@@ -56,6 +63,7 @@ pub fn parse_bitfinex_spot_liquidity(
             if quote != "USD" {
                 return None;
             }
+            let base = canonical_bitfinex_asset(base);
             if matches!(
                 base.as_str(),
                 "EUR" | "GBP" | "JPY" | "USD" | "USDC" | "USDT" | "DAI" | "EURC" | "PYUSD"

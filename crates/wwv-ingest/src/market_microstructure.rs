@@ -1547,7 +1547,7 @@ pub fn parse_okx_options_greeks(
             let (expiry, strike, is_call) = parse_okx_option_instrument(instrument)?;
             let forward = as_f64(row.get("fwdPx"))?;
             let mark_iv = as_f64(row.get("markVol"))?;
-            let delta = as_f64(row.get("delta"))?;
+            let delta = as_f64(row.get("deltaBS")).or_else(|| as_f64(row.get("delta")))?;
             let gamma = as_f64(row.get("gammaBS")).or_else(|| as_f64(row.get("gamma")))?;
             let vega = as_f64(row.get("vegaBS")).or_else(|| as_f64(row.get("vega")))?;
             let theta = as_f64(row.get("thetaBS")).or_else(|| as_f64(row.get("theta")))?;

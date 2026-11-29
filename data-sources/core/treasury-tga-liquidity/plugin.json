@@ -1,0 +1,67 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "treasury-tga-liquidity",
+    "headers": {
+      "accept": "application/json",
+      "user-agent": "WorldWideView-Rust/0.1"
+    },
+    "method": "GET",
+    "pollInterval": 21600000,
+    "url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/dts/operating_cash_balance?sort=-record_date&page%5Bsize%5D=40"
+  },
+  "description": "Official Daily Treasury Statement operating cash balance: TGA opening/closing balance, deposits, withdrawals, daily/monthly liquidity injections or drains, key levels, MSA, and money-market correlations.",
+  "format": "declarative",
+  "id": "earth.treasury-tga-liquidity",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "US Treasury TGA Liquidity",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 1
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "US Treasury Washington DC",
+    "anchorLatitude": 38.895,
+    "anchorLongitude": -77.036,
+    "assetClass": "rates",
+    "correlationKeywords": [
+      "Treasury",
+      "TGA",
+      "liquidity",
+      "money-markets",
+      "rates",
+      "central-banks"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://fiscaldata.treasury.gov/datasets/daily-treasury-statement/operating-cash-balance",
+    "license": "US Treasury FiscalData public data",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.nyfed-reference-rates",
+      "earth.nyfed-reverse-repo-operations",
+      "earth.nyfed-soma-holdings",
+      "earth.treasury-yield-curve",
+      "earth.treasury-bill-auctions"
+    ],
+    "theme": "treasury-liquidity",
+    "updateStrategy": "poll"
+  }
+}

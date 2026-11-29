@@ -571,7 +571,7 @@ pub(crate) fn same_origin_browser_request(headers: &HeaderMap) -> bool {
     let Ok(url) = url::Url::parse(origin) else {
         return false;
     };
-    let Ok(host_url) = url::Url::parse(&format!("http://{host}")) else {
+    let Ok(host_url) = url::Url::parse(&format!("{}://{host}", url.scheme())) else {
         return false;
     };
     let normalize_host = |host: &str| {
@@ -1928,6 +1928,12 @@ mod tests {
             "http://loopback.evil.example:8080".parse().unwrap(),
         );
         assert!(!super::same_origin_browser_request(&headers));
+        headers.insert(axum::http::header::HOST, "localhost".parse().unwrap());
+        headers.insert(
+            axum::http::header::ORIGIN,
+            "https://localhost".parse().unwrap(),
+        );
+        assert!(super::same_origin_browser_request(&headers));
         headers.insert(axum::http::header::HOST, "[::1]:8080".parse().unwrap());
         headers.insert(
             axum::http::header::ORIGIN,

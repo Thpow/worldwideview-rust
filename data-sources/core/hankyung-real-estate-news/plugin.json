@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://www.hankyung.com/feed/realestate"
+  },
+  "description": "Korea Economic Daily real-estate coverage of housing, construction, mortgage credit, property policy, developers, and Korean macro-financial risk.",
+  "format": "declarative",
+  "id": "earth.hankyung-real-estate-news",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Hankyung Real Estate News",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Seoul financial center",
+    "anchorLatitude": 37.566,
+    "anchorLongitude": 126.978,
+    "assetClass": "asia-pacific-rates",
+    "correlationKeywords": [
+      "South-Korea",
+      "real-estate",
+      "housing",
+      "construction",
+      "mortgage-credit",
+      "property-policy"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.hankyung.com",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.hankyung-economy-news",
+      "earth.asiae-economy-news"
+    ],
+    "theme": "real-estate-news",
+    "updateStrategy": "poll"
+  }
+}

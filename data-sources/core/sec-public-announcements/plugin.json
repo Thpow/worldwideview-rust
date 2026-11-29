@@ -1,0 +1,63 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "news-rss",
+    "headers": {
+      "user-agent": "WorldWideView data integration contact@worldwideview.dev"
+    },
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://www.sec.gov/structureddata/article/announcement.rss"
+  },
+  "description": "US Securities and Exchange Commission structured public announcements covering meetings, deadlines, investor alerts, operational notices, and market-regulation updates.",
+  "format": "declarative",
+  "id": "earth.sec-public-announcements",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "SEC Public Announcements",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "US Securities and Exchange Commission Washington DC",
+    "anchorLatitude": 38.897,
+    "anchorLongitude": -77.029,
+    "assetClass": "equities",
+    "correlationKeywords": [
+      "SEC",
+      "regulation",
+      "announcements",
+      "investor-alerts",
+      "market-structure"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.sec.gov/structureddata",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.sec-press-releases",
+      "earth.sec-edgar-latest-filings",
+      "earth.finra-regulatory-notices"
+    ],
+    "theme": "regulation",
+    "updateStrategy": "poll"
+  }
+}

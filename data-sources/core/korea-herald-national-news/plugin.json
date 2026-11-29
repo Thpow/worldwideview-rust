@@ -1,0 +1,59 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://www.koreaherald.com/rss/kh_National"
+  },
+  "description": "Korea Herald national political, policy, social, infrastructure, and economic headlines for South Korea macro and geopolitical risk correlation.",
+  "format": "declarative",
+  "id": "earth.korea-herald-national-news",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Korea Herald National News",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Seoul media center",
+    "anchorLatitude": 37.566,
+    "anchorLongitude": 126.978,
+    "assetClass": "macro-political-risk",
+    "correlationKeywords": [
+      "South-Korea",
+      "politics",
+      "policy",
+      "infrastructure",
+      "society"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.koreaherald.com",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.korea-herald-business-news",
+      "earth.korea-herald-world-news"
+    ],
+    "theme": "korean-national-news",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://www.boj.or.jp/rss/whatsnew.xml"
+  },
+  "description": "Bank of Japan Japanese notices covering monetary policy, market operations, statistics, payments, speeches, and financial-system developments.",
+  "format": "declarative",
+  "id": "earth.bank-of-japan-japanese-news",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Bank of Japan Japanese Notices",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Bank of Japan Tokyo",
+    "anchorLatitude": 35.686,
+    "anchorLongitude": 139.769,
+    "assetClass": "japan-rates",
+    "correlationKeywords": [
+      "Bank-of-Japan",
+      "monetary-policy",
+      "JGBs",
+      "yen",
+      "market-operations"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.boj.or.jp",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.bank-of-japan-news",
+      "earth.japan-mof-news",
+      "earth.keylevels-dollar-yen"
+    ],
+    "theme": "central-banks",
+    "updateStrategy": "poll"
+  }
+}

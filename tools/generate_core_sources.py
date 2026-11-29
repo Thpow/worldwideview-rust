@@ -5072,6 +5072,19 @@ NEWS_AND_TRADING_SOURCES.append(rss_news_source(
     'semiconductor-electronics', 'technology-equity', ['semiconductors', 'electronics', 'Europe', 'power-electronics'], ['earth.semiconductordigest-news', 'earth.options-semiconductor-soxx'], color='#a3e635',
 ))
 
+NOAA_FLOOD_REVIEW_THRESHOLDS_MLLW = {
+    "8518750": 7.0, "9410660": 6.99, "8771450": 4.0, "8761724": 2.47,
+    "8723214": 3.55, "8670870": 9.5, "8638610": 4.0, "8574680": 3.39,
+    "8443970": 12.5, "9447130": 13.46, "1612340": 2.6, "8665530": 7.01,
+    "8720218": 6.75, "8721604": 5.69, "8726607": 5.18, "8737048": 3.35,
+    "8760922": 10.17, "8775237": 2.63, "8772471": 3.88, "8770822": 3.93,
+    "8767816": 3.04, "8545240": 8.2, "8465705": 8.62, "8454000": 7.0,
+    "8418150": 12.0, "8658120": 5.0, "9414290": 7.04, "9414750": 8.5,
+    "9414523": 10.16, "9415144": 6.75, "9410170": 7.53, "9446484": 13.89,
+    "9440083": 14.22, "9455920": 34.88, "9452210": 23.51, "1615680": 3.06,
+    "1617760": 3.3,
+}
+
 def noaa_coops_source(id_, name, description, station, anchor_label, latitude, longitude,
                       keywords, related_layers, color="#22d3ee", dataset_kind="water-level", product="water_level"):
     url=(f"https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?product={product}&date=latest&"
@@ -5081,6 +5094,8 @@ def noaa_coops_source(id_, name, description, station, anchor_label, latitude, l
                  homepage="https://tidesandcurrents.noaa.gov/",license_name="NOAA public data"),
         anchor_label,latitude,longitude,"port-water-conditions","shipping",keywords,related_layers)
     source["x-wwv-source"]["datasetKind"]=dataset_kind
+    if product == "water_level" and station in NOAA_FLOOD_REVIEW_THRESHOLDS_MLLW:
+        source["x-wwv-source"]["floodReviewThreshold"]=NOAA_FLOOD_REVIEW_THRESHOLDS_MLLW[station]
     return source
 
 NEWS_AND_TRADING_SOURCES.append(noaa_coops_source(

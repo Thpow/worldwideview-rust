@@ -2784,7 +2784,7 @@ JOLTS_RATE_METRIC_SPECS = [
     ("JOR","Job Openings Rate","job-openings-rate"),("HIR","Hires Rate","hires-rate"),("QUR","Quits Rate","quits-rate"),("TSR","Total Separations Rate","separations-rate"),
 ]
 NEWS_AND_TRADING_SOURCES.extend([
-    fred_series_source("JTS"+industry+metric,"FRED "+industry_name+" "+metric_name,"labor","macro",[keyword,"labor-market","labor-turnover","employment-demand"],["earth.fred-jtshil","earth.fred-payems","earth.fred-unrate"],color="#f8fafc")
+    fred_series_source("JTS"+industry+metric,"FRED "+industry_name+" "+metric_name,"labor","macro",["JOLTS",keyword,"labor-market","labor-turnover","employment-demand"],["earth.fred-jtshil","earth.fred-payems","earth.fred-unrate"],color="#f8fafc")
     for industry,industry_name in JOLTS_RATE_INDUSTRY_SPECS
     for metric,metric_name,keyword in JOLTS_RATE_METRIC_SPECS
 ])

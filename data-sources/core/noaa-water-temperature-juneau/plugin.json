@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "noaa-coops",
+    "method": "GET",
+    "pollInterval": 300000,
+    "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?product=water_temperature&date=latest&station=9452210&time_zone=gmt&units=english&format=json"
+  },
+  "description": "Live NOAA water temperature observations at Juneau Alaska port for water temperature affecting port biology, fog formation, storm intensity and coastal operations, with exact station coordinates, quality flags, MSA and shipping correlations.",
+  "format": "declarative",
+  "id": "earth.noaa-water-temperature-juneau",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "NOAA Juneau Port Water Temperature",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 10
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Juneau Alaska port",
+    "anchorLatitude": 58.2988,
+    "anchorLongitude": -134.4106,
+    "assetClass": "shipping",
+    "correlationKeywords": [
+      "Juneau",
+      "water-temperature",
+      "port",
+      "marine-weather",
+      "shipping"
+    ],
+    "datasetKind": "water-temperature",
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://tidesandcurrents.noaa.gov/",
+    "license": "NOAA public data",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.noaa-water-juneau",
+      "earth.marinelink-shipping-news"
+    ],
+    "theme": "port-water-conditions",
+    "updateStrategy": "poll"
+  }
+}

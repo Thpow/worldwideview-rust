@@ -1,0 +1,62 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "noaa-coops",
+    "method": "GET",
+    "pollInterval": 300000,
+    "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?product=water_level&date=latest&station=9415144&time_zone=gmt&units=english&format=json&datum=MLLW"
+  },
+  "description": "Live NOAA water-level observations at Port Chicago California for port operations, coastal flooding, shipping access, storm surge and supply-chain risk.",
+  "format": "declarative",
+  "id": "earth.noaa-water-portchicago",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "NOAA Port Chicago Port Water Level",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 10
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Port Chicago California",
+    "anchorLatitude": 38.056,
+    "anchorLongitude": -122.0395,
+    "assetClass": "shipping",
+    "correlationKeywords": [
+      "Port-Chicago",
+      "port",
+      "water-level",
+      "shipping",
+      "bulk-energy-port"
+    ],
+    "datasetKind": "water-level",
+    "floodReviewThreshold": 6.75,
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://tidesandcurrents.noaa.gov/",
+    "license": "NOAA public data",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.noaa-tide-stations",
+      "earth.marinelink-shipping-news",
+      "earth.noaa-nws-active-alerts"
+    ],
+    "theme": "port-water-conditions",
+    "updateStrategy": "poll"
+  }
+}

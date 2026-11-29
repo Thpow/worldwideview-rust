@@ -1667,6 +1667,7 @@ fn parser_for_manifest(manifest: &PluginManifest) -> Result<BytesParser, String>
             .and_then(Value::as_str)
             .unwrap_or("water-level")
             .to_owned();
+        let flood_review_threshold = metadata.get("floodReviewThreshold").and_then(Value::as_f64);
         return Ok(Arc::new(move |bytes| {
             let payload: Value = serde_json::from_slice(bytes)
                 .map_err(|error| IngestError::Malformed(error.to_string()))?;
@@ -1676,6 +1677,7 @@ fn parser_for_manifest(manifest: &PluginManifest) -> Result<BytesParser, String>
                 &context,
                 &dataset_kind,
                 limit,
+                flood_review_threshold,
             ))
         }));
     }

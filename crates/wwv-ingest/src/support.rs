@@ -1007,6 +1007,7 @@ pub fn parse_timestamp_str(raw: &str) -> Option<DateTime<Utc>> {
     for format in [
         "%Y-%m-%dT%H:%M:%S%.f",
         "%Y-%m-%d %H:%M:%S",
+        "%Y-%m-%d %H:%M",
         "%a, %d %b %Y %H:%M:%S GMT",
         "%a, %m/%d/%Y - %H:%M",
     ] {

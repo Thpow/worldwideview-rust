@@ -1,0 +1,62 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "noaa-coops",
+    "method": "GET",
+    "pollInterval": 300000,
+    "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?product=water_level&date=latest&station=8721604&time_zone=gmt&units=english&format=json&datum=MLLW"
+  },
+  "description": "Live NOAA water-level observations at Port Canaveral Florida for port operations, coastal flooding, shipping access, storm surge and supply-chain risk.",
+  "format": "declarative",
+  "id": "earth.noaa-water-portcanaveral",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "NOAA Port Canaveral Port Water Level",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 10
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Port Canaveral Florida",
+    "anchorLatitude": 28.4158,
+    "anchorLongitude": -80.5931,
+    "assetClass": "shipping",
+    "correlationKeywords": [
+      "Port-Canaveral",
+      "port",
+      "water-level",
+      "shipping",
+      "cruise-cargo-port"
+    ],
+    "datasetKind": "water-level",
+    "floodReviewThreshold": 5.69,
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://tidesandcurrents.noaa.gov/",
+    "license": "NOAA public data",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.noaa-tide-stations",
+      "earth.marinelink-shipping-news",
+      "earth.noaa-nws-active-alerts"
+    ],
+    "theme": "port-water-conditions",
+    "updateStrategy": "poll"
+  }
+}

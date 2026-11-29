@@ -10,6 +10,7 @@ pub fn parse_noaa_coops(
     context: &SourceContext,
     dataset_kind: &str,
     limit: usize,
+    flood_review_threshold: Option<f64>,
 ) -> Vec<GeoEntity> {
     let Some(rows) = payload.get("data").and_then(Value::as_array) else {
         return vec![];
@@ -44,12 +45,17 @@ pub fn parse_noaa_coops(
       properties.insert("geographicMeaning".into(),json!("Exact NOAA station latitude/longitude for port, coastal-infrastructure, shipping, flood and maritime-logistics environmental monitoring."));
       properties.insert("primaryValue".into(),value.map(Value::from).unwrap_or(Value::Null));
       properties.insert("primaryUnit".into(),json!(unit));
-      properties.insert("keyLevels".into(),json!([
-        {"name":"latest observed value","price":value,"type":"environmental-observation"},
-        {"name":"water-level anomaly review threshold","price":6.0,"type":"port-flood-threshold"},
-        {"name":"gale wind threshold","price":34.0,"type":"marine-wind-threshold"},
-        {"name":"storm-force wind threshold","price":48.0,"type":"marine-wind-threshold"}
-      ]));
+      let mut key_levels=vec![json!({"name":"latest observed value","price":value,"type":"environmental-observation"})];
+      if dataset_kind=="water-level" {
+        if let Some(threshold)=flood_review_threshold {
+          key_levels.push(json!({"name":"station-specific flood review threshold","price":threshold,"type":"port-flood-threshold"}));
+        }
+      }
+      key_levels.extend([
+        json!({"name":"gale wind threshold","price":34.0,"type":"marine-wind-threshold"}),
+        json!({"name":"storm-force wind threshold","price":48.0,"type":"marine-wind-threshold"})
+      ]);
+      properties.insert("keyLevels".into(),json!(key_levels));
       properties.insert("marketStructureAnalysis".into(),json!({"alias":"MSA","method":"NOAA port/coastal environmental analysis using latest observed water/marine conditions, station quality flags, port-access disruption, coastal flood exposure, shipping delays and weather correlations.","datasetKind":dataset_kind,"observedValue":value,"station":station}));
       if let Some(existing)=properties.get("correlationKeys").and_then(Value::as_array).cloned(){let mut keys=existing;keys.extend([json!("port-conditions"),json!("shipping-risk"),json!("coastal-infrastructure")]);keys.sort_by(|a,b|a.as_str().cmp(&b.as_str()));keys.dedup();properties.insert("correlationKeys".into(),json!(keys));}
       entity.properties=properties;Some(entity)
@@ -72,8 +78,9 @@ mod tests {
     #[test]
     fn parses() {
         let p = json!({"metadata":{"id":"1","name":"Test","lat":"1.0","lon":"2.0"},"data":[{"t":"2026-11-29 15:06","v":"4.7","s":"0.1","q":"p"}]});
-        let rows = parse_noaa_coops(&p, "earth.test", &ctx(), "water-level", 10);
+        let rows = parse_noaa_coops(&p, "earth.test", &ctx(), "water-level", 10, Some(7.0));
         assert_eq!(rows.len(), 1);
         assert_eq!(rows[0].latitude, 1.0);
+        assert_eq!(rows[0].timestamp.to_rfc3339(), "2026-11-29T15:06:00+00:00");
     }
 }

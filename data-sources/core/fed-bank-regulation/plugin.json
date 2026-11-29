@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://www.federalreserve.gov/feeds/press_bcreg.xml"
+  },
+  "description": "Federal Reserve bank-regulation and supervision announcements covering capital, liquidity, stress tests, bank oversight, and financial-system risk.",
+  "format": "declarative",
+  "id": "earth.fed-bank-regulation",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Federal Reserve Bank Regulation",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Federal Reserve Washington DC",
+    "anchorLatitude": 38.895,
+    "anchorLongitude": -77.036,
+    "assetClass": "bank-equities",
+    "correlationKeywords": [
+      "Federal-Reserve",
+      "bank-regulation",
+      "capital",
+      "liquidity",
+      "stress-tests"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.federalreserve.gov",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.options-financial-xlf",
+      "earth.fdic-press-releases",
+      "earth.federal-reserve-press"
+    ],
+    "theme": "banking-regulation",
+    "updateStrategy": "poll"
+  }
+}

@@ -357,3 +357,4 @@ Do not make this repository public until these gaps are closed or explicitly acc
 - Aligned administrative password reset and user removal edge behavior with upstream length-only validation and missing-target failures.
 - Aligned impersonation cookie signing, dont-remember preservation, session restoration, and admin-session payload behavior with upstream.
 - Aligned admin permission evaluation with the upstream access-control matrix, session precedence, and unauthenticated failure behavior.
+- Aligned banned-account sign-in behavior with upstream expiration auto-unban and exact denial messaging.

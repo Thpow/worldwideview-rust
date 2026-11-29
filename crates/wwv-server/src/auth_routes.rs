@@ -570,14 +570,20 @@ async fn sign_in_email(
                     &err.to_string(),
                 )
             })?;
-    if banned.is_some_and(|(banned, expires)| {
-        banned && expires.is_none_or(|expires| expires > Utc::now())
-    }) {
-        return Err(error(
-            StatusCode::FORBIDDEN,
-            "BANNED_USER",
-            "User is banned",
-        ));
+    if let Some((true, expires)) = banned {
+        if expires.is_some_and(|expires| expires <= Utc::now()) {
+            sqlx::query(r#"UPDATE "user" SET banned=FALSE,"banReason"=NULL,"banExpires"=NULL,"updatedAt"=now() WHERE id=$1"#)
+                .bind(&user_id)
+                .execute(db.pool())
+                .await
+                .ok();
+        } else {
+            return Err(error(
+                StatusCode::FORBIDDEN,
+                "BANNED_USER",
+                "You have been banned from this application. Please contact support if you believe this is an error.",
+            ));
+        }
     }
     let token = random_session_token();
     let remember = body.remember_me != Some(false);

@@ -198,11 +198,9 @@ mod tests {
         assert!(limiter.check("ip-2").is_none());
     }
 
-    static ENV_LOCK: Mutex<()> = Mutex::new(());
-
     #[test]
     fn client_ip_uses_rightmost_forwarded_ip() {
-        let _lock = ENV_LOCK.lock().expect("env lock");
+        let _lock = crate::TEST_ENV_LOCK.lock().expect("test env lock");
         let saved = std::env::var("WWV_BEHIND_PROXY").ok();
         std::env::set_var("WWV_BEHIND_PROXY", "1");
 
@@ -221,7 +219,7 @@ mod tests {
 
     #[test]
     fn client_ip_ignores_forwarded_headers_without_trusted_proxy() {
-        let _lock = ENV_LOCK.lock().expect("env lock");
+        let _lock = crate::TEST_ENV_LOCK.lock().expect("test env lock");
         let saved = std::env::var("WWV_BEHIND_PROXY").ok();
         std::env::remove_var("WWV_BEHIND_PROXY");
         std::env::remove_var("WWV_TRUSTED_IP_HEADER");

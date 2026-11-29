@@ -7771,9 +7771,6 @@ mod tests {
         matches_origin_pattern, session_cookie, trusted_origin, verify_cookie_value, wildcard_match,
     };
     use axum::http::{header, HeaderMap, HeaderValue};
-    use std::sync::Mutex;
-
-    static ENV_LOCK: Mutex<()> = Mutex::new(());
 
     #[test]
     fn secure_session_cookie_uses_better_auth_prefix() {
@@ -7833,7 +7830,7 @@ mod tests {
 
     #[test]
     fn trusted_origin_follows_edition_and_configured_origins() {
-        let _lock = ENV_LOCK.lock().expect("env lock");
+        let _lock = crate::TEST_ENV_LOCK.lock().expect("test env lock");
         let saved: Vec<(&'static str, Option<String>)> = [
             "WWV_EDITION",
             "NEXT_PUBLIC_WWV_EDITION",

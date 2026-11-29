@@ -181,6 +181,27 @@ impl HttpSource {
         }))
     }
 
+    async fn fetch_cboe_volatility_bytes(&self) -> Result<Vec<u8>, IngestError> {
+        let rendered = render_url_template(&self.url);
+        let base = rendered.strip_suffix("VIX_History.csv").ok_or_else(|| {
+            IngestError::Malformed(
+                "cboe-volatility-term-structure URL must end with VIX_History.csv".into(),
+            )
+        })?;
+        let mut files = Map::new();
+        for symbol in ["VIX", "VIX9D", "VIX3M", "VVIX", "VXN", "VXD", "SKEW"] {
+            let url = format!("{base}{symbol}_History.csv");
+            let bytes = self.fetch_bytes(&url).await?;
+            let text = String::from_utf8(bytes).map_err(|error| {
+                IngestError::Malformed(format!("invalid Cboe {symbol} CSV encoding: {error}"))
+            })?;
+            files.insert(symbol.into(), Value::String(text));
+        }
+        serde_json::to_vec(&json!({ "files": files })).map_err(|error| {
+            IngestError::Malformed(format!("failed to merge Cboe volatility files: {error}"))
+        })
+    }
+
     async fn fetch_nasdaq_trader_bytes(&self) -> Result<Vec<u8>, IngestError> {
         let current = self
             .fetch_bytes(render_url_template(&self.url).as_ref())
@@ -642,6 +663,8 @@ impl EntitySource for HttpSource {
                 }
                 Err(error) => return Err(error),
             }
+        } else if format == "cboe-volatility-term-structure" {
+            self.fetch_cboe_volatility_bytes().await?
         } else if format == "nasdaq-trader-rss" {
             self.fetch_nasdaq_trader_bytes().await?
         } else if format == "finra-short-volume" && self.url.contains("{finra-short-volume-date}") {

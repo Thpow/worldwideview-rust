@@ -2166,6 +2166,105 @@ NEWS_AND_TRADING_SOURCES.append(contextualize(
     ["earth.keylevels-vix", "earth.options-sp500-spy", "earth.options-nasdaq-qqq", "earth.cftc-vix-positioning"],
 ))
 
+NEWS_AND_TRADING_SOURCES.append(contextualize(
+    manifest(
+        "earth.nasdaq-earnings-calendar-today", "Nasdaq Earnings Calendar Today",
+        "Nasdaq earnings reports scheduled today with timing, consensus EPS, prior-year EPS, market capitalization, key levels, MSA, and ticker correlations.",
+        "economic", "https://api.nasdaq.com/api/calendar/earnings?date={yyyy-mm-dd}",
+        "nasdaq-calendar", 3600000, "#0ea5e9", 80,
+        headers={"user-agent":"Mozilla/5.0","accept":"application/json, text/plain, */*","referer":"https://www.nasdaq.com/"},
+        homepage="https://www.nasdaq.com/market-activity",
+        license_name="Nasdaq public market-calendar API response",
+    ),
+    "Nasdaq New York", 40.756, -73.986, "market-calendar", "equities",
+    ["Nasdaq", "earnings", "dividends", "IPO", "economic-calendar"],
+    ["earth.nasdaq-current-headlines", "earth.nasdaq-trading-halts", "earth.cboe-volatility-term-structure"],
+))
+NEWS_AND_TRADING_SOURCES.append(contextualize(
+    manifest(
+        "earth.nasdaq-earnings-calendar-tomorrow", "Nasdaq Earnings Calendar Tomorrow",
+        "Nasdaq earnings reports scheduled tomorrow with timing, consensus EPS, prior-year EPS, market capitalization, key levels, MSA, and ticker correlations.",
+        "economic", "https://api.nasdaq.com/api/calendar/earnings?date={yyyy-mm-dd-plus1d}",
+        "nasdaq-calendar", 3600000, "#0ea5e9", 80,
+        headers={"user-agent":"Mozilla/5.0","accept":"application/json, text/plain, */*","referer":"https://www.nasdaq.com/"},
+        homepage="https://www.nasdaq.com/market-activity",
+        license_name="Nasdaq public market-calendar API response",
+    ),
+    "Nasdaq New York", 40.756, -73.986, "market-calendar", "equities",
+    ["Nasdaq", "earnings", "dividends", "IPO", "economic-calendar"],
+    ["earth.nasdaq-current-headlines", "earth.nasdaq-trading-halts", "earth.cboe-volatility-term-structure"],
+))
+NEWS_AND_TRADING_SOURCES.append(contextualize(
+    manifest(
+        "earth.nasdaq-dividend-calendar-today", "Nasdaq Dividend Calendar Today",
+        "Nasdaq ex-dividend events today with dividend amounts, annualized dividends, payment/record dates, key levels, MSA, and ticker correlations.",
+        "economic", "https://api.nasdaq.com/api/calendar/dividends?date={yyyy-mm-dd}",
+        "nasdaq-calendar", 3600000, "#0ea5e9", 80,
+        headers={"user-agent":"Mozilla/5.0","accept":"application/json, text/plain, */*","referer":"https://www.nasdaq.com/"},
+        homepage="https://www.nasdaq.com/market-activity",
+        license_name="Nasdaq public market-calendar API response",
+    ),
+    "Nasdaq New York", 40.756, -73.986, "market-calendar", "equities",
+    ["Nasdaq", "earnings", "dividends", "IPO", "economic-calendar"],
+    ["earth.nasdaq-current-headlines", "earth.nasdaq-trading-halts", "earth.cboe-volatility-term-structure"],
+))
+NEWS_AND_TRADING_SOURCES.append(contextualize(
+    manifest(
+        "earth.nasdaq-dividend-calendar-tomorrow", "Nasdaq Dividend Calendar Tomorrow",
+        "Nasdaq ex-dividend events tomorrow with dividend amounts, annualized dividends, payment/record dates, key levels, MSA, and ticker correlations.",
+        "economic", "https://api.nasdaq.com/api/calendar/dividends?date={yyyy-mm-dd-plus1d}",
+        "nasdaq-calendar", 3600000, "#0ea5e9", 80,
+        headers={"user-agent":"Mozilla/5.0","accept":"application/json, text/plain, */*","referer":"https://www.nasdaq.com/"},
+        homepage="https://www.nasdaq.com/market-activity",
+        license_name="Nasdaq public market-calendar API response",
+    ),
+    "Nasdaq New York", 40.756, -73.986, "market-calendar", "equities",
+    ["Nasdaq", "earnings", "dividends", "IPO", "economic-calendar"],
+    ["earth.nasdaq-current-headlines", "earth.nasdaq-trading-halts", "earth.cboe-volatility-term-structure"],
+))
+NEWS_AND_TRADING_SOURCES.append(contextualize(
+    manifest(
+        "earth.nasdaq-economic-events-today", "Nasdaq Economic Events Today",
+        "Global macroeconomic events scheduled today with GMT timing, consensus, actual/previous values, surprise framing, MSA, and cross-asset correlations.",
+        "economic", "https://api.nasdaq.com/api/calendar/economicevents?date={yyyy-mm-dd}",
+        "nasdaq-calendar", 3600000, "#0ea5e9", 80,
+        headers={"user-agent":"Mozilla/5.0","accept":"application/json, text/plain, */*","referer":"https://www.nasdaq.com/"},
+        homepage="https://www.nasdaq.com/market-activity",
+        license_name="Nasdaq public market-calendar API response",
+    ),
+    "Nasdaq New York", 40.756, -73.986, "market-calendar", "equities",
+    ["Nasdaq", "earnings", "dividends", "IPO", "economic-calendar"],
+    ["earth.nasdaq-current-headlines", "earth.nasdaq-trading-halts", "earth.cboe-volatility-term-structure"],
+))
+NEWS_AND_TRADING_SOURCES.append(contextualize(
+    manifest(
+        "earth.nasdaq-economic-events-tomorrow", "Nasdaq Economic Events Tomorrow",
+        "Global macroeconomic events scheduled tomorrow with GMT timing, consensus, actual/previous values, surprise framing, MSA, and cross-asset correlations.",
+        "economic", "https://api.nasdaq.com/api/calendar/economicevents?date={yyyy-mm-dd-plus1d}",
+        "nasdaq-calendar", 3600000, "#0ea5e9", 80,
+        headers={"user-agent":"Mozilla/5.0","accept":"application/json, text/plain, */*","referer":"https://www.nasdaq.com/"},
+        homepage="https://www.nasdaq.com/market-activity",
+        license_name="Nasdaq public market-calendar API response",
+    ),
+    "Nasdaq New York", 40.756, -73.986, "market-calendar", "equities",
+    ["Nasdaq", "earnings", "dividends", "IPO", "economic-calendar"],
+    ["earth.nasdaq-current-headlines", "earth.nasdaq-trading-halts", "earth.cboe-volatility-term-structure"],
+))
+NEWS_AND_TRADING_SOURCES.append(contextualize(
+    manifest(
+        "earth.nasdaq-ipo-calendar", "Nasdaq IPO Calendar",
+        "Nasdaq IPO pipeline across upcoming, filed, priced, and withdrawn deals with offer sizes, proposed prices, event dates, key levels, MSA, and capital-markets correlations.",
+        "economic", "https://api.nasdaq.com/api/ipo/calendar",
+        "nasdaq-calendar", 3600000, "#0ea5e9", 80,
+        headers={"user-agent":"Mozilla/5.0","accept":"application/json, text/plain, */*","referer":"https://www.nasdaq.com/"},
+        homepage="https://www.nasdaq.com/market-activity",
+        license_name="Nasdaq public market-calendar API response",
+    ),
+    "Nasdaq New York", 40.756, -73.986, "market-calendar", "equities",
+    ["Nasdaq", "earnings", "dividends", "IPO", "economic-calendar"],
+    ["earth.nasdaq-current-headlines", "earth.nasdaq-trading-halts", "earth.cboe-volatility-term-structure"],
+))
+
 SOURCES.extend(NEWS_AND_TRADING_SOURCES)
 
 

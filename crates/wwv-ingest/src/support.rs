@@ -567,6 +567,8 @@ fn render_url_template(url: &str) -> Cow<'_, str> {
         && !url.contains("{isone-eastern-date-plus2}")
         && !url.contains("{now-unix-ms}")
         && !url.contains("{now-unix-ms-minus48h}")
+        && !url.contains("{yyyy-mm-dd}")
+        && !url.contains("{yyyy-mm-dd-plus1d}")
     {
         return Cow::Borrowed(url);
     }
@@ -585,6 +587,24 @@ fn render_url_template(url: &str) -> Cow<'_, str> {
         // Treasury archives are organized by the US calendar year.
         let year = (Utc::now() - chrono::Duration::hours(5)).year().to_string();
         rendered = rendered.replace("{year}", &year);
+    }
+    if rendered.contains("{yyyy-mm-dd-plus1d}") {
+        rendered = rendered.replace(
+            "{yyyy-mm-dd-plus1d}",
+            &(Utc::now().with_timezone(&New_York).date_naive() + chrono::Duration::days(1))
+                .format("%Y-%m-%d")
+                .to_string(),
+        );
+    }
+    if rendered.contains("{yyyy-mm-dd}") {
+        rendered = rendered.replace(
+            "{yyyy-mm-dd}",
+            &Utc::now()
+                .with_timezone(&New_York)
+                .date_naive()
+                .format("%Y-%m-%d")
+                .to_string(),
+        );
     }
     if rendered.contains("{caiso-date}") {
         rendered = rendered.replace(

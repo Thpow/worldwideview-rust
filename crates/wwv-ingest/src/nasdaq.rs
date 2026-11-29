@@ -1,6 +1,7 @@
 use crate::support::{parse_timestamp_str, valid_coordinates};
 use crate::yahoo::{entity_with_context, shared_correlation_properties, SourceContext};
 use chrono::{DateTime, Datelike, NaiveDate, NaiveDateTime, Utc};
+use chrono_tz::America::New_York;
 use serde_json::{json, Value};
 use wwv_core::GeoEntity;
 
@@ -343,6 +344,452 @@ pub fn parse_nasdaq_trader_rss(
     deduplicated
 }
 
+fn calendar_asof(data: &Value) -> NaiveDate {
+    let raw = data
+        .get("asOf")
+        .or_else(|| data.get("calendar").and_then(|value| value.get("asOf")))
+        .and_then(Value::as_str)
+        .unwrap_or_default()
+        .trim();
+    NaiveDate::parse_from_str(raw, "%a, %b %d, %Y").unwrap_or_else(|_| Utc::now().date_naive())
+}
+
+fn calendar_timestamp(date: NaiveDate, time: Option<&str>) -> DateTime<Utc> {
+    let (hour, minute) = time
+        .and_then(|value| {
+            let mut parts = value.trim().split(':');
+            Some((parts.next()?.parse().ok()?, parts.next()?.parse().ok()?))
+        })
+        .unwrap_or((12, 0));
+    DateTime::from_naive_utc_and_offset(date.and_hms_opt(hour, minute, 0).unwrap(), Utc)
+}
+
+fn calendar_target_date(plugin_id: &str, fallback: NaiveDate) -> NaiveDate {
+    let today = Utc::now().with_timezone(&New_York).date_naive();
+    if plugin_id.ends_with("-tomorrow") {
+        today + chrono::Duration::days(1)
+    } else if plugin_id.ends_with("-today") {
+        today
+    } else {
+        fallback
+    }
+}
+
+fn eastern_calendar_timestamp(date: NaiveDate, time: Option<&str>) -> DateTime<Utc> {
+    time.and_then(|time| eastern_to_utc(date, &format!("{time}:00")))
+        .unwrap_or_else(|| calendar_timestamp(date, None))
+}
+
+fn money_number(value: Option<&Value>) -> Option<f64> {
+    let raw = match value? {
+        Value::Number(number) => return number.as_f64(),
+        Value::String(value) => value.trim(),
+        _ => return None,
+    };
+    let negative = raw.starts_with('(') && raw.ends_with(')');
+    let cleaned = raw
+        .trim_matches(|character: char| character == '(' || character == ')')
+        .replace(['$', ',', '%'], "");
+    cleaned
+        .parse::<f64>()
+        .ok()
+        .map(|number| if negative { -number } else { number })
+}
+
+fn calendar_string<'a>(row: &'a Value, key: &str) -> Option<&'a str> {
+    row.get(key)
+        .and_then(Value::as_str)
+        .map(str::trim)
+        .filter(|value| !value.is_empty() && *value != "N/A" && *value != "&nbsp;")
+}
+
+fn push_calendar_keys(properties: &mut serde_json::Map<String, Value>, keys: Vec<String>) {
+    let mut all = properties
+        .get("correlationKeys")
+        .and_then(Value::as_array)
+        .cloned()
+        .unwrap_or_default();
+    for key in keys {
+        all.push(json!(key));
+    }
+    properties.insert("correlationKeys".into(), json!(all));
+}
+
+fn finish_calendar_entity(
+    mut entity: GeoEntity,
+    context: &SourceContext,
+    category: &str,
+    symbol: Option<&str>,
+) -> GeoEntity {
+    let mut properties = shared_correlation_properties(context);
+    properties.insert("newsCategory".into(), json!(category));
+    if let Some(symbol) = symbol {
+        properties.insert("symbol".into(), json!(symbol));
+    }
+    entity.properties = properties;
+    entity
+}
+
+fn insert_calendar_prop(entity: &mut GeoEntity, key: &str, value: impl Into<Value>) {
+    entity.properties.insert(key.into(), value.into());
+}
+
+/// Parse Nasdaq public market-calendar JSON for earnings, dividends, economic events, and IPOs.
+pub fn parse_nasdaq_calendar(
+    payload: &Value,
+    plugin_id: &str,
+    context: &SourceContext,
+    limit: usize,
+) -> Vec<GeoEntity> {
+    if limit == 0 {
+        return vec![];
+    }
+    let Some(data) = payload.get("data") else {
+        return vec![];
+    };
+    let asof = calendar_asof(data);
+    let mut entities = Vec::new();
+
+    if plugin_id.contains("earnings") {
+        for row in data
+            .get("rows")
+            .and_then(Value::as_array)
+            .into_iter()
+            .flatten()
+        {
+            let Some(symbol) = calendar_string(row, "symbol") else {
+                continue;
+            };
+            let company = calendar_string(row, "name").unwrap_or(symbol);
+            let timing = calendar_string(row, "time").unwrap_or("time-not-supplied");
+            let hour = if timing == "time-pre-market" {
+                13
+            } else if timing == "time-after-hours" {
+                21
+            } else {
+                12
+            };
+            let timestamp = calendar_timestamp(asof, Some(&format!("{hour}:00")));
+            let mut entity = entity_with_context(
+                format!("earnings-{}-{symbol}", asof.format("%Y%m%d")),
+                plugin_id,
+                context,
+                timestamp,
+                format!("{company} earnings — {symbol}"),
+            );
+            entity = finish_calendar_entity(entity, context, "earnings-calendar", Some(symbol));
+            insert_calendar_prop(&mut entity, "companyName", company);
+            insert_calendar_prop(&mut entity, "eventDate", asof.to_string());
+            insert_calendar_prop(
+                &mut entity,
+                "earningsTiming",
+                timing.trim_start_matches("time-"),
+            );
+            insert_calendar_prop(
+                &mut entity,
+                "marketCapUsd",
+                money_number(row.get("marketCap")),
+            );
+            insert_calendar_prop(
+                &mut entity,
+                "epsForecast",
+                money_number(row.get("epsForecast")),
+            );
+            insert_calendar_prop(
+                &mut entity,
+                "lastYearEps",
+                money_number(row.get("lastYearEPS")),
+            );
+            insert_calendar_prop(
+                &mut entity,
+                "fiscalQuarterEnding",
+                calendar_string(row, "fiscalQuarterEnding"),
+            );
+            insert_calendar_prop(
+                &mut entity,
+                "keyLevels",
+                json!([
+                    {"type":"eps-consensus","label":"Consensus EPS forecast","value":money_number(row.get("epsForecast"))},
+                    {"type":"prior-year-eps","label":"Prior-year EPS","value":money_number(row.get("lastYearEPS"))}
+                ]),
+            );
+            insert_calendar_prop(
+                &mut entity,
+                "marketStructureAnalysis",
+                json!({
+                    "alias":"MSA",
+                    "scope":"scheduled earnings event risk",
+                    "symbol":symbol,
+                    "eventTiming":timing.trim_start_matches("time-"),
+                    "interpretation":"Scheduled earnings concentrate volatility and gap risk; compare EPS consensus with prior-year actuals and options positioning."
+                }),
+            );
+            push_calendar_keys(
+                &mut entity.properties,
+                vec![
+                    format!("ticker:{}", symbol.to_ascii_lowercase()),
+                    format!("asset:{}", symbol.to_ascii_lowercase()),
+                    "event:earnings".into(),
+                ],
+            );
+            entities.push(entity);
+            if entities.len() >= limit {
+                return entities;
+            }
+        }
+        return entities;
+    }
+
+    if plugin_id.contains("dividend") {
+        let rows = data
+            .get("calendar")
+            .and_then(|value| value.get("rows"))
+            .and_then(Value::as_array);
+        for row in rows.into_iter().flatten() {
+            let Some(symbol) = calendar_string(row, "symbol") else {
+                continue;
+            };
+            let company = calendar_string(row, "companyName").unwrap_or(symbol);
+            let ex_date = calendar_string(row, "dividend_Ex_Date")
+                .and_then(mmddyyyy)
+                .unwrap_or(asof);
+            let mut entity = entity_with_context(
+                format!("dividend-{}-{symbol}", ex_date.format("%Y%m%d")),
+                plugin_id,
+                context,
+                calendar_timestamp(ex_date, None),
+                format!("{company} ex-dividend — {symbol}"),
+            );
+            entity = finish_calendar_entity(entity, context, "dividend-calendar", Some(symbol));
+            insert_calendar_prop(&mut entity, "companyName", company);
+            insert_calendar_prop(&mut entity, "exDividendDate", ex_date.to_string());
+            insert_calendar_prop(
+                &mut entity,
+                "paymentDate",
+                calendar_string(row, "payment_Date"),
+            );
+            insert_calendar_prop(
+                &mut entity,
+                "recordDate",
+                calendar_string(row, "record_Date"),
+            );
+            insert_calendar_prop(
+                &mut entity,
+                "dividendRate",
+                money_number(row.get("dividend_Rate")),
+            );
+            insert_calendar_prop(
+                &mut entity,
+                "indicatedAnnualDividend",
+                money_number(row.get("indicated_Annual_Dividend")),
+            );
+            insert_calendar_prop(
+                &mut entity,
+                "keyLevels",
+                json!([
+                    {"type":"dividend","label":"Cash dividend amount","value":money_number(row.get("dividend_Rate"))},
+                    {"type":"annual-dividend","label":"Indicated annual dividend","value":money_number(row.get("indicated_Annual_Dividend"))}
+                ]),
+            );
+            insert_calendar_prop(
+                &mut entity,
+                "marketStructureAnalysis",
+                json!({
+                    "alias":"MSA",
+                    "scope":"scheduled dividend event",
+                    "symbol":symbol,
+                    "interpretation":"Ex-dividend dates create mechanical price adjustment and can interact with short interest, options assignment, and dividend-capture flows."
+                }),
+            );
+            push_calendar_keys(
+                &mut entity.properties,
+                vec![
+                    format!("ticker:{}", symbol.to_ascii_lowercase()),
+                    "event:dividend".into(),
+                ],
+            );
+            entities.push(entity);
+            if entities.len() >= limit {
+                return entities;
+            }
+        }
+        return entities;
+    }
+
+    if plugin_id.contains("economic-events") {
+        for row in data
+            .get("rows")
+            .and_then(Value::as_array)
+            .into_iter()
+            .flatten()
+        {
+            let Some(name) = calendar_string(row, "eventName") else {
+                continue;
+            };
+            let country = calendar_string(row, "country").unwrap_or("Global");
+            let time = calendar_string(row, "gmt");
+            let event_date = calendar_target_date(plugin_id, asof);
+            let timestamp = eastern_calendar_timestamp(event_date, time);
+            let id = format!(
+                "economic-{}-{}-{}",
+                event_date.format("%Y%m%d"),
+                time.unwrap_or("1200").replace(':', ""),
+                entities.len()
+            );
+            let mut entity = entity_with_context(
+                id,
+                plugin_id,
+                context,
+                timestamp,
+                format!("{country} {name}"),
+            );
+            entity = finish_calendar_entity(entity, context, "macro-economic-calendar", None);
+            insert_calendar_prop(&mut entity, "eventName", name);
+            insert_calendar_prop(&mut entity, "country", country);
+            insert_calendar_prop(&mut entity, "eventDate", event_date.to_string());
+            insert_calendar_prop(&mut entity, "nasdaqDisplayedTimeEt", time);
+            insert_calendar_prop(
+                &mut entity,
+                "actual",
+                calendar_string(row, "actual").map(strip_markup),
+            );
+            insert_calendar_prop(
+                &mut entity,
+                "consensus",
+                calendar_string(row, "consensus").map(strip_markup),
+            );
+            insert_calendar_prop(
+                &mut entity,
+                "previous",
+                calendar_string(row, "previous").map(strip_markup),
+            );
+            insert_calendar_prop(
+                &mut entity,
+                "description",
+                calendar_string(row, "description").map(strip_markup),
+            );
+            insert_calendar_prop(
+                &mut entity,
+                "marketStructureAnalysis",
+                json!({
+                    "alias":"MSA",
+                    "scope":"scheduled macro catalyst",
+                    "country":country,
+                    "interpretation":"Consensus, actual, and prior values frame macro surprise risk across rates, FX, equities, commodities, and volatility."
+                }),
+            );
+            push_calendar_keys(
+                &mut entity.properties,
+                vec![
+                    format!("country:{}", country.to_ascii_lowercase().replace(' ', "-")),
+                    format!(
+                        "macro-event:{}",
+                        name.to_ascii_lowercase().replace(' ', "-")
+                    ),
+                    "event:macro".into(),
+                ],
+            );
+            entities.push(entity);
+            if entities.len() >= limit {
+                return entities;
+            }
+        }
+        return entities;
+    }
+
+    if plugin_id.contains("ipo") {
+        for status in ["upcoming", "filed", "priced", "withdrawn"] {
+            let rows = data
+                .get(status)
+                .and_then(|value| value.get("rows"))
+                .and_then(Value::as_array);
+            for row in rows.into_iter().flatten() {
+                let symbol = calendar_string(row, "proposedTickerSymbol");
+                let fallback =
+                    calendar_string(row, "companyName").or_else(|| calendar_string(row, "dealID"));
+                let Some(identifier) = symbol.or(fallback) else {
+                    continue;
+                };
+                let company = calendar_string(row, "companyName").unwrap_or(identifier);
+                let date = calendar_string(row, "pricedDate")
+                    .or_else(|| calendar_string(row, "expectedPriceDate"))
+                    .or_else(|| calendar_string(row, "filedDate"))
+                    .or_else(|| calendar_string(row, "withdrawnDate"))
+                    .and_then(mmddyyyy)
+                    .unwrap_or(asof);
+                let mut entity = entity_with_context(
+                    format!("ipo-{status}-{}-{identifier}", date.format("%Y%m%d")),
+                    plugin_id,
+                    context,
+                    calendar_timestamp(date, None),
+                    format!(
+                        "{company} IPO {status}{}",
+                        symbol
+                            .map(|value| format!(" — {value}"))
+                            .unwrap_or_default()
+                    ),
+                );
+                entity = finish_calendar_entity(entity, context, "ipo-calendar", symbol);
+                insert_calendar_prop(&mut entity, "companyName", company);
+                insert_calendar_prop(&mut entity, "ipoStatus", status);
+                insert_calendar_prop(&mut entity, "eventDate", date.to_string());
+                insert_calendar_prop(
+                    &mut entity,
+                    "exchange",
+                    calendar_string(row, "proposedExchange"),
+                );
+                insert_calendar_prop(
+                    &mut entity,
+                    "proposedSharePriceUsd",
+                    money_number(row.get("proposedSharePrice")),
+                );
+                insert_calendar_prop(
+                    &mut entity,
+                    "sharesOffered",
+                    money_number(row.get("sharesOffered")),
+                );
+                insert_calendar_prop(
+                    &mut entity,
+                    "offerAmountUsd",
+                    money_number(row.get("dollarValueOfSharesOffered")),
+                );
+                insert_calendar_prop(
+                    &mut entity,
+                    "keyLevels",
+                    json!([
+                        {"type":"ipo-price","label":"Proposed IPO share price","value":money_number(row.get("proposedSharePrice"))},
+                        {"type":"offer-size","label":"Dollar value of shares offered","value":money_number(row.get("dollarValueOfSharesOffered"))}
+                    ]),
+                );
+                insert_calendar_prop(
+                    &mut entity,
+                    "marketStructureAnalysis",
+                    json!({
+                        "alias":"MSA",
+                        "scope":"equity capital markets issuance",
+                        "symbol":symbol,
+                        "status":status,
+                        "interpretation":"IPO supply, pricing, withdrawals, and filings signal risk appetite and can affect sector liquidity and comparables."
+                    }),
+                );
+                let mut keys = vec![
+                    format!("event:ipo-{status}"),
+                    "event:equity-capital-markets".into(),
+                ];
+                if let Some(symbol) = symbol {
+                    keys.push(format!("ticker:{}", symbol.to_ascii_lowercase()));
+                }
+                push_calendar_keys(&mut entity.properties, keys);
+                entities.push(entity);
+                if entities.len() >= limit {
+                    return entities;
+                }
+            }
+        }
+    }
+    entities
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -384,5 +831,15 @@ mod tests {
             json!("Data Technical News")
         );
         assert_eq!(entities[0].timestamp.hour(), 2);
+    }
+
+    #[test]
+    fn parses_nasdaq_calendars() {
+        let payload = json!({"data":{"asOf":"Mon, Nov 30, 2026","rows":[{"time":"time-pre-market","symbol":"ABC","name":"ABC Corp","marketCap":"$1,000,000","epsForecast":"$0.50","lastYearEPS":"$0.25"}]}});
+        let entities =
+            parse_nasdaq_calendar(&payload, "earth.nasdaq-earnings-calendar", &context(), 10);
+        assert_eq!(entities.len(), 1);
+        assert_eq!(entities[0].properties["symbol"], json!("ABC"));
+        assert_eq!(entities[0].properties["epsForecast"], json!(0.5));
     }
 }

@@ -1,0 +1,65 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "nasdaq-calendar",
+    "headers": {
+      "accept": "application/json, text/plain, */*",
+      "referer": "https://www.nasdaq.com/",
+      "user-agent": "Mozilla/5.0"
+    },
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://api.nasdaq.com/api/calendar/economicevents?date={yyyy-mm-dd}"
+  },
+  "description": "Global macroeconomic events scheduled today with GMT timing, consensus, actual/previous values, surprise framing, MSA, and cross-asset correlations.",
+  "format": "declarative",
+  "id": "earth.nasdaq-economic-events-today",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Nasdaq Economic Events Today",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 80
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Nasdaq New York",
+    "anchorLatitude": 40.756,
+    "anchorLongitude": -73.986,
+    "assetClass": "equities",
+    "correlationKeywords": [
+      "Nasdaq",
+      "earnings",
+      "dividends",
+      "IPO",
+      "economic-calendar"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.nasdaq.com/market-activity",
+    "license": "Nasdaq public market-calendar API response",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.nasdaq-current-headlines",
+      "earth.nasdaq-trading-halts",
+      "earth.cboe-volatility-term-structure"
+    ],
+    "theme": "market-calendar",
+    "updateStrategy": "poll"
+  }
+}

@@ -20,9 +20,10 @@ This document is the durable coordination contract for parallel Devin sessions w
 
 1. Before pushing, fetch and integrate `origin/main`.
 2. If the other session announces a merge window, hold direct pushes until the new head is reported.
-3. Routine version-only conflicts are resolved by taking the incoming feature version and incrementing the local fix patch.
-4. Semantic conflicts must be resolved in favor of existing behavior unless both sessions explicitly agree to a contract change here or in a linked PR discussion.
-5. After integration, rerun validation before pushing.
+3. Before merging, run `python tools/branch_freshness.py` on the branch. It flags files whose branch version lacks content `main` added since the fork point — the signature of stale-base damage that silently reverts concurrent merges at shared merge points. Treat flagged files as semantic conflicts: rebase and confirm each deletion is intentional.
+4. Routine version-only conflicts are resolved by taking the incoming feature version and incrementing the local fix patch.
+5. Semantic conflicts must be resolved in favor of existing behavior unless both sessions explicitly agree to a contract change here or in a linked PR discussion.
+6. After integration, rerun validation before pushing.
 
 ## Communication protocol
 

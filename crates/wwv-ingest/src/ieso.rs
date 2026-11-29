@@ -60,7 +60,7 @@ fn interval_timestamp(date: &str, hour: u32, interval: u32) -> Option<DateTime<U
     }
     let date = NaiveDate::parse_from_str(date, "%Y-%m-%d").ok()?;
     let hour_start = date.and_hms_opt(hour - 1, 0, 0)?;
-    let naive = hour_start + chrono::Duration::minutes((interval - 1) as i64 * 5);
+    let naive = hour_start + chrono::Duration::minutes(interval as i64 * 5);
     let eastern_standard = FixedOffset::west_opt(5 * 60 * 60)?;
     Some(
         eastern_standard
@@ -368,6 +368,11 @@ fn ieso_interval_timestamp(date: &str, hour: u32, interval: u32) -> Option<DateT
             .single()?
             .with_timezone(&Utc),
     )
+}
+
+fn ieso_interval_start_timestamp(date: &str, hour: u32, interval: u32) -> Option<DateTime<Utc>> {
+    let end = ieso_interval_timestamp(date, hour, interval)?;
+    Some(end - chrono::Duration::minutes(5))
 }
 
 fn ieso_stats(values: &[f64]) -> (Option<f64>, Option<f64>, Option<f64>, Option<f64>) {
@@ -764,7 +769,8 @@ pub fn parse_ieso_rt_intertie_lmp(
         let mut rows = lmps
             .iter()
             .filter_map(|(interval, lmp)| {
-                ieso_interval_timestamp(&date, hour, *interval).map(|time| (*interval, time, *lmp))
+                ieso_interval_start_timestamp(&date, hour, *interval)
+                    .map(|time| (*interval, time, *lmp))
             })
             .collect::<Vec<_>>();
         rows.sort_by_key(|r| r.1);

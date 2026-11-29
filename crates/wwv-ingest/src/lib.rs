@@ -48,6 +48,7 @@ mod spp;
 pub mod support;
 pub mod treasury;
 pub mod usgs;
+mod worldbank;
 pub mod xml_feeds;
 pub mod yahoo;
 

@@ -283,6 +283,22 @@ def rss_news_source(id_, name, description, url, category, anchor_label, latitud
 
 
 
+def worldbank_news_source(id_, name, description, content_type, anchor_label, latitude,
+                          longitude, keywords, related_layers, color="#38bdf8"):
+    encoded = content_type.replace(" ", "%20")
+    url = ("https://search.worldbank.org/api/v2/news?format=json&rows=100&"
+           "fct=displayconttype_exact,topic_exact,lang_exact,count_exact,admreg_exact&"
+           f"src=cq55&apilang=en&lang_exact=English&displayconttype_exact={encoded}&os=0")
+    source = rss_news_source(
+        id_, name, description, url, "economic", anchor_label, latitude, longitude,
+        "development-macro", "macro-political-risk", keywords, related_layers, color=color,
+    )
+    source["dataSource"]["format"] = "worldbank-news"
+    source["dataSource"]["pollInterval"] = 3600000
+    source["x-wwv-source"]["license"] = "World Bank public search API; content rights remain with the World Bank"
+    return source
+
+
 def exclude_terms(source, terms):
     source["x-wwv-source"]["excludeKeywords"] = terms
     return source
@@ -1874,6 +1890,10 @@ GLOBAL_MARKET_NEWS_SOURCES = [
     rss_news_source("earth.bis-statistical-release-calendar", "BIS Statistical Release Calendar", "Bank for International Settlements statistical release calendar covering exchange rates, credit, banking, debt securities, derivatives, property, and international macro-financial datasets.", "https://data.bis.org/feed.xml", "economic", "Bank for International Settlements Basel", 47.559, 7.588, "central-bank-statistics", "rates", ["BIS", "statistics", "exchange-rates", "credit", "banking", "debt-securities"], ["earth.bis-fsi-publications", "earth.bis-media-releases", "earth.fed-h10-fx-rates"], color="#facc15"),
     rss_news_source("earth.bank-of-japan-japanese-news", "Bank of Japan Japanese Notices", "Bank of Japan Japanese notices covering monetary policy, market operations, statistics, payments, speeches, and financial-system developments.", "https://www.boj.or.jp/rss/whatsnew.xml", "economic", "Bank of Japan Tokyo", 35.686, 139.769, "central-banks", "japan-rates", ["Bank-of-Japan", "monetary-policy", "JGBs", "yen", "market-operations"], ["earth.bank-of-japan-news", "earth.japan-mof-news", "earth.keylevels-dollar-yen"], color="#ef4444"),
     rss_news_source("earth.bank-of-canada-press", "Bank of Canada Press Releases", "Bank of Canada press releases covering monetary policy, balance-sheet operations, financial-system infrastructure, market facilities, governance, and Canadian rates correlation.", "https://www.bankofcanada.ca/content_type/press/feed/", "economic", "Bank of Canada Ottawa", 45.421, -75.697, "central-banks", "rates", ["Bank-of-Canada", "monetary-policy", "Canadian-rates", "market-operations", "financial-system"], ["earth.bank-of-canada-news", "earth.cftc-canadian-dollar-positioning", "earth.treasury-yield-curve"], color="#facc15"),
+    worldbank_news_source("earth.worldbank-press-releases", "World Bank Press Releases", "World Bank press releases covering development finance, growth, debt, poverty, infrastructure, climate, and country macro risk.", "Press Release", "World Bank Washington DC", 38.897, -77.036, ["World-Bank", "development-finance", "growth", "debt", "poverty", "infrastructure"], ["earth.un-news", "earth.reliefweb-humanitarian-updates", "earth.google-news-central-banks-rates"], color="#38bdf8"),
+    worldbank_news_source("earth.worldbank-feature-stories", "World Bank Feature Stories", "World Bank feature stories covering country development, energy, infrastructure, food security, jobs, climate adaptation, and logistic disruption.", "Feature Story", "World Bank Washington DC", 38.897, -77.036, ["World-Bank", "development", "infrastructure", "energy", "food-security", "jobs"], ["earth.worldbank-press-releases", "earth.reliefweb-humanitarian-updates", "earth.gdacs-alerts"], color="#38bdf8"),
+    worldbank_news_source("earth.worldbank-publications", "World Bank Publications", "World Bank publications covering country economic updates, development research, trade, poverty, debt, infrastructure, and macro-policy analysis.", "Publication", "World Bank Washington DC", 38.897, -77.036, ["World-Bank", "publications", "economic-updates", "trade", "debt", "macro-policy"], ["earth.worldbank-press-releases", "earth.bis-fsi-publications", "earth.google-news-central-banks-rates"], color="#38bdf8"),
+    worldbank_news_source("earth.worldbank-statements", "World Bank Statements", "World Bank official statements and speeches covering global development policy, financing, debt sustainability, crisis response, and institutional governance.", "Statement", "World Bank Washington DC", 38.897, -77.036, ["World-Bank", "statements", "development-policy", "debt-sustainability", "crisis-response"], ["earth.worldbank-press-releases", "earth.un-news", "earth.bis-media-releases"], color="#38bdf8"),
     # Global outlets
     rss_news_source("earth.nyt-world-news", "New York Times World News", "New York Times world headlines geocoded from explicit place mentions for geopolitical and macro risk correlation.", "https://rss.nytimes.com/services/xml/rss/nyt/World.xml", "intelligence", "New York media center", 40.712, -74.006, "world-news", "macro-political-risk", ["world-news", "geopolitics", "United-States"], ["earth.gdelt-global-news-events", "earth.bbc-world-news"]),
     rss_news_source("earth.nyt-business-news", "New York Times Business News", "New York Times business, markets, technology, energy, labor, and trade headlines correlated with macro and market key levels.", "https://rss.nytimes.com/services/xml/rss/nyt/Business.xml", "economic", "New York financial center", 40.706, -74.011, "business-news", "multi-asset", ["business", "markets", "technology", "energy"], ["earth.google-news-world-markets", "earth.keylevels-sp500"]),

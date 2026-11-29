@@ -1,0 +1,65 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "news-rss",
+    "headers": {
+      "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131 Safari/537.36"
+    },
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://www.mining.com/category/markets/feed/"
+  },
+  "description": "MINING.com markets coverage of copper, gold, silver, iron ore, battery metals, mining equities, commodity positioning, price shocks, and supply-demand catalysts.",
+  "format": "declarative",
+  "id": "earth.miningcom-markets-news",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Mining.com Metals Markets News",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Toronto Mining Finance Hub",
+    "anchorLatitude": 43.6532,
+    "anchorLongitude": -79.3832,
+    "assetClass": "commodities",
+    "correlationKeywords": [
+      "copper",
+      "gold",
+      "silver",
+      "iron-ore",
+      "battery-metals",
+      "mining-equities",
+      "commodity-positioning"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.mining.com/category/markets",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.worldbank-exports-gdp",
+      "earth.investing-commodities-news",
+      "earth.oilprice-energy-news"
+    ],
+    "theme": "mining-commodities",
+    "updateStrategy": "poll"
+  }
+}

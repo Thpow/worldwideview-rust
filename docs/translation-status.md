@@ -365,3 +365,5 @@ Do not make this repository public until these gaps are closed or explicitly acc
 - Removed HTTP exposure of the upstream server-only Better Auth verify-password endpoint, preserving catch-all 404 behavior.
 - Corrected the Better Auth production error redirect to upstream HTTP 302 semantics.
 - Aligned sign-up missing-name validation with Better Auth schema error shape while preserving upstream length-only password behavior.
+- Aligned Better Auth credential schema validation for sign-up/sign-in, including exact validation-error composition and sign-up image persistence.
+- Removed the incorrect trusted-origin rejection from sign-up callback URLs because upstream only uses that value for verification links.

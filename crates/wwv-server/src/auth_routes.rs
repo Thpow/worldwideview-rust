@@ -2547,14 +2547,14 @@ async fn generate_one_time_token(
 async fn verify_one_time_token(
     State(state): State<AppState>,
     Json(body): Json<Value>,
-) -> Result<([(header::HeaderName, String); 1], Json<Value>), (StatusCode, Json<Value>)> {
-    let object = json_body_object(&body)?;
+) -> Result<([(header::HeaderName, String); 1], Json<Value>), Response> {
+    let object = json_body_object(&body).map_err(|err| err.into_response())?;
     let mut issues = Vec::new();
     let token_value = required_string_field(object, "token", &mut issues);
     if !issues.is_empty() {
-        return Err(validation_error(issues));
+        return Err(validation_error(issues).into_response());
     }
-    let db = database(&state)?;
+    let db = database(&state).map_err(|err| err.into_response())?;
     let token = token_value.as_deref().unwrap_or_default();
     let identifier = format!("one-time-token:{token}");
     let consumed: Option<(String,)> = sqlx::query_as(
@@ -2569,12 +2569,10 @@ async fn verify_one_time_token(
             "VERIFICATION_LOOKUP_FAILED",
             &err.to_string(),
         )
+        .into_response()
     })?;
     let Some((session_token,)) = consumed else {
-        return Err(plain_message_error(
-            StatusCode::BAD_REQUEST,
-            "Invalid token",
-        ));
+        return Err(plain_message_error(StatusCode::BAD_REQUEST, "Invalid token").into_response());
     };
     let session: Option<wwv_persistence::Session> =
         sqlx::query_as(r#"SELECT id,"userId",token,"expiresAt" FROM session WHERE token=$1"#)
@@ -2587,29 +2585,31 @@ async fn verify_one_time_token(
                     "SESSION_LOOKUP_FAILED",
                     &err.to_string(),
                 )
+                .into_response()
             })?;
     let Some(session) = session else {
-        return Err(plain_message_error(
-            StatusCode::BAD_REQUEST,
-            "Session not found",
-        ));
+        return Err(
+            plain_message_error(StatusCode::BAD_REQUEST, "Session not found").into_response(),
+        );
     };
+    let cookie = session_cookie(&session_token, state.secure_cookies);
     if session.expires_at < Utc::now() {
-        return Err(plain_message_error(
-            StatusCode::BAD_REQUEST,
-            "Session expired",
-        ));
+        let (status, Json(body)) = plain_message_error(StatusCode::BAD_REQUEST, "Session expired");
+        let mut response = (status, Json(body)).into_response();
+        if let Ok(value) = header::HeaderValue::from_str(&cookie) {
+            response.headers_mut().insert(header::SET_COOKIE, value);
+        }
+        return Err(response);
     }
     let user = get_session_user(db.pool(), &session_token)
         .await
         .ok()
         .flatten()
-        .ok_or_else(|| plain_message_error(StatusCode::BAD_REQUEST, "Session not found"))?;
+        .ok_or_else(|| {
+            plain_message_error(StatusCode::BAD_REQUEST, "Session not found").into_response()
+        })?;
     Ok((
-        [(
-            header::SET_COOKIE,
-            session_cookie(&session_token, state.secure_cookies),
-        )],
+        [(header::SET_COOKIE, cookie)],
         Json(json!({"session":session,"user":user})),
     ))
 }

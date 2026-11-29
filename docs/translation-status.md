@@ -397,3 +397,5 @@ Do not make this repository public until these gaps are closed or explicitly acc
 - Matched upstream credential media negotiation, including form-encoded sign-up/sign-in bodies, exact unsupported-media errors, and invalid-JSON failures.
 - Matched Better Auth router-level media parsing and trusted URL enforcement, including global callback/redirect validation before endpoint schemas.
 - Scoped upstream form-CSRF enforcement to credential endpoints after schema validation while keeping router origin validation global.
+- Matched upstream verify-email idempotence so already-verified users are not needlessly updated.
+- Matched upstream trusted-origin wildcard segment semantics and custom-scheme matching rules.

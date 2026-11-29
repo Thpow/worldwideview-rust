@@ -297,7 +297,7 @@ fn expired_dont_remember_cookie(secure: bool) -> String {
     )
 }
 
-fn wildcard_match(pattern: &str, value: &str) -> bool {
+fn wildcard_segment_match(pattern: &str, value: &str) -> bool {
     let pattern = pattern.as_bytes();
     let value = value.as_bytes();
     let (mut pattern_index, mut value_index) = (0usize, 0usize);
@@ -327,6 +327,25 @@ fn wildcard_match(pattern: &str, value: &str) -> bool {
     pattern_index == pattern.len()
 }
 
+fn wildcard_segments_match(pattern: &[&str], value: &[&str]) -> bool {
+    if pattern.is_empty() {
+        return value.is_empty();
+    }
+    if pattern[0] == "**" {
+        return (0..=value.len())
+            .any(|skip| wildcard_segments_match(&pattern[1..], &value[skip..]));
+    }
+    !value.is_empty()
+        && wildcard_segment_match(pattern[0], value[0])
+        && wildcard_segments_match(&pattern[1..], &value[1..])
+}
+
+fn wildcard_match(pattern: &str, value: &str) -> bool {
+    let pattern_segments: Vec<&str> = pattern.split('/').collect();
+    let value_segments: Vec<&str> = value.split('/').collect();
+    wildcard_segments_match(&pattern_segments, &value_segments)
+}
+
 fn normalized_origin(url: &str) -> Option<String> {
     let parsed = url::Url::parse(url).ok()?;
     let scheme = parsed.scheme();
@@ -341,21 +360,41 @@ fn normalized_origin(url: &str) -> Option<String> {
     Some(origin)
 }
 
+fn url_parts(url: &str) -> Option<(String, Option<String>, Option<String>)> {
+    let parsed = url::Url::parse(url).ok()?;
+    let scheme = format!("{}:", parsed.scheme());
+    let host = parsed.host_str().map(|host| {
+        let mut host = host.to_owned();
+        if let Some(port) = parsed.port() {
+            host.push_str(&format!(":{port}"));
+        }
+        host
+    });
+    let origin = if parsed.scheme() == "http" || parsed.scheme() == "https" {
+        host.as_ref().map(|host| format!("{}//{}", scheme, host))
+    } else {
+        None
+    };
+    Some((scheme, host, origin))
+}
+
 fn matches_origin_pattern(url: &str, pattern: &str) -> bool {
-    let Some(origin) = normalized_origin(url) else {
+    if pattern.contains('*') || pattern.contains('?') {
+        let Some((_, host, origin)) = url_parts(url) else {
+            return false;
+        };
+        if pattern.contains("://") {
+            return wildcard_match(pattern, origin.as_deref().unwrap_or(url));
+        }
+        return host.is_some_and(|host| wildcard_match(pattern, &host));
+    }
+    let Some((protocol, _, origin)) = url_parts(url) else {
         return false;
     };
-    if pattern.contains('*') || pattern.contains('?') {
-        if pattern.contains("://") {
-            return wildcard_match(pattern, &origin);
-        }
-        let host = origin
-            .split_once("://")
-            .map(|(_, host)| host)
-            .unwrap_or(origin.as_str());
-        return wildcard_match(pattern, host);
+    if protocol == "http:" || protocol == "https:" {
+        return origin.as_deref() == Some(pattern);
     }
-    pattern == origin
+    url.starts_with(pattern)
 }
 
 fn configured_trusted_origins() -> Vec<String> {
@@ -6310,8 +6349,8 @@ async fn verify_email(
         Err(_) => return Ok(verification_error("INVALID_TOKEN", "Invalid token")),
     };
     let db = database(&state)?;
-    let user_id: Option<String> =
-        sqlx::query_scalar(r#"SELECT id FROM "user" WHERE lower(email)=lower($1)"#)
+    let user_row: Option<(String, bool)> =
+        sqlx::query_as(r#"SELECT id,"emailVerified" FROM "user" WHERE lower(email)=lower($1)"#)
             .bind(&email)
             .fetch_optional(db.pool())
             .await
@@ -6322,20 +6361,22 @@ async fn verify_email(
                     &err.to_string(),
                 )
             })?;
-    let Some(user_id) = user_id else {
+    let Some((user_id, already_verified)) = user_row else {
         return Ok(verification_error("USER_NOT_FOUND", "User not found"));
     };
-    sqlx::query(r#"UPDATE "user" SET "emailVerified"=true,"updatedAt"=now() WHERE id=$1"#)
-        .bind(&user_id)
-        .execute(db.pool())
-        .await
-        .map_err(|err| {
-            error(
-                StatusCode::INTERNAL_SERVER_ERROR,
-                "USER_UPDATE_FAILED",
-                &err.to_string(),
-            )
-        })?;
+    if !already_verified {
+        sqlx::query(r#"UPDATE "user" SET "emailVerified"=true,"updatedAt"=now() WHERE id=$1"#)
+            .bind(&user_id)
+            .execute(db.pool())
+            .await
+            .map_err(|err| {
+                error(
+                    StatusCode::INTERNAL_SERVER_ERROR,
+                    "USER_UPDATE_FAILED",
+                    &err.to_string(),
+                )
+            })?;
+    }
     if let Some(url) = callback_url.filter(|url| !url.is_empty()) {
         let mut response = StatusCode::FOUND.into_response();
         response.headers_mut().insert(
@@ -7639,7 +7680,7 @@ pub fn auth_router() -> Router<AppState> {
 
 #[cfg(test)]
 mod tests {
-    use super::{session_cookie, verify_cookie_value};
+    use super::{matches_origin_pattern, session_cookie, verify_cookie_value, wildcard_match};
 
     #[test]
     fn secure_session_cookie_uses_better_auth_prefix() {
@@ -7663,5 +7704,35 @@ mod tests {
         assert!(value.starts_with("token."));
         assert_eq!(verify_cookie_value(value).as_deref(), Some("token"));
         assert!(!cookie.contains("; Secure"));
+    }
+
+    #[test]
+    fn wildcard_match_does_not_cross_path_separators() {
+        assert!(wildcard_match(
+            "https://*.example.com",
+            "https://app.example.com"
+        ));
+        assert!(!wildcard_match(
+            "https://*.example.com",
+            "https://example.com"
+        ));
+        assert!(!wildcard_match("https://*", "https://evil/example"));
+    }
+
+    #[test]
+    fn trusted_origin_patterns_match_upstream_scheme_rules() {
+        assert!(matches_origin_pattern(
+            "https://app.example.com/path",
+            "https://*.example.com"
+        ));
+        assert!(!matches_origin_pattern(
+            "https://app.example.com.evil/path",
+            "https://*.example.com"
+        ));
+        assert!(matches_origin_pattern("custom://host/path", "custom://"));
+        assert!(!matches_origin_pattern(
+            "custom://host/path",
+            "https://host"
+        ));
     }
 }

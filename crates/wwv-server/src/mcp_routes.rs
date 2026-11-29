@@ -1139,12 +1139,31 @@ async fn mcp_post(
                         ));
                     }
                     let all = state.store.layer_entities(plugin_id);
-                    let count = all.len();
+                    let captured_at = all
+                        .iter()
+                        .map(|entity| entity.timestamp)
+                        .max()
+                        .map(|ts| ts.to_rfc3339());
+                    if all.is_empty() {
+                        let mut payload = json!({"success":true,"entities":[],"count":0,"emptyReason":"no_data_matches"});
+                        if let Some(captured) = &captured_at {
+                            payload["capturedAt"] = json!(captured);
+                        }
+                        return Ok(text_result(id, payload));
+                    }
+                    let total = all.len();
+                    let truncated = total > 200;
                     let entities = all.into_iter().take(200).collect::<Vec<_>>();
-                    Ok(text_result(
-                        id,
-                        json!({"success":true,"data":{"pluginId":plugin_id,"entities":entities,"count":entities.len(),"truncated":count>200}}),
-                    ))
+                    let count = entities.len();
+                    let mut payload = json!({"success":true,"entities":entities,"count":count});
+                    if truncated {
+                        payload["truncated"] = json!(true);
+                        payload["totalMatched"] = json!(total);
+                    }
+                    if let Some(captured) = &captured_at {
+                        payload["capturedAt"] = json!(captured);
+                    }
+                    Ok(text_result(id, payload))
                 }
                 "set_filter" => {
                     let Some(plugin_id) = args.get("pluginId").and_then(Value::as_str) else {

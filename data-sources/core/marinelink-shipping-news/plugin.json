@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://www.marinelink.com/rss"
+  },
+  "description": "MarineLink maritime, offshore, shipping, shipbuilding, port and marine-engineering news correlated with global trade, energy logistics and chokepoint risk.",
+  "format": "declarative",
+  "id": "earth.marinelink-shipping-news",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "MarineLink Maritime and Shipping News",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "New York maritime media center",
+    "anchorLatitude": 40.706,
+    "anchorLongitude": -74.011,
+    "assetClass": "shipping",
+    "correlationKeywords": [
+      "shipping",
+      "shipbuilding",
+      "ports",
+      "offshore"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https:/",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.hormuz-strait-live-traffic",
+      "earth.digitraffic-ais-vessels"
+    ],
+    "theme": "maritime-logistics",
+    "updateStrategy": "poll"
+  }
+}

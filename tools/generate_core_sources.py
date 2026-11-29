@@ -4251,6 +4251,46 @@ NEWS_AND_TRADING_SOURCES.append(metno_weather_source(
     'MET Norway forecast for Bangladesh rice production with monsoon rainfall, flooding, heat, food-security and global rice correlations.', 'Bangladesh rice production hub', 23.81, 90.41, 'agricultural-commodity',
     ['rice', 'Bangladesh', 'monsoon', 'food-security'], ['earth.cftc-rough-rice-positioning', 'earth.reliefweb-humanitarian-updates'], color='#84cc16',
 ))
+NEWS_AND_TRADING_SOURCES.append(rss_news_source(
+    'earth.reinsurance-news-market', 'Reinsurance News Market Coverage',
+    'Reinsurance and insurance-linked securities market news covering catastrophe risk, pricing, capital flows, losses, and trading-relevant insurance correlations.', 'https://www.reinsurancene.ws/feed/', 'economic', 'Bermuda reinsurance market', 32.294, -64.783,
+    'insurance-markets', 'insurance-risk', ['reinsurance', 'ILS', 'catastrophe-risk', 'insurance'], ['earth.kalshi-hurricane-risk-markets', 'earth.nhc-active-tropical-cyclones'], color='#38bdf8',
+))
+NEWS_AND_TRADING_SOURCES.append(rss_news_source(
+    'earth.artemis-catastrophe-insurance-news', 'Artemis Catastrophe Bond and ILS News',
+    'Artemis catastrophe bond, insurance-linked securities, reinsurance and risk-transfer news correlated with hurricanes, earthquakes, disaster losses and alternative-capital markets.', 'https://www.artemis.bm/feed/', 'economic', 'Bermuda insurance-linked securities market', 32.294, -64.783,
+    'insurance-linked-securities', 'insurance-risk', ['catastrophe-bonds', 'ILS', 'reinsurance', 'disaster-risk'], ['earth.kalshi-hurricane-risk-markets', 'earth.usgs-significant-earthquakes-week'], color='#38bdf8',
+))
+NEWS_AND_TRADING_SOURCES.append(rss_news_source(
+    'earth.insurancejournal-us-market-news', 'Insurance Journal US Market News',
+    'US insurance market news covering catastrophe losses, casualty/property pricing, litigation, regulation, and insurance-sector trading correlations.', 'https://www.insurancejournal.com/feed/', 'economic', 'New York insurance market', 40.706, -74.011,
+    'insurance-markets', 'insurance-risk', ['insurance', 'underwriting', 'catastrophe-losses', 'regulation'], ['earth.nhc-active-tropical-cyclones', 'earth.usgs-significant-earthquakes-week'], color='#60a5fa',
+))
+NEWS_AND_TRADING_SOURCES.append(rss_news_source(
+    'earth.marinelink-shipping-news', 'MarineLink Maritime and Shipping News',
+    'MarineLink maritime, offshore, shipping, shipbuilding, port and marine-engineering news correlated with global trade, energy logistics and chokepoint risk.', 'https://www.marinelink.com/rss', 'economic', 'New York maritime media center', 40.706, -74.011,
+    'maritime-logistics', 'shipping', ['shipping', 'shipbuilding', 'ports', 'offshore'], ['earth.hormuz-strait-live-traffic', 'earth.digitraffic-ais-vessels'], color='#22d3ee',
+))
+NEWS_AND_TRADING_SOURCES.append(rss_news_source(
+    'earth.powertechnology-power-news', 'Power Technology Global Power News',
+    'Power Technology generation, grid, nuclear, renewables, power-market and utility-infrastructure news correlated with energy prices, weather and power-demand layers.', 'https://www.power-technology.com/feed/', 'economic', 'London energy media center', 51.507, -0.128,
+    'power-infrastructure', 'energy-commodity', ['power', 'utilities', 'nuclear', 'renewables'], ['earth.wri-power-plants', 'earth.elexon-gb-system-prices'], color='#f97316',
+))
+NEWS_AND_TRADING_SOURCES.append(rss_news_source(
+    'earth.naturalgasintel-market-news', 'Natural Gas Intelligence Market News',
+    'Natural Gas Intelligence North American gas market, pipeline, LNG, storage, basis and power-demand news correlated with Henry Hub key levels and weather-driven energy trading.', 'https://www.naturalgasintel.com/feed/', 'economic', 'Houston natural gas market', 29.76, -95.369,
+    'natural-gas-markets', 'energy-commodity', ['natural-gas', 'LNG', 'pipelines', 'Henry-Hub'], ['earth.keylevels-natural-gas', 'earth.eia-weekly-natural-gas-storage'], color='#f97316',
+))
+NEWS_AND_TRADING_SOURCES.append(rss_news_source(
+    'earth.farmprogress-us-crop-news', 'Farm Progress US Crop News',
+    'Farm Progress US crop, weather, grain-market, input-cost and farm-policy news correlated with corn, wheat, soybean positioning and US crop-weather forecasts.', 'https://www.farmprogress.com/rss.xml', 'economic', 'US Midwest agricultural center', 41.586, -93.625,
+    'agricultural-markets', 'agricultural-commodity', ['corn', 'soybeans', 'wheat', 'farm-policy'], ['earth.keylevels-corn', 'earth.nws-iowa-corn-weather'], color='#84cc16',
+))
+NEWS_AND_TRADING_SOURCES.append(rss_news_source(
+    'earth.agriland-ireland-agriculture-news', 'Agriland Ireland Agriculture News',
+    'Irish and European agriculture news covering dairy, livestock, crops, farm inputs, weather and food-production correlations.', 'https://www.agriland.ie/feed/', 'economic', 'Dublin agricultural media center', 53.349, -6.26,
+    'european-agriculture', 'agricultural-commodity', ['Ireland', 'agriculture', 'dairy', 'livestock'], ['earth.keylevels-wheat', 'earth.metno-france-wheat-weather'], color='#84cc16',
+))
 SOURCES.extend(NEWS_AND_TRADING_SOURCES)
 
 

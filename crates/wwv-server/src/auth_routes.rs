@@ -4709,6 +4709,13 @@ async fn admin_remove_user(
             "You cannot remove yourself",
         ));
     }
+    if user_row_by_id(db.pool(), user_id).await.is_none() {
+        return Err(error(
+            StatusCode::NOT_FOUND,
+            "USER_NOT_FOUND",
+            "User not found",
+        ));
+    }
     sqlx::query(r#"DELETE FROM member WHERE "userId"=$1"#)
         .bind(user_id)
         .execute(db.pool())
@@ -5447,6 +5454,20 @@ async fn admin_set_user_password(
             "userId and newPassword are required",
         ));
     }
+    if password.len() < 8 {
+        return Err(error(
+            StatusCode::BAD_REQUEST,
+            "PASSWORD_TOO_SHORT",
+            "Password too short",
+        ));
+    }
+    if password.len() > 128 {
+        return Err(error(
+            StatusCode::BAD_REQUEST,
+            "PASSWORD_TOO_LONG",
+            "Password too long",
+        ));
+    }
     if user_row_by_id(db.pool(), user_id).await.is_none() {
         return Err(error(
             StatusCode::NOT_FOUND,
@@ -5454,7 +5475,7 @@ async fn admin_set_user_password(
             "User not found",
         ));
     }
-    let hash = hash_password(password).map_err(|err| {
+    let hash = hash_password_unchecked(password).map_err(|err| {
         error(
             StatusCode::BAD_REQUEST,
             "INVALID_PASSWORD",

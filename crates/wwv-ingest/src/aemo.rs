@@ -472,6 +472,38 @@ fn max_abs_ramp(series: &[(DateTime<Utc>, f64)]) -> Option<f64> {
         .max_by(|left, right| left.partial_cmp(right).unwrap_or(std::cmp::Ordering::Equal))
 }
 
+fn predispatch_directional_limit(
+    flow: f64,
+    export_limit: Option<f64>,
+    import_limit: Option<f64>,
+) -> Option<f64> {
+    let same_direction = [export_limit, import_limit]
+        .into_iter()
+        .flatten()
+        .filter(|limit| {
+            if flow > 0.0 {
+                *limit >= 0.0
+            } else if flow < 0.0 {
+                *limit <= 0.0
+            } else {
+                true
+            }
+        })
+        .map(f64::abs)
+        .filter(|limit| *limit != 0.0)
+        .collect::<Vec<_>>();
+    same_direction
+        .into_iter()
+        .min_by(|left, right| left.partial_cmp(right).unwrap_or(std::cmp::Ordering::Equal))
+        .or_else(|| {
+            if flow >= 0.0 {
+                export_limit.map(f64::abs)
+            } else {
+                import_limit.map(f64::abs)
+            }
+        })
+}
+
 pub fn parse_aemo_predispatch(
     bytes: &[u8],
     plugin_id: &str,
@@ -732,11 +764,8 @@ pub fn parse_aemo_predispatch(
         let utilization_rows = flows
             .iter()
             .filter_map(|(timestamp, flow, export_limit, import_limit)| {
-                let directional_limit = if *flow >= 0.0 {
-                    export_limit.map(f64::abs)
-                } else {
-                    import_limit.map(f64::abs)
-                };
+                let directional_limit =
+                    predispatch_directional_limit(*flow, *export_limit, *import_limit);
                 directional_limit.and_then(|limit| {
                     (limit != 0.0).then_some((*timestamp, flow.abs() / limit, limit))
                 })
@@ -857,8 +886,8 @@ mod tests {
         let data =
             br#"D,PREDISPATCH,REGION_PRICES,,,,NSW1,,,50,,,,,,,,,,,,,,,,,,,2026/11/29 11:30:00
 D,PREDISPATCH,REGION_PRICES,,,,NSW1,,,320,,,,,,,,,,,,,,,,,,,2026/11/29 12:00:00
-D,PREDISPATCH,INTERCONNECTOR_SOLN,,,,NSW1-QLD1,,,100,,,20,0,,2026/11/29 11:30:00,200,-220
-D,PREDISPATCH,INTERCONNECTOR_SOLN,,,,NSW1-QLD1,,,190,,,45,0,,2026/11/29 12:00:00,200,-220
+D,PREDISPATCH,INTERCONNECTOR_SOLN,,,,NSW1-QLD1,,,,100,,20,0,,2026/11/29 11:30:00,200,-220
+D,PREDISPATCH,INTERCONNECTOR_SOLN,,,,NSW1-QLD1,,,,-533,,45,0,,2026/11/29 12:00:00,-533,-808
 "#;
         let entities = parse_aemo_predispatch(data, "test", &ctx(), 10);
         assert_eq!(entities.len(), 2);
@@ -878,7 +907,7 @@ D,PREDISPATCH,INTERCONNECTOR_SOLN,,,,NSW1-QLD1,,,190,,,45,0,,2026/11/29 12:00:00
             .unwrap();
         assert_eq!(
             link.properties["maximumForwardLimitUtilization"],
-            json!(0.95)
+            json!(1.0)
         );
         assert_eq!(
             link.properties["forwardCongestionState"],

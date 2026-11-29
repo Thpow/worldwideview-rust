@@ -862,12 +862,15 @@ pub fn parse_timestamp_str(raw: &str) -> Option<DateTime<Utc>> {
             return Some(DateTime::from_naive_utc_and_offset(timestamp, Utc));
         }
     }
-    for format in ["%Y-%m-%d", "%b %d, %Y"] {
-        if let Ok(date) = NaiveDate::parse_from_str(raw, format) {
-            return date
-                .and_hms_opt(12, 0, 0)
-                .map(|timestamp| DateTime::from_naive_utc_and_offset(timestamp, Utc));
-        }
+    if let Ok(date) = NaiveDate::parse_from_str(raw, "%Y-%m-%d") {
+        return date
+            .and_hms_opt(0, 0, 0)
+            .map(|timestamp| DateTime::from_naive_utc_and_offset(timestamp, Utc));
+    }
+    if let Ok(date) = NaiveDate::parse_from_str(raw, "%b %d, %Y") {
+        return date
+            .and_hms_opt(12, 0, 0)
+            .map(|timestamp| DateTime::from_naive_utc_and_offset(timestamp, Utc));
     }
     None
 }

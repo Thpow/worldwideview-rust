@@ -278,7 +278,11 @@ mod tests {
         assert_eq!(entities[0].timestamp.month(), 11);
         assert_eq!(entities[0].timestamp.day(), 25);
 
-        for (raw, day) in [("Nov 25, 2026", 25), ("Tue, 08/25/2026 - 12:00", 25)] {
+        for (raw, day) in [
+            ("Nov 25, 2026", 25),
+            ("Tue, 08/25/2026 - 12:00", 25),
+            ("2026-11-25", 25),
+        ] {
             let xml = format!("<rss version='2.0'><channel><item><title>FINRA notice</title><link>https://example.test/f</link><pubDate>{raw}</pubDate></item></channel></rss>");
             let entities = parse_news_rss(&xml, "test.news", &context(), 10, None);
             assert_eq!(entities.len(), 1);
@@ -286,6 +290,9 @@ mod tests {
             assert_eq!(entities[0].timestamp.day(), day);
             if raw == "Nov 25, 2026" {
                 assert_eq!(entities[0].timestamp.hour(), 12);
+            }
+            if raw == "2026-11-25" {
+                assert_eq!(entities[0].timestamp.hour(), 0);
             }
         }
     }

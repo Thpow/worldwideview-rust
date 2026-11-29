@@ -911,17 +911,21 @@ fn valid_email(email: &str) -> bool {
 }
 
 fn request_session_metadata(headers: &HeaderMap) -> (Option<String>, Option<String>) {
-    let forwarded = headers
-        .get("x-forwarded-for")
-        .and_then(|value| value.to_str().ok())
-        .map(|value| {
-            value
-                .split(',')
-                .map(str::trim)
-                .filter(|value| !value.is_empty())
-                .collect::<Vec<_>>()
-        })
-        .unwrap_or_default();
+    let forwarded = if crate::rate_limit::forwarded_headers_trusted() {
+        headers
+            .get("x-forwarded-for")
+            .and_then(|value| value.to_str().ok())
+            .map(|value| {
+                value
+                    .split(',')
+                    .map(str::trim)
+                    .filter(|value| !value.is_empty())
+                    .collect::<Vec<_>>()
+            })
+            .unwrap_or_default()
+    } else {
+        Vec::new()
+    };
     let mut ip = (forwarded.len() == 1)
         .then(|| {
             forwarded[0]

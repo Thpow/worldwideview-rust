@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://www.stattimes.com/feed/"
+  },
+  "description": "STAT Times air cargo, aviation logistics, freight forwarding, airport cargo and supply-chain news correlated with cargo aviation and global trade.",
+  "format": "declarative",
+  "id": "earth.stattimes-aircargo-news",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "STAT Times Air Cargo News",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#38bdf8",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/aviation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Mumbai air-cargo media center",
+    "anchorLatitude": 19.076,
+    "anchorLongitude": 72.877,
+    "assetClass": "shipping",
+    "correlationKeywords": [
+      "air-cargo",
+      "freight-forwarding",
+      "logistics",
+      "aviation"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.stattimes.com",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.aircargoweek-cargo-news",
+      "earth.theloadstar-logistics-news"
+    ],
+    "theme": "air-cargo-logistics",
+    "updateStrategy": "poll"
+  }
+}

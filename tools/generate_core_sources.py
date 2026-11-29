@@ -4291,6 +4291,61 @@ NEWS_AND_TRADING_SOURCES.append(rss_news_source(
     'Irish and European agriculture news covering dairy, livestock, crops, farm inputs, weather and food-production correlations.', 'https://www.agriland.ie/feed/', 'economic', 'Dublin agricultural media center', 53.349, -6.26,
     'european-agriculture', 'agricultural-commodity', ['Ireland', 'agriculture', 'dairy', 'livestock'], ['earth.keylevels-wheat', 'earth.metno-france-wheat-weather'], color='#84cc16',
 ))
+NEWS_AND_TRADING_SOURCES.append(rss_news_source(
+    'earth.theloadstar-logistics-news', 'The Loadstar Logistics News',
+    'The Loadstar freight, container shipping, air cargo, forwarding, supply-chain and logistics-market news correlated with ports, vessels, cargo aviation and global trade.', 'https://theloadstar.com/feed/', 'economic', 'London logistics media center', 51.507, -0.128,
+    'logistics-markets', 'shipping', ['container-shipping', 'air-cargo', 'freight', 'supply-chain'], ['earth.freightwaves-logistics-news', 'earth.hormuz-strait-live-traffic'], color='#22d3ee',
+))
+NEWS_AND_TRADING_SOURCES.append(rss_news_source(
+    'earth.logisticsmanager-freight-news', 'Logistics Manager Freight News',
+    'Logistics Manager supply-chain, warehousing, freight, transport and distribution news correlated with logistics volumes, shipping disruption and industrial demand.', 'https://www.logisticsmanager.com/feed/', 'economic', 'London logistics media center', 51.507, -0.128,
+    'logistics-markets', 'shipping', ['logistics', 'warehousing', 'freight', 'distribution'], ['earth.theloadstar-logistics-news', 'earth.freightwaves-logistics-news'], color='#22d3ee',
+))
+NEWS_AND_TRADING_SOURCES.append(rss_news_source(
+    'earth.aerotime-aviation-news', 'AeroTime Aviation News',
+    'AeroTime airline, aircraft, airport, aerospace and aviation-market news correlated with cargo-aircraft traffic, airport disruptions, defense aerospace and travel demand.', 'https://www.aerotime.aero/feed', 'economic', 'London aviation media center', 51.507, -0.128,
+    'aviation-markets', 'industrial-equity', ['airlines', 'airports', 'aerospace', 'aviation'], ['earth.aviationweek-aerospace-news', 'earth.flightglobal-aviation-news'], color='#60a5fa',
+))
+NEWS_AND_TRADING_SOURCES.append(rss_news_source(
+    'earth.aviation24-airline-news', 'Aviation24 Airline News',
+    'Aviation24 airline, airport, aircraft and route-development news correlated with passenger demand, cargo aviation, airport disruption and aerospace supply chains.', 'https://www.aviation24.be/feed/', 'economic', 'Brussels aviation media center', 50.85, 4.352,
+    'aviation-markets', 'industrial-equity', ['airlines', 'airports', 'routes', 'aviation'], ['earth.aerotime-aviation-news', 'earth.flightglobal-aviation-news'], color='#60a5fa',
+))
+NEWS_AND_TRADING_SOURCES.append(rss_news_source(
+    'earth.aircargoweek-cargo-news', 'Air Cargo Week News',
+    'Air Cargo Week freight aviation, airport cargo, logistics, capacity and supply-chain news correlated with cargo-aircraft traffic and global trade.', 'https://www.aircargoweek.com/feed/', 'economic', 'London air-cargo media center', 51.507, -0.128,
+    'air-cargo-logistics', 'shipping', ['air-cargo', 'freight', 'airports', 'supply-chain'], ['earth.aircargonews-cargo-news', 'earth.theloadstar-logistics-news'], color='#22d3ee',
+))
+NEWS_AND_TRADING_SOURCES.append(rss_news_source(
+    'earth.stattimes-aircargo-news', 'STAT Times Air Cargo News',
+    'STAT Times air cargo, aviation logistics, freight forwarding, airport cargo and supply-chain news correlated with cargo aviation and global trade.', 'https://www.stattimes.com/feed/', 'economic', 'Mumbai air-cargo media center', 19.076, 72.877,
+    'air-cargo-logistics', 'shipping', ['air-cargo', 'freight-forwarding', 'logistics', 'aviation'], ['earth.aircargoweek-cargo-news', 'earth.theloadstar-logistics-news'], color='#22d3ee',
+))
+NEWS_AND_TRADING_SOURCES.append(rss_news_source(
+    'earth.globalrailnews-rail-news', 'Global Rail News',
+    'Global Rail News passenger/freight rail, infrastructure, rolling-stock and rail-policy coverage correlated with logistics, industrial demand and transportation disruption.', 'https://www.globalrailnews.com/feed/', 'economic', 'London rail media center', 51.507, -0.128,
+    'rail-logistics', 'industrial-equity', ['rail', 'freight', 'infrastructure', 'transport'], ['earth.freightwaves-logistics-news', 'earth.theloadstar-logistics-news'], color='#a3e635',
+))
+NEWS_AND_TRADING_SOURCES.append(rss_news_source(
+    'earth.energystorage-news', 'Energy Storage News',
+    'Energy-storage.news battery storage, grid flexibility, renewable integration, utility-scale storage and power-market infrastructure news correlated with power prices and energy transition.', 'https://www.energy-storage.news/feed/', 'economic', 'London energy media center', 51.507, -0.128,
+    'energy-storage', 'energy-commodity', ['batteries', 'energy-storage', 'grid', 'renewables'], ['earth.wri-power-plants', 'earth.metno-germany-power-weather'], color='#f97316',
+))
+NEWS_AND_TRADING_SOURCES.append(rss_news_source(
+    'earth.immining-mining-news', 'International Mining News',
+    'International Mining underground/surface mining technology, equipment, automation, safety and project news correlated with metals production and mining supply chains.', 'https://im-mining.com/feed/', 'economic', 'London mining media center', 51.507, -0.128,
+    'mining-operations', 'metals-commodity', ['mining', 'equipment', 'automation', 'metals'], ['earth.miningcom-global-news', 'earth.keylevels-copper'], color='#fb923c',
+))
+NEWS_AND_TRADING_SOURCES.append(rss_news_source(
+    'earth.miningtechnology-mining-news', 'Mining Technology News',
+    'Mining Technology project, commodity, equipment, regulation and mine-operations news correlated with metals, critical minerals and mining-equity risk.', 'https://www.mining-technology.com/feed/', 'economic', 'London mining media center', 51.507, -0.128,
+    'mining-markets', 'metals-commodity', ['mining', 'critical-minerals', 'metals', 'projects'], ['earth.miningcom-global-news', 'earth.keylevels-copper'], color='#fb923c',
+))
+NEWS_AND_TRADING_SOURCES.append(rss_news_source(
+    'earth.utilitydive-power-news', 'Utility Dive Power Market News',
+    'Utility Dive utility regulation, grid reliability, power markets, renewables, transmission and electricity-policy news correlated with power prices, weather and infrastructure.', 'https://www.utilitydive.com/feeds/news/', 'economic', 'Washington energy policy center', 38.895, -77.036,
+    'power-markets', 'energy-commodity', ['utilities', 'power-markets', 'grid', 'renewables'], ['earth.wri-power-plants', 'earth.elexon-gb-system-prices'], color='#f97316',
+))
 SOURCES.extend(NEWS_AND_TRADING_SOURCES)
 
 

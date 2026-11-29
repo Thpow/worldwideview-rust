@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://www.aerotime.aero/feed"
+  },
+  "description": "AeroTime airline, aircraft, airport, aerospace and aviation-market news correlated with cargo-aircraft traffic, airport disruptions, defense aerospace and travel demand.",
+  "format": "declarative",
+  "id": "earth.aerotime-aviation-news",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "AeroTime Aviation News",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#38bdf8",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/aviation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "London aviation media center",
+    "anchorLatitude": 51.507,
+    "anchorLongitude": -0.128,
+    "assetClass": "industrial-equity",
+    "correlationKeywords": [
+      "airlines",
+      "airports",
+      "aerospace",
+      "aviation"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https:/",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.aviationweek-aerospace-news",
+      "earth.flightglobal-aviation-news"
+    ],
+    "theme": "aviation-markets",
+    "updateStrategy": "poll"
+  }
+}

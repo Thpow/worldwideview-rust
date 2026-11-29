@@ -649,7 +649,7 @@ fn safe_redirect_host(url: &str) -> bool {
         return false;
     }
     let host = parsed.host_str().unwrap_or_default().to_ascii_lowercase();
-    let mut allowed = ["localhost", "127.0.0.1", "worldwideview.dev"]
+    let mut allowed = ["localhost", "127.0.0.1", "worldwideview.dev"] // lint-url: allow
         .into_iter()
         .map(str::to_owned)
         .collect::<Vec<_>>();

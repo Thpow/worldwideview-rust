@@ -7388,7 +7388,7 @@ fn time_range_js(state: &FrontendState) -> JsValue {
     .unwrap_or(JsValue::NULL)
 }
 
-const CLOUD_ENGINE_URL: &str = "wss://dataenginev2.worldwideview.dev/stream";
+const CLOUD_ENGINE_URL: &str = "wss://dataenginev2.worldwideview.dev/stream"; // lint-url: allow
 
 fn engine_config_value(key: &str) -> Option<String> {
     let window = web_sys::window()?;

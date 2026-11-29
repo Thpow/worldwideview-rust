@@ -128,7 +128,7 @@ pub fn validate_manifest_value(manifest: &Value) -> ValidationResult {
                     && bytes.get(1) != Some(&b'\\'));
             if !is_relative && !entry_host_allowed(entry) {
                 errors.push(
-                    "entry URL must be a relative path, CDN, localhost, or worldwideview.dev domain"
+                    "entry URL must be a relative path, CDN, localhost, or worldwideview.dev domain"  // lint-url: allow
                         .into(),
                 );
             }

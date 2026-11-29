@@ -86,7 +86,7 @@ The upstream application exposes roughly these API families. Each requires contr
 - [ ] Extension plugins and extension packs.
 - [ ] Marketplace registry synchronization with signed trust metadata.
 - [ ] Plugin installation, uninstallation, update, rollback, and local sideloading.
-- [ ] Plugin-authoring CLI workflows.
+- [x] Plugin-authoring CLI workflows.
 
 ## Security and production readiness
 

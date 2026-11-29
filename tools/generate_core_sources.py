@@ -3375,6 +3375,35 @@ NEWS_AND_TRADING_SOURCES.append(hormuz_ships_source(
     'Live general-cargo vessels around the Strait of Hormuz with positions, course, destination, flag, and regional-trade correlations.', '?category=General%20Cargo',
     ['general-cargo', 'shipping', 'regional-trade', 'Hormuz'], ['earth.gcaptain-maritime-news', 'earth.seatrade-maritime-news'], color='#22c55e',
 ))
+
+def hormuz_crossings_source(id_, name, description, query, keywords, related_layers,
+                            color="#38bdf8"):
+    url = "https://hormuz.data-tracking.net/api/crossings" + query
+    return contextualize(
+        manifest(
+            id_, name, description, "maritime", url, "hormuz-crossings", 300000, color, 500,
+            homepage="https://hormuz.data-tracking.net/",
+            license_name="Strait of Hormuz Ship Monitor free public JSON API; no key required",
+        ),
+        "Strait of Hormuz maritime chokepoint", 26.566, 56.250,
+        "maritime-chokepoints", "energy-logistics", keywords, related_layers,
+    )
+
+NEWS_AND_TRADING_SOURCES.append(hormuz_crossings_source(
+    'earth.hormuz-transit-crossings', 'Hormuz Transit Crossings',
+    'Detected vessel transits through the Strait of Hormuz with direction, zone sequence, crossing gap, vessel class, tonnage, destination, and energy-chokepoint correlations.', '',
+    ['Hormuz', 'transit-crossings', 'oil-shipping', 'maritime-chokepoint'], ['earth.hormuz-strait-live-traffic', 'earth.hormuz-crude-oil-tankers', 'earth.polymarket-oil-shipping-risk', 'earth.keylevels-wti-crude'], color='#38bdf8',
+))
+NEWS_AND_TRADING_SOURCES.append(hormuz_crossings_source(
+    'earth.hormuz-inbound-crossings', 'Hormuz Inbound Crossings',
+    'Detected inbound vessel transits from the Gulf of Oman into the Persian Gulf with crossing gaps, vessel class, tonnage, destination, and energy-logistics correlations.', '?direction=inbound',
+    ['Hormuz', 'inbound-shipping', 'oil-shipping', 'maritime-chokepoint'], ['earth.hormuz-transit-crossings', 'earth.hormuz-crude-oil-tankers', 'earth.keylevels-wti-crude'], color='#22c55e',
+))
+NEWS_AND_TRADING_SOURCES.append(hormuz_crossings_source(
+    'earth.hormuz-outbound-crossings', 'Hormuz Outbound Crossings',
+    'Detected outbound vessel transits from the Persian Gulf toward the Gulf of Oman with crossing gaps, vessel class, tonnage, destination, and energy-logistics correlations.', '?direction=outbound',
+    ['Hormuz', 'outbound-shipping', 'oil-shipping', 'maritime-chokepoint'], ['earth.hormuz-transit-crossings', 'earth.hormuz-crude-oil-tankers', 'earth.keylevels-wti-crude'], color='#f97316',
+))
 SOURCES.extend(NEWS_AND_TRADING_SOURCES)
 
 

@@ -25,6 +25,7 @@ use crate::finra::parse_finra_short_volume;
 use crate::fred::parse_fred_series;
 use crate::gateio::parse_gateio_futures_positioning;
 use crate::gdelt::parse_gdelt_events;
+use crate::hormuz::parse_hormuz_crossings;
 use crate::htx::parse_htx_futures_positioning;
 use crate::ieso::{
     parse_ieso_adequacy, parse_ieso_da_intertie_lmp, parse_ieso_da_zonal_price,
@@ -1509,6 +1510,21 @@ fn parser_for_manifest(manifest: &PluginManifest) -> Result<BytesParser, String>
                 &context,
                 &dataset_kind,
                 limit,
+            ))
+        }));
+    }
+
+    if format == "hormuz-crossings" {
+        let context =
+            context_from_metadata(manifest.source_metadata.as_ref()).ok_or_else(|| {
+                "hormuz-crossings sources require x-wwv-source anchorLatitude and anchorLongitude"
+                    .to_owned()
+            })?;
+        return Ok(Arc::new(move |bytes| {
+            let payload: Value = serde_json::from_slice(bytes)
+                .map_err(|error| IngestError::Malformed(error.to_string()))?;
+            Ok(parse_hormuz_crossings(
+                &payload, &plugin_id, &context, limit,
             ))
         }));
     }

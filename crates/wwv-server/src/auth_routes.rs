@@ -2389,75 +2389,6 @@ async fn claim_better_auth_api_key_usage(
         .ok_or_else(|| api_key_error(StatusCode::UNAUTHORIZED, "INVALID_API_KEY"))
 }
 
-async fn verify_better_auth_api_key(
-    State(state): State<AppState>,
-    Json(body): Json<Value>,
-) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
-    let db = database(&state)?;
-    let key = body
-        .get("key")
-        .and_then(Value::as_str)
-        .ok_or_else(|| api_key_error(StatusCode::BAD_REQUEST, "INVALID_API_KEY"))?;
-    let hashed = hash_api_key(key);
-    let row = fetch_api_key_by_hash(db.pool(), &hashed)
-        .await
-        .map_err(|err| {
-            error(
-                StatusCode::INTERNAL_SERVER_ERROR,
-                "API_KEY_LOOKUP_FAILED",
-                &err.to_string(),
-            )
-        })?;
-    let Some(row) = row else {
-        return Ok(Json(
-            json!({"valid":false,"error":{"message":"Invalid API key","code":"INVALID_API_KEY"},"key":null}),
-        ));
-    };
-    if let Some(config_id) = body.get("configId").and_then(Value::as_str) {
-        if row.config_id != config_id {
-            return Ok(Json(
-                json!({"valid":false,"error":{"message":"Invalid API key","code":"INVALID_API_KEY"},"key":null}),
-            ));
-        }
-    }
-    if !row.enabled {
-        return Ok(Json(
-            json!({"valid":false,"error":{"message":"API Key is disabled","code":"KEY_DISABLED"},"key":null}),
-        ));
-    }
-    if row.expires_at.is_some_and(|expires| expires < Utc::now()) {
-        let _ = sqlx::query(r#"DELETE FROM "apiKey" WHERE id=$1"#)
-            .bind(&row.id)
-            .execute(db.pool())
-            .await;
-        return Ok(Json(
-            json!({"valid":false,"error":{"message":"API Key has expired","code":"KEY_EXPIRED"},"key":null}),
-        ));
-    }
-    if let Some(requested) = body.get("permissions") {
-        let granted = parse_json_field(row.permissions.as_deref());
-        if !permissions_allow(&granted, requested) {
-            return Ok(Json(
-                json!({"valid":false,"error":{"message":"API Key not found","code":"KEY_NOT_FOUND"},"key":null}),
-            ));
-        }
-    }
-    match claim_better_auth_api_key_usage(db.pool(), &row).await {
-        Ok(row) => Ok(Json(
-            json!({"valid":true,"error":null,"key":api_key_json(&row,None)}),
-        )),
-        Err((_, Json(err))) => Ok(Json(json!({"valid":false,"error":err,"key":null}))),
-    }
-}
-
-async fn delete_all_expired_better_auth_api_keys(
-    State(state): State<AppState>,
-) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
-    let db = database(&state)?;
-    delete_expired_api_keys(db.pool()).await;
-    Ok(Json(json!({"success":true})))
-}
-
 fn random_one_time_token() -> String {
     const CHARSET: &[u8] = b"abcdefghijklmnopqrstuvwxyz0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ-_";
     let mut bytes = [0u8; 32];
@@ -7901,15 +7832,10 @@ pub fn auth_router() -> Router<AppState> {
             post(admin_stop_impersonating),
         )
         .route("/api/ba/api-key/create", post(create_better_auth_api_key))
-        .route("/api/ba/api-key/verify", post(verify_better_auth_api_key))
         .route("/api/ba/api-key/get", get(get_better_auth_api_key))
         .route("/api/ba/api-key/list", get(list_better_auth_api_keys))
         .route("/api/ba/api-key/update", post(update_better_auth_api_key))
         .route("/api/ba/api-key/delete", post(delete_better_auth_api_key))
-        .route(
-            "/api/ba/api-key/delete-all-expired-api-keys",
-            post(delete_all_expired_better_auth_api_keys),
-        )
         .route(
             "/api/auth/setup-status",
             get(setup_status)

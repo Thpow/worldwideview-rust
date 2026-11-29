@@ -78,9 +78,9 @@ api_key_id=b.get('id','') if s==200 else ''
 s,b=req('/api/ba/api-key/list');check('better-auth api key list succeeds',s==200 and any(k.get('id')==api_key_id for k in b.get('apiKeys',[])),f'status={s}')
 s,b=req('/api/ba/api-key/get?id='+api_key_id);check('better-auth api key get succeeds',s==200 and b.get('id')==api_key_id and 'key' not in b,f'status={s}')
 s,b=req('/api/ba/api-key/update','POST',{'keyId':api_key_id,'name':'Smoke key updated','enabled':True});check('better-auth api key update succeeds',s==200 and b.get('name')=='Smoke key updated',f'status={s}')
-s,b=req('/api/ba/api-key/verify','POST',{'key':api_key});check('better-auth api key verify succeeds',s==200 and b.get('valid') is True and b.get('key',{}).get('id')==api_key_id,f'status={s}')
+s,h,raw=raw_req('/api/ba/api-key/verify','POST',{'key':api_key});check('api-key verify is server-only and not an HTTP route',s==404 and raw==b'',f'status={s} body={raw[:80]!r}')
 s,b=req('/api/ba/api-key/delete','POST',{'keyId':api_key_id});check('better-auth api key delete succeeds',s==200 and b.get('success') is True,f'status={s}')
-s,b=req('/api/ba/api-key/verify','POST',{'key':api_key});check('deleted better-auth api key is invalid',s==200 and b.get('valid') is False,f'status={s}')
+s,h,raw=raw_req('/api/ba/api-key/delete-all-expired-api-keys','POST',{});check('api-key delete-all-expired is server-only and not an HTTP route',s==404 and raw==b'',f'status={s} body={raw[:80]!r}')
 s,b=req('/api/ba/jwks');check('jwks endpoint lazily exposes ed25519 key',s==200 and len(b.get('keys',[]))>0 and b['keys'][0].get('kty')=='OKP' and b['keys'][0].get('alg')=='EdDSA',f'status={s}')
 s,b=req('/api/ba/token');check('jwt token endpoint issues signed token',s==200 and len(b.get('token','').split('.'))==3,f'status={s}')
 if s==200 and b.get('token'):

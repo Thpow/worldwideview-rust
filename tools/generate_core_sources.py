@@ -2664,6 +2664,81 @@ NEWS_AND_TRADING_SOURCES.append(polymarket_source(
     'San Francisco AI technology center', 37.774, -122.419,
     ['OpenAI', 'AI', 'technology', 'valuation', 'prediction-markets'], ['earth.keylevels-etf-qqq', 'earth.mittechreview-ai-news'],
 ))
+
+def kalshi_source(id_, name, description, series_ticker, anchor_label, latitude, longitude,
+                  keywords, related_layers, color="#14b8a6"):
+    url = ("https://api.elections.kalshi.com/trade-api/v2/markets?status=open&limit=100"
+           f"&series_ticker={series_ticker}")
+    source = rss_news_source(
+        id_, name, description, url, "prediction-markets", anchor_label, latitude, longitude,
+        "prediction-markets", "macro-political-risk", keywords, related_layers, color=color,
+    )
+    source["dataSource"]["format"] = "kalshi-markets"
+    source["dataSource"]["pollInterval"] = 300000
+    source["rendering"]["maxEntities"] = 100
+    source["x-wwv-source"]["license"] = "Kalshi public market-data API; market content rights remain with Kalshi"
+    return source
+
+NEWS_AND_TRADING_SOURCES.append(kalshi_source(
+    'earth.kalshi-fed-rate-markets', 'Kalshi Federal Reserve Rate Markets',
+    'Live CFTC-regulated probabilities, spreads, turnover, open interest, key probability levels, and MSA for federal funds rate outcomes.', 'KXFED',
+    'Washington monetary-policy center', 38.897, -77.036,
+    ['Federal-Reserve', 'interest-rates', 'monetary-policy', 'prediction-markets'], ['earth.fed-monetary-policy', 'earth.keylevels-treasury-tlt'],
+))
+NEWS_AND_TRADING_SOURCES.append(kalshi_source(
+    'earth.kalshi-us-gdp-markets', 'Kalshi US GDP Prediction Markets',
+    'Live regulated GDP growth prediction markets with probability bands, liquidity/open-interest context, and macro correlations.', 'KXGDP',
+    'Washington economic statistics center', 38.897, -77.036,
+    ['GDP', 'growth', 'macro', 'prediction-markets'], ['earth.worldbank-gdp-growth', 'earth.fred-gdpc1'],
+))
+NEWS_AND_TRADING_SOURCES.append(kalshi_source(
+    'earth.kalshi-us-cpi-markets', 'Kalshi US CPI Prediction Markets',
+    'Live regulated consumer-inflation outcome markets with yes/no pricing, open interest, key probability levels, and MSA.', 'KXCPI',
+    'Washington inflation statistics center', 38.897, -77.036,
+    ['CPI', 'inflation', 'macro', 'prediction-markets'], ['earth.worldbank-inflation-cpi', 'earth.fred-cpilfesl'],
+))
+NEWS_AND_TRADING_SOURCES.append(kalshi_source(
+    'earth.kalshi-core-inflation-markets', 'Kalshi Core Inflation Prediction Markets',
+    'Live regulated core-CPI inflation markets with probability regimes, spreads, turnover, and policy-rate correlations.', 'KXCPICOREYOY',
+    'Washington inflation statistics center', 38.897, -77.036,
+    ['core-CPI', 'inflation', 'Federal-Reserve', 'prediction-markets'], ['earth.kalshi-fed-rate-markets', 'earth.worldbank-inflation-cpi'],
+))
+NEWS_AND_TRADING_SOURCES.append(kalshi_source(
+    'earth.kalshi-sahm-recession-markets', 'Kalshi Sahm Rule Recession Markets',
+    'Live Sahm-rule recession-trigger prediction markets with probability levels, liquidity, turnover, and labor-cycle correlations.', 'KXSAHM',
+    'Washington recession-risk monitoring center', 38.897, -77.036,
+    ['recession', 'Sahm-rule', 'labor-market', 'prediction-markets'], ['earth.polymarket-recession-watch', 'earth.fred-unrate'],
+))
+NEWS_AND_TRADING_SOURCES.append(kalshi_source(
+    'earth.kalshi-treasury-cash-markets', 'Kalshi Treasury Cash Balance Markets',
+    'Live US Treasury General Account outcome markets with liquidity/open-interest positioning and fiscal-liquidity correlations.', 'KXTGAW',
+    'Washington Treasury funding center', 38.897, -77.036,
+    ['Treasury', 'TGA', 'fiscal-liquidity', 'prediction-markets'], ['earth.keylevels-treasury-tlt', 'earth.fred-gdpc1'],
+))
+NEWS_AND_TRADING_SOURCES.append(kalshi_source(
+    'earth.kalshi-bitcoin-markets', 'Kalshi Bitcoin Prediction Markets',
+    'Live regulated Bitcoin price-range prediction markets with probability key levels, spreads, turnover, and crypto correlations.', 'KXBTC',
+    'New York digital-asset market center', 40.706, -74.011,
+    ['Bitcoin', 'crypto', 'price-ranges', 'prediction-markets'], ['earth.keylevels-bitcoin', 'earth.options-bitcoin-ibit', 'earth.polymarket-crypto-etf-flow-markets'],
+))
+NEWS_AND_TRADING_SOURCES.append(kalshi_source(
+    'earth.kalshi-ethereum-markets', 'Kalshi Ethereum Prediction Markets',
+    'Live regulated Ethereum price-outcome markets with probability key levels, spreads, turnover, and crypto correlations.', 'KXETH',
+    'New York digital-asset market center', 40.706, -74.011,
+    ['Ethereum', 'crypto', 'price-outcomes', 'prediction-markets'], ['earth.keylevels-ethereum', 'earth.options-ethereum-etha', 'earth.polymarket-crypto-etf-flow-markets'],
+))
+NEWS_AND_TRADING_SOURCES.append(kalshi_source(
+    'earth.kalshi-us-housing-inventory', 'Kalshi US Housing Inventory Markets',
+    'Live regulated housing-inventory prediction markets with probability levels, open interest, and real-estate/rate correlations.', 'KXUSHOMEINVENT',
+    'Washington housing-market monitoring center', 38.897, -77.036,
+    ['housing', 'real-estate', 'inventory', 'prediction-markets'], ['earth.keylevels-realestate-xlre', 'earth.options-realestate-xlre'],
+))
+NEWS_AND_TRADING_SOURCES.append(kalshi_source(
+    'earth.kalshi-southafrica-gdp', 'Kalshi South Africa GDP Markets',
+    'Live South Africa growth prediction markets with probability levels and emerging-market macro correlations.', 'KXSAGDPQOQ',
+    'Johannesburg macroeconomic center', -26.204, 28.047,
+    ['South-Africa', 'GDP', 'emerging-markets', 'prediction-markets'], ['earth.moneyweb-southafrica-markets', 'earth.worldbank-gdp-growth'],
+))
 SOURCES.extend(NEWS_AND_TRADING_SOURCES)
 
 

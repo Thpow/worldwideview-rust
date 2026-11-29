@@ -22,6 +22,7 @@ mod htx;
 mod ieso;
 mod isone;
 pub mod iss;
+mod kalshi;
 mod kucoin;
 mod market_microstructure;
 mod mexc;

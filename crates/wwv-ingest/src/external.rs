@@ -38,6 +38,7 @@ use crate::isone::{
     parse_isone_single_source_contingency, parse_isone_transfer_capability,
     parse_isone_transmission_outages, parse_isone_zonal_load,
 };
+use crate::kalshi::parse_kalshi_markets;
 use crate::kucoin::parse_kucoin_futures_positioning;
 use crate::market_microstructure::{
     parse_coinbase_orderbook, parse_deribit_futures_term_structure, parse_deribit_options,
@@ -1413,6 +1414,19 @@ fn parser_for_manifest(manifest: &PluginManifest) -> Result<BytesParser, String>
             Ok(parse_worldbank_indicators(
                 &payload, &plugin_id, &context, &spec, limit,
             ))
+        }));
+    }
+
+    if format == "kalshi-markets" {
+        let context =
+            context_from_metadata(manifest.source_metadata.as_ref()).ok_or_else(|| {
+                "kalshi-markets sources require x-wwv-source anchorLatitude and anchorLongitude"
+                    .to_owned()
+            })?;
+        return Ok(Arc::new(move |bytes| {
+            let payload: Value = serde_json::from_slice(bytes)
+                .map_err(|error| IngestError::Malformed(error.to_string()))?;
+            Ok(parse_kalshi_markets(&payload, &plugin_id, &context, limit))
         }));
     }
 

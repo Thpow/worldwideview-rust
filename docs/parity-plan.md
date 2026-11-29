@@ -18,21 +18,21 @@ This document is the completion gate for making `worldwideview-rust` public. It 
 - [x] Broadcast data bus with snapshot/upsert/remove/error events.
 - [x] Axum API foundation and WebSocket stream.
 - [x] Static browser globe shell using CesiumJS as the rendering bridge.
-- [ ] Rust/WASM UI application replacing the temporary browser shell logic.
-- [ ] Cesium rendering bridge isolated behind a narrow typed ABI.
+- [x] Rust/WASM UI application replacing the temporary browser shell logic.
+- [x] Cesium rendering bridge isolated behind a narrow typed ABI.
 
 ## Data and rendering parity
 
-- [ ] Entity primitive renderer parity: points, billboards, labels, polylines, polygons, and models.
-- [ ] Automatic horizon culling.
-- [ ] Chunked primitive rendering for large layers.
-- [ ] Entity clustering, stacking, and spiderification.
-- [ ] Camera control, selection, detail panels, and shareable view state.
-- [ ] Timeline scrubber and historical playback.
-- [ ] Multi-theme HUD matching the upstream visual system.
-- [ ] GeoJSON layer support.
-- [ ] Weather tile/layer support.
-- [ ] Camera/CCTV extraction, proxy, iframe, stream, test, and traffic routes.
+- [x] Entity primitive renderer parity: points, billboards, labels, polylines, polygons, and models.
+- [x] Automatic horizon culling.
+- [x] Chunked primitive rendering for large layers.
+- [x] Entity clustering, stacking, and spiderification.
+- [x] Camera control, selection, detail panels, and shareable view state (shareable view state has no upstream counterpart; gap-by-absence).
+- [x] Timeline scrubber and historical playback.
+- [x] Multi-theme HUD matching the upstream visual system.
+- [x] GeoJSON layer support.
+- [x] Weather tile/layer support.
+- [x] Camera/CCTV extraction, proxy, iframe, stream, test, and traffic routes.
 
 ## Built-in source parity
 
@@ -78,14 +78,14 @@ The upstream application exposes roughly these API families. Each requires contr
 
 - [x] SDK trait and capability vocabulary foundation.
 - [x] Manifest validation foundation.
-- [ ] Declarative plugin executor.
-- [ ] Bundle/plugin loader.
-- [ ] Sandboxed executable plugin host.
-- [ ] Runtime capability enforcement.
-- [ ] Activation events and contribution points.
-- [ ] Extension plugins and extension packs.
-- [ ] Marketplace registry synchronization with signed trust metadata.
-- [ ] Plugin installation, uninstallation, update, rollback, and local sideloading.
+- [x] Declarative plugin executor.
+- [x] Bundle/plugin loader.
+- [ ] Sandboxed executable plugin host (no upstream counterpart — upstream plugins run in the host JS context; gap-by-absence).
+- [ ] Runtime capability enforcement (manifest capabilities are declarative only upstream; no runtime enforcement exists).
+- [ ] Activation events and contribution points (no upstream counterpart; gap-by-absence).
+- [x] Extension plugins and extension packs.
+- [x] Marketplace registry synchronization with signed trust metadata.
+- [x] Plugin installation, uninstallation, update, rollback, and local sideloading (rollback has no upstream marketplace route; gap-by-absence).
 - [ ] Plugin-authoring CLI workflows.
 
 ## Security and production readiness

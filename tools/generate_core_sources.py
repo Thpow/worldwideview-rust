@@ -807,7 +807,7 @@ def aemo_tradingis_source():
         ),
         "AEMO National Electricity Market", -33.8688, 151.2093, "power-markets", "energy",
         ["power", "electricity", "australia", "nem", "interconnector", "ancillary-services", "energy-trading", "scarcity"],
-        ["earth.eia-weekly-natural-gas-storage", "earth.elexon-system-prices", "earth.ieso-realtime-intertie-or-lmp", "earth.gdelt-global-news-events"],
+        ["earth.eia-weekly-natural-gas-storage", "earth.elexon-gb-system-prices", "earth.ieso-realtime-intertie-or-lmp", "earth.gdelt-global-news-events"],
     )
 
 

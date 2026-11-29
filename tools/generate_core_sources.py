@@ -2838,6 +2838,57 @@ NEWS_AND_TRADING_SOURCES.extend([
     for series,name,keyword in ECI_COMPENSATION_SPECS
 ])
 
+ECI_DETAIL_WAGE_SPECS = [
+    ("CIS202G000000000I","FRED Goods-Producing Industries Wages and Salaries Employment Cost Index","goods-producing-wages-eci"),
+    ("CIS202S000000000I","FRED Service-Providing Industries Wages and Salaries Employment Cost Index","service-providing-wages-eci"),
+    ("CIS2023211000000I","FRED Aircraft Manufacturing Wages and Salaries Employment Cost Index","aircraft-manufacturing-wages-eci"),
+    ("CIS2024000000000I","FRED Trade Transportation and Utilities Wages and Salaries Employment Cost Index","trade-transportation-utilities-wages-eci"),
+    ("CIU2024110000000I","FRED Wholesale Trade Wages and Salaries Employment Cost Index","wholesale-trade-wages-eci"),
+    ("CIS2024120000000I","FRED Retail Trade Wages and Salaries Employment Cost Index","retail-trade-wages-eci"),
+    ("CIS2024300000000I","FRED Transportation and Warehousing Wages and Salaries Employment Cost Index","transportation-warehousing-wages-eci"),
+    ("CIS2024400000000I","FRED Utilities Wages and Salaries Employment Cost Index","utilities-wages-eci"),
+    ("CIS2025100000000I","FRED Information Wages and Salaries Employment Cost Index","information-wages-eci"),
+    ("CIS202520A000000I","FRED Financial Activities Wages and Salaries Employment Cost Index","financial-activities-wages-eci"),
+    ("CIS2025200000000I","FRED Finance and Insurance Wages and Salaries Employment Cost Index","finance-insurance-wages-eci"),
+    ("CIS2025240000000I","FRED Insurance Carriers Wages and Salaries Employment Cost Index","insurance-carriers-wages-eci"),
+    ("CIU2025300000000I","FRED Real Estate and Rental and Leasing Wages and Salaries Employment Cost Index","real-estate-rental-leasing-wages-eci"),
+    ("CIS202540A000000I","FRED Professional and Business Services Wages and Salaries Employment Cost Index","professional-business-services-wages-eci"),
+    ("CIS2025400000000I","FRED Professional Scientific and Technical Services Wages and Salaries Employment Cost Index","professional-scientific-technical-wages-eci"),
+    ("CIS2025600000000I","FRED Administrative and Waste Services Wages and Salaries Employment Cost Index","administrative-waste-services-wages-eci"),
+    ("CIS2026100000000I","FRED Education Services Wages and Salaries Employment Cost Index","education-services-wages-eci"),
+    ("CIS2026200000000I","FRED Health Care and Social Assistance Wages and Salaries Employment Cost Index","healthcare-social-assistance-wages-eci"),
+    ("CIS2026220000000I","FRED Hospitals Wages and Salaries Employment Cost Index","hospitals-wages-eci"),
+    ("CIU2026231000000I","FRED Nursing Care Facilities Wages and Salaries Employment Cost Index","nursing-care-facilities-wages-eci"),
+    ("CIS2027000000000I","FRED Leisure and Hospitality Wages and Salaries Employment Cost Index","leisure-hospitality-wages-eci"),
+    ("CIS2027200000000I","FRED Accommodation and Food Services Wages and Salaries Employment Cost Index","accommodation-food-services-wages-eci"),
+    ("CIS2020000100000I","FRED Management Professional and Related Occupations Wages and Salaries Employment Cost Index","management-professional-occupations-wages-eci"),
+    ("CIS2020000110000I","FRED Management Business and Financial Occupations Wages and Salaries Employment Cost Index","management-business-financial-occupations-wages-eci"),
+    ("CIS2020000120000I","FRED Professional and Related Occupations Wages and Salaries Employment Cost Index","professional-related-occupations-wages-eci"),
+    ("CIS2020000200000I","FRED Sales and Office Occupations Wages and Salaries Employment Cost Index","sales-office-occupations-wages-eci"),
+    ("CIS2020000210000I","FRED Sales and Related Occupations Wages and Salaries Employment Cost Index","sales-related-occupations-wages-eci"),
+    ("CIS2020000220000I","FRED Office and Administrative Support Occupations Wages and Salaries Employment Cost Index","office-administrative-support-occupations-wages-eci"),
+    ("CIS2020000400000I","FRED Natural Resources Construction and Maintenance Occupations Wages and Salaries Employment Cost Index","natural-resources-construction-maintenance-occupations-wages-eci"),
+    ("CIS2020000405000I","FRED Construction Extraction Farming Fishing and Forestry Occupations Wages and Salaries Employment Cost Index","construction-extraction-farming-occupations-wages-eci"),
+    ("CIS2020000430000I","FRED Installation Maintenance and Repair Occupations Wages and Salaries Employment Cost Index","installation-maintenance-repair-occupations-wages-eci"),
+    ("CIS2020000500000I","FRED Production Transportation and Material Moving Occupations Wages and Salaries Employment Cost Index","production-transportation-material-moving-occupations-wages-eci"),
+    ("CIS2020000510000I","FRED Production Occupations Wages and Salaries Employment Cost Index","production-occupations-wages-eci"),
+    ("CIS2020000520000I","FRED Transportation and Material Moving Occupations Wages and Salaries Employment Cost Index","transportation-material-moving-occupations-wages-eci"),
+    ("CIU2020000000510I","FRED Union Workers Wages and Salaries Employment Cost Index","union-workers-wages-eci"),
+    ("CIU2020000000520I","FRED Nonunion Workers Wages and Salaries Employment Cost Index","nonunion-workers-wages-eci"),
+    ("CIU2020000000210I","FRED Northeast Census Region Wages and Salaries Employment Cost Index","northeast-region-wages-eci"),
+    ("CIU2020000000220I","FRED South Census Region Wages and Salaries Employment Cost Index","south-region-wages-eci"),
+    ("CIU2020000000230I","FRED Midwest Census Region Wages and Salaries Employment Cost Index","midwest-region-wages-eci"),
+    ("CIU2020000000240I","FRED West Census Region Wages and Salaries Employment Cost Index","west-region-wages-eci"),
+    ("CIU2020000000225I","FRED South Atlantic Census Division Wages and Salaries Employment Cost Index","south-atlantic-division-wages-eci"),
+    ("CIU2020000000227I","FRED West South Central Census Division Wages and Salaries Employment Cost Index","west-south-central-division-wages-eci"),
+    ("CIU2020000000234I","FRED West North Central Census Division Wages and Salaries Employment Cost Index","west-north-central-division-wages-eci"),
+    ("CIU2020000000249I","FRED Pacific Census Division Wages and Salaries Employment Cost Index","pacific-division-wages-eci"),
+]
+NEWS_AND_TRADING_SOURCES.extend([
+    fred_series_source(series,name,"labor","macro",["ECI",keyword,"employment-cost","wage-pressure","inflation"],["earth.fred-eciallciv","earth.fred-eciwag","earth.fred-cpiaucsl"],color="#fffbeb")
+    for series,name,keyword in ECI_DETAIL_WAGE_SPECS
+])
+
 REGIONAL_DEPTH_NEWS_SOURCES = [
     rss_news_source("earth.dw-world-news", "DW World News", "Deutsche Welle world headlines geocoded from explicit place mentions for European-perspective geopolitical and macro risk coverage.", "https://rss.dw.com/rdf/rss-en-world", "intelligence", "Berlin media center", 52.520, 13.405, "world-news", "macro-political-risk", ["world-news", "Europe", "geopolitics"], ["earth.bbc-world-news", "earth.gdelt-global-news-events"]),
     rss_news_source("earth.dw-business-news", "DW Business News", "Deutsche Welle business, trade, energy, labor, technology, and market headlines correlated with European macro exposure.", "https://rss.dw.com/rdf/rss-en-bus", "economic", "Berlin financial media center", 52.520, 13.405, "business-news", "multi-asset", ["business", "Europe", "trade", "energy"], ["earth.ecb-press", "earth.google-news-europe-markets"]),

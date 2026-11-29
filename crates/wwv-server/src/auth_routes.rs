@@ -66,7 +66,7 @@ fn optional_string(
     issues: &mut Vec<String>,
 ) -> Option<String> {
     match body.get(key) {
-        None | Some(Value::Null) => None,
+        None => None,
         Some(Value::String(value)) => Some(value.clone()),
         Some(value) => {
             issues.push(format!(
@@ -84,7 +84,7 @@ fn optional_bool(
     issues: &mut Vec<String>,
 ) -> Option<bool> {
     match body.get(key) {
-        None | Some(Value::Null) => None,
+        None => None,
         Some(Value::Bool(value)) => Some(*value),
         Some(value) => {
             issues.push(format!(
@@ -2299,6 +2299,40 @@ async fn create_organization(
     headers: HeaderMap,
     Json(body): Json<Value>,
 ) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
+    let object = json_body_object(&body)?;
+    let mut issues = Vec::new();
+    let name_value = required_string_field(object, "name", &mut issues);
+    if let Some(name) = name_value.as_deref() {
+        if name.is_empty() {
+            issues.push("[body.name] Too small: expected string to have >=1 characters".to_owned());
+        }
+    }
+    let slug_value = required_string_field(object, "slug", &mut issues);
+    if let Some(slug) = slug_value.as_deref() {
+        if slug.is_empty() {
+            issues.push("[body.slug] Too small: expected string to have >=1 characters".to_owned());
+        }
+    }
+    if let Some(value) = object.get("logo") {
+        if !value.is_null() && !value.is_string() {
+            issues.push(format!(
+                "[body.logo] Invalid input: expected string, received {}",
+                zod_type(value)
+            ));
+        }
+    }
+    if let Some(value) = object.get("metadata") {
+        if !value.is_object() {
+            issues.push(format!(
+                "[body.metadata] Invalid input: expected record, received {}",
+                zod_type(value)
+            ));
+        }
+    }
+    optional_bool(object, "keepCurrentActiveOrganization", &mut issues);
+    if !issues.is_empty() {
+        return Err(validation_error(issues));
+    }
     let Some(user) = authenticate_session(&state, &headers).await else {
         return Err(error(
             StatusCode::UNAUTHORIZED,
@@ -2307,23 +2341,8 @@ async fn create_organization(
         ));
     };
     let db = database(&state)?;
-    let name = body
-        .get("name")
-        .and_then(Value::as_str)
-        .unwrap_or_default()
-        .trim();
-    let slug = body
-        .get("slug")
-        .and_then(Value::as_str)
-        .unwrap_or_default()
-        .trim();
-    if name.is_empty() || slug.is_empty() {
-        return Err(error(
-            StatusCode::BAD_REQUEST,
-            "BAD_REQUEST",
-            "Organization name and slug are required",
-        ));
-    }
+    let name = name_value.as_deref().unwrap_or_default();
+    let slug = slug_value.as_deref().unwrap_or_default();
     let existing: Option<(String,)> = sqlx::query_as("SELECT id FROM organization WHERE slug=$1")
         .bind(slug)
         .fetch_optional(db.pool())
@@ -3013,7 +3032,7 @@ async fn update_organization(
     if let Some(Value::Object(data)) = data_value {
         for key in ["name", "slug"] {
             match data.get(key) {
-                None | Some(Value::Null) => {}
+                None => {}
                 Some(Value::String(value)) if value.is_empty() => issues.push(format!(
                     "[body.data.{key}] Too small: expected string to have >=1 characters"
                 )),
@@ -3033,7 +3052,7 @@ async fn update_organization(
             }
         }
         if let Some(value) = data.get("metadata") {
-            if !value.is_null() && !value.is_object() {
+            if !value.is_object() {
                 issues.push(format!(
                     "[body.data.metadata] Invalid input: expected record, received {}",
                     zod_type(value)

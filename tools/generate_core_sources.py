@@ -2918,6 +2918,70 @@ NEWS_AND_TRADING_SOURCES.extend([
     for series,name,keyword in ECI_DETAIL_BENEFIT_SPECS
 ])
 
+ECI_DETAIL_TOTAL_COMP_SPECS = [
+    ("CIS201G000000000I","FRED Goods-Producing Industries Total Compensation Employment Cost Index","goods-producing-total-compensation-eci"),
+    ("CIS201S000000000I","FRED Service-Providing Industries Total Compensation Employment Cost Index","service-providing-total-compensation-eci"),
+    ("CIS2013211000000I","FRED Aircraft Manufacturing Total Compensation Employment Cost Index","aircraft-manufacturing-total-compensation-eci"),
+    ("CIS2014000000000I","FRED Trade Transportation and Utilities Total Compensation Employment Cost Index","trade-transportation-utilities-total-compensation-eci"),
+    ("CIU2014110000000I","FRED Wholesale Trade Total Compensation Employment Cost Index","wholesale-trade-total-compensation-eci"),
+    ("CIS2014120000000I","FRED Retail Trade Total Compensation Employment Cost Index","retail-trade-total-compensation-eci"),
+    ("CIS2014300000000I","FRED Transportation and Warehousing Total Compensation Employment Cost Index","transportation-warehousing-total-compensation-eci"),
+    ("CIS2014400000000I","FRED Utilities Total Compensation Employment Cost Index","utilities-total-compensation-eci"),
+    ("CIS2015100000000I","FRED Information Total Compensation Employment Cost Index","information-total-compensation-eci"),
+    ("CIS201520A000000I","FRED Financial Activities Total Compensation Employment Cost Index","financial-activities-total-compensation-eci"),
+    ("CIS2015200000000I","FRED Finance and Insurance Total Compensation Employment Cost Index","finance-insurance-total-compensation-eci"),
+    ("CIS2015240000000I","FRED Insurance Carriers Total Compensation Employment Cost Index","insurance-carriers-total-compensation-eci"),
+    ("CIU2015300000000I","FRED Real Estate and Rental and Leasing Total Compensation Employment Cost Index","real-estate-rental-leasing-total-compensation-eci"),
+    ("CIS201540A000000I","FRED Professional and Business Services Total Compensation Employment Cost Index","professional-business-services-total-compensation-eci"),
+    ("CIS2015400000000I","FRED Professional Scientific and Technical Services Total Compensation Employment Cost Index","professional-scientific-technical-total-compensation-eci"),
+    ("CIS2015600000000I","FRED Administrative and Waste Services Total Compensation Employment Cost Index","administrative-waste-services-total-compensation-eci"),
+    ("CIS2016100000000I","FRED Education Services Total Compensation Employment Cost Index","education-services-total-compensation-eci"),
+    ("CIS2016200000000I","FRED Health Care and Social Assistance Total Compensation Employment Cost Index","healthcare-social-assistance-total-compensation-eci"),
+    ("CIS2016220000000I","FRED Hospitals Total Compensation Employment Cost Index","hospitals-total-compensation-eci"),
+    ("CIU2016231000000I","FRED Nursing Care Facilities Total Compensation Employment Cost Index","nursing-care-facilities-total-compensation-eci"),
+    ("CIS2017000000000I","FRED Leisure and Hospitality Total Compensation Employment Cost Index","leisure-hospitality-total-compensation-eci"),
+    ("CIS2017200000000I","FRED Accommodation and Food Services Total Compensation Employment Cost Index","accommodation-food-services-total-compensation-eci"),
+    ("CIS2010000100000I","FRED Management Professional and Related Occupations Total Compensation Employment Cost Index","management-professional-occupations-total-compensation-eci"),
+    ("CIS2010000110000I","FRED Management Business and Financial Occupations Total Compensation Employment Cost Index","management-business-financial-occupations-total-compensation-eci"),
+    ("CIS2010000120000I","FRED Professional and Related Occupations Total Compensation Employment Cost Index","professional-related-occupations-total-compensation-eci"),
+    ("CIS2010000200000I","FRED Sales and Office Occupations Total Compensation Employment Cost Index","sales-office-occupations-total-compensation-eci"),
+    ("CIS2010000210000I","FRED Sales and Related Occupations Total Compensation Employment Cost Index","sales-related-occupations-total-compensation-eci"),
+    ("CIS2010000220000I","FRED Office and Administrative Support Occupations Total Compensation Employment Cost Index","office-administrative-support-occupations-total-compensation-eci"),
+    ("CIS2010000400000I","FRED Natural Resources Construction and Maintenance Occupations Total Compensation Employment Cost Index","natural-resources-construction-maintenance-occupations-total-compensation-eci"),
+    ("CIS2010000405000I","FRED Construction Extraction Farming Fishing and Forestry Occupations Total Compensation Employment Cost Index","construction-extraction-farming-occupations-total-compensation-eci"),
+    ("CIS2010000430000I","FRED Installation Maintenance and Repair Occupations Total Compensation Employment Cost Index","installation-maintenance-repair-occupations-total-compensation-eci"),
+    ("CIS2010000500000I","FRED Production Transportation and Material Moving Occupations Total Compensation Employment Cost Index","production-transportation-material-moving-occupations-total-compensation-eci"),
+    ("CIS2010000510000I","FRED Production Occupations Total Compensation Employment Cost Index","production-occupations-total-compensation-eci"),
+    ("CIS2010000520000I","FRED Transportation and Material Moving Occupations Total Compensation Employment Cost Index","transportation-material-moving-occupations-total-compensation-eci"),
+    ("CIU2010000000510I","FRED Union Workers Total Compensation Employment Cost Index","union-workers-total-compensation-eci"),
+    ("CIU2010000000520I","FRED Nonunion Workers Total Compensation Employment Cost Index","nonunion-workers-total-compensation-eci"),
+    ("CIU2010000000210I","FRED Northeast Census Region Total Compensation Employment Cost Index","northeast-region-total-compensation-eci"),
+    ("CIU2010000000220I","FRED South Census Region Total Compensation Employment Cost Index","south-region-total-compensation-eci"),
+    ("CIU2010000000230I","FRED Midwest Census Region Total Compensation Employment Cost Index","midwest-region-total-compensation-eci"),
+    ("CIU2010000000240I","FRED West Census Region Total Compensation Employment Cost Index","west-region-total-compensation-eci"),
+    ("CIU2010000000225I","FRED South Atlantic Census Division Total Compensation Employment Cost Index","south-atlantic-division-total-compensation-eci"),
+    ("CIU2010000000227I","FRED West South Central Census Division Total Compensation Employment Cost Index","west-south-central-division-total-compensation-eci"),
+    ("CIU2010000000234I","FRED West North Central Census Division Total Compensation Employment Cost Index","west-north-central-division-total-compensation-eci"),
+    ("CIU2010000000249I","FRED Pacific Census Division Total Compensation Employment Cost Index","pacific-division-total-compensation-eci"),
+]
+ECI_CENSUS_TOTAL_COMP_ANCHORS = {
+    "CIU2010000000210I":("Northeast Census Region",41.5,-75.5),
+    "CIU2010000000220I":("South Census Region",34.746,-92.289),
+    "CIU2010000000230I":("Midwest Census Region",40.0,-89.2),
+    "CIU2010000000240I":("West Census Region",39.5,-116.8),
+    "CIU2010000000225I":("South Atlantic Census Division",34.5,-80.5),
+    "CIU2010000000227I":("West South Central Census Division",32.776,-96.797),
+    "CIU2010000000234I":("West North Central Census Division",41.256,-95.934),
+    "CIU2010000000249I":("Pacific Census Division",36.7,-119.8),
+}
+def eci_detail_total_comp_anchor(series):
+    return ECI_CENSUS_TOTAL_COMP_ANCHORS.get(series,("Federal Reserve Washington DC",38.895,-77.036))
+
+NEWS_AND_TRADING_SOURCES.extend([
+    fred_series_source(series,name,"labor","macro",["ECI",keyword,"employment-cost","total-compensation","wage-pressure","inflation"],["earth.fred-eciallciv","earth.fred-eciwag","earth.fred-cpiaucsl"],anchor_label=eci_detail_total_comp_anchor(series)[0],latitude=eci_detail_total_comp_anchor(series)[1],longitude=eci_detail_total_comp_anchor(series)[2],color="#fef3c7")
+    for series,name,keyword in ECI_DETAIL_TOTAL_COMP_SPECS
+])
+
 REGIONAL_DEPTH_NEWS_SOURCES = [
     rss_news_source("earth.dw-world-news", "DW World News", "Deutsche Welle world headlines geocoded from explicit place mentions for European-perspective geopolitical and macro risk coverage.", "https://rss.dw.com/rdf/rss-en-world", "intelligence", "Berlin media center", 52.520, 13.405, "world-news", "macro-political-risk", ["world-news", "Europe", "geopolitics"], ["earth.bbc-world-news", "earth.gdelt-global-news-events"]),
     rss_news_source("earth.dw-business-news", "DW Business News", "Deutsche Welle business, trade, energy, labor, technology, and market headlines correlated with European macro exposure.", "https://rss.dw.com/rdf/rss-en-bus", "economic", "Berlin financial media center", 52.520, 13.405, "business-news", "multi-asset", ["business", "Europe", "trade", "energy"], ["earth.ecb-press", "earth.google-news-europe-markets"]),

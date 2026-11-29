@@ -8,6 +8,13 @@ fn num(v: Option<&Value>) -> Option<f64> {
 fn round2(v: f64) -> f64 {
     (v * 100.).round() / 100.
 }
+fn normalized_funding_8h(row: &Value) -> Option<f64> {
+    let rate = num(row.get("funding_rate"))?;
+    let interval = num(row.get("meta_funding_interval"))
+        .unwrap_or(28_800.0)
+        .max(3_600.0);
+    Some(rate * 28_800.0 / interval)
+}
 fn props(context: &SourceContext) -> serde_json::Map<String, Value> {
     let mut p = shared_correlation_properties(context);
     p.insert(
@@ -34,13 +41,37 @@ pub fn parse_gateio_futures_positioning(
         return vec![];
     };
     let timestamp = Utc::now();
-    let mut rows = payload
-        .as_array()
+    let contract_meta = payload
+        .get("contracts")
+        .and_then(Value::as_array)
         .cloned()
-        .unwrap_or_default()
+        .unwrap_or_default();
+    let ticker_rows = payload
+        .get("tickers")
+        .and_then(Value::as_array)
+        .cloned()
+        .unwrap_or_else(|| payload.as_array().cloned().unwrap_or_default());
+    let mut rows = ticker_rows
         .into_iter()
-        .filter_map(|row| {
+        .filter_map(|mut row| {
             let contract = row.get("contract").and_then(Value::as_str)?.to_owned();
+            if let Some(meta) = contract_meta
+                .iter()
+                .find(|meta| meta.get("name").and_then(Value::as_str) == Some(contract.as_str()))
+            {
+                if let (Some(object), Some(meta)) = (row.as_object_mut(), meta.as_object()) {
+                    for key in [
+                        "funding_interval",
+                        "contract_type",
+                        "is_pre_market",
+                        "in_delisting",
+                    ] {
+                        if let Some(value) = meta.get(key) {
+                            object.insert(format!("meta_{key}"), value.clone());
+                        }
+                    }
+                }
+            }
             if !contract.ends_with("_USDT") {
                 return None;
             }
@@ -66,7 +97,7 @@ pub fn parse_gateio_futures_positioning(
     let total_oi: f64 = rows.iter().map(|r| r.5).sum();
     let weighted_funding = rows
         .iter()
-        .map(|r| (num(r.6.get("funding_rate")).unwrap_or(0.) * r.5, r.5))
+        .map(|r| (normalized_funding_8h(&r.6).unwrap_or(0.) * r.5, r.5))
         .fold((0., 0.), |a, x| (a.0 + x.0, a.1 + x.1));
     let avg_funding = if weighted_funding.1 > 0. {
         weighted_funding.0 / weighted_funding.1
@@ -103,7 +134,7 @@ pub fn parse_gateio_futures_positioning(
     p.insert("topMarketOpenInterestShare".into(), json!(concentration));
     p.insert("positioningState".into(), json!(state));
     p.insert("keyLevels".into(),json!([{"type":"open-interest","label":"Tracked open interest","value":round2(total_oi),"unit":"USD"},{"type":"volume","label":"Tracked 24h quote volume","value":round2(total_volume),"unit":"USD"},{"type":"weighted-funding","label":"OI-weighted funding rate","value":avg_funding*100.,"unit":"percent"}]));
-    p.insert("marketStructureAnalysis".into(),json!({"alias":"MSA","scope":"Gate.io USDT-perpetual positioning across high-turnover markets","trendState":state,"supportLevel":round2(total_volume),"resistanceLevel":round2(total_oi),"openInterestWeightedFundingRatePct":avg_funding*100.,"interpretation":"Positive OI-weighted funding indicates longs paying shorts and crowded long positioning; negative funding indicates shorts paying longs. Confirm with liquidations, basis, spot liquidity, and news before inferring reversal."}));
+    p.insert("marketStructureAnalysis".into(),json!({"alias":"MSA","scope":"Gate.io USDT-perpetual positioning across high-turnover markets","trendState":state,"supportLevel":round2(total_volume),"resistanceLevel":round2(total_oi),"openInterestWeightedFundingRatePct":avg_funding*100.,"interpretation":"Positive 8h-normalized OI-weighted funding indicates longs paying shorts and crowded long positioning; negative funding indicates shorts paying longs. Confirm with liquidations, basis, spot liquidity, and news before inferring reversal."}));
     p.insert(
         "correlationKeys".into(),
         json!([
@@ -120,6 +151,7 @@ pub fn parse_gateio_futures_positioning(
         rows.into_iter().enumerate()
     {
         let funding = num(row.get("funding_rate"));
+        let funding_8h = normalized_funding_8h(&row);
         let indicative = num(row.get("funding_rate_indicative"));
         let high = num(row.get("high_24h"));
         let low = num(row.get("low_24h"));
@@ -135,9 +167,9 @@ pub fn parse_gateio_futures_positioning(
             (Some(h), Some(l)) if h > l => Some((mark - l) / (h - l)),
             _ => None,
         };
-        let st = if funding.unwrap_or(0.) >= 0.0005 {
+        let st = if funding_8h.unwrap_or(0.) >= 0.0005 {
             "crowded-long-funding"
-        } else if funding.unwrap_or(0.) <= -0.0005 {
+        } else if funding_8h.unwrap_or(0.) <= -0.0005 {
             "crowded-short-funding"
         } else if basis_pct.unwrap_or(0.) >= 0.15 {
             "elevated-positive-basis"
@@ -163,6 +195,15 @@ pub fn parse_gateio_futures_positioning(
             ("basisPct", json!(basis_pct)),
             ("fundingRate", json!(funding)),
             ("fundingRatePct", json!(funding.map(|v| v * 100.))),
+            (
+                "fundingIntervalSeconds",
+                json!(num(row.get("meta_funding_interval"))),
+            ),
+            ("normalizedFunding8h", json!(funding_8h)),
+            (
+                "normalizedFunding8hPct",
+                json!(funding_8h.map(|v| v * 100.)),
+            ),
             ("indicativeFundingRate", json!(indicative)),
             ("openInterestUsd".into(), json!(round2(oi_usd))),
             ("volumeUsd24h".into(), json!(round2(volume_usd))),
@@ -179,7 +220,7 @@ pub fn parse_gateio_futures_positioning(
             p.insert(k.into(), v);
         }
         p.insert("keyLevels".into(),json!([{"type":"day-low","label":"24h low","value":low,"unit":"USDT"},{"type":"mark","label":"Mark price","value":mark,"unit":"USDT"},{"type":"day-high","label":"24h high","value":high,"unit":"USDT"}]));
-        p.insert("marketStructureAnalysis".into(),json!({"alias":"MSA","scope":"single-contract Gate.io perpetual positioning","trendState":st,"supportLevel":low,"resistanceLevel":high,"midpoint":match(high,low){(Some(h),Some(l))=>Some((h+l)/2.),_=>None},"rangePosition":range_pos,"fundingRatePct":funding.map(|v|v*100.),"basisPct":basis_pct,"openInterestUsd":round2(oi_usd),"interpretation":"Funding, basis, open interest, spread, and range position describe leverage and liquidity pressure; use liquidation and spot-market confirmation before treating crowded positioning as a reversal signal."}));
+        p.insert("marketStructureAnalysis".into(),json!({"alias":"MSA","scope":"single-contract Gate.io perpetual positioning","trendState":st,"supportLevel":low,"resistanceLevel":high,"midpoint":match(high,low){(Some(h),Some(l))=>Some((h+l)/2.),_=>None},"rangePosition":range_pos,"fundingRatePct":funding.map(|v|v*100.),"normalizedFunding8hPct":funding_8h.map(|v|v*100.),"basisPct":basis_pct,"openInterestUsd":round2(oi_usd),"interpretation":"Funding, basis, open interest, spread, and range position describe leverage and liquidity pressure; use liquidation and spot-market confirmation before treating crowded positioning as a reversal signal."}));
         p.insert(
             "correlationKeys".into(),
             json!([

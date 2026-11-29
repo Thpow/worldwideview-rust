@@ -8,8 +8,18 @@ use sha2::Sha256;
 use sqlx::{FromRow, PgPool};
 use subtle::ConstantTimeEq;
 use unicode_normalization::UnicodeNormalization;
-use uuid::Uuid;
 use wwv_core::Edition;
+
+pub fn generate_better_auth_id() -> String {
+    const CHARSET: &[u8] = b"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+    let mut rng = rand::rng();
+    (0..32)
+        .map(|_| {
+            let index = rand::Rng::random_range(&mut rng, 0..CHARSET.len());
+            CHARSET[index] as char
+        })
+        .collect()
+}
 
 type HmacSha256 = Hmac<Sha256>;
 
@@ -218,7 +228,7 @@ pub async fn create_session_with_metadata(
     ip_address: Option<&str>,
     user_agent: Option<&str>,
 ) -> Result<Session, sqlx::Error> {
-    let id = Uuid::new_v4().to_string();
+    let id = generate_better_auth_id();
     sqlx::query_as::<_, Session>(
         r#"INSERT INTO session (id, "userId", token, "expiresAt", "ipAddress", "userAgent") VALUES ($1,$2,$3,$4,$5,$6)
         RETURNING id, "userId", token, "expiresAt""#,
@@ -251,7 +261,7 @@ pub async fn insert_user_api_key(
     name: &str,
     key: &GeneratedKey,
 ) -> Result<String, sqlx::Error> {
-    let id = Uuid::new_v4().to_string();
+    let id = generate_better_auth_id();
     sqlx::query(
         r#"INSERT INTO user_api_keys (id,"userId","tenantId",prefix,"hashedSecret",name) VALUES ($1,$2,$3,$4,$5,$6)"#,
     )
@@ -390,8 +400,8 @@ pub async fn seed_initial_admin(
         return Ok(false);
     }
     let password_hash = hash_password_unchecked(password)?;
-    let user_id = Uuid::new_v4().to_string();
-    let account_id = Uuid::new_v4().to_string();
+    let user_id = generate_better_auth_id();
+    let account_id = generate_better_auth_id();
     let mut tx = pool.begin().await?;
     sqlx::query(
         r#"INSERT INTO "user" (id,name,email,"emailVerified",role) VALUES ($1,'Admin',$2,true,$3)"#,
@@ -427,8 +437,8 @@ pub async fn create_initial_admin_user(
         return Ok(false);
     }
     let password_hash = hash_password(password)?;
-    let user_id = Uuid::new_v4().to_string();
-    let account_id = Uuid::new_v4().to_string();
+    let user_id = generate_better_auth_id();
+    let account_id = generate_better_auth_id();
     let mut tx = pool.begin().await?;
     sqlx::query(
         r#"INSERT INTO "user" (id,name,email,"emailVerified",role) VALUES ($1,$2,$3,false,$4)"#,
@@ -483,8 +493,8 @@ pub async fn migrate_legacy_user_if_needed(
     if !verify_password(password, &legacy_hash).unwrap_or(false) {
         return Ok(None);
     }
-    let user_id = Uuid::new_v4().to_string();
-    let account_id = Uuid::new_v4().to_string();
+    let user_id = generate_better_auth_id();
+    let account_id = generate_better_auth_id();
     let password_hash = hash_password_unchecked(password)?;
     let mut tx = pool.begin().await?;
     sqlx::query(
@@ -526,8 +536,8 @@ pub async fn seed_demo_admin_if_needed(
         return Ok(false);
     }
     let password_hash = hash_password_unchecked(password)?;
-    let user_id = Uuid::new_v4().to_string();
-    let account_id = Uuid::new_v4().to_string();
+    let user_id = generate_better_auth_id();
+    let account_id = generate_better_auth_id();
     let mut tx = pool.begin().await?;
     sqlx::query(
         r#"INSERT INTO "user" (id,name,email,"emailVerified",role) VALUES ($1,'Demo Admin',$2,false,'demo-admin')"#,
@@ -557,8 +567,8 @@ pub async fn create_user_with_password(
     image: Option<&str>,
 ) -> Result<User, CredentialError> {
     let password_hash = hash_password_unchecked(password)?;
-    let user_id = Uuid::new_v4().to_string();
-    let account_id = Uuid::new_v4().to_string();
+    let user_id = generate_better_auth_id();
+    let account_id = generate_better_auth_id();
     let mut tx = pool.begin().await?;
     let user = sqlx::query_as::<_, User>(
         r#"INSERT INTO "user" (id,name,email,image) VALUES ($1,$2,$3,$4)

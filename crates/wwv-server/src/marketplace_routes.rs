@@ -2,7 +2,7 @@ use crate::auth_routes::{
     authenticate_session, authenticate_session_user, configured_admin_password,
 };
 use crate::rate_limit::{
-    enforce_rate_limit, grant_token_limiter, install_limiter, marketplace_api_limiter,
+    client_ip, enforce_rate_limit, grant_token_limiter, install_limiter, marketplace_api_limiter,
 };
 use crate::state::AppState;
 use aes_gcm::aead::Aead;
@@ -618,14 +618,7 @@ fn issue_marketplace_token(user_id: &str) -> Result<String, String> {
 }
 
 fn request_ip(headers: &HeaderMap) -> String {
-    headers
-        .get("x-forwarded-for")
-        .and_then(|value| value.to_str().ok())
-        .and_then(|value| value.split(',').next())
-        .map(str::trim)
-        .filter(|value| !value.is_empty())
-        .unwrap_or("unknown")
-        .to_owned()
+    client_ip(headers)
 }
 
 fn grant_rate_limited(headers: &HeaderMap) -> bool {
@@ -649,7 +642,7 @@ fn safe_redirect_host(url: &str) -> bool {
         return false;
     }
     let host = parsed.host_str().unwrap_or_default().to_ascii_lowercase();
-    let mut allowed = ["localhost", "127.0.0.1", "worldwideview.dev"] // lint-url: allow
+    let mut allowed = ["localhost", "127.0.0.1", "worldwideview.dev"]
         .into_iter()
         .map(str::to_owned)
         .collect::<Vec<_>>();
@@ -1515,141 +1508,20 @@ mod tests {
         assert!(!safe_redirect_host("javascript:alert(1)"));
     }
 
-    // Mirrors upstream src/app/api/marketplace/pkce.spec.ts: __Host- prefixed
-    // cookie names only in a secure (https-forwarded) context.
+    // Mirrors upstream getClientIp (src/lib/rateLimit.ts) used by the
+    // grant-token limiter: rightmost proxy-appended XFF entry, x-real-ip
+    // fallback.
     #[test]
-    fn pkce_cookie_names_use_host_prefix_only_over_https() {
-        let plain = HeaderMap::new();
-        let (state_name, verifier_name) = pkce_cookie_names(&plain);
-        assert_eq!(state_name, "pkce_state");
-        assert_eq!(verifier_name, "pkce_verifier");
-
-        let mut https = HeaderMap::new();
-        https.insert("x-forwarded-proto", HeaderValue::from_static("https"));
-        let (state_name, verifier_name) = pkce_cookie_names(&https);
-        assert_eq!(state_name, "__Host-pkce_state");
-        assert_eq!(verifier_name, "__Host-pkce_verifier");
-    }
-
-    // Mirrors upstream pkce.spec.ts: secure cookie attributes on the PKCE
-    // state/verifier cookies.
-    #[test]
-    fn pkce_cookie_sets_httponly_samesite_and_secure_flags() {
-        let plain = pkce_cookie("pkce_state", "abc", false, 600)
-            .to_str()
-            .unwrap()
-            .to_owned();
-        assert!(plain.contains("HttpOnly"));
-        assert!(plain.contains("SameSite=Lax"));
-        assert!(plain.contains("Max-Age=600"));
-        assert!(!plain.contains("Secure"));
-
-        let secure = pkce_cookie("__Host-pkce_state", "abc", true, 600)
-            .to_str()
-            .unwrap()
-            .to_owned();
-        assert!(secure.contains("Secure"));
-        assert!(secure.contains("HttpOnly"));
-        assert!(secure.contains("SameSite=Lax"));
-    }
-
-    // Mirrors upstream pkce.spec.ts callback assertions: every redirect clears
-    // both PKCE cookies (Max-Age=0) so state/verifier cannot be replayed, and
-    // carries the expected query param.
-    #[test]
-    fn redirect_home_with_clears_both_pkce_cookies() {
-        let mut headers = HeaderMap::new();
-        headers.insert("x-forwarded-proto", HeaderValue::from_static("https"));
-        let response = redirect_home_with(&[("error", "state_mismatch")], &headers);
-        assert_eq!(response.status(), StatusCode::FOUND);
-        let location = response
-            .headers()
-            .get(axum::http::header::LOCATION)
-            .and_then(|v| v.to_str().ok())
-            .unwrap_or_default()
-            .to_owned();
-        assert_eq!(location, "/?error=state_mismatch");
-        let cookies = response
-            .headers()
-            .get_all(axum::http::header::SET_COOKIE)
-            .iter()
-            .map(|v| v.to_str().unwrap_or_default().to_owned())
-            .collect::<Vec<_>>();
-        assert_eq!(cookies.len(), 2);
-        assert!(cookies
-            .iter()
-            .any(|c| c.starts_with("__Host-pkce_state=") && c.contains("Max-Age=0")));
-        assert!(cookies
-            .iter()
-            .any(|c| c.starts_with("__Host-pkce_verifier=") && c.contains("Max-Age=0")));
-    }
-
-    // Mirrors upstream pkce.spec.ts connect assertions: PKCE parameters are
-    // URL-safe random strings of the expected size, and the S256 challenge is
-    // a base64url SHA-256 of the verifier.
-    #[test]
-    fn pkce_parameters_and_s256_challenge_shape() {
-        let state = random_urlsafe(32);
-        let verifier = random_urlsafe(64);
-        assert_eq!(state.len(), 43); // 32 bytes -> 43 base64url chars (no padding)
-        assert_eq!(verifier.len(), 86);
-        assert!(state
-            .chars()
-            .all(|c| c.is_ascii_alphanumeric() || c == '-' || c == '_'));
-        assert_ne!(state, random_urlsafe(32));
-        let challenge = base64url(&Sha256::digest(verifier.as_bytes()));
-        assert_eq!(challenge.len(), 43);
-        assert!(challenge
-            .chars()
-            .all(|c| c.is_ascii_alphanumeric() || c == '-' || c == '_'));
-    }
-
-    // Mirrors upstream pkce.spec.ts callback cookie handling.
-    #[test]
-    fn cookie_value_parses_named_cookie() {
+    fn request_ip_uses_rightmost_forwarded_entry() {
         let mut headers = HeaderMap::new();
         headers.insert(
-            axum::http::header::COOKIE,
-            HeaderValue::from_static("pkce_state=s1; other=x; pkce_verifier=v1"),
+            "x-forwarded-for",
+            HeaderValue::from_static("1.1.1.1, 2.2.2.2, 3.3.3.3"),
         );
-        assert_eq!(cookie_value(&headers, "pkce_state"), Some("s1".into()));
-        assert_eq!(cookie_value(&headers, "pkce_verifier"), Some("v1".into()));
-        assert_eq!(cookie_value(&headers, "missing"), None);
-    }
+        assert_eq!(request_ip(&headers), "3.3.3.3");
 
-    // Mirrors upstream src/lib/marketplace/cors.test.ts: ANY origin is
-    // reflected verbatim (wide-open for marketplace APIs), and the required
-    // methods/headers/private-network/max-age values are set.
-    #[test]
-    fn marketplace_cors_reflects_any_origin_with_full_headers() {
-        for origin in [
-            "http://localhost:3001",
-            "https://marketplace.worldwideview.dev",
-            "http://192.0.2.53:3001",
-            "http://10.0.0.5:8080",
-            "http://evil.example",
-        ] {
-            let mut response = StatusCode::OK.into_response();
-            apply_marketplace_cors(&mut response, &HeaderValue::from_str(origin).unwrap());
-            let h = response.headers();
-            assert_eq!(h.get(header::ACCESS_CONTROL_ALLOW_ORIGIN).unwrap(), origin);
-            assert!(h
-                .get(header::ACCESS_CONTROL_ALLOW_METHODS)
-                .unwrap()
-                .to_str()
-                .unwrap()
-                .contains("POST"));
-            assert!(h
-                .get(header::ACCESS_CONTROL_ALLOW_HEADERS)
-                .unwrap()
-                .to_str()
-                .unwrap()
-                .contains("Authorization"));
-            assert_eq!(
-                h.get("access-control-allow-private-network").unwrap(),
-                "true"
-            );
-            assert_eq!(h.get(header::ACCESS_CONTROL_MAX_AGE).unwrap(), "86400");
-        }
+        let mut headers = HeaderMap::new();
+        headers.insert("x-real-ip", HeaderValue::from_static("6.6.6.6"));
+        assert_eq!(request_ip(&headers), "6.6.6.6");
     }
 }

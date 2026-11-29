@@ -409,3 +409,47 @@ pub fn camera_proxy_router() -> Router<AppState> {
                 .options(camera_stream_preflight),
         )
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    // Mirrors upstream src/lib/security/hostAllowlist.spec.ts assertions.
+    #[test]
+    fn host_allowlist_matches_exact_and_subdomains_only() {
+        const ALLOWED: &str = "balticlivecam.com";
+        assert!(host_allowlisted(
+            "https://balticlivecam.com/camera/1",
+            ALLOWED
+        ));
+        assert!(host_allowlisted(
+            "https://camera.balticlivecam.com/live",
+            ALLOWED
+        ));
+        assert!(!host_allowlisted(
+            "https://evil.com/balticlivecam.com/cam",
+            ALLOWED
+        ));
+        assert!(!host_allowlisted(
+            "https://balticlivecam.com.evil.com/cam",
+            ALLOWED
+        ));
+        assert!(!host_allowlisted(
+            "https://notbalticlivecam.com/cam",
+            ALLOWED
+        ));
+        assert!(host_allowlisted(
+            "https://user:pass@balticlivecam.com/cam",
+            ALLOWED
+        ));
+        assert!(!host_allowlisted(
+            "https://user:pass@balticlivecam.com.evil.com/cam",
+            ALLOWED
+        ));
+        assert!(!host_allowlisted("ftp://balticlivecam.com/cam", ALLOWED));
+        assert!(!host_allowlisted("file:///etc/passwd", ALLOWED));
+        assert!(!host_allowlisted("", ALLOWED));
+        assert!(!host_allowlisted("not a url at all", ALLOWED));
+        assert!(host_allowlisted("balticlivecam.com/live", ALLOWED));
+    }
+}

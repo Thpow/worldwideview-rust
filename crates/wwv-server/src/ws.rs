@@ -13,6 +13,11 @@ pub async fn stream_events(
     State(state): State<AppState>,
     headers: axum::http::HeaderMap,
 ) -> impl IntoResponse {
+    if crate::routes::allow_unauthenticated_local()
+        && !crate::routes::same_origin_browser_request(&headers)
+    {
+        return axum::http::StatusCode::FORBIDDEN.into_response();
+    }
     if let Some(origin) = headers
         .get(axum::http::header::ORIGIN)
         .and_then(|value| value.to_str().ok())

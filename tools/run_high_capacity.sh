@@ -12,7 +12,7 @@ if [[ -z "${DATABASE_URL:-}" && -z "${WWV_ALLOW_UNAUTHENTICATED_LOCAL+x}" ]]; th
   # there is no account system to authenticate against, so opt loopback-only
   # invocations into local unauthenticated access rather than stranding login.
   case "${WWV_BIND:-127.0.0.1:8080}" in
-    127.*|localhost:*|"[::1]"*) export WWV_ALLOW_UNAUTHENTICATED_LOCAL=true ;;
+    127.*|"[::1]:"*) export WWV_ALLOW_UNAUTHENTICATED_LOCAL=true ;;
     *) export WWV_ALLOW_UNAUTHENTICATED_LOCAL=false ;;
   esac
 fi

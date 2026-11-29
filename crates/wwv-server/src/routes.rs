@@ -209,7 +209,24 @@ async fn session_csrf_guard(request: Request, next: Next) -> Response {
 
 async fn auth_gate(State(state): State<AppState>, request: Request, next: Next) -> Response {
     let path = request.uri().path().to_owned();
-    if resolve_server_edition() == wwv_core::Edition::Demo || allow_unauthenticated_local() {
+    if resolve_server_edition() == wwv_core::Edition::Demo {
+        return next.run(request).await;
+    }
+    if allow_unauthenticated_local() {
+        let state_changing = !matches!(
+            request.method(),
+            &axum::http::Method::GET | &axum::http::Method::HEAD | &axum::http::Method::OPTIONS
+        );
+        if state_changing
+            && path.starts_with("/api")
+            && !same_origin_browser_request(request.headers())
+        {
+            return api_error(
+                StatusCode::FORBIDDEN,
+                "Same-origin browser request required",
+            )
+            .into_response();
+        }
         return next.run(request).await;
     }
     if path.starts_with("/api") {
@@ -522,17 +539,44 @@ pub fn resolve_server_edition() -> wwv_core::Edition {
     wwv_core::Edition::Local
 }
 
-fn allow_unauthenticated_local() -> bool {
-    let loopback_bind = matches!(
-        std::env::var("WWV_BIND").as_deref(),
-        Err(_) | Ok("localhost:8080") | Ok("[::1]:8080")
-    ) || std::env::var("WWV_BIND").is_ok_and(|bind| {
-        bind.starts_with("127.") || bind.starts_with("localhost:") || bind.starts_with("[::1]:")
-    });
+pub(crate) fn allow_unauthenticated_local() -> bool {
+    let bind = std::env::var("WWV_BIND").unwrap_or_else(|_| "127.0.0.1:8080".into());
+    let loopback_bind = bind
+        .parse::<std::net::SocketAddr>()
+        .is_ok_and(|address| address.ip().is_loopback());
+    let no_account_database = std::env::var("DATABASE_URL")
+        .ok()
+        .filter(|value| !value.trim().is_empty())
+        .is_none();
     resolve_server_edition() == wwv_core::Edition::Local
         && loopback_bind
+        && no_account_database
         && std::env::var("WWV_ALLOW_UNAUTHENTICATED_LOCAL")
             .is_ok_and(|value| matches!(value.as_str(), "true" | "1" | "yes"))
+}
+
+pub(crate) fn same_origin_browser_request(headers: &HeaderMap) -> bool {
+    let Some(origin) = headers
+        .get(header::ORIGIN)
+        .and_then(|value| value.to_str().ok())
+    else {
+        return false;
+    };
+    let Some(host) = headers
+        .get(header::HOST)
+        .and_then(|value| value.to_str().ok())
+    else {
+        return false;
+    };
+    let Ok(url) = url::Url::parse(origin) else {
+        return false;
+    };
+    let mut authority = url.host_str().unwrap_or_default().to_ascii_lowercase();
+    if let Some(port) = url.port() {
+        authority.push(':');
+        authority.push_str(&port.to_string());
+    }
+    authority == host.to_ascii_lowercase()
 }
 
 async fn public_config_js(
@@ -1014,7 +1058,14 @@ async fn activate_data_source(
     headers: HeaderMap,
     Path(source_id): Path<String>,
 ) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
-    if !allow_unauthenticated_local() && authenticate_request(&state, &headers).await.is_none() {
+    if allow_unauthenticated_local() {
+        if !same_origin_browser_request(&headers) {
+            return Err(api_error(
+                StatusCode::FORBIDDEN,
+                "Same-origin browser request required",
+            ));
+        }
+    } else if authenticate_request(&state, &headers).await.is_none() {
         return Err(api_error(
             StatusCode::UNAUTHORIZED,
             "Authentication required",

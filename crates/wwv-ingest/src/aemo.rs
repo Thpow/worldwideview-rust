@@ -270,7 +270,7 @@ D,TRADING,PRICE,3,"2026/11/29 11:00:00",1,NSW1,132,350,0,0,"2026/11/29 10:55:12"
         assert_eq!(link.properties["currentFlowMw"], json!(-62.0));
         assert_eq!(
             link.properties["flowState"],
-            json!("forward-interconnector-flow")
+            json!("reverse-interconnector-flow")
         );
     }
 }

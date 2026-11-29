@@ -7,8 +7,8 @@ use wwv_core::GeoEntity;
 
 fn child_text(node: roxmltree::Node<'_, '_>, names: &[&str]) -> Option<String> {
     node.children()
-        .find(|child| child.is_element() && names.contains(&child.tag_name().name()))
-        .and_then(|child| {
+        .filter(|child| child.is_element() && names.contains(&child.tag_name().name()))
+        .filter_map(|child| {
             if child.tag_name().name() == "link" && child.text().is_none() {
                 child.attribute("href").map(str::to_owned)
             } else {
@@ -16,7 +16,7 @@ fn child_text(node: roxmltree::Node<'_, '_>, names: &[&str]) -> Option<String> {
             }
         })
         .map(|value| value.trim().to_owned())
-        .filter(|value| !value.is_empty())
+        .find(|value| !value.is_empty())
 }
 
 fn strip_markup(raw: &str) -> String {

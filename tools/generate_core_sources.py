@@ -2841,6 +2841,61 @@ NEWS_AND_TRADING_SOURCES.append(polymarket_source(
     'Washington geopolitical policy center', 38.897, -77.036,
     ['Iran', 'conflict-risk', 'oil', 'prediction-markets'], ['earth.keylevels-wti-crude', 'earth.oilprice-energy-news'],
 ))
+
+def treasury_fiscal_source(id_, name, description, dataset_kind, endpoint, keywords,
+                           related_layers, color="#f59e0b"):
+    url = ("https://api.fiscaldata.treasury.gov/services/api/fiscal_service/" + endpoint)
+    source = rss_news_source(
+        id_, name, description, url, "fiscal-markets", "US Treasury Washington DC", 38.897, -77.036,
+        "treasury-fiscal", "rates-sovereign-liquidity", keywords, related_layers, color=color,
+    )
+    source["dataSource"]["format"] = "treasury-fiscal"
+    source["dataSource"]["pollInterval"] = 3600000
+    source["rendering"]["maxEntities"] = 150
+    source["x-wwv-source"]["datasetKind"] = dataset_kind
+    source["x-wwv-source"]["license"] = "US Treasury Fiscal Data public API; US government work/public data terms"
+    return source
+
+NEWS_AND_TRADING_SOURCES.append(treasury_fiscal_source(
+    'earth.treasury-debt-to-penny', 'US Treasury Debt to the Penny',
+    'Daily official US public debt outstanding, debt held by the public, intragovernmental holdings, key fiscal levels, MSA, and sovereign-liquidity correlations.', 'debt', 'v2/accounting/od/debt_to_penny?sort=-record_date&page%5Bsize%5D=60',
+    ['Treasury', 'debt', 'deficit', 'sovereign-liquidity'], ['earth.worldbank-government-debt', 'earth.keylevels-treasury-tlt'],
+))
+NEWS_AND_TRADING_SOURCES.append(treasury_fiscal_source(
+    'earth.treasury-average-interest-rates', 'US Treasury Average Interest Rates',
+    'Official average interest rates across Treasury securities with rate key levels, MSA, debt-cost context, and rates correlations.', 'avg-rate', 'v2/accounting/od/avg_interest_rates?sort=-record_date&page%5Bsize%5D=100',
+    ['Treasury', 'interest-rates', 'debt-cost', 'bonds'], ['earth.kalshi-fed-rate-markets', 'earth.keylevels-treasury-tlt'],
+))
+NEWS_AND_TRADING_SOURCES.append(treasury_fiscal_source(
+    'earth.treasury-interest-expense', 'US Treasury Interest Expense',
+    'Official monthly and fiscal-year interest expense by security type with fiscal-cost levels, MSA, and sovereign-debt correlations.', 'interest-expense', 'v2/accounting/od/interest_expense?sort=-record_date&page%5Bsize%5D=100',
+    ['Treasury', 'interest-expense', 'fiscal-risk', 'debt'], ['earth.treasury-debt-to-penny', 'earth.worldbank-government-debt'],
+))
+NEWS_AND_TRADING_SOURCES.append(treasury_fiscal_source(
+    'earth.treasury-tga-cash-balance', 'Treasury TGA Operating Cash Balance',
+    'Daily Treasury General Account opening/closing balances with liquidity key levels, MSA, and rates/fiscal-flow correlations.', 'tga-balance', 'v1/accounting/dts/operating_cash_balance?sort=-record_date&page%5Bsize%5D=100',
+    ['Treasury', 'TGA', 'liquidity', 'fiscal-flows'], ['earth.kalshi-treasury-cash-markets', 'earth.keylevels-treasury-tlt'],
+))
+NEWS_AND_TRADING_SOURCES.append(treasury_fiscal_source(
+    'earth.treasury-tga-cash-flows', 'Treasury TGA Deposits & Withdrawals',
+    'Daily Treasury General Account deposit/withdrawal categories with same-day/month/fiscal-year flows, liquidity levels, MSA, and fiscal correlations.', 'tga-flow', 'v1/accounting/dts/deposits_withdrawals_operating_cash?sort=-record_date&page%5Bsize%5D=150',
+    ['Treasury', 'TGA', 'government-flows', 'liquidity'], ['earth.treasury-tga-cash-balance', 'earth.kalshi-treasury-cash-markets'],
+))
+NEWS_AND_TRADING_SOURCES.append(treasury_fiscal_source(
+    'earth.treasury-exchange-rate-references', 'Treasury Exchange Rate References',
+    'Official Treasury foreign-exchange reference rates by country/currency with key levels, MSA, and FX/macro correlations.', 'fx', 'v1/accounting/od/rates_of_exchange?sort=-record_date&page%5Bsize%5D=300',
+    ['Treasury', 'FX', 'exchange-rates', 'macro'], ['earth.keylevels-euro-usd', 'earth.keylevels-dollar-yen', 'earth.kalshi-us-cpi-markets'],
+))
+NEWS_AND_TRADING_SOURCES.append(treasury_fiscal_source(
+    'earth.treasury-upcoming-auctions', 'Treasury Upcoming Auctions',
+    'Official upcoming Treasury auction schedule with security terms, offering amounts, key financing levels, MSA, and rates-market correlations.', 'upcoming-auction', 'v1/accounting/od/upcoming_auctions?sort=-auction_date&page%5Bsize%5D=100',
+    ['Treasury', 'auctions', 'bonds', 'rates'], ['earth.keylevels-treasury-tlt', 'earth.kalshi-fed-rate-markets'],
+))
+NEWS_AND_TRADING_SOURCES.append(treasury_fiscal_source(
+    'earth.treasury-auction-results', 'Treasury Auction Results',
+    'Official Treasury auction results with bid-to-cover, accepted/tendered demand, yields/prices, key financing levels, MSA, and rates correlations.', 'auction-result', 'v1/accounting/od/auctions_query?sort=-auction_date&page%5Bsize%5D=100',
+    ['Treasury', 'auction-results', 'bond-demand', 'rates'], ['earth.treasury-upcoming-auctions', 'earth.keylevels-treasury-tlt'],
+))
 SOURCES.extend(NEWS_AND_TRADING_SOURCES)
 
 

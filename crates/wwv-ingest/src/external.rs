@@ -75,6 +75,7 @@ use crate::support::{
 use crate::treasury::{
     parse_treasury_auctions, parse_treasury_tga_liquidity, parse_treasury_yield_curve,
 };
+use crate::treasury_fiscal::parse_treasury_fiscal;
 use crate::worldbank::{parse_worldbank_indicators, parse_worldbank_news, WorldBankIndicatorSpec};
 use crate::xml_feeds::{
     parse_gdacs_rss, parse_georss, parse_gml_features, parse_kml, parse_ndbc_stations,
@@ -1413,6 +1414,33 @@ fn parser_for_manifest(manifest: &PluginManifest) -> Result<BytesParser, String>
                 .map_err(|error| IngestError::Malformed(error.to_string()))?;
             Ok(parse_worldbank_indicators(
                 &payload, &plugin_id, &context, &spec, limit,
+            ))
+        }));
+    }
+
+    if format == "treasury-fiscal" {
+        let metadata = manifest.source_metadata.as_ref().ok_or_else(|| {
+            "treasury-fiscal sources require x-wwv-source anchorLatitude and anchorLongitude"
+                .to_owned()
+        })?;
+        let context = context_from_metadata(Some(metadata)).ok_or_else(|| {
+            "treasury-fiscal sources require x-wwv-source anchorLatitude and anchorLongitude"
+                .to_owned()
+        })?;
+        let dataset_kind = metadata
+            .get("datasetKind")
+            .and_then(Value::as_str)
+            .ok_or_else(|| "treasury-fiscal sources require datasetKind".to_owned())?
+            .to_owned();
+        return Ok(Arc::new(move |bytes| {
+            let payload: Value = serde_json::from_slice(bytes)
+                .map_err(|error| IngestError::Malformed(error.to_string()))?;
+            Ok(parse_treasury_fiscal(
+                &payload,
+                &plugin_id,
+                &context,
+                &dataset_kind,
+                limit,
             ))
         }));
     }

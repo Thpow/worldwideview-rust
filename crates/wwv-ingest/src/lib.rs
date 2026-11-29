@@ -49,6 +49,7 @@ mod sec_ftd;
 mod spp;
 pub mod support;
 pub mod treasury;
+mod treasury_fiscal;
 pub mod usgs;
 mod worldbank;
 pub mod xml_feeds;

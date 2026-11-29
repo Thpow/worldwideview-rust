@@ -1576,6 +1576,17 @@ pub fn parse_okx_options_greeks(
     if contracts.is_empty() {
         return vec![];
     }
+    let unified_count = contracts
+        .iter()
+        .filter(|contract| contract.1.contains("-USD_UM-"))
+        .count();
+    let use_unified = unified_count * 2 > contracts.len();
+    contracts.retain(|contract| contract.1.contains("-USD_UM-") == use_unified);
+    let settlement_family = if use_unified {
+        "unified-margin"
+    } else {
+        "coin-margined"
+    };
     contracts.sort_by_key(|(_, _, expiry, ..)| *expiry);
     let earliest = contracts[0].2;
     let forward = contracts
@@ -1668,6 +1679,7 @@ pub fn parse_okx_options_greeks(
     properties.insert("newsCategory".into(), json!("crypto-options-greeks"));
     properties.insert("market".into(), json!("OKX crypto options"));
     properties.insert("asset".into(), json!(context.theme.to_ascii_uppercase()));
+    properties.insert("optionSettlementFamily".into(), json!(settlement_family));
     properties.insert("contractCount".into(), json!(contracts.len()));
     properties.insert("nearestExpiry".into(), json!(earliest.to_string()));
     properties.insert("forwardPrice".into(), json!(forward));
@@ -1775,6 +1787,7 @@ pub fn parse_okx_options_greeks(
         properties.insert("newsCategory".into(), json!("crypto-options-greeks"));
         properties.insert("market".into(), json!("OKX crypto options"));
         properties.insert("asset".into(), json!(context.theme.to_ascii_uppercase()));
+        properties.insert("optionSettlementFamily".into(), json!(settlement_family));
         properties.insert("instrumentName".into(), json!(instrument));
         properties.insert("optionType".into(), json!(side));
         properties.insert("expiryDate".into(), json!(expiry.to_string()));

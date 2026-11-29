@@ -438,3 +438,8 @@ Do not make this repository public until these gaps are closed or explicitly acc
 - Plugin tool input validation: upstream validates args against the catalog inputSchema BEFORE enqueueing the browser relay (validateToolArgs), 10-second relay deadline with graceful timeout message.
 - MCP input boundary validation: upstream zod schemas reject out-of-range lat/lon/alt, malformed pluginIds (max 64 chars, `^[a-zA-Z0-9_.-]+$`), entityIds (max 256, no control chars) at the tool boundary inside the MCP SDK; exact error shape not yet verified (needs @modelcontextprotocol/sdk source).
 - verify-email/organization deeper behavioral corners and frontend rendering exactness remain open verification surfaces.
+- Rewrote find_nearby_entities to upstream proximity-service semantics including origin-entity centering.
+- Matched upstream get_globe_context payload shape and investigate_area matching/prose.
+- Matched upstream globe command tool session-first ordering and output texts.
+- Rewrote favorites tools to upstream plain-text output contracts with live/stale status.
+- Rewrote get_regional_analytics to upstream service semantics with groupBy breakdowns and grid clusters.

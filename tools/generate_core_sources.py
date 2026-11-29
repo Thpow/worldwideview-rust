@@ -69,6 +69,21 @@ def manifest(id_, name, description, category, url, fmt, poll_ms, color, max_ent
     return result
 
 
+def eonet_category_source(slug, title, color, keywords, related_layers):
+    source=manifest(
+        f"earth.nasa-eonet-{slug}", f"NASA EONET {title}",
+        f"Open NASA EONET {title.lower()} events with live event locations, timestamps and category-specific natural-hazard market-risk correlation.",
+        "natural-disaster",
+        f"https://eonet.gsfc.nasa.gov/api/v3/events/geojson?status=open&category={slug}",
+        "geojson", 1800000, color, 500, homepage="https://eonet.gsfc.nasa.gov/")
+    source["x-wwv-source"].update({
+        "theme":"natural-hazard-market-risk", "assetClass":"multi-asset",
+        "correlationKeywords":keywords,
+        "relatedLayers":related_layers,
+    })
+    return source
+
+
 def mapping(id_, lat, lon, label=None, timestamp=None, altitude=None, heading=None, speed=None):
     result = {"id": id_, "latitude": lat, "longitude": lon, "properties": {}}
     if label: result["label"] = label
@@ -81,6 +96,20 @@ def mapping(id_, lat, lon, label=None, timestamp=None, altitude=None, heading=No
 
 SOURCES = [
  manifest("earth.nasa-eonet-events", "NASA EONET Natural Events", "Open natural events tracked by NASA's Earth Observatory Natural Event Tracker.", "natural-disaster", "https://eonet.gsfc.nasa.gov/api/v3/events/geojson?status=open", "geojson", 1800000, "#ef4444", 1000, homepage="https://eonet.gsfc.nasa.gov/"),
+
+    eonet_category_source("wildfires", "Wildfires", "#ef4444", ["wildfire","fire-weather","insurance","agriculture","power"], ["earth.gdacs-alerts","earth.noaa-nws-active-alerts","earth.google-news-climate-commodity-risk"]),
+    eonet_category_source("severeStorms", "Severe Storms", "#f97316", ["storms","hurricane","shipping","insurance","energy-demand"], ["earth.gdacs-alerts","earth.noaa-nws-active-alerts","earth.marinelink-shipping-news"]),
+    eonet_category_source("volcanoes", "Volcanoes", "#b91c1c", ["volcano","aviation","tourism","supply-chain"], ["earth.smithsonian-volcanic-activity","earth.gdacs-alerts","earth.faa-active-airport-events"]),
+    eonet_category_source("floods", "Floods", "#2563eb", ["flood","insurance","agriculture","infrastructure","supply-chain"], ["earth.gdacs-alerts","earth.noaa-nws-active-alerts","earth.google-news-climate-commodity-risk"]),
+    eonet_category_source("drought", "Drought", "#a16207", ["drought","agriculture","water","energy","food-inflation"], ["earth.gdacs-alerts","earth.google-news-climate-commodity-risk"]),
+    eonet_category_source("landslides", "Landslides", "#78350f", ["landslide","mining","infrastructure","supply-chain"], ["earth.gdacs-alerts","earth.usgs-mrds-mineral-sites"]),
+    eonet_category_source("earthquakes", "Earthquakes", "#7f1d1d", ["earthquake","infrastructure","insurance","supply-chain"], ["earth.gdacs-alerts","earth.usgs-m45-earthquakes-week"]),
+    eonet_category_source("snow", "Snow and Ice Storms", "#93c5fd", ["snow","energy-demand","transport","agriculture"], ["earth.noaa-nws-active-alerts","earth.gdacs-alerts"]),
+    eonet_category_source("tempExtremes", "Temperature Extremes", "#dc2626", ["heat","freeze","energy-demand","crops","labor"], ["earth.noaa-nws-active-alerts","earth.google-news-climate-commodity-risk"]),
+    eonet_category_source("seaLakeIce", "Sea and Lake Ice", "#67e8f9", ["sea-ice","shipping","arctic","energy"], ["earth.gdacs-alerts","earth.marinelink-shipping-news"]),
+    eonet_category_source("dustHaze", "Dust and Haze", "#d6b656", ["dust","air-quality","aviation","health","solar-generation"], ["earth.gdacs-alerts","earth.noaa-nws-active-alerts"]),
+    eonet_category_source("waterColor", "Water Color Events", "#14b8a6", ["algal-bloom","water-quality","fisheries","ports"], ["earth.gdacs-alerts","earth.noaa-nws-active-alerts"]),
+    eonet_category_source("manmade", "Manmade Hazards", "#6b7280", ["industrial-accident","infrastructure","supply-chain","insurance"], ["earth.gdacs-alerts","earth.google-news-geopolitical-risk"]),
  manifest("earth.noaa-nws-active-alerts", "NOAA NWS Active Weather Alerts", "Active United States National Weather Service weather, hydrologic, and marine alerts.", "natural-disaster", "https://api.weather.gov/alerts/active?status=actual&message_type=alert", "geojson", 120000, "#f97316", 2000, homepage="https://www.weather.gov/documentation/services-web-api"),
  manifest("earth.gdacs-alerts", "GDACS Global Disaster Alerts", "Global Disaster Alert and Coordination System earthquake, cyclone, flood, volcano, drought, and tsunami alerts.", "natural-disaster", "https://www.gdacs.org/xml/rss.xml", "gdacs-rss", 600000, "#dc2626", 500, homepage="https://www.gdacs.org/"),
  manifest("earth.noaa-aurora-ovation", "NOAA Aurora Ovation", "NOAA SWPC OVATION auroral oval probability/intensity grid sampled as point entities.", "space", "https://services.swpc.noaa.gov/json/ovation_aurora_latest.json", "json", 300000, "#22c55e", 2500, homepage="https://www.swpc.noaa.gov/products/aurora-30-minute-forecast"),

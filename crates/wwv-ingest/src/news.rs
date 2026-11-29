@@ -1,7 +1,8 @@
 use crate::news_geo::infer_locations;
 use crate::support::parse_timestamp_str;
 use crate::yahoo::{entity_with_context, shared_correlation_properties, SourceContext};
-use chrono::{DateTime, Datelike, Timelike, Utc};
+use chrono::{DateTime, Datelike, NaiveDate, NaiveDateTime, TimeZone, Timelike, Utc};
+use chrono_tz::Europe::London;
 use serde_json::{json, Value};
 use wwv_core::GeoEntity;
 
@@ -124,6 +125,20 @@ fn parse_yearless_rfc2822(value: &str) -> Option<DateTime<Utc>> {
     None
 }
 
+fn parse_full_month_feed_timestamp(raw: &str) -> Option<DateTime<Utc>> {
+    let value = raw.trim();
+    if let Ok(local) = NaiveDateTime::parse_from_str(value, "%A, %B %d, %Y - %H:%M") {
+        return London
+            .from_local_datetime(&local)
+            .single()
+            .map(|timestamp| timestamp.with_timezone(&Utc));
+    }
+    NaiveDate::parse_from_str(value, "%B %d, %Y")
+        .ok()
+        .and_then(|date| date.and_hms_opt(12, 0, 0))
+        .map(|timestamp| DateTime::from_naive_utc_and_offset(timestamp, Utc))
+}
+
 fn timestamp(raw: Option<String>) -> DateTime<Utc> {
     raw.and_then(|value| {
         DateTime::parse_from_rfc2822(&value)
@@ -131,6 +146,7 @@ fn timestamp(raw: Option<String>) -> DateTime<Utc> {
             .ok()
             .or_else(|| parse_timestamp_str(&value))
             .or_else(|| parse_yearless_rfc2822(&value))
+            .or_else(|| parse_full_month_feed_timestamp(&value))
     })
     .unwrap_or_else(Utc::now)
 }

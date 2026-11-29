@@ -675,6 +675,28 @@ impl EntitySource for HttpSource {
                     "failed to merge CoinGecko derivatives pages: {error}"
                 ))
             })?
+        } else if format == "crypto-sentiment-positioning" {
+            let global = self
+                .fetch_bytes(render_url_template(&self.url).as_ref())
+                .await?;
+            let fear_greed = self
+                .fetch_bytes("https://api.alternative.me/fng/?limit=10")
+                .await?;
+            let global: Value = serde_json::from_slice(&global).map_err(|error| {
+                IngestError::Malformed(format!("invalid CoinGecko global JSON: {error}"))
+            })?;
+            let fear_greed: Value = serde_json::from_slice(&fear_greed).map_err(|error| {
+                IngestError::Malformed(format!("invalid fear/greed JSON: {error}"))
+            })?;
+            serde_json::to_vec(&json!({
+                "globalPayload": global,
+                "fearGreedPayload": fear_greed
+            }))
+            .map_err(|error| {
+                IngestError::Malformed(format!(
+                    "failed to merge crypto sentiment payloads: {error}"
+                ))
+            })?
         } else if format == "htx-futures-positioning" {
             let tickers = self
                 .fetch_bytes(render_url_template(&self.url).as_ref())

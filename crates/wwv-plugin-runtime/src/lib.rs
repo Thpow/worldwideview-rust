@@ -546,6 +546,24 @@ impl PluginManager {
         });
     }
 
+    /// Mirrors upstream `togglePlugin` — convenience for UI switch components
+    /// in the Layers/Marketplace panels.
+    pub async fn toggle_plugin(&mut self, plugin_id: &str) {
+        let Some(managed) = self.plugins.get(plugin_id) else {
+            return;
+        };
+        if managed
+            .state
+            .read()
+            .expect("managed state poisoned")
+            .enabled
+        {
+            self.disable_plugin(plugin_id);
+        } else {
+            self.enable_plugin(plugin_id).await;
+        }
+    }
+
     pub fn unregister_plugin(&mut self, plugin_id: &str) {
         self.disable_plugin(plugin_id);
         self.plugins.remove(plugin_id);
@@ -909,5 +927,178 @@ mod tests {
             .expect_err("bundle entry must be rejected natively");
         assert!(err.to_string().contains("JS module loader"));
         assert!(manager.get_plugin("decl-test").is_none());
+    }
+
+    // Mirrors upstream registerPlugin: emits pluginRegistered with the
+    // plugin's default polling interval; a same-id re-register is a no-op.
+    #[tokio::test]
+    async fn register_emits_registered_and_ignores_duplicates() {
+        let mut manager = PluginManager::default();
+        let mut events = manager.events.subscribe();
+        manager.register_plugin(Box::new(TestPlugin)).await.unwrap();
+        let mut saw_registered = false;
+        while let Ok(event) = events.try_recv() {
+            if let PluginRuntimeEvent::PluginRegistered {
+                plugin_id,
+                default_interval,
+            } = event
+            {
+                assert_eq!(plugin_id, "test");
+                assert_eq!(default_interval, 0);
+                saw_registered = true;
+            }
+        }
+        assert!(saw_registered);
+        manager.register_plugin(Box::new(TestPlugin)).await.unwrap();
+        assert_eq!(manager.get_all_plugins().len(), 1);
+    }
+
+    // Mirrors upstream enablePlugin: a warm cache emits dataUpdated before
+    // polling kicks off.
+    #[tokio::test]
+    async fn enable_emits_cached_entities_before_polling() {
+        let mut manager = PluginManager::default();
+        manager.register_plugin(Box::new(TestPlugin)).await.unwrap();
+        manager.cache.set(
+            "test",
+            vec![GeoEntity::new("e", "test", 1.0, 2.0, Utc::now())],
+            60_000,
+        );
+        let mut events = manager.events.subscribe();
+        manager.enable_plugin("test").await;
+        let mut saw_cached_update = false;
+        while let Ok(event) = events.try_recv() {
+            if let PluginRuntimeEvent::DataUpdated {
+                plugin_id,
+                entities,
+            } = event
+            {
+                assert_eq!(plugin_id, "test");
+                assert_eq!(entities.len(), 1);
+                saw_cached_update = true;
+            }
+        }
+        assert!(saw_cached_update);
+    }
+
+    // Mirrors upstream togglePlugin: flips enabled across successive calls.
+    #[tokio::test]
+    async fn toggle_plugin_flips_enabled_state() {
+        let mut manager = PluginManager::default();
+        manager.register_plugin(Box::new(TestPlugin)).await.unwrap();
+        assert!(
+            !manager
+                .get_plugin("test")
+                .unwrap()
+                .state
+                .read()
+                .unwrap()
+                .enabled
+        );
+        manager.toggle_plugin("test").await;
+        assert!(
+            manager
+                .get_plugin("test")
+                .unwrap()
+                .state
+                .read()
+                .unwrap()
+                .enabled
+        );
+        manager.toggle_plugin("test").await;
+        assert!(
+            !manager
+                .get_plugin("test")
+                .unwrap()
+                .state
+                .read()
+                .unwrap()
+                .enabled
+        );
+    }
+
+    // Mirrors upstream destroy: calls plugin.destroy on each plugin and
+    // clears the managed set.
+    #[tokio::test]
+    async fn destroy_calls_plugin_destroy_and_clears() {
+        static DESTROYED: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
+        struct DestroyPlugin;
+        #[async_trait::async_trait]
+        impl WorldPlugin for DestroyPlugin {
+            fn id(&self) -> &str {
+                "destroy-me"
+            }
+            fn name(&self) -> &str {
+                "D"
+            }
+            fn description(&self) -> &str {
+                ""
+            }
+            fn category(&self) -> &str {
+                "custom"
+            }
+            fn version(&self) -> &str {
+                "1"
+            }
+            async fn fetch(&self, _range: &TimeRange) -> Result<Vec<GeoEntity>, PluginError> {
+                Ok(vec![])
+            }
+            fn get_polling_interval(&self) -> u64 {
+                0
+            }
+            fn get_layer_config(&self) -> LayerConfig {
+                LayerConfig {
+                    color: "#fff".into(),
+                    icon_url: None,
+                    cluster_enabled: true,
+                    cluster_distance: 40,
+                    min_zoom_level: None,
+                    max_entities: None,
+                    disable_default_rendering: None,
+                }
+            }
+            fn render_entity(&self, entity: &GeoEntity) -> CesiumEntityOptions {
+                TestPlugin.render_entity(entity)
+            }
+            fn destroy(&mut self) {
+                DESTROYED.store(true, std::sync::atomic::Ordering::SeqCst);
+            }
+        }
+
+        DESTROYED.store(false, std::sync::atomic::Ordering::SeqCst);
+        let mut manager = PluginManager::default();
+        manager
+            .register_plugin(Box::new(DestroyPlugin))
+            .await
+            .unwrap();
+        manager.destroy().await;
+        assert!(DESTROYED.load(std::sync::atomic::Ordering::SeqCst));
+        assert!(manager.get_all_plugins().is_empty());
+    }
+
+    // Mirrors upstream "data flow contract": a plugin's onDataUpdate writes
+    // through to the managed state, the cache, and the dataUpdated event.
+    #[tokio::test]
+    async fn on_data_update_writes_through_to_cache_and_events() {
+        let mut manager = PluginManager::default();
+        manager.register_plugin(Box::new(TestPlugin)).await.unwrap();
+        let mut events = manager.events.subscribe();
+        let entities = vec![GeoEntity::new("e", "test", 1.0, 2.0, Utc::now())];
+        (manager.get_plugin("test").unwrap().context.on_data_update)(entities);
+        assert_eq!(manager.get_entities("test").len(), 1);
+        assert_eq!(manager.cache.get("test").map(|v| v.len()), Some(1));
+        let mut saw_update = false;
+        while let Ok(event) = events.try_recv() {
+            if let PluginRuntimeEvent::DataUpdated {
+                plugin_id,
+                entities,
+            } = event
+            {
+                assert_eq!(plugin_id, "test");
+                assert_eq!(entities.len(), 1);
+                saw_update = true;
+            }
+        }
+        assert!(saw_update);
     }
 }

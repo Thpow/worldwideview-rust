@@ -1,8 +1,8 @@
-# FRED Labor Force Participation Rate
+# FRED Prime-Age Labor Force Participation Rate
 
 WorldWideView Rust data-source package for `earth.fred-lns11300060`.
 
-Official FRED LNS11300060 series for fred labor force participation rate with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED LNS11300060 series for fred prime-age labor force participation rate with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/LNS11300060
 - Runtime contract: `plugin.json`

@@ -2258,7 +2258,7 @@ def fred_series_source(series, name, theme, asset_class, keywords, related_layer
                        anchor_label="Federal Reserve Washington DC", latitude=38.895,
                        longitude=-77.036, color="#facc15"):
     url = f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={series}"
-    return contextualize(
+    source = contextualize(
         manifest(
             f"earth.fred-{series.lower()}", name,
             f"Official FRED {series} series for {name.lower()} with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.",
@@ -2269,6 +2269,9 @@ def fred_series_source(series, name, theme, asset_class, keywords, related_layer
         ),
         anchor_label, latitude, longitude, theme, asset_class, keywords, related_layers,
     )
+    if series.startswith(("MEDLISPRI","ACTLISCOU","MEDDAYONMAR","NEWLISCOU","PRIREDCOU","PRIINCCOU","PENLISCOU","MEDLISPRIPERSQUFEE")):
+        source["x-wwv-source"]["sourceCredit"]="Realtor.com housing inventory data redistributed by FRED"
+    return source
 
 FRED_SERIES_SPECS = [
     ("DGS1MO", "FRED 1-Month Treasury Yield", "treasuries", "rates", ["Treasuries","interest-rates","yield-curve"], ["earth.treasury-yield-curve","earth.federal-reserve-press"]),

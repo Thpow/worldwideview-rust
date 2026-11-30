@@ -51,7 +51,12 @@ fn series_id(plugin_id: &str, fallback: &str) -> String {
 
 /// Parse FRED's public graph CSV format (`observation_date,<series>`) into the latest
 /// observation with momentum, moving-average, and trading key-level context.
-pub fn parse_fred_series(bytes: &[u8], plugin_id: &str, context: &SourceContext) -> Vec<GeoEntity> {
+pub fn parse_fred_series(
+    bytes: &[u8],
+    plugin_id: &str,
+    context: &SourceContext,
+    source_credit: Option<&str>,
+) -> Vec<GeoEntity> {
     if !valid_coordinates(context.latitude, context.longitude) {
         return vec![];
     }
@@ -119,6 +124,14 @@ pub fn parse_fred_series(bytes: &[u8], plugin_id: &str, context: &SourceContext)
     );
     let mut properties = shared_correlation_properties(context);
     properties.insert("seriesId".into(), json!(series));
+    properties.insert(
+        "publisher".into(),
+        json!("Federal Reserve Bank of St. Louis FRED"),
+    );
+    properties.insert(
+        "sourceCredit".into(),
+        source_credit.map(Value::from).unwrap_or(Value::Null),
+    );
     properties.insert("newsCategory".into(), json!("official-macro-series"));
     properties.insert("value".into(), json!(round_value(value)));
     properties.insert("observationDate".into(), json!(date.to_string()));
@@ -234,7 +247,7 @@ mod tests {
             keywords: vec![],
             related_layers: vec![],
         };
-        let entities = parse_fred_series(&csv, "earth.fred-dgs10", &context);
+        let entities = parse_fred_series(&csv, "earth.fred-dgs10", &context, None);
         assert_eq!(entities.len(), 1);
         assert_eq!(entities[0].properties["seriesId"], json!("DGS10"));
         assert_eq!(entities[0].properties["value"], json!(4.3));
@@ -269,7 +282,7 @@ mod tests {
             keywords: vec![],
             related_layers: vec![],
         };
-        let entities = parse_fred_series(&csv, "earth.fred-dfedtaru", &context);
+        let entities = parse_fred_series(&csv, "earth.fred-dfedtaru", &context, None);
         assert_eq!(
             entities[0].properties["marketStructureAnalysis"]["trendScore"],
             json!(0)

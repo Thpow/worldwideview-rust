@@ -381,8 +381,19 @@ fn parser_for_manifest(manifest: &PluginManifest) -> Result<BytesParser, String>
                 "fred-series sources require x-wwv-source anchorLatitude and anchorLongitude"
                     .to_owned()
             })?;
+        let source_credit = manifest
+            .source_metadata
+            .as_ref()
+            .and_then(|metadata| metadata.get("sourceCredit"))
+            .and_then(Value::as_str)
+            .map(str::to_owned);
         return Ok(Arc::new(move |bytes| {
-            Ok(parse_fred_series(bytes, &plugin_id, &context))
+            Ok(parse_fred_series(
+                bytes,
+                &plugin_id,
+                &context,
+                source_credit.as_deref(),
+            ))
         }));
     }
 

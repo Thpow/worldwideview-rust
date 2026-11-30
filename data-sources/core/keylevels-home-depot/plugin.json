@@ -1,0 +1,59 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "yahoo-chart-levels",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/HD?range=1y&interval=1d"
+  },
+  "description": "Daily market key levels for HD: moving averages (MSA), market-structure trend, 20-day and 52-week support/resistance, ATR, volatility, volume context, and pivot levels derived from one year of Yahoo Finance daily bars.",
+  "format": "declarative",
+  "id": "earth.keylevels-home-depot",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "HD Home Depot Key Levels",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 1
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Atlanta retail center",
+    "anchorLatitude": 33.75,
+    "anchorLongitude": -84.388,
+    "assetClass": "single-stock",
+    "correlationKeywords": [
+      "HD",
+      "Home Depot",
+      "retail",
+      "housing",
+      "key-levels"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://finance.yahoo.com/quote/HD",
+    "license": "public Yahoo Finance chart API response",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.options-home-depot",
+      "earth.options-discretionary-xly"
+    ],
+    "theme": "market-key-levels",
+    "updateStrategy": "poll"
+  }
+}

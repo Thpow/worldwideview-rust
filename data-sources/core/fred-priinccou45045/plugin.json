@@ -1,0 +1,67 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "fred-series",
+    "headers": {
+      "user-agent": "curl/8.0 (compatible; WorldWideView data integration)"
+    },
+    "method": "GET",
+    "pollInterval": 21600000,
+    "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=PRIINCCOU45045"
+  },
+  "description": "Official FRED PRIINCCOU45045 series for fred greenville county, south carolina price increased count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.",
+  "format": "declarative",
+  "id": "earth.fred-priinccou45045",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "FRED Greenville County, South Carolina Price Increased Count",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 1
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Greenville County South Carolina housing market",
+    "anchorLatitude": 34.845,
+    "anchorLongitude": -82.331,
+    "assetClass": "housing-demand",
+    "correlationKeywords": [
+      "Realtor",
+      "housing",
+      "price-increases",
+      "demand",
+      "Greenville County South Carolina",
+      "South Carolina",
+      "county-housing",
+      "real-estate"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://fred.stlouisfed.org/series/PRIINCCOU45045",
+    "license": "FRED public graph data; series-specific source terms apply",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.fred-csushpinsa",
+      "earth.fred-mortgage30us",
+      "earth.fred-houst"
+    ],
+    "sourceCredit": "Realtor.com housing inventory data redistributed by FRED",
+    "theme": "price-increases",
+    "updateStrategy": "poll"
+  }
+}

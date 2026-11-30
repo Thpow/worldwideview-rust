@@ -5800,6 +5800,21 @@ COUNTY_HOUSING_INVENTORY_COUNTIES=[
     ("12101","Pasco County","Florida",28.258,-82.510),
     ("55025","Dane County","Wisconsin",43.076,-89.396),
     ("12127","Volusia County","Florida",29.072,-81.126),
+    ("37081","Guilford County","North Carolina",36.067,-79.847),
+    ("39153","Summit County","Ohio",41.116,-81.512),
+    ("53063","Spokane County","Washington",47.680,-117.369),
+    ("39113","Montgomery County","Ohio",39.744,-84.206),
+    ("42029","Chester County","Pennsylvania",39.993,-75.678),
+    ("25023","Plymouth County","Massachusetts",42.024,-70.856),
+    ("45045","Greenville County","South Carolina",34.845,-82.331),
+    ("34031","Passaic County","New Jersey",40.924,-74.190),
+    ("20173","Sedgwick County","Kansas",37.680,-97.344),
+    ("34007","Camden County","New Jersey",39.863,-75.026),
+    ("08001","Adams County","Colorado",39.877,-104.921),
+    ("17089","Kane County","Illinois",41.928,-88.335),
+    ("34027","Morris County","New Jersey",40.859,-74.500),
+    ("53011","Clark County","Washington",45.681,-122.562),
+    ("18089","Lake County","Indiana",41.519,-87.408),
 ]
 NEWS_AND_TRADING_SOURCES.extend([
     fred_series_source(metric+str(int(fips)),f"FRED {county_name}, {state_name} {metric_name}",theme,asset,keywords+[f"{county_name} {state_name}",state_name,"county-housing","real-estate"],METRO_HOUSING_RELATED,anchor_label=f"{county_name} {state_name} housing market",latitude=latitude,longitude=longitude,color=color)

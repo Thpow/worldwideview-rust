@@ -227,7 +227,15 @@ pub fn parse_sec_company_facts(
                 .unwrap_or(Value::Null),
         );
         properties.insert("value".into(), json!(value));
-        properties.insert("valueUsdBn".into(), json!(value / 1_000_000_000.0));
+        properties.insert("valueBn".into(), json!(value / 1_000_000_000.0));
+        properties.insert(
+            "valueUsdBn".into(),
+            if unit == "USD" {
+                json!(value / 1_000_000_000.0)
+            } else {
+                Value::Null
+            },
+        );
         properties.insert("unit".into(), json!(unit));
         properties.insert(
             "previousValue".into(),

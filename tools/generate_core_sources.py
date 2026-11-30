@@ -240,6 +240,10 @@ def yahoo_news_source(id_, name, description, query, anchor_label, latitude, lon
     )
 
 
+def unique_keywords(keywords):
+    return list(dict.fromkeys(keywords))
+
+
 def chart_levels_source(id_, name, symbol, asset_class, anchor_label, latitude, longitude,
                         keywords, related_layers, color="#facc15"):
     url = (
@@ -255,7 +259,7 @@ def chart_levels_source(id_, name, symbol, asset_class, anchor_label, latitude, 
             homepage=f"https://finance.yahoo.com/quote/{urllib.parse.quote(symbol, safe='')}",
             license_name="public Yahoo Finance chart API response",
         ),
-        anchor_label, latitude, longitude, "market-key-levels", asset_class, keywords,
+        anchor_label, latitude, longitude, "market-key-levels", asset_class, unique_keywords(keywords),
         related_layers,
     )
 
@@ -274,7 +278,7 @@ def options_source(id_, name, symbol, asset_class, anchor_label, latitude, longi
             homepage=f"https://finance.yahoo.com/quote/{urllib.parse.quote(symbol, safe='')}/options/",
             license_name="public Yahoo Finance options API response",
         ),
-        anchor_label, latitude, longitude, "options-positioning", asset_class, keywords,
+        anchor_label, latitude, longitude, "options-positioning", asset_class, unique_keywords(keywords),
         related_layers,
     )
 

@@ -1,0 +1,65 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "sec-current-filings-atom",
+    "headers": {
+      "accept": "application/atom+xml,application/xml,text/xml,*/*",
+      "user-agent": "WorldWideView data integration contact@worldwideview.dev"
+    },
+    "method": "GET",
+    "pollInterval": 1800000,
+    "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcurrent&type=S-3%2FA&dateb=&owner=include&count=40&output=atom"
+  },
+  "description": "Near-real-time SEC EDGAR amended S-3 shelf registrations for equity-offering supply, capital-markets access, dilution, and issuance-pipeline revision correlation.",
+  "format": "declarative",
+  "id": "earth.sec-current-s3-amendments",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "SEC Current S-3 Shelf Amendments",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 40
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "SEC Washington DC",
+    "anchorLatitude": 38.897,
+    "anchorLongitude": -77.036,
+    "assetClass": "multi-asset",
+    "correlationKeywords": [
+      "SEC",
+      "S-3",
+      "shelf-amendments",
+      "equity-supply"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.sec.gov/edgar/search/",
+    "license": "US SEC EDGAR public filing data",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.sec-current-s3-shelf",
+      "earth.sec-current-s1-amendments"
+    ],
+    "secFormTypes": [
+      "S-3/A"
+    ],
+    "theme": "corporate-filings",
+    "updateStrategy": "poll"
+  }
+}

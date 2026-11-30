@@ -1,0 +1,65 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "sec-current-filings-atom",
+    "headers": {
+      "accept": "application/atom+xml,application/xml,text/xml,*/*",
+      "user-agent": "WorldWideView data integration contact@worldwideview.dev"
+    },
+    "method": "GET",
+    "pollInterval": 7200000,
+    "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcurrent&type=MA&dateb=&owner=include&count=40&output=atom"
+  },
+  "description": "Near-real-time SEC EDGAR municipal-advisor registration filings for public-finance, municipal-bond, infrastructure-finance, and regulatory correlation.",
+  "format": "declarative",
+  "id": "earth.sec-current-municipal-advisors",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "SEC Current Municipal Advisor Registrations",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 40
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "SEC Washington DC",
+    "anchorLatitude": 38.897,
+    "anchorLongitude": -77.036,
+    "assetClass": "multi-asset",
+    "correlationKeywords": [
+      "SEC",
+      "municipal-advisors",
+      "municipal-bonds",
+      "public-finance"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.sec.gov/edgar/search/",
+    "license": "US SEC EDGAR public filing data",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.treasury-yield-curve",
+      "earth.fred-dgs10"
+    ],
+    "secFormTypes": [
+      "MA"
+    ],
+    "theme": "corporate-filings",
+    "updateStrategy": "poll"
+  }
+}

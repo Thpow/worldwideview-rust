@@ -182,7 +182,13 @@ fn parse_current_title(title: &str) -> (String, String, Option<u64>, Option<Stri
         .unwrap_or(("filing", title.trim()));
     let mut rest = rest.to_owned();
     let mut role = None;
-    for suffix in [" (Filer)", " (Reporting)", " (Issuer)"] {
+    for suffix in [
+        " (Filer)",
+        " (Reporting)",
+        " (Issuer)",
+        " (Filed by)",
+        " (Subject)",
+    ] {
         if let Some(stripped) = rest.strip_suffix(suffix) {
             rest = stripped.to_owned();
             role = Some(
@@ -277,6 +283,7 @@ pub fn parse_sec_current_filings_atom(
     plugin_id: &str,
     context: &SourceContext,
     limit: usize,
+    accepted_forms: Option<&[String]>,
 ) -> Vec<GeoEntity> {
     let Ok(document) = roxmltree::Document::parse(xml) else {
         return vec![];
@@ -296,6 +303,11 @@ pub fn parse_sec_current_filings_atom(
             .map(|value| strip_summary_markup(&value))
             .unwrap_or_default();
         let (form, company, cik, role) = parse_current_title(&title);
+        if accepted_forms.map_or(false, |forms| {
+            !forms.iter().any(|accepted| accepted == &form)
+        }) {
+            continue;
+        }
         let timestamp = atom_child_text(entry, &["updated", "published"])
             .and_then(|value| {
                 DateTime::parse_from_rfc3339(&value)
@@ -336,14 +348,14 @@ pub fn parse_sec_current_filings_atom(
             let primary = rows
                 .iter()
                 .find(|row| row.role.as_deref() == Some("Reporting"))
-                .or_else(|| rows.iter().find(|row| row.role.as_deref() == Some("Filer")))
+                .or_else(|| rows.iter().find(|row| matches!(row.role.as_deref(), Some("Filer") | Some("Filed by"))))
                 .unwrap_or(&rows[0]);
             let issuer = rows
                 .iter()
-                .find(|row| row.role.as_deref() == Some("Issuer"));
+                .find(|row| matches!(row.role.as_deref(), Some("Issuer") | Some("Subject")));
             let reporting_owner = rows
                 .iter()
-                .find(|row| row.role.as_deref() == Some("Reporting"));
+                .find(|row| matches!(row.role.as_deref(), Some("Reporting") | Some("Filed by")));
             let subject_company = issuer
                 .map(|row| row.company.clone())
                 .unwrap_or_else(|| primary.company.clone());
@@ -460,7 +472,7 @@ mod tests {
             <category term="8-K"/>
             <id>urn:tag:sec.gov,2008:accession-number=0001234567-26-000001</id>
         </entry></feed>"#;
-        let entities = parse_sec_current_filings_atom(xml, "test.current", &context(), 10);
+        let entities = parse_sec_current_filings_atom(xml, "test.current", &context(), 10, None);
         assert_eq!(entities.len(), 1);
         assert_eq!(entities[0].properties["company"], json!("Example Corp."));
         assert_eq!(entities[0].properties["formType"], json!("8-K"));
@@ -472,5 +484,39 @@ mod tests {
             .as_str()
             .unwrap()
             .contains("0001234567-26-000001"));
+    }
+
+    #[test]
+    fn parses_filed_by_subject_and_filters_forms() {
+        let xml = r#"<?xml version="1.0"?><feed xmlns="http://www.w3.org/2005/Atom"><entry>
+            <title>DFAN14A - Activist Fund LP (0001111111) (Filed by)</title>
+            <link href="https://www.sec.gov/Archives/edgar/data/1111111/000111111126000001/0001111111-26-000001-index.htm"/>
+            <summary type="html">Proxy solicitation</summary>
+            <updated>2026-11-27T17:00:00-05:00</updated>
+            <id>urn:tag:sec.gov,2008:accession-number=0001111111-26-000001</id>
+        </entry><entry>
+            <title>DFAN14A - Target Corp. (0002222222) (Subject)</title>
+            <link href="https://www.sec.gov/Archives/edgar/data/1111111/000111111126000001/0001111111-26-000001-index.htm"/>
+            <summary type="html">Proxy solicitation</summary>
+            <updated>2026-11-27T17:00:00-05:00</updated>
+            <id>urn:tag:sec.gov,2008:accession-number=0001111111-26-000001</id>
+        </entry><entry>
+            <title>CERT - Unrelated Fund (0003333333) (Filer)</title>
+            <link href="https://www.sec.gov/Archives/edgar/data/3333333/000333333326000001/0003333333-26-000001-index.htm"/>
+            <summary type="html">Certificate</summary>
+            <updated>2026-11-27T17:00:00-05:00</updated>
+            <id>urn:tag:sec.gov,2008:accession-number=0003333333-26-000001</id>
+        </entry></feed>"#;
+        let accepted = vec!["DFAN14A".to_owned()];
+        let entities =
+            parse_sec_current_filings_atom(xml, "test.current", &context(), 10, Some(&accepted));
+        assert_eq!(entities.len(), 1);
+        assert_eq!(entities[0].properties["company"], json!("Target Corp."));
+        assert_eq!(entities[0].properties["secCik"], json!(2222222));
+        assert_eq!(
+            entities[0].properties["reportingOwner"],
+            json!("Activist Fund LP")
+        );
+        assert_eq!(entities[0].properties["relatedEntryCount"], json!(2));
     }
 }

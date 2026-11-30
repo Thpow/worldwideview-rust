@@ -1,0 +1,62 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "sec-current-filings-atom",
+    "headers": {
+      "accept": "application/atom+xml,application/xml,text/xml,*/*",
+      "user-agent": "WorldWideView data integration contact@worldwideview.dev"
+    },
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcurrent&type=ARS&dateb=&owner=include&count=40&output=atom"
+  },
+  "description": "Near-real-time SEC EDGAR annual reports to security holders for company performance, governance, capital allocation, and investor-communication correlation.",
+  "format": "declarative",
+  "id": "earth.sec-current-annual-shareholder-reports",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "SEC Current Annual Shareholder Reports",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 40
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "SEC Washington DC",
+    "anchorLatitude": 38.897,
+    "anchorLongitude": -77.036,
+    "assetClass": "multi-asset",
+    "correlationKeywords": [
+      "SEC",
+      "ARS",
+      "annual-reports",
+      "shareholder-communications"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.sec.gov/edgar/search/",
+    "license": "US SEC EDGAR public filing data",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.sec-current-10k-results",
+      "earth.sec-current-def14a-proxies"
+    ],
+    "theme": "corporate-filings",
+    "updateStrategy": "poll"
+  }
+}

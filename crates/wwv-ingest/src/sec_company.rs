@@ -380,7 +380,8 @@ mod tests {
             "us-gaap":{"Revenues":{"units":{"USD":[{"end":"2020-03-31","val":1.0,"form":"20-F","filed":"2020-06-01"}]}}},
             "ifrs-full":{"Revenue":{"units":{"JPY":[{"end":"2025-03-31","val":2.0,"form":"20-F","filed":"2025-06-01"}]}}}
         }});
-        let rows = parse_sec_company_facts(&payload, "earth.test", &test_context(), "TM", "Toyota", 2);
+        let rows =
+            parse_sec_company_facts(&payload, "earth.test", &test_context(), "TM", "Toyota", 2);
         assert_eq!(rows[0].properties["periodEnd"], json!("2025-03-31"));
         assert_eq!(rows[0].properties["metricCode"], json!("Revenue"));
         assert_eq!(rows[0].properties["unit"], json!("JPY"));
@@ -392,7 +393,8 @@ mod tests {
             "USD":[{"end":"2017-12-31","val":1.0,"form":"20-F","filed":"2018-02-01"}],
             "EUR":[{"end":"2025-12-31","val":2.0,"form":"20-F","filed":"2026-02-01"}]
         }}}}});
-        let rows = parse_sec_company_facts(&payload, "earth.test", &test_context(), "SAP", "SAP", 2);
+        let rows =
+            parse_sec_company_facts(&payload, "earth.test", &test_context(), "SAP", "SAP", 2);
         assert_eq!(rows[0].properties["periodEnd"], json!("2025-12-31"));
         assert_eq!(rows[0].properties["unit"], json!("EUR"));
     }

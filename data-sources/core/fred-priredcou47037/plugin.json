@@ -1,0 +1,67 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "fred-series",
+    "headers": {
+      "user-agent": "curl/8.0 (compatible; WorldWideView data integration)"
+    },
+    "method": "GET",
+    "pollInterval": 21600000,
+    "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=PRIREDCOU47037"
+  },
+  "description": "Official FRED PRIREDCOU47037 series for fred davidson county, tennessee price reduced count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.",
+  "format": "declarative",
+  "id": "earth.fred-priredcou47037",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "FRED Davidson County, Tennessee Price Reduced Count",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 1
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Davidson County Tennessee housing market",
+    "anchorLatitude": 36.138,
+    "anchorLongitude": -86.745,
+    "assetClass": "housing-seller-pressure",
+    "correlationKeywords": [
+      "Realtor",
+      "housing",
+      "price-reductions",
+      "seller-pressure",
+      "Davidson County Tennessee",
+      "Tennessee",
+      "county-housing",
+      "real-estate"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://fred.stlouisfed.org/series/PRIREDCOU47037",
+    "license": "FRED public graph data; series-specific source terms apply",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.fred-csushpinsa",
+      "earth.fred-mortgage30us",
+      "earth.fred-houst"
+    ],
+    "sourceCredit": "Realtor.com housing inventory data redistributed by FRED",
+    "theme": "price-reductions",
+    "updateStrategy": "poll"
+  }
+}

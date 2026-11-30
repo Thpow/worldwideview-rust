@@ -5725,6 +5725,21 @@ COUNTY_HOUSING_INVENTORY_COUNTIES=[
     ("36119","Westchester County","New York",41.039,-73.805),
     ("29189","St. Louis County","Missouri",38.645,-90.390),
     ("12031","Duval County","Florida",30.299,-81.620),
+    ("18097","Marion County","Indiana",39.789,-86.136),
+    ("24033","Prince George's County","Maryland",38.909,-76.889),
+    ("12103","Pinellas County","Florida",27.900,-82.727),
+    ("09001","Fairfield County","Connecticut",41.206,-73.367),
+    ("13135","Gwinnett County","Georgia",33.954,-84.053),
+    ("34003","Bergen County","New Jersey",40.917,-74.057),
+    ("36029","Erie County","New York",42.891,-78.793),
+    ("55079","Milwaukee County","Wisconsin",43.031,-87.960),
+    ("17043","DuPage County","Illinois",41.849,-88.071),
+    ("47157","Shelby County","Tennessee",35.131,-89.886),
+    ("53053","Pierce County","Washington",47.178,-122.407),
+    ("06029","Kern County","California",35.370,-118.942),
+    ("48121","Denton County","Texas",33.116,-97.015),
+    ("09003","Hartford County","Connecticut",41.761,-72.718),
+    ("26099","Macomb County","Michigan",42.589,-82.958),
 ]
 NEWS_AND_TRADING_SOURCES.extend([
     fred_series_source(metric+str(int(fips)),f"FRED {county_name}, {state_name} {metric_name}",theme,asset,keywords+[f"{county_name} {state_name}",state_name,"county-housing","real-estate"],METRO_HOUSING_RELATED,anchor_label=f"{county_name} {state_name} housing market",latitude=latitude,longitude=longitude,color=color)

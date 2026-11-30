@@ -1,0 +1,63 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "sec-current-filings-atom",
+    "headers": {
+      "accept": "application/atom+xml,application/xml,text/xml,*/*",
+      "user-agent": "WorldWideView data integration contact@worldwideview.dev"
+    },
+    "method": "GET",
+    "pollInterval": 300000,
+    "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcurrent&type=6-K&dateb=&owner=include&count=40&output=atom"
+  },
+  "description": "Near-real-time SEC EDGAR Form 6-K foreign-private-issuer reports for overseas corporate events, earnings, ADR catalysts, and cross-border market correlation.",
+  "format": "declarative",
+  "id": "earth.sec-current-6k-foreign",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "SEC Current 6-K Foreign Issuer Reports",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 40
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "SEC Washington DC",
+    "anchorLatitude": 38.897,
+    "anchorLongitude": -77.036,
+    "assetClass": "multi-asset",
+    "correlationKeywords": [
+      "SEC",
+      "6-K",
+      "foreign-issuers",
+      "ADR",
+      "global-equities"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.sec.gov/edgar/search/",
+    "license": "US SEC EDGAR public filing data",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.sec-current-8k-events",
+      "earth.google-news-world-markets"
+    ],
+    "theme": "corporate-filings",
+    "updateStrategy": "poll"
+  }
+}

@@ -5755,6 +5755,21 @@ COUNTY_HOUSING_INVENTORY_COUNTIES=[
     ("48157","Fort Bend County","Texas",29.620,-95.681),
     ("41051","Multnomah County","Oregon",45.518,-122.591),
     ("25009","Essex County","Massachusetts",42.625,-70.991),
+    ("25025","Suffolk County","Massachusetts",42.336,-71.077),
+    ("40109","Oklahoma County","Oklahoma",35.526,-97.512),
+    ("21111","Jefferson County","Kentucky",38.201,-85.686),
+    ("06077","San Joaquin County","California",37.925,-121.302),
+    ("13067","Cobb County","Georgia",33.942,-84.558),
+    ("06081","San Mateo County","California",37.564,-122.340),
+    ("13089","DeKalb County","Georgia",33.790,-84.248),
+    ("12071","Lee County","Florida",26.576,-81.852),
+    ("36055","Monroe County","New York",43.161,-77.619),
+    ("08041","El Paso County","Colorado",38.877,-104.752),
+    ("25021","Norfolk County","Massachusetts",42.202,-71.146),
+    ("12105","Polk County","Florida",28.042,-81.787),
+    ("34017","Hudson County","New Jersey",40.742,-74.061),
+    ("29095","Jackson County","Missouri",39.010,-94.444),
+    ("47037","Davidson County","Tennessee",36.138,-86.745),
 ]
 NEWS_AND_TRADING_SOURCES.extend([
     fred_series_source(metric+str(int(fips)),f"FRED {county_name}, {state_name} {metric_name}",theme,asset,keywords+[f"{county_name} {state_name}",state_name,"county-housing","real-estate"],METRO_HOUSING_RELATED,anchor_label=f"{county_name} {state_name} housing market",latitude=latitude,longitude=longitude,color=color)

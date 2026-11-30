@@ -4781,6 +4781,24 @@ NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
     'Purchase consumer center', 41.040, -73.715,
     ['PEP', 'consumer-staples', 'beverages', 'SEC', 'fundamentals'], ['earth.options-pepsico', 'earth.keylevels-pepsico', 'earth.sec-pepsico-filings'],
 ))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-tsmc-fundamentals', 'TSMC SEC Fundamentals',
+    'TSMC SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.', '0001046179', 'TSM', 'TSMC',
+    'Hsinchu semiconductor center', 24.803, 120.965,
+    ['TSM', 'semiconductors', 'foundry', 'Taiwan', 'SEC', 'fundamentals'], ['earth.options-tsmc', 'earth.keylevels-tsmc', 'earth.sec-tsmc-filings'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-novo-nordisk-fundamentals', 'Novo Nordisk SEC Fundamentals',
+    'Novo Nordisk SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.', '0000353278', 'NVO', 'Novo Nordisk',
+    'Bagsvaerd pharmaceutical center', 55.762, 12.455,
+    ['NVO', 'pharmaceuticals', 'GLP-1', 'healthcare', 'SEC', 'fundamentals'], ['earth.options-novo-nordisk', 'earth.keylevels-novo-nordisk', 'earth.sec-novo-nordisk-filings'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-sap-fundamentals', 'SAP SEC Fundamentals',
+    'SAP SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.', '0001000184', 'SAP', 'SAP',
+    'Walldorf software center', 49.306, 8.642,
+    ['SAP', 'software', 'enterprise-software', 'SEC', 'fundamentals'], ['earth.options-sap', 'earth.keylevels-sap', 'earth.sec-sap-filings'],
+))
 NEWS_AND_TRADING_SOURCES.append(kalshi_source(
     'earth.kalshi-gold-silver-relative-value', 'Kalshi Gold vs Silver Relative Value',
     'Live regulated gold-versus-silver relative-performance prediction markets with probability levels, spreads, open interest, and metals correlations.', 'KXGOLDVSSILVER',

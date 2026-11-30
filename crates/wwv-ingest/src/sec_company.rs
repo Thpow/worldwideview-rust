@@ -28,26 +28,46 @@ fn metric_groups() -> Vec<(&'static str, Vec<&'static str>)> {
             vec![
                 "RevenueFromContractWithCustomerExcludingAssessedTax",
                 "Revenues",
+                "Revenue",
             ],
         ),
-        ("Net income", vec!["NetIncomeLoss"]),
-        ("Operating income", vec!["OperatingIncomeLoss"]),
+        ("Net income", vec!["NetIncomeLoss", "ProfitLoss"]),
+        (
+            "Operating income",
+            vec!["OperatingIncomeLoss", "OperatingProfitLoss"],
+        ),
         ("Assets", vec!["Assets"]),
         ("Liabilities", vec!["Liabilities"]),
-        ("Cash", vec!["CashAndCashEquivalentsAtCarryingValue"]),
+        (
+            "Cash",
+            vec![
+                "CashAndCashEquivalentsAtCarryingValue",
+                "CashAndCashEquivalents",
+            ],
+        ),
         (
             "Long-term debt",
-            vec!["LongTermDebt", "LongTermDebtNoncurrent"],
+            vec![
+                "LongTermDebt",
+                "LongTermDebtNoncurrent",
+                "NoncurrentBorrowings",
+                "Borrowings",
+            ],
         ),
         (
             "Operating cash flow",
-            vec!["NetCashProvidedByUsedInOperatingActivities"],
+            vec![
+                "NetCashProvidedByUsedInOperatingActivities",
+                "NetCashFlowsFromUsedInOperatingActivities",
+            ],
         ),
         (
             "Stockholders equity",
             vec![
                 "StockholdersEquity",
                 "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest",
+                "Equity",
+                "EquityAttributableToOwnersOfParent",
             ],
         ),
     ]
@@ -57,11 +77,10 @@ fn observations_for_metric(
     facts: &Value,
     aliases: &[&str],
 ) -> Option<(String, String, Vec<Value>)> {
-    let gaap = facts
-        .get("facts")
-        .and_then(|facts| facts.get("us-gaap"))
-        .or_else(|| facts.get("us-gaap"))?
-        .as_object()?;
+    let namespaces = facts.get("facts")?.as_object()?;
+    let gaap = ["us-gaap", "ifrs-full"]
+        .iter()
+        .find_map(|namespace| namespaces.get(*namespace).and_then(Value::as_object))?;
     let mut best: Option<(String, String, Vec<Value>, String)> = None;
     for alias in aliases {
         let Some(metric) = gaap.get(*alias) else {

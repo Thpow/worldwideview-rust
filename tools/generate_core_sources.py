@@ -2258,7 +2258,7 @@ def fred_series_source(series, name, theme, asset_class, keywords, related_layer
                        anchor_label="Federal Reserve Washington DC", latitude=38.895,
                        longitude=-77.036, color="#facc15"):
     url = f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={series}"
-    return contextualize(
+    source = contextualize(
         manifest(
             f"earth.fred-{series.lower()}", name,
             f"Official FRED {series} series for {name.lower()} with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.",
@@ -2269,6 +2269,9 @@ def fred_series_source(series, name, theme, asset_class, keywords, related_layer
         ),
         anchor_label, latitude, longitude, theme, asset_class, keywords, related_layers,
     )
+    if series.startswith(("MEDLISPRI","ACTLISCOU","MEDDAYONMAR","NEWLISCOU","PRIREDCOU","PRIINCCOU","PENLISCOU","MEDLISPRIPERSQUFEE")):
+        source["x-wwv-source"]["sourceCredit"]="Realtor.com housing inventory data redistributed by FRED"
+    return source
 
 FRED_SERIES_SPECS = [
     ("DGS1MO", "FRED 1-Month Treasury Yield", "treasuries", "rates", ["Treasuries","interest-rates","yield-curve"], ["earth.treasury-yield-curve","earth.federal-reserve-press"]),
@@ -5668,6 +5671,34 @@ NEWS_AND_TRADING_SOURCES.extend([
 ])
 NEWS_AND_TRADING_SOURCES.extend([
     fred_series_source(metric+"US",f"FRED United States {metric_name}",theme,asset,keywords+["United States","national-housing","real-estate"],METRO_HOUSING_RELATED,anchor_label="United States housing market",latitude=39.828,longitude=-98.579,color=color)
+    for metric,metric_name,theme,asset,color,keywords in METRO_HOUSING_METRICS
+])
+
+COUNTY_HOUSING_INVENTORY_COUNTIES=[
+    ("06037","Los Angeles County","California",34.052,-118.243),
+    ("06059","Orange County","California",33.745,-117.868),
+    ("17031","Cook County","Illinois",41.878,-87.630),
+    ("48201","Harris County","Texas",29.760,-95.370),
+    ("04013","Maricopa County","Arizona",33.448,-112.074),
+    ("06073","San Diego County","California",32.716,-117.161),
+    ("12086","Miami-Dade County","Florida",25.762,-80.192),
+    ("36047","Kings County","New York",40.678,-73.944),
+    ("48113","Dallas County","Texas",32.777,-96.797),
+    ("36081","Queens County","New York",40.728,-73.795),
+    ("06065","Riverside County","California",33.981,-117.376),
+    ("53033","King County","Washington",47.606,-122.332),
+    ("12011","Broward County","Florida",26.122,-80.137),
+    ("06071","San Bernardino County","California",34.108,-117.290),
+    ("32003","Clark County","Nevada",36.170,-115.140),
+    ("48439","Tarrant County","Texas",32.756,-97.331),
+    ("06085","Santa Clara County","California",37.339,-121.885),
+    ("26163","Wayne County","Michigan",42.331,-83.046),
+    ("06001","Alameda County","California",37.804,-122.271),
+    ("42101","Philadelphia County","Pennsylvania",39.953,-75.165),
+]
+NEWS_AND_TRADING_SOURCES.extend([
+    fred_series_source(metric+str(int(fips)),f"FRED {county_name} {metric_name}",theme,asset,keywords+[county_name,state_name,"county-housing","real-estate"],METRO_HOUSING_RELATED,anchor_label=f"{county_name} {state_name} housing market",latitude=latitude,longitude=longitude,color=color)
+    for fips,county_name,state_name,latitude,longitude in COUNTY_HOUSING_INVENTORY_COUNTIES
     for metric,metric_name,theme,asset,color,keywords in METRO_HOUSING_METRICS
 ])
 

@@ -5728,7 +5728,7 @@ COUNTY_HOUSING_INVENTORY_COUNTIES=[
     ("18097","Marion County","Indiana",39.789,-86.136),
     ("24033","Prince George's County","Maryland",38.909,-76.889),
     ("12103","Pinellas County","Florida",27.900,-82.727),
-    ("09001","Fairfield County","Connecticut",41.206,-73.367),
+    ("42071","Lancaster County","Pennsylvania",40.074,-76.292),
     ("13135","Gwinnett County","Georgia",33.954,-84.053),
     ("34003","Bergen County","New Jersey",40.917,-74.057),
     ("36029","Erie County","New York",42.891,-78.793),
@@ -5738,7 +5738,7 @@ COUNTY_HOUSING_INVENTORY_COUNTIES=[
     ("53053","Pierce County","Washington",47.178,-122.407),
     ("06029","Kern County","California",35.370,-118.942),
     ("48121","Denton County","Texas",33.116,-97.015),
-    ("09003","Hartford County","Connecticut",41.761,-72.718),
+    ("06099","Stanislaus County","California",37.618,-120.956),
     ("26099","Macomb County","Michigan",42.589,-82.958),
 ]
 NEWS_AND_TRADING_SOURCES.extend([

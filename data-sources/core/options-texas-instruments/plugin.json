@@ -1,0 +1,59 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "yahoo-options",
+    "method": "GET",
+    "pollInterval": 1800000,
+    "url": "https://query1.finance.yahoo.com/v7/finance/options/TXN"
+  },
+  "description": "Nearest-expiry options positioning for TXN: open-interest support/resistance, max pain, put/call ratios, ATM implied volatility, expected move, and options key levels for market-structure analysis (MSA).",
+  "format": "declarative",
+  "id": "earth.options-texas-instruments",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "TXN Texas Instruments Options Positioning",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 1
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Dallas semiconductor center",
+    "anchorLatitude": 32.776,
+    "anchorLongitude": -96.797,
+    "assetClass": "single-stock",
+    "correlationKeywords": [
+      "TXN",
+      "Texas Instruments",
+      "semiconductors",
+      "analog-chips",
+      "volatility"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://finance.yahoo.com/quote/TXN/options/",
+    "license": "public Yahoo Finance options API response",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.keylevels-texas-instruments",
+      "earth.options-semiconductor-smh"
+    ],
+    "theme": "options-positioning",
+    "updateStrategy": "poll"
+  }
+}

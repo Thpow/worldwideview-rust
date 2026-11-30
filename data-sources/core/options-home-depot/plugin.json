@@ -1,0 +1,59 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "yahoo-options",
+    "method": "GET",
+    "pollInterval": 1800000,
+    "url": "https://query1.finance.yahoo.com/v7/finance/options/HD"
+  },
+  "description": "Nearest-expiry options positioning for HD: open-interest support/resistance, max pain, put/call ratios, ATM implied volatility, expected move, and options key levels for market-structure analysis (MSA).",
+  "format": "declarative",
+  "id": "earth.options-home-depot",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "HD Home Depot Options Positioning",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 1
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Atlanta retail center",
+    "anchorLatitude": 33.75,
+    "anchorLongitude": -84.388,
+    "assetClass": "single-stock",
+    "correlationKeywords": [
+      "HD",
+      "Home Depot",
+      "retail",
+      "housing",
+      "volatility"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://finance.yahoo.com/quote/HD/options/",
+    "license": "public Yahoo Finance options API response",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.keylevels-home-depot",
+      "earth.options-discretionary-xly"
+    ],
+    "theme": "options-positioning",
+    "updateStrategy": "poll"
+  }
+}

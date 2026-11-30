@@ -12,7 +12,7 @@
     },
     "method": "GET",
     "pollInterval": 1800000,
-    "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcurrent&type=SC+TO-T&dateb=&owner=include&count=40&output=atom"
+    "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcurrent&type=SC+TO&dateb=&owner=include&count=40&output=atom"
   },
   "description": "Near-real-time SEC EDGAR issuer and third-party tender-offer filings for control events, buybacks, merger arbitrage, and corporate-action correlation.",
   "format": "declarative",
@@ -55,6 +55,12 @@
     "relatedLayers": [
       "earth.sec-current-s4-mergers",
       "earth.sec-current-13d-activist"
+    ],
+    "secFormTypes": [
+      "SC TO-I",
+      "SC TO-I/A",
+      "SC TO-T",
+      "SC TO-T/A"
     ],
     "theme": "corporate-filings",
     "updateStrategy": "poll"

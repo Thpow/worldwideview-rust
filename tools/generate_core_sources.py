@@ -414,16 +414,16 @@ def sec_company_filings_source(id_, name, cik, ticker, company, anchor_label, la
 
 
 def sec_current_filings_source(id_, name, form_type, description, keywords, related_layers,
-                               poll_ms=300000, color="#e879f9"):
+                               poll_ms=300000, color="#e879f9", query_type=None, accepted_forms=None):
     query = urllib.parse.urlencode({
         "action": "getcurrent",
-        "type": form_type,
+        "type": query_type or form_type,
         "dateb": "",
         "owner": "include",
         "count": "40",
         "output": "atom",
     })
-    return contextualize(
+    source = contextualize(
         manifest(
             id_, name,
             description,
@@ -436,6 +436,8 @@ def sec_current_filings_source(id_, name, form_type, description, keywords, rela
         "SEC Washington DC", 38.897, -77.036, "corporate-filings", "multi-asset",
         keywords, related_layers,
     )
+    source["x-wwv-source"]["secFormTypes"] = accepted_forms or [form_type]
+    return source
 
 
 
@@ -3065,7 +3067,7 @@ SEC_CURRENT_FILINGS_SOURCES = [
     sec_current_filings_source("earth.sec-current-10q-amendments", "SEC Current 10-Q Amendments", "10-Q/A", "Near-real-time SEC EDGAR amended quarterly reports for earnings restatement, correction, accounting-quality, and corporate-results revision correlation.", ["SEC", "10-Q", "amendments", "restatements"], ["earth.sec-current-10q-results", "earth.sec-current-8k-amendments"], 1800000, "#d8b4fe"),
     sec_current_filings_source("earth.sec-current-10k-amendments", "SEC Current 10-K Amendments", "10-K/A", "Near-real-time SEC EDGAR amended annual reports for earnings restatement, correction, accounting-quality, and corporate-results revision correlation.", ["SEC", "10-K", "amendments", "restatements"], ["earth.sec-current-10k-results", "earth.sec-current-8k-amendments"], 1800000, "#c4b5fd"),
     sec_current_filings_source("earth.sec-current-s4-mergers", "SEC Current S-4 Merger Registrations", "S-4", "Near-real-time SEC EDGAR S-4 merger and exchange-offer registration filings for acquisition completion, merger-arbitrage, dilution, and corporate-action correlation.", ["SEC", "S-4", "mergers", "acquisitions"], ["earth.sec-current-8k-events", "earth.sec-current-s1-registrations"], 1800000, "#818cf8"),
-    sec_current_filings_source("earth.sec-current-tender-offers", "SEC Current Tender Offers", "SC TO-T", "Near-real-time SEC EDGAR issuer and third-party tender-offer filings for control events, buybacks, merger arbitrage, and corporate-action correlation.", ["SEC", "tender-offer", "buybacks", "corporate-actions"], ["earth.sec-current-s4-mergers", "earth.sec-current-13d-activist"], 1800000, "#fb7185"),
+    sec_current_filings_source("earth.sec-current-tender-offers", "SEC Current Tender Offers", "SC TO", "Near-real-time SEC EDGAR issuer and third-party tender-offer filings for control events, buybacks, merger arbitrage, and corporate-action correlation.", ["SEC", "tender-offer", "buybacks", "corporate-actions"], ["earth.sec-current-s4-mergers", "earth.sec-current-13d-activist"], 1800000, "#fb7185", query_type="SC TO", accepted_forms=["SC TO-I", "SC TO-I/A", "SC TO-T", "SC TO-T/A"]),
     sec_current_filings_source("earth.sec-current-target-responses", "SEC Current Tender Offer Target Responses", "SC 14D9", "Near-real-time SEC EDGAR Schedule 14D-9 target-company response filings for board recommendations, takeover defense, and merger-arbitrage correlation.", ["SEC", "14D9", "takeover-defense", "mergers"], ["earth.sec-current-tender-offers", "earth.sec-current-13d-activist"], 1800000, "#f472b6"),
     sec_current_filings_source("earth.sec-current-fund-485bpos", "SEC Current 485BPOS Fund Filings", "485BPOS", "Near-real-time SEC EDGAR post-effective fund registration amendments for mutual-fund, ETF, fee, distribution, and investment-product launch correlation.", ["SEC", "485BPOS", "mutual-funds", "ETFs"], ["earth.sec-current-n1a-fund-registrations", "earth.options-sp500-spy"], 1800000, "#c084fc"),
     sec_current_filings_source("earth.sec-current-n1a-fund-registrations", "SEC Current N-1A Fund Registrations", "N-1A", "Near-real-time SEC EDGAR mutual-fund and open-end ETF registration filings for investment-product launches, asset-management supply, and ETF correlation.", ["SEC", "N-1A", "mutual-funds", "ETFs"], ["earth.sec-current-fund-485bpos", "earth.options-sp500-spy"], 1800000, "#a78bfa"),
@@ -3073,7 +3075,7 @@ SEC_CURRENT_FILINGS_SOURCES = [
     sec_current_filings_source("earth.sec-current-rega-reports", "SEC Current Regulation A Reports", "1-U", "Near-real-time SEC EDGAR Regulation A current reports for emerging-company disclosures, capital-formation events, and small-cap corporate-risk correlation.", ["SEC", "Regulation-A", "current-reports", "crowdfunding"], ["earth.sec-current-rega-offerings", "earth.sec-current-8k-events"], 3600000, "#6ee7b7"),
     sec_current_filings_source("earth.sec-current-formd-private", "SEC Current Form D Private Placements", "D", "Near-real-time SEC EDGAR Form D private-placement notices for venture capital, private-equity, hedge-fund, real-estate, and exempt-securities fundraising correlation.", ["SEC", "Form-D", "private-placements", "venture-capital"], ["earth.sec-current-s1-registrations", "earth.sec-current-13f-institutional"], 3600000, "#2dd4bf"),
     sec_current_filings_source("earth.sec-current-formc-crowdfunding", "SEC Current Form C Crowdfunding", "C", "Near-real-time SEC EDGAR Form C crowdfunding offerings for startup capital formation, retail investment, and emerging-company funding correlation.", ["SEC", "Form-C", "crowdfunding", "startups"], ["earth.sec-current-formd-private", "earth.sec-current-rega-offerings"], 3600000, "#5eead4"),
-    sec_current_filings_source("earth.sec-current-municipal-advisors", "SEC Current Municipal Advisor Registrations", "MA", "Near-real-time SEC EDGAR municipal-advisor registration filings for public-finance, municipal-bond, infrastructure-finance, and regulatory correlation.", ["SEC", "municipal-advisors", "municipal-bonds", "public-finance"], ["earth.keylevels-treasury10y", "earth.fred-mcprime"], 7200000, "#fbbf24"),
+    sec_current_filings_source("earth.sec-current-municipal-advisors", "SEC Current Municipal Advisor Registrations", "MA", "Near-real-time SEC EDGAR municipal-advisor registration filings for public-finance, municipal-bond, infrastructure-finance, and regulatory correlation.", ["SEC", "municipal-advisors", "municipal-bonds", "public-finance"], ["earth.treasury-yield-curve", "earth.fred-dgs10"], 7200000, "#fbbf24"),
     sec_current_filings_source("earth.sec-current-n2-closedend-funds", "SEC Current N-2 Closed-End Fund Filings", "N-2", "Near-real-time SEC EDGAR closed-end fund registration filings for investment-product supply, income funds, leverage, discounts, and asset-management correlation.", ["SEC", "N-2", "closed-end-funds", "asset-management"], ["earth.sec-current-n1a-fund-registrations", "earth.sec-current-fund-485bpos"], 3600000, "#a5b4fc"),
     sec_current_filings_source("earth.sec-current-investment-company-applications", "SEC Current Investment Company Applications", "40-APP", "Near-real-time SEC EDGAR Investment Company Act exemptive applications for fund-structure, ETF, asset-management, and regulatory-policy correlation.", ["SEC", "40-APP", "fund-regulation", "asset-management"], ["earth.sec-current-n2-closedend-funds", "earth.sec-current-n1a-fund-registrations"], 7200000, "#818cf8"),
     sec_current_filings_source("earth.sec-current-s1-amendments", "SEC Current S-1 IPO Amendments", "S-1/A", "Near-real-time SEC EDGAR amended S-1 registration statements for IPO pricing, disclosure updates, listing progress, and capital-markets pipeline correlation.", ["SEC", "S-1", "IPO-amendments", "capital-markets"], ["earth.sec-current-s1-registrations", "earth.sec-current-f1-amendments"], 1800000, "#93c5fd"),

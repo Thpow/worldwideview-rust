@@ -1900,12 +1900,25 @@ fn parser_for_manifest(manifest: &PluginManifest) -> Result<BytesParser, String>
                 "sec-current-filings-atom sources require x-wwv-source anchorLatitude and anchorLongitude"
                     .to_owned()
             })?;
+        let accepted_forms = manifest
+            .source_metadata
+            .as_ref()
+            .and_then(|metadata| metadata.get("secFormTypes"))
+            .and_then(Value::as_array)
+            .map(|forms| {
+                forms
+                    .iter()
+                    .filter_map(Value::as_str)
+                    .map(str::to_owned)
+                    .collect::<Vec<_>>()
+            });
         return Ok(Arc::new(move |bytes| {
             Ok(parse_sec_current_filings_atom(
                 &decode_xml_bytes(bytes),
                 &plugin_id,
                 &context,
                 limit,
+                accepted_forms.as_deref(),
             ))
         }));
     }

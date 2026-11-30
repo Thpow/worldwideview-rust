@@ -73,47 +73,68 @@ fn metric_groups() -> Vec<(&'static str, Vec<&'static str>)> {
     ]
 }
 
+fn latest_observation_end(rows: &[Value]) -> String {
+    rows.iter()
+        .filter_map(|row| text(row.get("end")))
+        .max()
+        .unwrap_or_default()
+}
+
+fn newest_unit_rows(
+    units: &serde_json::Map<String, Value>,
+) -> Option<(String, Vec<Value>, String)> {
+    let mut best: Option<(String, Vec<Value>, String, bool)> = None;
+    for (unit, rows) in units {
+        let Some(rows) = rows.as_array() else {
+            continue;
+        };
+        if rows.is_empty() {
+            continue;
+        }
+        let latest_end = latest_observation_end(rows);
+        if latest_end.is_empty() {
+            continue;
+        }
+        let prefers_usd = unit == "USD";
+        let replace = best
+            .as_ref()
+            .is_none_or(|(_, _, current_end, current_prefers_usd)| {
+                latest_end > *current_end
+                    || (latest_end == *current_end && prefers_usd && !current_prefers_usd)
+            });
+        if replace {
+            best = Some((unit.clone(), rows.clone(), latest_end, prefers_usd));
+        }
+    }
+    best.map(|(unit, rows, latest_end, _)| (unit, rows, latest_end))
+}
+
 fn observations_for_metric(
     facts: &Value,
     aliases: &[&str],
 ) -> Option<(String, String, Vec<Value>)> {
     let namespaces = facts.get("facts")?.as_object()?;
-    let gaap = ["us-gaap", "ifrs-full"]
-        .iter()
-        .find_map(|namespace| namespaces.get(*namespace).and_then(Value::as_object))?;
     let mut best: Option<(String, String, Vec<Value>, String)> = None;
-    for alias in aliases {
-        let Some(metric) = gaap.get(*alias) else {
+    for namespace in ["us-gaap", "ifrs-full"] {
+        let Some(taxonomy) = namespaces.get(namespace).and_then(Value::as_object) else {
             continue;
         };
-        let Some(units) = metric.get("units").and_then(Value::as_object) else {
-            continue;
-        };
-        let Some((unit, observations)) = units
-            .get("USD")
-            .and_then(Value::as_array)
-            .map(|rows| ("USD".to_owned(), rows.clone()))
-            .or_else(|| {
-                units.iter().next().and_then(|(unit, rows)| {
-                    rows.as_array().map(|rows| (unit.clone(), rows.clone()))
-                })
-            })
-        else {
-            continue;
-        };
-        if observations.is_empty() {
-            continue;
-        }
-        let latest_end = observations
-            .iter()
-            .filter_map(|row| text(row.get("end")))
-            .max()
-            .unwrap_or_default();
-        let replace = best
-            .as_ref()
-            .is_none_or(|(_, _, _, current_end)| latest_end > *current_end);
-        if replace {
-            best = Some(((*alias).to_owned(), unit, observations, latest_end));
+        for alias in aliases {
+            let Some(metric) = taxonomy.get(*alias) else {
+                continue;
+            };
+            let Some(units) = metric.get("units").and_then(Value::as_object) else {
+                continue;
+            };
+            let Some((unit, observations, latest_end)) = newest_unit_rows(units) else {
+                continue;
+            };
+            let replace = best
+                .as_ref()
+                .is_none_or(|(_, _, _, current_end)| latest_end > *current_end);
+            if replace {
+                best = Some(((*alias).to_owned(), unit, observations, latest_end));
+            }
         }
     }
     best.map(|(metric, unit, rows, _)| (metric, unit, rows))
@@ -339,5 +360,40 @@ mod tests {
         let rows = parse_sec_company_facts(&payload, "earth.test", &context, "AAPL", "Apple", 10);
         assert!(!rows.is_empty());
         assert_eq!(rows[0].properties["ticker"], json!("AAPL"));
+    }
+
+    fn test_context() -> SourceContext {
+        SourceContext {
+            latitude: 35.0,
+            longitude: 137.0,
+            anchor_label: "test headquarters".into(),
+            theme: "fundamentals".into(),
+            asset_class: "equities".into(),
+            keywords: vec![],
+            related_layers: vec![],
+        }
+    }
+
+    #[test]
+    fn prefers_newer_ifrs_over_stale_us_gaap() {
+        let payload = json!({"cik":1094517,"facts":{
+            "us-gaap":{"Revenues":{"units":{"USD":[{"end":"2020-03-31","val":1.0,"form":"20-F","filed":"2020-06-01"}]}}},
+            "ifrs-full":{"Revenue":{"units":{"JPY":[{"end":"2025-03-31","val":2.0,"form":"20-F","filed":"2025-06-01"}]}}}
+        }});
+        let rows = parse_sec_company_facts(&payload, "earth.test", &test_context(), "TM", "Toyota", 2);
+        assert_eq!(rows[0].properties["periodEnd"], json!("2025-03-31"));
+        assert_eq!(rows[0].properties["metricCode"], json!("Revenue"));
+        assert_eq!(rows[0].properties["unit"], json!("JPY"));
+    }
+
+    #[test]
+    fn prefers_newest_unit_over_stale_usd_translation() {
+        let payload = json!({"cik":1000184,"facts":{"ifrs-full":{"Revenue":{"units":{
+            "USD":[{"end":"2017-12-31","val":1.0,"form":"20-F","filed":"2018-02-01"}],
+            "EUR":[{"end":"2025-12-31","val":2.0,"form":"20-F","filed":"2026-02-01"}]
+        }}}}});
+        let rows = parse_sec_company_facts(&payload, "earth.test", &test_context(), "SAP", "SAP", 2);
+        assert_eq!(rows[0].properties["periodEnd"], json!("2025-12-31"));
+        assert_eq!(rows[0].properties["unit"], json!("EUR"));
     }
 }

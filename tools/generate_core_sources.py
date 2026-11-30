@@ -5748,7 +5748,7 @@ COUNTY_HOUSING_INVENTORY_COUNTIES=[
     ("34023","Middlesex County","New Jersey",40.484,-74.389),
     ("25027","Worcester County","Massachusetts",42.303,-71.803),
     ("42091","Montgomery County","Pennsylvania",40.169,-75.314),
-    ("24005","Baltimore County","Maryland",39.369,-76.620),
+    ("24005","Baltimore County","Maryland",39.401,-76.602),
     ("06111","Ventura County","California",34.243,-119.025),
     ("39061","Hamilton County","Ohio",39.181,-84.509),
     ("53061","Snohomish County","Washington",47.928,-122.189),

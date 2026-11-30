@@ -1,0 +1,66 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "fred-series",
+    "headers": {
+      "user-agent": "curl/8.0 (compatible; WorldWideView data integration)"
+    },
+    "method": "GET",
+    "pollInterval": 21600000,
+    "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=ACTLISCOU26081"
+  },
+  "description": "Official FRED ACTLISCOU26081 series for fred kent county active listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.",
+  "format": "declarative",
+  "id": "earth.fred-actliscou26081",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "FRED Kent County Active Listing Count",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 1
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Kent County Michigan housing market",
+    "anchorLatitude": 42.962,
+    "anchorLongitude": -85.626,
+    "assetClass": "housing-inventory",
+    "correlationKeywords": [
+      "Realtor",
+      "housing",
+      "active-listings",
+      "inventory",
+      "Kent County Michigan",
+      "Michigan",
+      "county-housing",
+      "real-estate"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://fred.stlouisfed.org/series/ACTLISCOU26081",
+    "license": "FRED public graph data; series-specific source terms apply",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.fred-csushpinsa",
+      "earth.fred-mortgage30us",
+      "earth.fred-houst"
+    ],
+    "theme": "active-listings",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,4 +1,4 @@
-# FRED Jefferson County New Listing Count
+# FRED Jefferson County New Listing Count (economic)
 
 WorldWideView Rust data-source package for `earth.fred-newliscou21111`.
 

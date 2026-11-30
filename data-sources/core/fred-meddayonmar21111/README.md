@@ -1,4 +1,4 @@
-# FRED Jefferson County Median Days on Market
+# FRED Jefferson County Median Days on Market (economic)
 
 WorldWideView Rust data-source package for `earth.fred-meddayonmar21111`.
 

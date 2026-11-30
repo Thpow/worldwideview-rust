@@ -1,4 +1,4 @@
-# FRED Jefferson County Active Listing Count
+# FRED Jefferson County Active Listing Count (economic)
 
 WorldWideView Rust data-source package for `earth.fred-actliscou21111`.
 

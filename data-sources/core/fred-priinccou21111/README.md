@@ -1,4 +1,4 @@
-# FRED Jefferson County Price Increased Count
+# FRED Jefferson County Price Increased Count (economic)
 
 WorldWideView Rust data-source package for `earth.fred-priinccou21111`.
 

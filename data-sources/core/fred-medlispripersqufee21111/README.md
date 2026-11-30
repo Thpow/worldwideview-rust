@@ -1,4 +1,4 @@
-# FRED Jefferson County Median Listing Price per Square Foot
+# FRED Jefferson County Median Listing Price per Square Foot (economic)
 
 WorldWideView Rust data-source package for `earth.fred-medlispripersqufee21111`.
 

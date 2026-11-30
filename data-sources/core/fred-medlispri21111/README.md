@@ -1,4 +1,4 @@
-# FRED Jefferson County Median Listing Price
+# FRED Jefferson County Median Listing Price (economic)
 
 WorldWideView Rust data-source package for `earth.fred-medlispri21111`.
 

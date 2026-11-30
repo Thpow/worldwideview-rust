@@ -1,4 +1,4 @@
-# FRED Jefferson County Price Reduced Count
+# FRED Jefferson County Price Reduced Count (economic)
 
 WorldWideView Rust data-source package for `earth.fred-priredcou21111`.
 

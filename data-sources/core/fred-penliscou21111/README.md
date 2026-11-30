@@ -1,4 +1,4 @@
-# FRED Jefferson County Pending Listing Count
+# FRED Jefferson County Pending Listing Count (economic)
 
 WorldWideView Rust data-source package for `earth.fred-penliscou21111`.
 

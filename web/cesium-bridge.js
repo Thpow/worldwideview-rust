@@ -890,16 +890,22 @@ function pickedKey(picked) {
   return id && typeof id.wwvKey === "string" ? id.wwvKey : null;
 }
 
-function pickedKeyAtPosition(position) {
-  if (!viewer || viewer.isDestroyed()) return null;
+function pickedKeysAtPosition(position) {
+  if (!viewer || viewer.isDestroyed()) return [];
+  const keys = [];
+  const addKey = (key) => {
+    if (key && !keys.includes(key)) keys.push(key);
+  };
   if (typeof viewer.scene.drillPick === "function") {
-    const picks = viewer.scene.drillPick(position, 16) || [];
-    for (const picked of picks) {
-      const key = pickedKey(picked);
-      if (key) return key;
-    }
+    const picks = viewer.scene.drillPick(position, 24) || [];
+    for (const picked of picks) addKey(pickedKey(picked));
   }
-  return pickedKey(viewer.scene.pick(position));
+  if (!keys.length) addKey(pickedKey(viewer.scene.pick(position)));
+  return keys;
+}
+
+function pickedKeyAtPosition(position) {
+  return pickedKeysAtPosition(position)[0] || null;
 }
 
 function worldToWindow(position) {
@@ -1871,7 +1877,13 @@ window.WwvCesiumBridge = {
     setTimeout(reportCamera, 1000);
     const handler = new Cesium.ScreenSpaceEventHandler(viewer.scene.canvas);
     handler.setInputAction((movement) => {
-      const key = pickEntityKey(movement.position, true);
+      const overlappingKeys = pickedKeysAtPosition(movement.position);
+      let key = overlappingKeys[0] || null;
+      if (overlappingKeys.length > 1 && selectedKey) {
+        const selectedIndex = overlappingKeys.indexOf(selectedKey);
+        if (selectedIndex >= 0) key = overlappingKeys[(selectedIndex + 1) % overlappingKeys.length];
+      }
+      if (!key) key = findEntityKeyByScreenDistance(movement.position);
       handleEntityClick(key || "");
     }, Cesium.ScreenSpaceEventType.LEFT_CLICK);
     let hoverRequestId = 0;

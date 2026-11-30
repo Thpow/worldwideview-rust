@@ -1,0 +1,65 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "corporate-fundamentals",
+  "dataSource": {
+    "format": "sec-company-facts",
+    "headers": {
+      "user-agent": "WorldWideView/0.1 market-intelligence-research"
+    },
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000064040.json"
+  },
+  "description": "S&P Global SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.",
+  "format": "declarative",
+  "id": "earth.sec-sp-global-fundamentals",
+  "mcpCapabilities": [
+    "point-layer",
+    "corporate-fundamentals",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "S&P Global SEC Fundamentals",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 12
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "New York financial-data center",
+    "anchorLatitude": 40.706,
+    "anchorLongitude": -74.011,
+    "assetClass": "equities",
+    "companyName": "S&P Global",
+    "correlationKeywords": [
+      "SPGI",
+      "financial-data",
+      "credit-ratings",
+      "SEC",
+      "fundamentals"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://data.sec.gov/api/xbrl",
+    "license": "SEC EDGAR public companyfacts API; US government/public filing data",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.options-sp-global",
+      "earth.keylevels-sp-global",
+      "earth.sec-sp-global-filings"
+    ],
+    "theme": "company-fundamentals",
+    "ticker": "SPGI",
+    "updateStrategy": "poll"
+  }
+}

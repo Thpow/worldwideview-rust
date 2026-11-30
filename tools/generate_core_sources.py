@@ -3512,6 +3512,56 @@ SEC_COMPANY_FILINGS_SPECS = [
     ("earth.sec-rtx-filings", "SEC RTX Corporate Filings", 101829, "RTX", "RTX Corp.", "RTX headquarters Arlington", 38.881, -77.104, "defense-equity", ["RTX", "defense", "aerospace", "geopolitics", "SEC"], ["earth.gdelt-global-news-events", "earth.adsb-military-aircraft"]),
     ("earth.sec-ups-filings", "SEC UPS Corporate Filings", 1090727, "UPS", "United Parcel Service Inc.", "UPS headquarters Atlanta", 33.749, -84.388, "logistics-equity", ["UPS", "logistics", "freight", "e-commerce", "SEC"], ["earth.freightwaves-logistics-news", "earth.adsb-louisville-cargo-traffic"]),
     ("earth.sec-fdx-filings", "SEC FedEx Corporate Filings", 1048911, "FDX", "FedEx Corp.", "FedEx headquarters Memphis", 35.149, -90.049, "logistics-equity", ["FDX", "logistics", "freight", "aviation", "SEC"], ["earth.freightwaves-logistics-news", "earth.adsb-memphis-cargo-traffic"]),
+    ("earth.sec-abbvie-filings", "SEC AbbVie Inc. Corporate Filings", 1551152, "ABBV", "AbbVie Inc.", "North Chicago pharmaceutical center", 42.325, -87.841, "healthcare-equity", ['ABBV','healthcare','pharmaceuticals','SEC'], ["earth.options-abbvie", "earth.keylevels-abbvie"]),
+    ("earth.sec-merck-filings", "SEC Merck & Co., Inc. Corporate Filings", 310158, "MRK", "Merck & Co., Inc.", "Rahway pharmaceutical center", 40.608, -74.277, "healthcare-equity", ['MRK','healthcare','pharmaceuticals','SEC'], ["earth.options-merck", "earth.keylevels-merck"]),
+    ("earth.sec-adobe-filings", "SEC Adobe Inc. Corporate Filings", 796343, "ADBE", "Adobe Inc.", "San Jose technology center", 37.338, -121.895, "technology-equity", ['ADBE','software','AI','SEC'], ["earth.options-adobe", "earth.keylevels-adobe"]),
+    ("earth.sec-salesforce-filings", "SEC Salesforce, Inc. Corporate Filings", 1108524, "CRM", "Salesforce, Inc.", "San Francisco technology center", 37.774, -122.419, "technology-equity", ['CRM','software','cloud','SEC'], ["earth.options-salesforce", "earth.keylevels-salesforce"]),
+    ("earth.sec-mcdonalds-filings", "SEC McDonalds Corp. Corporate Filings", 63908, "MCD", "McDonalds Corp.", "Chicago restaurant center", 41.878, -87.632, "consumer-equity", ['MCD','restaurants','consumer','SEC'], ["earth.options-mcdonalds", "earth.keylevels-mcdonalds"]),
+    ("earth.sec-wells-fargo-filings", "SEC Wells Fargo & Company Corporate Filings", 72971, "WFC", "Wells Fargo & Company", "San Francisco banking center", 37.774, -122.419, "financial-equity", ['WFC','banks','credit','SEC'], ["earth.options-wells-fargo", "earth.keylevels-wells-fargo"]),
+    ("earth.sec-thermo-fisher-filings", "SEC Thermo Fisher Scientific Inc. Corporate Filings", 97745, "TMO", "Thermo Fisher Scientific Inc.", "Waltham life-sciences center", 42.376, -71.248, "healthcare-equity", ['TMO','life-sciences','healthcare','SEC'], ["earth.options-thermo-fisher", "earth.keylevels-thermo-fisher"]),
+    ("earth.sec-accenture-filings", "SEC Accenture plc Corporate Filings", 1467373, "ACN", "Accenture plc", "Dublin professional-services center", 53.349, -6.260, "technology-equity", ['ACN','consulting','enterprise-services','SEC'], ["earth.options-accenture", "earth.keylevels-accenture"]),
+    ("earth.sec-danaher-filings", "SEC Danaher Corp. Corporate Filings", 313616, "DHR", "Danaher Corp.", "Washington life-sciences center", 38.907, -77.036, "healthcare-equity", ['DHR','life-sciences','healthcare','SEC'], ["earth.options-danaher", "earth.keylevels-danaher"]),
+    ("earth.sec-linde-filings", "SEC Linde plc Corporate Filings", 1707925, "LIN", "Linde plc", "Guildford industrial-gases center", 51.236, -0.570, "industrial-equity", ['LIN','industrial-gases','materials','SEC'], ["earth.options-linde", "earth.keylevels-linde"]),
+    ("earth.sec-nextera-filings", "SEC NextEra Energy Inc. Corporate Filings", 753308, "NEE", "NextEra Energy Inc.", "Juno Beach utility center", 26.889, -80.057, "utility-equity", ['NEE','utilities','renewable-energy','SEC'], ["earth.options-nextera", "earth.keylevels-nextera"]),
+    ("earth.sec-philip-morris-filings", "SEC Philip Morris International Inc. Corporate Filings", 1413329, "PM", "Philip Morris International Inc.", "New York consumer center", 40.706, -74.011, "consumer-equity", ['PM','consumer-staples','tobacco','SEC'], ["earth.options-philip-morris", "earth.keylevels-philip-morris"]),
+    ("earth.sec-honeywell-filings", "SEC Honeywell International Inc. Corporate Filings", 773840, "HON", "Honeywell International Inc.", "Charlotte industrial center", 35.227, -80.843, "industrial-equity", ['HON','industrials','automation','SEC'], ["earth.options-honeywell", "earth.keylevels-honeywell"]),
+    ("earth.sec-lowes-filings", "SEC Lowes Companies Inc. Corporate Filings", 60667, "LOW", "Lowes Companies Inc.", "Mooresville retail center", 35.584, -80.810, "consumer-equity", ['LOW','retail','housing','SEC'], ["earth.options-lowes", "earth.keylevels-lowes"]),
+    ("earth.sec-ibm-filings", "SEC International Business Machines Corp. Corporate Filings", 51143, "IBM", "International Business Machines Corp.", "Armonk technology center", 41.126, -73.714, "technology-equity", ['IBM','enterprise-software','AI','SEC'], ["earth.options-ibm", "earth.keylevels-ibm"]),
+    ("earth.sec-amgen-filings", "SEC Amgen Inc. Corporate Filings", 318154, "AMGN", "Amgen Inc.", "Thousand Oaks biotech center", 34.170, -118.837, "healthcare-equity", ['AMGN','biotech','pharmaceuticals','SEC'], ["earth.options-amgen", "earth.keylevels-amgen"]),
+    ("earth.sec-starbucks-filings", "SEC Starbucks Corp. Corporate Filings", 829224, "SBUX", "Starbucks Corp.", "Seattle restaurant center", 47.606, -122.332, "consumer-equity", ['SBUX','restaurants','consumer','SEC'], ["earth.options-starbucks", "earth.keylevels-starbucks"]),
+    ("earth.sec-booking-filings", "SEC Booking Holdings Inc. Corporate Filings", 1075531, "BKNG", "Booking Holdings Inc.", "Norwalk travel center", 41.117, -73.408, "consumer-equity", ['BKNG','travel','consumer','SEC'], ["earth.options-booking", "earth.keylevels-booking"]),
+    ("earth.sec-intuitive-surgical-filings", "SEC Intuitive Surgical Inc. Corporate Filings", 1035267, "ISRG", "Intuitive Surgical Inc.", "Sunnyvale medical-device center", 37.368, -122.036, "healthcare-equity", ['ISRG','medical-devices','healthcare','SEC'], ["earth.options-intuitive-surgical", "earth.keylevels-intuitive-surgical"]),
+    ("earth.sec-servicenow-filings", "SEC ServiceNow, Inc. Corporate Filings", 1373715, "NOW", "ServiceNow, Inc.", "Santa Clara software center", 37.354, -121.955, "technology-equity", ['NOW','software','cloud','SEC'], ["earth.options-servicenow", "earth.keylevels-servicenow"]),
+    ("earth.sec-intuit-filings", "SEC Intuit Inc. Corporate Filings", 896878, "INTU", "Intuit Inc.", "Mountain View software center", 37.422, -122.084, "technology-equity", ['INTU','software','fintech','SEC'], ["earth.options-intuit", "earth.keylevels-intuit"]),
+    ("earth.sec-att-filings", "SEC AT&T Inc. Corporate Filings", 732717, "T", "AT&T Inc.", "Dallas telecom center", 32.776, -96.797, "communication-equity", ['T','telecom','communications','SEC'], ["earth.options-att", "earth.keylevels-att"]),
+    ("earth.sec-verizon-filings", "SEC Verizon Communications Inc. Corporate Filings", 732712, "VZ", "Verizon Communications Inc.", "New York telecom center", 40.706, -74.011, "communication-equity", ['VZ','telecom','communications','SEC'], ["earth.options-verizon", "earth.keylevels-verizon"]),
+    ("earth.sec-comcast-filings", "SEC Comcast Corp. Corporate Filings", 1166691, "CMCSA", "Comcast Corp.", "Philadelphia media center", 39.952, -75.165, "communication-equity", ['CMCSA','media','broadband','SEC'], ["earth.options-comcast", "earth.keylevels-comcast"]),
+    ("earth.sec-nike-filings", "SEC Nike, Inc. Corporate Filings", 320187, "NKE", "Nike, Inc.", "Beaverton consumer center", 45.487, -122.803, "consumer-equity", ['NKE','consumer','apparel','SEC'], ["earth.options-nike", "earth.keylevels-nike"]),
+    ("earth.sec-disney-filings", "SEC Walt Disney Co. Corporate Filings", 1744489, "DIS", "Walt Disney Co.", "Burbank media center", 34.180, -118.309, "communication-equity", ['DIS','media','entertainment','SEC'], ["earth.options-disney", "earth.keylevels-disney"]),
+    ("earth.sec-tsmc-filings", "SEC Taiwan Semiconductor Manufacturing Co. Ltd. Corporate Filings", 1046179, "TSM", "Taiwan Semiconductor Manufacturing Co. Ltd.", "Hsinchu semiconductor center", 24.803, 120.965, "semiconductor-equity", ['TSM','semiconductors','foundry','Taiwan','SEC'], ["earth.options-tsmc", "earth.keylevels-tsmc"]),
+    ("earth.sec-alibaba-filings", "SEC Alibaba Group Holding Ltd. Corporate Filings", 1577552, "BABA", "Alibaba Group Holding Ltd.", "Hangzhou ecommerce center", 30.274, 120.155, "consumer-equity", ['BABA','ecommerce','China','cloud','SEC'], ["earth.options-alibaba", "earth.keylevels-alibaba"]),
+    ("earth.sec-asml-filings", "SEC ASML Holding NV Corporate Filings", 937966, "ASML", "ASML Holding NV", "Veldhoven semiconductor-equipment center", 51.415, 5.409, "semiconductor-equity", ['ASML','semiconductors','lithography','equipment','SEC'], ["earth.options-asml", "earth.keylevels-asml"]),
+    ("earth.sec-novo-nordisk-filings", "SEC Novo Nordisk A/S Corporate Filings", 353278, "NVO", "Novo Nordisk A/S", "Bagsvaerd pharmaceutical center", 55.762, 12.455, "healthcare-equity", ['NVO','pharmaceuticals','GLP-1','healthcare','SEC'], ["earth.options-novo-nordisk", "earth.keylevels-novo-nordisk"]),
+    ("earth.sec-toyota-filings", "SEC Toyota Motor Corp. Corporate Filings", 1094517, "TM", "Toyota Motor Corp.", "Toyota City automotive center", 35.082, 137.156, "consumer-equity", ['TM','automobiles','manufacturing','SEC'], ["earth.options-toyota", "earth.keylevels-toyota"]),
+    ("earth.sec-sap-filings", "SEC SAP SE Corporate Filings", 1000184, "SAP", "SAP SE", "Walldorf software center", 49.306, 8.642, "technology-equity", ['SAP','software','enterprise-software','SEC'], ["earth.options-sap", "earth.keylevels-sap"]),
+    ("earth.sec-arm-holdings-filings", "SEC Arm Holdings plc Corporate Filings", 1973239, "ARM", "Arm Holdings plc", "Cambridge semiconductor center", 52.205, 0.119, "semiconductor-equity", ['ARM','semiconductors','CPU','AI','SEC'], ["earth.options-arm-holdings", "earth.keylevels-arm-holdings"]),
+    ("earth.sec-zscaler-filings", "SEC Zscaler, Inc. Corporate Filings", 1713683, "ZS", "Zscaler, Inc.", "San Jose cybersecurity center", 37.338, -121.895, "cybersecurity-equity", ['ZS','cybersecurity','cloud','SEC'], ["earth.options-zscaler", "earth.keylevels-zscaler"]),
+    ("earth.sec-mongodb-filings", "SEC MongoDB, Inc. Corporate Filings", 1441816, "MDB", "MongoDB, Inc.", "New York software center", 40.706, -74.011, "technology-equity", ['MDB','software','databases','SEC'], ["earth.options-mongodb", "earth.keylevels-mongodb"]),
+    ("earth.sec-shopify-filings", "SEC Shopify Inc. Corporate Filings", 1594805, "SHOP", "Shopify Inc.", "Ottawa ecommerce center", 45.421, -75.697, "technology-equity", ['SHOP','ecommerce','software','SEC'], ["earth.options-shopify", "earth.keylevels-shopify"]),
+    ("earth.sec-paypal-filings", "SEC PayPal Holdings, Inc. Corporate Filings", 1633917, "PYPL", "PayPal Holdings, Inc.", "San Jose payments center", 37.338, -121.895, "financial-equity", ['PYPL','payments','fintech','SEC'], ["earth.options-paypal", "earth.keylevels-paypal"]),
+    ("earth.sec-blackstone-filings", "SEC Blackstone Inc. Corporate Filings", 1393818, "BX", "Blackstone Inc.", "New York asset-management center", 40.706, -74.011, "financial-equity", ['BX','asset-management','private-equity','SEC'], ["earth.options-blackstone", "earth.keylevels-blackstone"]),
+    ("earth.sec-blackrock-filings", "SEC BlackRock, Inc. Corporate Filings", 2012383, "BLK", "BlackRock, Inc.", "New York asset-management center", 40.706, -74.011, "financial-equity", ['BLK','asset-management','ETFs','SEC'], ["earth.options-blackrock", "earth.keylevels-blackrock"]),
+    ("earth.sec-goldman-sachs-filings", "SEC Goldman Sachs Group Inc. Corporate Filings", 886982, "GS", "Goldman Sachs Group Inc.", "New York banking center", 40.706, -74.011, "financial-equity", ['GS','banks','capital-markets','SEC'], ["earth.options-goldman-sachs", "earth.keylevels-goldman-sachs"]),
+    ("earth.sec-morgan-stanley-filings", "SEC Morgan Stanley Corporate Filings", 895421, "MS", "Morgan Stanley", "New York banking center", 40.706, -74.011, "financial-equity", ['MS','banks','capital-markets','SEC'], ["earth.options-morgan-stanley", "earth.keylevels-morgan-stanley"]),
+    ("earth.sec-citigroup-filings", "SEC Citigroup Inc. Corporate Filings", 831001, "C", "Citigroup Inc.", "New York banking center", 40.706, -74.011, "financial-equity", ['C','banks','credit','SEC'], ["earth.options-citigroup", "earth.keylevels-citigroup"]),
+    ("earth.sec-charles-schwab-filings", "SEC Charles Schwab Corp. Corporate Filings", 316709, "SCHW", "Charles Schwab Corp.", "Westlake brokerage center", 32.991, -97.193, "financial-equity", ['SCHW','brokerage','asset-management','SEC'], ["earth.options-charles-schwab", "earth.keylevels-charles-schwab"]),
+    ("earth.sec-progressive-filings", "SEC Progressive Corp. Corporate Filings", 80661, "PGR", "Progressive Corp.", "Mayfield Village insurance center", 41.548, -81.443, "financial-equity", ['PGR','insurance','financials','SEC'], ["earth.options-progressive", "earth.keylevels-progressive"]),
+    ("earth.sec-chubb-filings", "SEC Chubb Ltd. Corporate Filings", 896159, "CB", "Chubb Ltd.", "Zurich insurance center", 47.376, 8.541, "financial-equity", ['CB','insurance','financials','SEC'], ["earth.options-chubb", "earth.keylevels-chubb"]),
+    ("earth.sec-travelers-filings", "SEC Travelers Companies, Inc. Corporate Filings", 86312, "TRV", "Travelers Companies, Inc.", "New York insurance center", 40.706, -74.011, "financial-equity", ['TRV','insurance','financials','SEC'], ["earth.options-travelers", "earth.keylevels-travelers"]),
+    ("earth.sec-american-express-filings", "SEC American Express Co. Corporate Filings", 4962, "AXP", "American Express Co.", "New York payments center", 40.706, -74.011, "financial-equity", ['AXP','payments','consumer-credit','SEC'], ["earth.options-american-express", "earth.keylevels-american-express"]),
+    ("earth.sec-sp-global-filings", "SEC S&P Global Inc. Corporate Filings", 64040, "SPGI", "S&P Global Inc.", "New York financial-data center", 40.706, -74.011, "financial-equity", ['SPGI','financial-data','credit-ratings','SEC'], ["earth.options-sp-global", "earth.keylevels-sp-global"]),
+    ("earth.sec-johnson-johnson-filings", "SEC Johnson & Johnson Corporate Filings", 200406, "JNJ", "Johnson & Johnson", "New Brunswick healthcare center", 40.487, -74.444, "healthcare-equity", ['JNJ', 'healthcare', 'pharmaceuticals', 'SEC'], ["earth.options-johnson-johnson", "earth.keylevels-johnson-johnson"]),
+    ("earth.sec-pepsico-filings", "SEC PepsiCo Corporate Filings", 77476, "PEP", "PepsiCo Inc.", "Purchase consumer center", 41.040, -73.715, "consumer-equity", ['PEP', 'consumer-staples', 'beverages', 'SEC'], ["earth.options-pepsico", "earth.keylevels-pepsico"]),
 ]
 NEWS_AND_TRADING_SOURCES.extend(sec_company_filings_source(*spec) for spec in SEC_COMPANY_FILINGS_SPECS)
 
@@ -4196,6 +4246,558 @@ NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
     'Walmart SEC XBRL fundamentals with revenue/income/assets/cash/debt/equity/cash-flow key levels, MSA, and consumer/retail correlations.', '0000104169', 'WMT', 'Walmart',
     'Walmart Bentonville headquarters', 36.372, -94.208,
     ['WMT', 'Walmart', 'fundamentals', 'consumer-retail'], ['earth.keylevels-etf-spy', 'earth.options-sp500-spy'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-cvx-fundamentals', 'Chevron SEC Fundamentals',
+    'Chevron SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.', '0000093410', 'CVX', 'Chevron',
+    'Chevron headquarters Houston', 29.760, -95.363,
+    ['CVX', 'oil', 'energy', 'SEC', 'fundamentals'], ['earth.cftc-wti-crude-positioning', 'earth.keylevels-wti-crude', 'earth.sec-cvx-filings'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-cost-fundamentals', 'Costco Wholesale SEC Fundamentals',
+    'Costco Wholesale SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.', '0000909832', 'COST', 'Costco Wholesale',
+    'Costco headquarters Issaquah', 47.530, -122.032,
+    ['COST', 'retail', 'consumer', 'SEC', 'fundamentals'], ['earth.options-staples-xlp', 'earth.sec-cost-filings'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-bac-fundamentals', 'Bank of America SEC Fundamentals',
+    'Bank of America SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.', '0000070858', 'BAC', 'Bank of America',
+    'Bank of America headquarters Charlotte', 35.227, -80.843,
+    ['BAC', 'banks', 'credit', 'SEC', 'fundamentals'], ['earth.options-financial-xlf', 'earth.sec-bac-filings'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-v-fundamentals', 'Visa SEC Fundamentals',
+    'Visa SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.', '0001403161', 'V', 'Visa',
+    'Visa headquarters San Francisco', 37.774, -122.419,
+    ['V', 'payments', 'consumer-credit', 'SEC', 'fundamentals'], ['earth.options-financial-xlf', 'earth.sec-v-filings'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-ma-fundamentals', 'Mastercard SEC Fundamentals',
+    'Mastercard SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.', '0001141391', 'MA', 'Mastercard',
+    'Mastercard headquarters Purchase', 41.044, -73.714,
+    ['MA', 'payments', 'consumer-credit', 'SEC', 'fundamentals'], ['earth.options-financial-xlf', 'earth.sec-ma-filings'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-unh-fundamentals', 'UnitedHealth Group SEC Fundamentals',
+    'UnitedHealth Group SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.', '0000731766', 'UNH', 'UnitedHealth Group',
+    'UnitedHealth headquarters Minnetonka', 44.921, -93.467,
+    ['UNH', 'healthcare', 'insurance', 'SEC', 'fundamentals'], ['earth.options-healthcare-xlv', 'earth.sec-unh-filings'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-hd-fundamentals', 'Home Depot SEC Fundamentals',
+    'Home Depot SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.', '0000354950', 'HD', 'Home Depot',
+    'Home Depot headquarters Atlanta', 33.749, -84.388,
+    ['HD', 'retail', 'housing', 'SEC', 'fundamentals'], ['earth.options-sp500-spy', 'earth.sec-hd-filings'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-pg-fundamentals', 'Procter & Gamble SEC Fundamentals',
+    'Procter & Gamble SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.', '0000080424', 'PG', 'Procter & Gamble',
+    'Procter and Gamble headquarters Cincinnati', 39.103, -84.512,
+    ['PG', 'consumer-staples', 'SEC', 'fundamentals'], ['earth.options-staples-xlp', 'earth.sec-pg-filings'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-ko-fundamentals', 'Coca-Cola SEC Fundamentals',
+    'Coca-Cola SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.', '0000021344', 'KO', 'Coca-Cola',
+    'Coca-Cola headquarters Atlanta', 33.749, -84.388,
+    ['KO', 'consumer-staples', 'beverages', 'SEC', 'fundamentals'], ['earth.options-staples-xlp', 'earth.sec-ko-filings'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-pfe-fundamentals', 'Pfizer SEC Fundamentals',
+    'Pfizer SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.', '0000078003', 'PFE', 'Pfizer',
+    'Pfizer headquarters New York', 40.754, -73.989,
+    ['PFE', 'healthcare', 'pharma', 'SEC', 'fundamentals'], ['earth.options-healthcare-xlv', 'earth.sec-pfe-filings'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-csco-fundamentals', 'Cisco Systems SEC Fundamentals',
+    'Cisco Systems SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.', '0000858877', 'CSCO', 'Cisco Systems',
+    'Cisco headquarters San Jose', 37.338, -121.890,
+    ['CSCO', 'technology', 'networking', 'SEC', 'fundamentals'], ['earth.options-technology-xlk', 'earth.sec-csco-filings'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-orcl-fundamentals', 'Oracle SEC Fundamentals',
+    'Oracle SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.', '0001341439', 'ORCL', 'Oracle',
+    'Oracle headquarters Austin', 30.267, -97.743,
+    ['ORCL', 'technology', 'cloud', 'SEC', 'fundamentals'], ['earth.options-technology-xlk', 'earth.sec-orcl-filings'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-fcx-fundamentals', 'Freeport-McMoRan SEC Fundamentals',
+    'Freeport-McMoRan SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.', '0000831259', 'FCX', 'Freeport-McMoRan',
+    'Freeport headquarters Phoenix', 33.448, -112.074,
+    ['FCX', 'copper', 'mining', 'SEC', 'fundamentals'], ['earth.cftc-copper-positioning', 'earth.keylevels-copper', 'earth.sec-fcx-filings'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-nue-fundamentals', 'Nucor SEC Fundamentals',
+    'Nucor SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.', '0000073309', 'NUE', 'Nucor',
+    'Nucor headquarters Charlotte', 35.227, -80.843,
+    ['NUE', 'steel', 'metals', 'SEC', 'fundamentals'], ['earth.cftc-copper-positioning', 'earth.google-news-metals-mining', 'earth.sec-nue-filings'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-mu-fundamentals', 'Micron Technology SEC Fundamentals',
+    'Micron Technology SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.', '0000723125', 'MU', 'Micron Technology',
+    'Micron headquarters Boise', 43.615, -116.202,
+    ['MU', 'memory', 'semiconductors', 'SEC', 'fundamentals'], ['earth.options-semiconductor-smh', 'earth.google-news-semiconductor-technology', 'earth.sec-mu-filings'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-intc-fundamentals', 'Intel SEC Fundamentals',
+    'Intel SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.', '0000050863', 'INTC', 'Intel',
+    'Intel headquarters Santa Clara', 37.387, -121.963,
+    ['INTC', 'semiconductors', 'AI', 'SEC', 'fundamentals'], ['earth.options-semiconductor-smh', 'earth.google-news-semiconductor-technology', 'earth.sec-intc-filings'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-qcom-fundamentals', 'Qualcomm SEC Fundamentals',
+    'Qualcomm SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.', '0000804328', 'QCOM', 'Qualcomm',
+    'Qualcomm headquarters San Diego', 32.715, -117.161,
+    ['QCOM', 'semiconductors', 'wireless', 'SEC', 'fundamentals'], ['earth.options-semiconductor-smh', 'earth.google-news-semiconductor-technology', 'earth.sec-qcom-filings'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-txn-fundamentals', 'Texas Instruments SEC Fundamentals',
+    'Texas Instruments SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.', '0000097476', 'TXN', 'Texas Instruments',
+    'Texas Instruments headquarters Dallas', 32.776, -96.797,
+    ['TXN', 'semiconductors', 'industrial', 'SEC', 'fundamentals'], ['earth.options-semiconductor-smh', 'earth.google-news-semiconductor-technology', 'earth.sec-txn-filings'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-amat-fundamentals', 'Applied Materials SEC Fundamentals',
+    'Applied Materials SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.', '0000006951', 'AMAT', 'Applied Materials',
+    'Applied Materials headquarters Santa Clara', 37.389, -121.963,
+    ['AMAT', 'semiconductor-equipment', 'AI', 'SEC', 'fundamentals'], ['earth.options-semiconductor-smh', 'earth.google-news-semiconductor-technology', 'earth.sec-amat-filings'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-uber-fundamentals', 'Uber Technologies SEC Fundamentals',
+    'Uber Technologies SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.', '0001543151', 'UBER', 'Uber Technologies',
+    'Uber headquarters San Francisco', 37.774, -122.419,
+    ['UBER', 'mobility', 'delivery', 'fuel-costs', 'SEC', 'fundamentals'], ['earth.freightwaves-logistics-news', 'earth.keylevels-wti-crude', 'earth.sec-uber-filings'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-abnb-fundamentals', 'Airbnb SEC Fundamentals',
+    'Airbnb SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.', '0001559720', 'ABNB', 'Airbnb',
+    'Airbnb headquarters San Francisco', 37.774, -122.419,
+    ['ABNB', 'travel', 'consumer', 'SEC', 'fundamentals'], ['earth.options-sp500-spy', 'earth.sec-abnb-filings'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-crwd-fundamentals', 'CrowdStrike SEC Fundamentals',
+    'CrowdStrike SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.', '0001535527', 'CRWD', 'CrowdStrike',
+    'CrowdStrike headquarters Austin', 30.267, -97.743,
+    ['CRWD', 'cybersecurity', 'technology', 'SEC', 'fundamentals'], ['earth.google-news-cyber-infrastructure', 'earth.options-technology-xlk', 'earth.sec-crwd-filings'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-snow-fundamentals', 'Snowflake SEC Fundamentals',
+    'Snowflake SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.', '0001640147', 'SNOW', 'Snowflake',
+    'Snowflake headquarters Bozeman', 45.679, -111.037,
+    ['SNOW', 'cloud', 'data', 'SEC', 'fundamentals'], ['earth.options-technology-xlk', 'earth.sec-snow-filings'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-ddog-fundamentals', 'Datadog SEC Fundamentals',
+    'Datadog SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.', '0001561550', 'DDOG', 'Datadog',
+    'Datadog headquarters New York', 40.706, -74.011,
+    ['DDOG', 'cloud', 'observability', 'SEC', 'fundamentals'], ['earth.options-technology-xlk', 'earth.sec-ddog-filings'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-net-fundamentals', 'Cloudflare SEC Fundamentals',
+    'Cloudflare SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.', '0001477333', 'NET', 'Cloudflare',
+    'Cloudflare headquarters San Francisco', 37.774, -122.419,
+    ['NET', 'cybersecurity', 'internet-infrastructure', 'SEC', 'fundamentals'], ['earth.google-news-cyber-infrastructure', 'earth.options-technology-xlk', 'earth.sec-net-filings'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-panw-fundamentals', 'Palo Alto Networks SEC Fundamentals',
+    'Palo Alto Networks SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.', '0001327567', 'PANW', 'Palo Alto Networks',
+    'Palo Alto Networks headquarters Santa Clara', 37.389, -121.963,
+    ['PANW', 'cybersecurity', 'technology', 'SEC', 'fundamentals'], ['earth.google-news-cyber-infrastructure', 'earth.options-technology-xlk', 'earth.sec-panw-filings'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-sofi-fundamentals', 'SoFi Technologies SEC Fundamentals',
+    'SoFi Technologies SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.', '0001818874', 'SOFI', 'SoFi Technologies',
+    'SoFi headquarters San Francisco', 37.774, -122.419,
+    ['SOFI', 'fintech', 'consumer-credit', 'SEC', 'fundamentals'], ['earth.options-financial-xlf', 'earth.fred-bamlh0a0hym2', 'earth.sec-sofi-filings'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-hood-fundamentals', 'Robinhood Markets SEC Fundamentals',
+    'Robinhood Markets SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.', '0001783879', 'HOOD', 'Robinhood Markets',
+    'Robinhood headquarters Menlo Park', 37.453, -122.181,
+    ['HOOD', 'brokerage', 'retail-trading', 'crypto', 'SEC', 'fundamentals'], ['earth.options-coinbase', 'earth.keylevels-bitcoin', 'earth.sec-hood-filings'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-rivn-fundamentals', 'Rivian Automotive SEC Fundamentals',
+    'Rivian Automotive SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.', '0001874178', 'RIVN', 'Rivian Automotive',
+    'Rivian headquarters Irvine', 33.684, -117.826,
+    ['RIVN', 'electric-vehicles', 'consumer', 'SEC', 'fundamentals'], ['earth.options-tesla', 'earth.google-news-energy-commodities', 'earth.sec-rivn-filings'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-f-fundamentals', 'Ford Motor SEC Fundamentals',
+    'Ford Motor SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.', '0000037996', 'F', 'Ford Motor',
+    'Ford headquarters Dearborn', 42.322, -83.176,
+    ['Ford', 'autos', 'consumer', 'SEC', 'fundamentals'], ['earth.options-sp500-spy', 'earth.google-news-world-markets', 'earth.sec-f-filings'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-gm-fundamentals', 'General Motors SEC Fundamentals',
+    'General Motors SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.', '0001467858', 'GM', 'General Motors',
+    'General Motors headquarters Detroit', 42.331, -83.045,
+    ['GM', 'autos', 'consumer', 'SEC', 'fundamentals'], ['earth.options-sp500-spy', 'earth.google-news-world-markets', 'earth.sec-gm-filings'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-slb-fundamentals', 'SLB SEC Fundamentals',
+    'SLB SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.', '0000087347', 'SLB', 'SLB',
+    'SLB headquarters Houston', 29.760, -95.363,
+    ['SLB', 'oil-services', 'energy', 'SEC', 'fundamentals'], ['earth.options-oil-services-oih', 'earth.keylevels-wti-crude', 'earth.sec-slb-filings'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-cop-fundamentals', 'ConocoPhillips SEC Fundamentals',
+    'ConocoPhillips SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.', '0001163165', 'COP', 'ConocoPhillips',
+    'ConocoPhillips headquarters Houston', 29.760, -95.363,
+    ['COP', 'oil', 'natural-gas', 'SEC', 'fundamentals'], ['earth.options-oil-exploration-xop', 'earth.keylevels-wti-crude', 'earth.sec-cop-filings'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-oxy-fundamentals', 'Occidental Petroleum SEC Fundamentals',
+    'Occidental Petroleum SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.', '0000797468', 'OXY', 'Occidental Petroleum',
+    'Occidental headquarters Houston', 29.760, -95.363,
+    ['OXY', 'oil', 'energy', 'SEC', 'fundamentals'], ['earth.options-oil-exploration-xop', 'earth.keylevels-wti-crude', 'earth.sec-oxy-filings'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-cat-fundamentals', 'Caterpillar SEC Fundamentals',
+    'Caterpillar SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.', '0000018230', 'CAT', 'Caterpillar',
+    'Caterpillar headquarters Irving', 32.814, -96.949,
+    ['CAT', 'industrials', 'infrastructure', 'commodities', 'SEC', 'fundamentals'], ['earth.google-news-world-markets', 'earth.google-news-metals-mining', 'earth.sec-cat-filings'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-de-fundamentals', 'Deere & SEC Fundamentals',
+    'Deere & SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.', '0000315189', 'DE', 'Deere &',
+    'Deere headquarters Moline', 41.506, -90.515,
+    ['DE', 'agriculture', 'machinery', 'SEC', 'fundamentals'], ['earth.cftc-corn-positioning', 'earth.cftc-soybeans-positioning', 'earth.sec-de-filings'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-ba-fundamentals', 'Boeing SEC Fundamentals',
+    'Boeing SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.', '0000012927', 'BA', 'Boeing',
+    'Boeing headquarters Arlington', 38.881, -77.104,
+    ['BA', 'aerospace', 'aviation', 'defense', 'SEC', 'fundamentals'], ['earth.google-news-aviation-transport', 'earth.adsb-military-aircraft', 'earth.sec-ba-filings'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-ge-fundamentals', 'GE Aerospace SEC Fundamentals',
+    'GE Aerospace SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.', '0000040545', 'GE', 'GE Aerospace',
+    'GE Aerospace headquarters Cincinnati', 39.103, -84.512,
+    ['GE', 'aerospace', 'industrials', 'SEC', 'fundamentals'], ['earth.google-news-aviation-transport', 'earth.options-sp500-spy', 'earth.sec-ge-filings'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-lmt-fundamentals', 'Lockheed Martin SEC Fundamentals',
+    'Lockheed Martin SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.', '0000936468', 'LMT', 'Lockheed Martin',
+    'Lockheed Martin headquarters Bethesda', 38.984, -77.094,
+    ['LMT', 'defense', 'aerospace', 'geopolitics', 'SEC', 'fundamentals'], ['earth.gdelt-global-news-events', 'earth.adsb-military-aircraft', 'earth.sec-lmt-filings'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-rtx-fundamentals', 'RTX SEC Fundamentals',
+    'RTX SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.', '0000101829', 'RTX', 'RTX',
+    'RTX headquarters Arlington', 38.881, -77.104,
+    ['RTX', 'defense', 'aerospace', 'geopolitics', 'SEC', 'fundamentals'], ['earth.gdelt-global-news-events', 'earth.adsb-military-aircraft', 'earth.sec-rtx-filings'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-ups-fundamentals', 'United Parcel Service SEC Fundamentals',
+    'United Parcel Service SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.', '0001090727', 'UPS', 'United Parcel Service',
+    'UPS headquarters Atlanta', 33.749, -84.388,
+    ['UPS', 'logistics', 'freight', 'e-commerce', 'SEC', 'fundamentals'], ['earth.freightwaves-logistics-news', 'earth.adsb-louisville-cargo-traffic', 'earth.sec-ups-filings'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-fdx-fundamentals', 'FedEx SEC Fundamentals',
+    'FedEx SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.', '0001048911', 'FDX', 'FedEx',
+    'FedEx headquarters Memphis', 35.149, -90.049,
+    ['FDX', 'logistics', 'freight', 'aviation', 'SEC', 'fundamentals'], ['earth.freightwaves-logistics-news', 'earth.adsb-memphis-cargo-traffic', 'earth.sec-fdx-filings'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-abbvie-fundamentals', 'AbbVie SEC Fundamentals',
+    'AbbVie SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.', '0001551152', 'ABBV', 'AbbVie',
+    'North Chicago pharmaceutical center', 42.325, -87.841,
+    ['ABBV', 'healthcare', 'pharmaceuticals', 'SEC', 'fundamentals'], ['earth.options-abbvie', 'earth.keylevels-abbvie', 'earth.sec-abbvie-filings'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-merck-fundamentals', 'Merck &, SEC Fundamentals',
+    'Merck &, SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.', '0000310158', 'MRK', 'Merck &,',
+    'Rahway pharmaceutical center', 40.608, -74.277,
+    ['MRK', 'healthcare', 'pharmaceuticals', 'SEC', 'fundamentals'], ['earth.options-merck', 'earth.keylevels-merck', 'earth.sec-merck-filings'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-adobe-fundamentals', 'Adobe SEC Fundamentals',
+    'Adobe SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.', '0000796343', 'ADBE', 'Adobe',
+    'San Jose technology center', 37.338, -121.895,
+    ['ADBE', 'software', 'AI', 'SEC', 'fundamentals'], ['earth.options-adobe', 'earth.keylevels-adobe', 'earth.sec-adobe-filings'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-salesforce-fundamentals', 'Salesforce, SEC Fundamentals',
+    'Salesforce, SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.', '0001108524', 'CRM', 'Salesforce,',
+    'San Francisco technology center', 37.774, -122.419,
+    ['CRM', 'software', 'cloud', 'SEC', 'fundamentals'], ['earth.options-salesforce', 'earth.keylevels-salesforce', 'earth.sec-salesforce-filings'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-mcdonalds-fundamentals', 'McDonalds SEC Fundamentals',
+    'McDonalds SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.', '0000063908', 'MCD', 'McDonalds',
+    'Chicago restaurant center', 41.878, -87.632,
+    ['MCD', 'restaurants', 'consumer', 'SEC', 'fundamentals'], ['earth.options-mcdonalds', 'earth.keylevels-mcdonalds', 'earth.sec-mcdonalds-filings'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-wells-fargo-fundamentals', 'Wells Fargo & Company SEC Fundamentals',
+    'Wells Fargo & Company SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.', '0000072971', 'WFC', 'Wells Fargo & Company',
+    'San Francisco banking center', 37.774, -122.419,
+    ['WFC', 'banks', 'credit', 'SEC', 'fundamentals'], ['earth.options-wells-fargo', 'earth.keylevels-wells-fargo', 'earth.sec-wells-fargo-filings'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-thermo-fisher-fundamentals', 'Thermo Fisher Scientific SEC Fundamentals',
+    'Thermo Fisher Scientific SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.', '0000097745', 'TMO', 'Thermo Fisher Scientific',
+    'Waltham life-sciences center', 42.376, -71.248,
+    ['TMO', 'life-sciences', 'healthcare', 'SEC', 'fundamentals'], ['earth.options-thermo-fisher', 'earth.keylevels-thermo-fisher', 'earth.sec-thermo-fisher-filings'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-accenture-fundamentals', 'Accenture SEC Fundamentals',
+    'Accenture SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.', '0001467373', 'ACN', 'Accenture',
+    'Dublin professional-services center', 53.349, -6.260,
+    ['ACN', 'consulting', 'enterprise-services', 'SEC', 'fundamentals'], ['earth.options-accenture', 'earth.keylevels-accenture', 'earth.sec-accenture-filings'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-danaher-fundamentals', 'Danaher SEC Fundamentals',
+    'Danaher SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.', '0000313616', 'DHR', 'Danaher',
+    'Washington life-sciences center', 38.907, -77.036,
+    ['DHR', 'life-sciences', 'healthcare', 'SEC', 'fundamentals'], ['earth.options-danaher', 'earth.keylevels-danaher', 'earth.sec-danaher-filings'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-linde-fundamentals', 'Linde SEC Fundamentals',
+    'Linde SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.', '0001707925', 'LIN', 'Linde',
+    'Guildford industrial-gases center', 51.236, -0.570,
+    ['LIN', 'industrial-gases', 'materials', 'SEC', 'fundamentals'], ['earth.options-linde', 'earth.keylevels-linde', 'earth.sec-linde-filings'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-nextera-fundamentals', 'NextEra Energy SEC Fundamentals',
+    'NextEra Energy SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.', '0000753308', 'NEE', 'NextEra Energy',
+    'Juno Beach utility center', 26.889, -80.057,
+    ['NEE', 'utilities', 'renewable-energy', 'SEC', 'fundamentals'], ['earth.options-nextera', 'earth.keylevels-nextera', 'earth.sec-nextera-filings'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-philip-morris-fundamentals', 'Philip Morris International SEC Fundamentals',
+    'Philip Morris International SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.', '0001413329', 'PM', 'Philip Morris International',
+    'New York consumer center', 40.706, -74.011,
+    ['PM', 'consumer-staples', 'tobacco', 'SEC', 'fundamentals'], ['earth.options-philip-morris', 'earth.keylevels-philip-morris', 'earth.sec-philip-morris-filings'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-honeywell-fundamentals', 'Honeywell International SEC Fundamentals',
+    'Honeywell International SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.', '0000773840', 'HON', 'Honeywell International',
+    'Charlotte industrial center', 35.227, -80.843,
+    ['HON', 'industrials', 'automation', 'SEC', 'fundamentals'], ['earth.options-honeywell', 'earth.keylevels-honeywell', 'earth.sec-honeywell-filings'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-lowes-fundamentals', 'Lowes Companies SEC Fundamentals',
+    'Lowes Companies SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.', '0000060667', 'LOW', 'Lowes Companies',
+    'Mooresville retail center', 35.584, -80.810,
+    ['LOW', 'retail', 'housing', 'SEC', 'fundamentals'], ['earth.options-lowes', 'earth.keylevels-lowes', 'earth.sec-lowes-filings'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-ibm-fundamentals', 'International Business Machines SEC Fundamentals',
+    'International Business Machines SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.', '0000051143', 'IBM', 'International Business Machines',
+    'Armonk technology center', 41.126, -73.714,
+    ['IBM', 'enterprise-software', 'AI', 'SEC', 'fundamentals'], ['earth.options-ibm', 'earth.keylevels-ibm', 'earth.sec-ibm-filings'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-amgen-fundamentals', 'Amgen SEC Fundamentals',
+    'Amgen SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.', '0000318154', 'AMGN', 'Amgen',
+    'Thousand Oaks biotech center', 34.170, -118.837,
+    ['AMGN', 'biotech', 'pharmaceuticals', 'SEC', 'fundamentals'], ['earth.options-amgen', 'earth.keylevels-amgen', 'earth.sec-amgen-filings'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-starbucks-fundamentals', 'Starbucks SEC Fundamentals',
+    'Starbucks SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.', '0000829224', 'SBUX', 'Starbucks',
+    'Seattle restaurant center', 47.606, -122.332,
+    ['SBUX', 'restaurants', 'consumer', 'SEC', 'fundamentals'], ['earth.options-starbucks', 'earth.keylevels-starbucks', 'earth.sec-starbucks-filings'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-booking-fundamentals', 'Booking SEC Fundamentals',
+    'Booking SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.', '0001075531', 'BKNG', 'Booking',
+    'Norwalk travel center', 41.117, -73.408,
+    ['BKNG', 'travel', 'consumer', 'SEC', 'fundamentals'], ['earth.options-booking', 'earth.keylevels-booking', 'earth.sec-booking-filings'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-intuitive-surgical-fundamentals', 'Intuitive Surgical SEC Fundamentals',
+    'Intuitive Surgical SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.', '0001035267', 'ISRG', 'Intuitive Surgical',
+    'Sunnyvale medical-device center', 37.368, -122.036,
+    ['ISRG', 'medical-devices', 'healthcare', 'SEC', 'fundamentals'], ['earth.options-intuitive-surgical', 'earth.keylevels-intuitive-surgical', 'earth.sec-intuitive-surgical-filings'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-servicenow-fundamentals', 'ServiceNow, SEC Fundamentals',
+    'ServiceNow, SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.', '0001373715', 'NOW', 'ServiceNow,',
+    'Santa Clara software center', 37.354, -121.955,
+    ['NOW', 'software', 'cloud', 'SEC', 'fundamentals'], ['earth.options-servicenow', 'earth.keylevels-servicenow', 'earth.sec-servicenow-filings'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-intuit-fundamentals', 'Intuit SEC Fundamentals',
+    'Intuit SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.', '0000896878', 'INTU', 'Intuit',
+    'Mountain View software center', 37.422, -122.084,
+    ['INTU', 'software', 'fintech', 'SEC', 'fundamentals'], ['earth.options-intuit', 'earth.keylevels-intuit', 'earth.sec-intuit-filings'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-att-fundamentals', 'AT&T SEC Fundamentals',
+    'AT&T SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.', '0000732717', 'T', 'AT&T',
+    'Dallas telecom center', 32.776, -96.797,
+    ['T', 'telecom', 'communications', 'SEC', 'fundamentals'], ['earth.options-att', 'earth.keylevels-att', 'earth.sec-att-filings'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-verizon-fundamentals', 'Verizon Communications SEC Fundamentals',
+    'Verizon Communications SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.', '0000732712', 'VZ', 'Verizon Communications',
+    'New York telecom center', 40.706, -74.011,
+    ['VZ', 'telecom', 'communications', 'SEC', 'fundamentals'], ['earth.options-verizon', 'earth.keylevels-verizon', 'earth.sec-verizon-filings'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-comcast-fundamentals', 'Comcast SEC Fundamentals',
+    'Comcast SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.', '0001166691', 'CMCSA', 'Comcast',
+    'Philadelphia media center', 39.952, -75.165,
+    ['CMCSA', 'media', 'broadband', 'SEC', 'fundamentals'], ['earth.options-comcast', 'earth.keylevels-comcast', 'earth.sec-comcast-filings'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-nike-fundamentals', 'Nike, SEC Fundamentals',
+    'Nike, SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.', '0000320187', 'NKE', 'Nike,',
+    'Beaverton consumer center', 45.487, -122.803,
+    ['NKE', 'consumer', 'apparel', 'SEC', 'fundamentals'], ['earth.options-nike', 'earth.keylevels-nike', 'earth.sec-nike-filings'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-disney-fundamentals', 'Walt Disney SEC Fundamentals',
+    'Walt Disney SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.', '0001744489', 'DIS', 'Walt Disney',
+    'Burbank media center', 34.180, -118.309,
+    ['DIS', 'media', 'entertainment', 'SEC', 'fundamentals'], ['earth.options-disney', 'earth.keylevels-disney', 'earth.sec-disney-filings'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-alibaba-fundamentals', 'Alibaba Group Holding SEC Fundamentals',
+    'Alibaba Group Holding SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.', '0001577552', 'BABA', 'Alibaba Group Holding',
+    'Hangzhou ecommerce center', 30.274, 120.155,
+    ['BABA', 'ecommerce', 'China', 'cloud', 'SEC', 'fundamentals'], ['earth.options-alibaba', 'earth.keylevels-alibaba', 'earth.sec-alibaba-filings'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-asml-fundamentals', 'ASML Holding SEC Fundamentals',
+    'ASML Holding SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.', '0000937966', 'ASML', 'ASML Holding',
+    'Veldhoven semiconductor-equipment center', 51.415, 5.409,
+    ['ASML', 'semiconductors', 'lithography', 'equipment', 'SEC', 'fundamentals'], ['earth.options-asml', 'earth.keylevels-asml', 'earth.sec-asml-filings'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-toyota-fundamentals', 'Toyota Motor SEC Fundamentals',
+    'Toyota Motor SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.', '0001094517', 'TM', 'Toyota Motor',
+    'Toyota City automotive center', 35.082, 137.156,
+    ['TM', 'automobiles', 'manufacturing', 'SEC', 'fundamentals'], ['earth.options-toyota', 'earth.keylevels-toyota', 'earth.sec-toyota-filings'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-arm-holdings-fundamentals', 'Arm SEC Fundamentals',
+    'Arm SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.', '0001973239', 'ARM', 'Arm',
+    'Cambridge semiconductor center', 52.205, 0.119,
+    ['ARM', 'semiconductors', 'CPU', 'AI', 'SEC', 'fundamentals'], ['earth.options-arm-holdings', 'earth.keylevels-arm-holdings', 'earth.sec-arm-holdings-filings'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-zscaler-fundamentals', 'Zscaler, SEC Fundamentals',
+    'Zscaler, SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.', '0001713683', 'ZS', 'Zscaler,',
+    'San Jose cybersecurity center', 37.338, -121.895,
+    ['ZS', 'cybersecurity', 'cloud', 'SEC', 'fundamentals'], ['earth.options-zscaler', 'earth.keylevels-zscaler', 'earth.sec-zscaler-filings'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-mongodb-fundamentals', 'MongoDB, SEC Fundamentals',
+    'MongoDB, SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.', '0001441816', 'MDB', 'MongoDB,',
+    'New York software center', 40.706, -74.011,
+    ['MDB', 'software', 'databases', 'SEC', 'fundamentals'], ['earth.options-mongodb', 'earth.keylevels-mongodb', 'earth.sec-mongodb-filings'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-shopify-fundamentals', 'Shopify SEC Fundamentals',
+    'Shopify SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.', '0001594805', 'SHOP', 'Shopify',
+    'Ottawa ecommerce center', 45.421, -75.697,
+    ['SHOP', 'ecommerce', 'software', 'SEC', 'fundamentals'], ['earth.options-shopify', 'earth.keylevels-shopify', 'earth.sec-shopify-filings'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-paypal-fundamentals', 'PayPal, SEC Fundamentals',
+    'PayPal, SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.', '0001633917', 'PYPL', 'PayPal,',
+    'San Jose payments center', 37.338, -121.895,
+    ['PYPL', 'payments', 'fintech', 'SEC', 'fundamentals'], ['earth.options-paypal', 'earth.keylevels-paypal', 'earth.sec-paypal-filings'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-blackstone-fundamentals', 'Blackstone SEC Fundamentals',
+    'Blackstone SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.', '0001393818', 'BX', 'Blackstone',
+    'New York asset-management center', 40.706, -74.011,
+    ['BX', 'asset-management', 'private-equity', 'SEC', 'fundamentals'], ['earth.options-blackstone', 'earth.keylevels-blackstone', 'earth.sec-blackstone-filings'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-blackrock-fundamentals', 'BlackRock, SEC Fundamentals',
+    'BlackRock, SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.', '0002012383', 'BLK', 'BlackRock,',
+    'New York asset-management center', 40.706, -74.011,
+    ['BLK', 'asset-management', 'ETFs', 'SEC', 'fundamentals'], ['earth.options-blackrock', 'earth.keylevels-blackrock', 'earth.sec-blackrock-filings'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-goldman-sachs-fundamentals', 'Goldman Sachs Group SEC Fundamentals',
+    'Goldman Sachs Group SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.', '0000886982', 'GS', 'Goldman Sachs Group',
+    'New York banking center', 40.706, -74.011,
+    ['GS', 'banks', 'capital-markets', 'SEC', 'fundamentals'], ['earth.options-goldman-sachs', 'earth.keylevels-goldman-sachs', 'earth.sec-goldman-sachs-filings'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-morgan-stanley-fundamentals', 'Morgan Stanley SEC Fundamentals',
+    'Morgan Stanley SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.', '0000895421', 'MS', 'Morgan Stanley',
+    'New York banking center', 40.706, -74.011,
+    ['MS', 'banks', 'capital-markets', 'SEC', 'fundamentals'], ['earth.options-morgan-stanley', 'earth.keylevels-morgan-stanley', 'earth.sec-morgan-stanley-filings'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-citigroup-fundamentals', 'Citigroup SEC Fundamentals',
+    'Citigroup SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.', '0000831001', 'C', 'Citigroup',
+    'New York banking center', 40.706, -74.011,
+    ['C', 'banks', 'credit', 'SEC', 'fundamentals'], ['earth.options-citigroup', 'earth.keylevels-citigroup', 'earth.sec-citigroup-filings'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-charles-schwab-fundamentals', 'Charles Schwab SEC Fundamentals',
+    'Charles Schwab SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.', '0000316709', 'SCHW', 'Charles Schwab',
+    'Westlake brokerage center', 32.991, -97.193,
+    ['SCHW', 'brokerage', 'asset-management', 'SEC', 'fundamentals'], ['earth.options-charles-schwab', 'earth.keylevels-charles-schwab', 'earth.sec-charles-schwab-filings'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-progressive-fundamentals', 'Progressive SEC Fundamentals',
+    'Progressive SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.', '0000080661', 'PGR', 'Progressive',
+    'Mayfield Village insurance center', 41.548, -81.443,
+    ['PGR', 'insurance', 'financials', 'SEC', 'fundamentals'], ['earth.options-progressive', 'earth.keylevels-progressive', 'earth.sec-progressive-filings'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-chubb-fundamentals', 'Chubb SEC Fundamentals',
+    'Chubb SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.', '0000896159', 'CB', 'Chubb',
+    'Zurich insurance center', 47.376, 8.541,
+    ['CB', 'insurance', 'financials', 'SEC', 'fundamentals'], ['earth.options-chubb', 'earth.keylevels-chubb', 'earth.sec-chubb-filings'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-travelers-fundamentals', 'Travelers Companies, SEC Fundamentals',
+    'Travelers Companies, SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.', '0000086312', 'TRV', 'Travelers Companies,',
+    'New York insurance center', 40.706, -74.011,
+    ['TRV', 'insurance', 'financials', 'SEC', 'fundamentals'], ['earth.options-travelers', 'earth.keylevels-travelers', 'earth.sec-travelers-filings'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-american-express-fundamentals', 'American Express SEC Fundamentals',
+    'American Express SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.', '0000004962', 'AXP', 'American Express',
+    'New York payments center', 40.706, -74.011,
+    ['AXP', 'payments', 'consumer-credit', 'SEC', 'fundamentals'], ['earth.options-american-express', 'earth.keylevels-american-express', 'earth.sec-american-express-filings'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-sp-global-fundamentals', 'S&P Global SEC Fundamentals',
+    'S&P Global SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.', '0000064040', 'SPGI', 'S&P Global',
+    'New York financial-data center', 40.706, -74.011,
+    ['SPGI', 'financial-data', 'credit-ratings', 'SEC', 'fundamentals'], ['earth.options-sp-global', 'earth.keylevels-sp-global', 'earth.sec-sp-global-filings'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-johnson-johnson-fundamentals', 'Johnson & Johnson SEC Fundamentals',
+    'Johnson & Johnson SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.', '0000200406', 'JNJ', 'Johnson & Johnson',
+    'New Brunswick healthcare center', 40.487, -74.444,
+    ['JNJ', 'healthcare', 'pharmaceuticals', 'SEC', 'fundamentals'], ['earth.options-johnson-johnson', 'earth.keylevels-johnson-johnson', 'earth.sec-johnson-johnson-filings'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-pepsico-fundamentals', 'PepsiCo SEC Fundamentals',
+    'PepsiCo SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.', '0000077476', 'PEP', 'PepsiCo',
+    'Purchase consumer center', 41.040, -73.715,
+    ['PEP', 'consumer-staples', 'beverages', 'SEC', 'fundamentals'], ['earth.options-pepsico', 'earth.keylevels-pepsico', 'earth.sec-pepsico-filings'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-tsmc-fundamentals', 'TSMC SEC Fundamentals',
+    'TSMC SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.', '0001046179', 'TSM', 'TSMC',
+    'Hsinchu semiconductor center', 24.803, 120.965,
+    ['TSM', 'semiconductors', 'foundry', 'Taiwan', 'SEC', 'fundamentals'], ['earth.options-tsmc', 'earth.keylevels-tsmc', 'earth.sec-tsmc-filings'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-novo-nordisk-fundamentals', 'Novo Nordisk SEC Fundamentals',
+    'Novo Nordisk SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.', '0000353278', 'NVO', 'Novo Nordisk',
+    'Bagsvaerd pharmaceutical center', 55.762, 12.455,
+    ['NVO', 'pharmaceuticals', 'GLP-1', 'healthcare', 'SEC', 'fundamentals'], ['earth.options-novo-nordisk', 'earth.keylevels-novo-nordisk', 'earth.sec-novo-nordisk-filings'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-sap-fundamentals', 'SAP SEC Fundamentals',
+    'SAP SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.', '0001000184', 'SAP', 'SAP',
+    'Walldorf software center', 49.306, 8.642,
+    ['SAP', 'software', 'enterprise-software', 'SEC', 'fundamentals'], ['earth.options-sap', 'earth.keylevels-sap', 'earth.sec-sap-filings'],
 ))
 NEWS_AND_TRADING_SOURCES.append(kalshi_source(
     'earth.kalshi-gold-silver-relative-value', 'Kalshi Gold vs Silver Relative Value',

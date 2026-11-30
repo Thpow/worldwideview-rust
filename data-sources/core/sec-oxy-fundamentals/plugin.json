@@ -1,0 +1,65 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "corporate-fundamentals",
+  "dataSource": {
+    "format": "sec-company-facts",
+    "headers": {
+      "user-agent": "WorldWideView/0.1 market-intelligence-research"
+    },
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000797468.json"
+  },
+  "description": "Occidental Petroleum SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.",
+  "format": "declarative",
+  "id": "earth.sec-oxy-fundamentals",
+  "mcpCapabilities": [
+    "point-layer",
+    "corporate-fundamentals",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Occidental Petroleum SEC Fundamentals",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 12
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Occidental headquarters Houston",
+    "anchorLatitude": 29.76,
+    "anchorLongitude": -95.363,
+    "assetClass": "equities",
+    "companyName": "Occidental Petroleum",
+    "correlationKeywords": [
+      "OXY",
+      "oil",
+      "energy",
+      "SEC",
+      "fundamentals"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://data.sec.gov/api/xbrl",
+    "license": "SEC EDGAR public companyfacts API; US government/public filing data",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.options-oil-exploration-xop",
+      "earth.keylevels-wti-crude",
+      "earth.sec-oxy-filings"
+    ],
+    "theme": "company-fundamentals",
+    "ticker": "OXY",
+    "updateStrategy": "poll"
+  }
+}

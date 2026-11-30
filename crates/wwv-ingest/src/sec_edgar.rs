@@ -29,6 +29,18 @@ fn sec_timestamp(recent: &Value, index: usize) -> DateTime<Utc> {
     Utc::now()
 }
 
+fn payload_cik(value: Option<&Value>) -> u64 {
+    value
+        .and_then(|value| {
+            value.as_u64().or_else(|| {
+                value
+                    .as_str()
+                    .and_then(|text| text.trim().parse::<u64>().ok())
+            })
+        })
+        .unwrap_or_default()
+}
+
 fn filing_link(cik: u64, accession: &str, primary_document: Option<&str>) -> Option<String> {
     let document = primary_document?;
     Some(format!(
@@ -54,10 +66,7 @@ pub fn parse_sec_company_filings(
     let Some(accessions) = recent.get("accessionNumber").and_then(Value::as_array) else {
         return vec![];
     };
-    let cik = payload
-        .get("cik")
-        .and_then(Value::as_u64)
-        .unwrap_or_default();
+    let cik = payload_cik(payload.get("cik"));
     let company = as_string(payload.get("name")).unwrap_or_else(|| context.anchor_label.clone());
     let tickers = payload
         .get("tickers")
@@ -460,6 +469,31 @@ mod tests {
             .unwrap()
             .iter()
             .any(|key| key == "ticker:aapl"));
+    }
+
+    #[test]
+    fn parses_string_cik_into_filing_links() {
+        let payload = json!({
+            "cik": "0000077476",
+            "name": "PepsiCo Inc.",
+            "tickers": ["PEP"],
+            "filings": {"recent": {
+                "accessionNumber": ["0001104659-26-130634"],
+                "filingDate": ["2026-11-20"],
+                "acceptanceDateTime": ["2026-11-20T17:00:00.000Z"],
+                "reportDate": [""],
+                "form": ["S-3ASR"],
+                "items": [""],
+                "primaryDocument": ["tm2628616-1_s3asr.htm"]
+            }}
+        });
+        let entities = parse_sec_company_filings(&payload, "test.sec", &context(), 10);
+        assert_eq!(entities.len(), 1);
+        assert_eq!(entities[0].properties["secCik"], json!(77476));
+        assert!(entities[0].properties["link"]
+            .as_str()
+            .unwrap()
+            .contains("/edgar/data/77476/"));
     }
 
     #[test]

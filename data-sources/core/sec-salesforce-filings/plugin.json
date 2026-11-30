@@ -1,0 +1,62 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "sec-company-filings",
+    "headers": {
+      "accept": "application/json",
+      "user-agent": "WorldWideView data integration contact@worldwideview.dev"
+    },
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.sec.gov/submissions/CIK0001108524.json"
+  },
+  "description": "Official SEC EDGAR corporate filings for Salesforce, Inc. (CRM): material 8-K events, annual/quarterly results, ownership disclosures, insider filings, offering documents, report dates, accession identifiers, and filing links for event-driven trading correlation.",
+  "format": "declarative",
+  "id": "earth.sec-salesforce-filings",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "SEC Salesforce, Inc. Corporate Filings",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 30
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "San Francisco technology center",
+    "anchorLatitude": 37.774,
+    "anchorLongitude": -122.419,
+    "assetClass": "technology-equity",
+    "correlationKeywords": [
+      "CRM",
+      "software",
+      "cloud",
+      "SEC"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.sec.gov/edgar/browse/?CIK=1108524&owner=exclude",
+    "license": "US SEC EDGAR public filing data",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.options-salesforce",
+      "earth.keylevels-salesforce"
+    ],
+    "theme": "corporate-filings",
+    "updateStrategy": "poll"
+  }
+}

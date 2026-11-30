@@ -1,4 +1,4 @@
-# FRED Orange County Price Reduced Count
+# FRED Orange County Price Reduced Count (economic)
 
 WorldWideView Rust data-source package for `earth.fred-priredcou6059`.
 

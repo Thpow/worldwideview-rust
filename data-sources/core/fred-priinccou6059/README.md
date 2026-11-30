@@ -1,4 +1,4 @@
-# FRED Orange County Price Increased Count
+# FRED Orange County Price Increased Count (economic)
 
 WorldWideView Rust data-source package for `earth.fred-priinccou6059`.
 

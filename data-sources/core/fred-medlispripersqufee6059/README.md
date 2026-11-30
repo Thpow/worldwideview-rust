@@ -1,4 +1,4 @@
-# FRED Orange County Median Listing Price per Square Foot
+# FRED Orange County Median Listing Price per Square Foot (economic)
 
 WorldWideView Rust data-source package for `earth.fred-medlispripersqufee6059`.
 

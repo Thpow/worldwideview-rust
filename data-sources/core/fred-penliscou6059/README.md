@@ -1,4 +1,4 @@
-# FRED Orange County Pending Listing Count
+# FRED Orange County Pending Listing Count (economic)
 
 WorldWideView Rust data-source package for `earth.fred-penliscou6059`.
 

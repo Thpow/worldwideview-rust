@@ -1,4 +1,4 @@
-# FRED Orange County Active Listing Count
+# FRED Orange County Active Listing Count (economic)
 
 WorldWideView Rust data-source package for `earth.fred-actliscou6059`.
 

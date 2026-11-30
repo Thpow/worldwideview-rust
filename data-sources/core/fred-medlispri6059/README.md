@@ -1,4 +1,4 @@
-# FRED Orange County Median Listing Price
+# FRED Orange County Median Listing Price (economic)
 
 WorldWideView Rust data-source package for `earth.fred-medlispri6059`.
 

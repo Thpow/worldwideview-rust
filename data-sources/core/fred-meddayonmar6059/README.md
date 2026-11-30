@@ -1,4 +1,4 @@
-# FRED Orange County Median Days on Market
+# FRED Orange County Median Days on Market (economic)
 
 WorldWideView Rust data-source package for `earth.fred-meddayonmar6059`.
 

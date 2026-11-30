@@ -1,4 +1,4 @@
-# FRED Orange County New Listing Count
+# FRED Orange County New Listing Count (economic)
 
 WorldWideView Rust data-source package for `earth.fred-newliscou6059`.
 

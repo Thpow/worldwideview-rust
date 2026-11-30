@@ -5815,6 +5815,13 @@ COUNTY_HOUSING_INVENTORY_COUNTIES=[
     ("34027","Morris County","New Jersey",40.859,-74.500),
     ("53011","Clark County","Washington",45.681,-122.562),
     ("18089","Lake County","Indiana",41.519,-87.408),
+    ("36085","Richmond County","New York",40.589,-74.137),
+    ("16001","Ada County","Idaho",43.612,-116.313),
+    ("19153","Polk County","Iowa",41.631,-93.640),
+    ("06097","Sonoma County","California",38.412,-122.720),
+    ("32031","Washoe County","Nevada",39.534,-119.794),
+    ("51153","Prince William County","Virginia",38.692,-77.412),
+    ("47093","Knox County","Tennessee",35.972,-83.992),
 ]
 NEWS_AND_TRADING_SOURCES.extend([
     fred_series_source(metric+str(int(fips)),f"FRED {county_name}, {state_name} {metric_name}",theme,asset,keywords+[f"{county_name} {state_name}",state_name,"county-housing","real-estate"],METRO_HOUSING_RELATED,anchor_label=f"{county_name} {state_name} housing market",latitude=latitude,longitude=longitude,color=color)

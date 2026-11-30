@@ -5710,6 +5710,21 @@ COUNTY_HOUSING_INVENTORY_COUNTIES=[
     ("27053","Hennepin County","Minnesota",44.977,-93.361),
     ("26125","Oakland County","Michigan",42.587,-83.314),
     ("39035","Cuyahoga County","Ohio",41.448,-81.677),
+    ("42003","Allegheny County","Pennsylvania",40.448,-79.972),
+    ("49035","Salt Lake County","Utah",40.639,-111.928),
+    ("06013","Contra Costa County","California",37.935,-122.025),
+    ("51059","Fairfax County","Virginia",38.845,-77.259),
+    ("37183","Wake County","North Carolina",35.795,-78.680),
+    ("37119","Mecklenburg County","North Carolina",35.225,-80.820),
+    ("13121","Fulton County","Georgia",33.833,-84.396),
+    ("48085","Collin County","Texas",33.113,-96.691),
+    ("24031","Montgomery County","Maryland",39.087,-77.124),
+    ("04019","Pima County","Arizona",32.216,-110.958),
+    ("15003","Honolulu County","Hawaii",21.372,-157.917),
+    ("06019","Fresno County","California",36.744,-119.765),
+    ("36119","Westchester County","New York",41.039,-73.805),
+    ("29189","St. Louis County","Missouri",38.645,-90.390),
+    ("12031","Duval County","Florida",30.299,-81.620),
 ]
 NEWS_AND_TRADING_SOURCES.extend([
     fred_series_source(metric+str(int(fips)),f"FRED {county_name}, {state_name} {metric_name}",theme,asset,keywords+[f"{county_name} {state_name}",state_name,"county-housing","real-estate"],METRO_HOUSING_RELATED,anchor_label=f"{county_name} {state_name} housing market",latitude=latitude,longitude=longitude,color=color)

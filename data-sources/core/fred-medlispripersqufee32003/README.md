@@ -1,8 +1,8 @@
-# FRED Clark County Median Listing Price per Square Foot
+# FRED Clark County, Nevada Median Listing Price per Square Foot
 
 WorldWideView Rust data-source package for `earth.fred-medlispripersqufee32003`.
 
-Official FRED MEDLISPRIPERSQUFEE32003 series for fred clark county median listing price per square foot with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED MEDLISPRIPERSQUFEE32003 series for fred clark county, nevada median listing price per square foot with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/MEDLISPRIPERSQUFEE32003
 - Runtime contract: `plugin.json`

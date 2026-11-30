@@ -1,8 +1,8 @@
-# FRED King County Median Listing Price
+# FRED King County, Washington Median Listing Price
 
 WorldWideView Rust data-source package for `earth.fred-medlispri53033`.
 
-Official FRED MEDLISPRI53033 series for fred king county median listing price with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED MEDLISPRI53033 series for fred king county, washington median listing price with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/MEDLISPRI53033
 - Runtime contract: `plugin.json`

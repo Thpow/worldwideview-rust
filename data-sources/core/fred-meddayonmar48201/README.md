@@ -1,8 +1,8 @@
-# FRED Harris County Median Days on Market
+# FRED Harris County, Texas Median Days on Market
 
 WorldWideView Rust data-source package for `earth.fred-meddayonmar48201`.
 
-Official FRED MEDDAYONMAR48201 series for fred harris county median days on market with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED MEDDAYONMAR48201 series for fred harris county, texas median days on market with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/MEDDAYONMAR48201
 - Runtime contract: `plugin.json`

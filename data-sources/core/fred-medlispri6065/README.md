@@ -1,8 +1,8 @@
-# FRED Riverside County Median Listing Price
+# FRED Riverside County, California Median Listing Price
 
 WorldWideView Rust data-source package for `earth.fred-medlispri6065`.
 
-Official FRED MEDLISPRI6065 series for fred riverside county median listing price with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED MEDLISPRI6065 series for fred riverside county, california median listing price with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/MEDLISPRI6065
 - Runtime contract: `plugin.json`

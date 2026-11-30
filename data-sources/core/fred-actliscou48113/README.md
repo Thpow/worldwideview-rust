@@ -1,8 +1,8 @@
-# FRED Dallas County Active Listing Count
+# FRED Dallas County, Texas Active Listing Count
 
 WorldWideView Rust data-source package for `earth.fred-actliscou48113`.
 
-Official FRED ACTLISCOU48113 series for fred dallas county active listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED ACTLISCOU48113 series for fred dallas county, texas active listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/ACTLISCOU48113
 - Runtime contract: `plugin.json`

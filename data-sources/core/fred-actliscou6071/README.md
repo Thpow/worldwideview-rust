@@ -1,8 +1,8 @@
-# FRED San Bernardino County Active Listing Count
+# FRED San Bernardino County, California Active Listing Count
 
 WorldWideView Rust data-source package for `earth.fred-actliscou6071`.
 
-Official FRED ACTLISCOU6071 series for fred san bernardino county active listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED ACTLISCOU6071 series for fred san bernardino county, california active listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/ACTLISCOU6071
 - Runtime contract: `plugin.json`

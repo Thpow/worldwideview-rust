@@ -1,8 +1,8 @@
-# FRED Maricopa County Price Reduced Count
+# FRED Maricopa County, Arizona Price Reduced Count
 
 WorldWideView Rust data-source package for `earth.fred-priredcou4013`.
 
-Official FRED PRIREDCOU4013 series for fred maricopa county price reduced count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED PRIREDCOU4013 series for fred maricopa county, arizona price reduced count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/PRIREDCOU4013
 - Runtime contract: `plugin.json`

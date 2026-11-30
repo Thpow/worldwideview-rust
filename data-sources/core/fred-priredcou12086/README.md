@@ -1,8 +1,8 @@
-# FRED Miami-Dade County Price Reduced Count
+# FRED Miami-Dade County, Florida Price Reduced Count
 
 WorldWideView Rust data-source package for `earth.fred-priredcou12086`.
 
-Official FRED PRIREDCOU12086 series for fred miami-dade county price reduced count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED PRIREDCOU12086 series for fred miami-dade county, florida price reduced count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/PRIREDCOU12086
 - Runtime contract: `plugin.json`

@@ -1,8 +1,8 @@
-# FRED King County Pending Listing Count
+# FRED King County, Washington Pending Listing Count
 
 WorldWideView Rust data-source package for `earth.fred-penliscou53033`.
 
-Official FRED PENLISCOU53033 series for fred king county pending listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED PENLISCOU53033 series for fred king county, washington pending listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/PENLISCOU53033
 - Runtime contract: `plugin.json`

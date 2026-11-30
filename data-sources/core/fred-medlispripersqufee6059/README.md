@@ -1,8 +1,8 @@
-# FRED Orange County Median Listing Price per Square Foot
+# FRED Orange County, California Median Listing Price per Square Foot
 
 WorldWideView Rust data-source package for `earth.fred-medlispripersqufee6059`.
 
-Official FRED MEDLISPRIPERSQUFEE6059 series for fred orange county median listing price per square foot with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED MEDLISPRIPERSQUFEE6059 series for fred orange county, california median listing price per square foot with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/MEDLISPRIPERSQUFEE6059
 - Runtime contract: `plugin.json`

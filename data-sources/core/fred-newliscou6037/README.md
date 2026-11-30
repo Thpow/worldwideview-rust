@@ -1,8 +1,8 @@
-# FRED Los Angeles County New Listing Count
+# FRED Los Angeles County, California New Listing Count
 
 WorldWideView Rust data-source package for `earth.fred-newliscou6037`.
 
-Official FRED NEWLISCOU6037 series for fred los angeles county new listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED NEWLISCOU6037 series for fred los angeles county, california new listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/NEWLISCOU6037
 - Runtime contract: `plugin.json`

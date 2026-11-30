@@ -1,8 +1,8 @@
-# FRED Miami-Dade County Median Days on Market
+# FRED Miami-Dade County, Florida Median Days on Market
 
 WorldWideView Rust data-source package for `earth.fred-meddayonmar12086`.
 
-Official FRED MEDDAYONMAR12086 series for fred miami-dade county median days on market with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED MEDDAYONMAR12086 series for fred miami-dade county, florida median days on market with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/MEDDAYONMAR12086
 - Runtime contract: `plugin.json`

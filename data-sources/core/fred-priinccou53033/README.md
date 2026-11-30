@@ -1,8 +1,8 @@
-# FRED King County Price Increased Count
+# FRED King County, Washington Price Increased Count
 
 WorldWideView Rust data-source package for `earth.fred-priinccou53033`.
 
-Official FRED PRIINCCOU53033 series for fred king county price increased count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED PRIINCCOU53033 series for fred king county, washington price increased count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/PRIINCCOU53033
 - Runtime contract: `plugin.json`

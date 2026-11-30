@@ -1,8 +1,8 @@
-# FRED San Diego County Price Reduced Count
+# FRED San Diego County, California Price Reduced Count
 
 WorldWideView Rust data-source package for `earth.fred-priredcou6073`.
 
-Official FRED PRIREDCOU6073 series for fred san diego county price reduced count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED PRIREDCOU6073 series for fred san diego county, california price reduced count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/PRIREDCOU6073
 - Runtime contract: `plugin.json`

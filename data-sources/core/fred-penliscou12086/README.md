@@ -1,8 +1,8 @@
-# FRED Miami-Dade County Pending Listing Count
+# FRED Miami-Dade County, Florida Pending Listing Count
 
 WorldWideView Rust data-source package for `earth.fred-penliscou12086`.
 
-Official FRED PENLISCOU12086 series for fred miami-dade county pending listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED PENLISCOU12086 series for fred miami-dade county, florida pending listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/PENLISCOU12086
 - Runtime contract: `plugin.json`

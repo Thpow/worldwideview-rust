@@ -1,8 +1,8 @@
-# FRED Kings County Price Reduced Count
+# FRED Kings County, New York Price Reduced Count
 
 WorldWideView Rust data-source package for `earth.fred-priredcou36047`.
 
-Official FRED PRIREDCOU36047 series for fred kings county price reduced count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED PRIREDCOU36047 series for fred kings county, new york price reduced count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/PRIREDCOU36047
 - Runtime contract: `plugin.json`

@@ -1,8 +1,8 @@
-# FRED San Bernardino County Price Increased Count
+# FRED San Bernardino County, California Price Increased Count
 
 WorldWideView Rust data-source package for `earth.fred-priinccou6071`.
 
-Official FRED PRIINCCOU6071 series for fred san bernardino county price increased count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED PRIINCCOU6071 series for fred san bernardino county, california price increased count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/PRIINCCOU6071
 - Runtime contract: `plugin.json`

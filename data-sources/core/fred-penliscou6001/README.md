@@ -1,8 +1,8 @@
-# FRED Alameda County Pending Listing Count
+# FRED Alameda County, California Pending Listing Count
 
 WorldWideView Rust data-source package for `earth.fred-penliscou6001`.
 
-Official FRED PENLISCOU6001 series for fred alameda county pending listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED PENLISCOU6001 series for fred alameda county, california pending listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/PENLISCOU6001
 - Runtime contract: `plugin.json`

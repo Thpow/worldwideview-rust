@@ -1,8 +1,8 @@
-# FRED San Diego County Median Listing Price per Square Foot
+# FRED San Diego County, California Median Listing Price per Square Foot
 
 WorldWideView Rust data-source package for `earth.fred-medlispripersqufee6073`.
 
-Official FRED MEDLISPRIPERSQUFEE6073 series for fred san diego county median listing price per square foot with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED MEDLISPRIPERSQUFEE6073 series for fred san diego county, california median listing price per square foot with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/MEDLISPRIPERSQUFEE6073
 - Runtime contract: `plugin.json`

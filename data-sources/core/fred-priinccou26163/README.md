@@ -1,8 +1,8 @@
-# FRED Wayne County Price Increased Count
+# FRED Wayne County, Michigan Price Increased Count
 
 WorldWideView Rust data-source package for `earth.fred-priinccou26163`.
 
-Official FRED PRIINCCOU26163 series for fred wayne county price increased count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED PRIINCCOU26163 series for fred wayne county, michigan price increased count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/PRIINCCOU26163
 - Runtime contract: `plugin.json`

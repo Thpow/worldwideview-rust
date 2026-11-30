@@ -1,8 +1,8 @@
-# FRED Harris County Median Listing Price
+# FRED Harris County, Texas Median Listing Price
 
 WorldWideView Rust data-source package for `earth.fred-medlispri48201`.
 
-Official FRED MEDLISPRI48201 series for fred harris county median listing price with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED MEDLISPRI48201 series for fred harris county, texas median listing price with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/MEDLISPRI48201
 - Runtime contract: `plugin.json`

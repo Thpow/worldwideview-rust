@@ -1,8 +1,8 @@
-# FRED King County New Listing Count
+# FRED King County, Washington New Listing Count
 
 WorldWideView Rust data-source package for `earth.fred-newliscou53033`.
 
-Official FRED NEWLISCOU53033 series for fred king county new listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED NEWLISCOU53033 series for fred king county, washington new listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/NEWLISCOU53033
 - Runtime contract: `plugin.json`

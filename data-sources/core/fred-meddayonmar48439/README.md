@@ -1,8 +1,8 @@
-# FRED Tarrant County Median Days on Market
+# FRED Tarrant County, Texas Median Days on Market
 
 WorldWideView Rust data-source package for `earth.fred-meddayonmar48439`.
 
-Official FRED MEDDAYONMAR48439 series for fred tarrant county median days on market with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED MEDDAYONMAR48439 series for fred tarrant county, texas median days on market with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/MEDDAYONMAR48439
 - Runtime contract: `plugin.json`

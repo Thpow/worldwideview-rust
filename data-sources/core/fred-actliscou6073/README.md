@@ -1,8 +1,8 @@
-# FRED San Diego County Active Listing Count
+# FRED San Diego County, California Active Listing Count
 
 WorldWideView Rust data-source package for `earth.fred-actliscou6073`.
 
-Official FRED ACTLISCOU6073 series for fred san diego county active listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED ACTLISCOU6073 series for fred san diego county, california active listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/ACTLISCOU6073
 - Runtime contract: `plugin.json`

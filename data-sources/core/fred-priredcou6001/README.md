@@ -1,8 +1,8 @@
-# FRED Alameda County Price Reduced Count
+# FRED Alameda County, California Price Reduced Count
 
 WorldWideView Rust data-source package for `earth.fred-priredcou6001`.
 
-Official FRED PRIREDCOU6001 series for fred alameda county price reduced count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED PRIREDCOU6001 series for fred alameda county, california price reduced count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/PRIREDCOU6001
 - Runtime contract: `plugin.json`

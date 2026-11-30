@@ -1,8 +1,8 @@
-# FRED Los Angeles County Median Days on Market
+# FRED Los Angeles County, California Median Days on Market
 
 WorldWideView Rust data-source package for `earth.fred-meddayonmar6037`.
 
-Official FRED MEDDAYONMAR6037 series for fred los angeles county median days on market with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED MEDDAYONMAR6037 series for fred los angeles county, california median days on market with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/MEDDAYONMAR6037
 - Runtime contract: `plugin.json`

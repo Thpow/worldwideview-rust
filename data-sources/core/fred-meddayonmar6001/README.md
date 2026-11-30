@@ -1,8 +1,8 @@
-# FRED Alameda County Median Days on Market
+# FRED Alameda County, California Median Days on Market
 
 WorldWideView Rust data-source package for `earth.fred-meddayonmar6001`.
 
-Official FRED MEDDAYONMAR6001 series for fred alameda county median days on market with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED MEDDAYONMAR6001 series for fred alameda county, california median days on market with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/MEDDAYONMAR6001
 - Runtime contract: `plugin.json`

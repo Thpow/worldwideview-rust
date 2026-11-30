@@ -5695,9 +5695,24 @@ COUNTY_HOUSING_INVENTORY_COUNTIES=[
     ("26163","Wayne County","Michigan",42.331,-83.046),
     ("06001","Alameda County","California",37.804,-122.271),
     ("42101","Philadelphia County","Pennsylvania",39.953,-75.165),
+    ("48029","Bexar County","Texas",29.485,-98.533),
+    ("36061","New York County","New York",40.776,-73.967),
+    ("25017","Middlesex County","Massachusetts",42.448,-71.255),
+    ("06067","Sacramento County","California",38.568,-121.381),
+    ("36103","Suffolk County","New York",40.823,-73.103),
+    ("12099","Palm Beach County","Florida",26.617,-80.144),
+    ("36005","Bronx County","New York",40.849,-73.882),
+    ("12057","Hillsborough County","Florida",27.967,-82.399),
+    ("12095","Orange County","Florida",28.526,-81.388),
+    ("36059","Nassau County","New York",40.716,-73.604),
+    ("39049","Franklin County","Ohio",40.001,-82.992),
+    ("48453","Travis County","Texas",30.314,-97.748),
+    ("27053","Hennepin County","Minnesota",44.977,-93.361),
+    ("26125","Oakland County","Michigan",42.587,-83.314),
+    ("39035","Cuyahoga County","Ohio",41.448,-81.677),
 ]
 NEWS_AND_TRADING_SOURCES.extend([
-    fred_series_source(metric+str(int(fips)),f"FRED {county_name} {metric_name}",theme,asset,keywords+[county_name,state_name,"county-housing","real-estate"],METRO_HOUSING_RELATED,anchor_label=f"{county_name} {state_name} housing market",latitude=latitude,longitude=longitude,color=color)
+    fred_series_source(metric+str(int(fips)),f"FRED {county_name}, {state_name} {metric_name}",theme,asset,keywords+[f"{county_name} {state_name}",state_name,"county-housing","real-estate"],METRO_HOUSING_RELATED,anchor_label=f"{county_name} {state_name} housing market",latitude=latitude,longitude=longitude,color=color)
     for fips,county_name,state_name,latitude,longitude in COUNTY_HOUSING_INVENTORY_COUNTIES
     for metric,metric_name,theme,asset,color,keywords in METRO_HOUSING_METRICS
 ])

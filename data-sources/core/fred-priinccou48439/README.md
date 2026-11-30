@@ -1,8 +1,8 @@
-# FRED Tarrant County Price Increased Count
+# FRED Tarrant County, Texas Price Increased Count
 
 WorldWideView Rust data-source package for `earth.fred-priinccou48439`.
 
-Official FRED PRIINCCOU48439 series for fred tarrant county price increased count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED PRIINCCOU48439 series for fred tarrant county, texas price increased count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/PRIINCCOU48439
 - Runtime contract: `plugin.json`

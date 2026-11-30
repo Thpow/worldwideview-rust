@@ -1,8 +1,8 @@
-# FRED Harris County Median Listing Price per Square Foot
+# FRED Harris County, Texas Median Listing Price per Square Foot
 
 WorldWideView Rust data-source package for `earth.fred-medlispripersqufee48201`.
 
-Official FRED MEDLISPRIPERSQUFEE48201 series for fred harris county median listing price per square foot with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED MEDLISPRIPERSQUFEE48201 series for fred harris county, texas median listing price per square foot with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/MEDLISPRIPERSQUFEE48201
 - Runtime contract: `plugin.json`

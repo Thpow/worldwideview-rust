@@ -1,0 +1,59 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "yahoo-options",
+    "method": "GET",
+    "pollInterval": 1800000,
+    "url": "https://query1.finance.yahoo.com/v7/finance/options/ENPH"
+  },
+  "description": "Nearest-expiry options positioning for ENPH: open-interest support/resistance, max pain, put/call ratios, ATM implied volatility, expected move, and options key levels for market-structure analysis (MSA).",
+  "format": "declarative",
+  "id": "earth.options-enphase",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "ENPH Enphase Energy Options Positioning",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 1
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Fremont solar-electronics center",
+    "anchorLatitude": 37.548,
+    "anchorLongitude": -121.988,
+    "assetClass": "single-stock",
+    "correlationKeywords": [
+      "ENPH",
+      "Enphase Energy",
+      "solar",
+      "renewable-energy",
+      "volatility"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://finance.yahoo.com/quote/ENPH/options/",
+    "license": "public Yahoo Finance options API response",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.keylevels-enphase",
+      "earth.options-energy-xle"
+    ],
+    "theme": "options-positioning",
+    "updateStrategy": "poll"
+  }
+}

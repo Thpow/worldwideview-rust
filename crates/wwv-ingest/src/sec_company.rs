@@ -1,6 +1,6 @@
 use crate::support::{as_f64, parse_timestamp_str};
 use crate::yahoo::{entity_with_context, shared_correlation_properties, SourceContext};
-use chrono::Utc;
+use chrono::{NaiveDate, Utc};
 use serde_json::{json, Value};
 use std::collections::BTreeMap;
 use wwv_core::GeoEntity;
@@ -26,8 +26,11 @@ fn metric_groups() -> Vec<(&'static str, Vec<&'static str>)> {
         (
             "Revenue",
             vec![
-                "RevenueFromContractWithCustomerExcludingAssessedTax",
                 "Revenues",
+                "RevenueFromContractWithCustomerExcludingAssessedTax",
+                "RevenueFromContractWithCustomerIncludingAssessedTax",
+                "SalesRevenueNet",
+                "SalesRevenueGoodsNet",
                 "Revenue",
             ],
         ),
@@ -140,9 +143,30 @@ fn observations_for_metric(
     best.map(|(metric, unit, rows, _)| (metric, unit, rows))
 }
 
+fn duration_days(row: &Value) -> Option<i64> {
+    let start = text(row.get("start"))?;
+    let end = text(row.get("end"))?;
+    let start = NaiveDate::parse_from_str(&start, "%Y-%m-%d").ok()?;
+    let end = NaiveDate::parse_from_str(&end, "%Y-%m-%d").ok()?;
+    Some((end - start).num_days())
+}
+
+fn comparable_duration_rows(rows: Vec<Value>) -> Vec<Value> {
+    let has_quarterly = rows
+        .iter()
+        .filter_map(duration_days)
+        .any(|days| (70..=110).contains(&days));
+    if !has_quarterly {
+        return rows;
+    }
+    rows.into_iter()
+        .filter(|row| duration_days(row).is_some_and(|days| (70..=110).contains(&days)))
+        .collect()
+}
+
 fn dedupe_rows(rows: Vec<Value>) -> Vec<Value> {
     let mut by_end = BTreeMap::<String, Value>::new();
-    for row in rows {
+    for row in comparable_duration_rows(rows) {
         let Some(end) = text(row.get("end")) else {
             continue;
         };

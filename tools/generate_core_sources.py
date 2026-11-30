@@ -1836,7 +1836,7 @@ CHART_LEVEL_SPECS = [
     ("earth.keylevels-riot-platforms", "RIOT Riot Platforms Key Levels", "RIOT", "single-stock", "Castle Rock bitcoin-mining center", 39.372, -104.856, ["RIOT", "Riot Platforms", "Bitcoin", "crypto-mining", "key-levels"], ["earth.options-riot-platforms", "earth.options-bitcoin-ibit"]),
     ("earth.keylevels-cleanspark", "CLSK CleanSpark Key Levels", "CLSK", "single-stock", "Henderson bitcoin-mining center", 36.04, -115.037, ["CLSK", "CleanSpark", "Bitcoin", "crypto-mining", "key-levels"], ["earth.options-cleanspark", "earth.options-bitcoin-ibit"]),
     ("earth.keylevels-hut-8", "HUT Hut 8 Key Levels", "HUT", "single-stock", "Miami bitcoin-mining center", 25.761, -80.191, ["HUT", "Hut 8", "Bitcoin", "crypto-mining", "key-levels"], ["earth.options-hut-8", "earth.options-bitcoin-ibit"]),
-    ("earth.keylevels-terawulf", "WULF TeraWulf Key Levels", "WULF", "single-stock", "Tustin bitcoin-mining center", 33.74, -117.819, ["WULF", "TeraWulf", "Bitcoin", "crypto-mining", "key-levels"], ["earth.options-terawulf", "earth.options-bitcoin-ibit"]),
+    ("earth.keylevels-terawulf", "WULF TeraWulf Key Levels", "WULF", "single-stock", "Easton Maryland corporate center", 38.774, -76.076, ["WULF", "TeraWulf", "Bitcoin", "crypto-mining", "key-levels"], ["earth.options-terawulf", "earth.options-bitcoin-ibit"]),
     ("earth.keylevels-core-scientific", "CORZ Core Scientific Key Levels", "CORZ", "single-stock", "Austin bitcoin-mining center", 30.267, -97.743, ["CORZ", "Core Scientific", "Bitcoin", "crypto-mining", "key-levels"], ["earth.options-core-scientific", "earth.options-bitcoin-ibit"]),
     ("earth.keylevels-sofi", "SOFI SoFi Technologies Key Levels", "SOFI", "single-stock", "San Francisco fintech center", 37.774, -122.419, ["SOFI", "SoFi Technologies", "fintech", "consumer-credit", "key-levels"], ["earth.options-sofi", "earth.options-financial-xlf"]),
     ("earth.keylevels-roblox", "RBLX Roblox Key Levels", "RBLX", "single-stock", "San Mateo gaming center", 37.562, -122.325, ["RBLX", "Roblox", "gaming", "consumer", "key-levels"], ["earth.options-roblox", "earth.options-discretionary-xly"]),
@@ -2051,7 +2051,7 @@ OPTIONS_SPECS = [
     ("earth.options-riot-platforms", "RIOT Riot Platforms Options Positioning", "RIOT", "single-stock", "Castle Rock bitcoin-mining center", 39.372, -104.856, ["RIOT", "Riot Platforms", "Bitcoin", "crypto-mining", "volatility"], ["earth.keylevels-riot-platforms", "earth.options-bitcoin-ibit"], "#a3e635"),
     ("earth.options-cleanspark", "CLSK CleanSpark Options Positioning", "CLSK", "single-stock", "Henderson bitcoin-mining center", 36.04, -115.037, ["CLSK", "CleanSpark", "Bitcoin", "crypto-mining", "volatility"], ["earth.keylevels-cleanspark", "earth.options-bitcoin-ibit"], "#a3e635"),
     ("earth.options-hut-8", "HUT Hut 8 Options Positioning", "HUT", "single-stock", "Miami bitcoin-mining center", 25.761, -80.191, ["HUT", "Hut 8", "Bitcoin", "crypto-mining", "volatility"], ["earth.keylevels-hut-8", "earth.options-bitcoin-ibit"], "#a3e635"),
-    ("earth.options-terawulf", "WULF TeraWulf Options Positioning", "WULF", "single-stock", "Tustin bitcoin-mining center", 33.74, -117.819, ["WULF", "TeraWulf", "Bitcoin", "crypto-mining", "volatility"], ["earth.keylevels-terawulf", "earth.options-bitcoin-ibit"], "#a3e635"),
+    ("earth.options-terawulf", "WULF TeraWulf Options Positioning", "WULF", "single-stock", "Easton Maryland corporate center", 38.774, -76.076, ["WULF", "TeraWulf", "Bitcoin", "crypto-mining", "volatility"], ["earth.keylevels-terawulf", "earth.options-bitcoin-ibit"], "#a3e635"),
     ("earth.options-core-scientific", "CORZ Core Scientific Options Positioning", "CORZ", "single-stock", "Austin bitcoin-mining center", 30.267, -97.743, ["CORZ", "Core Scientific", "Bitcoin", "crypto-mining", "volatility"], ["earth.keylevels-core-scientific", "earth.options-bitcoin-ibit"], "#a3e635"),
     ("earth.options-sofi", "SOFI SoFi Technologies Options Positioning", "SOFI", "single-stock", "San Francisco fintech center", 37.774, -122.419, ["SOFI", "SoFi Technologies", "fintech", "consumer-credit", "volatility"], ["earth.keylevels-sofi", "earth.options-financial-xlf"], "#a3e635"),
     ("earth.options-roblox", "RBLX Roblox Options Positioning", "RBLX", "single-stock", "San Mateo gaming center", 37.562, -122.325, ["RBLX", "Roblox", "gaming", "consumer", "volatility"], ["earth.keylevels-roblox", "earth.options-discretionary-xly"], "#a3e635"),
@@ -3661,9 +3661,9 @@ SEC_COMPANY_FILINGS_SPECS = [
 
     ("earth.sec-mara-filings", "SEC MARA Holdings Corporate Filings", 1507605, "MARA", "MARA Holdings, Inc.", "Fort Lauderdale bitcoin-mining center", 26.122, -80.137, "crypto-equity", ["MARA", "MARA Holdings", "Bitcoin", "crypto-mining", "SEC"], ["earth.options-mara", "earth.keylevels-mara", "earth.sec-mara-fundamentals"]),
     ("earth.sec-riot-platforms-filings", "SEC Riot Platforms Corporate Filings", 1167419, "RIOT", "Riot Platforms, Inc.", "Castle Rock bitcoin-mining center", 39.372, -104.856, "crypto-equity", ["RIOT", "Riot Platforms", "Bitcoin", "crypto-mining", "SEC"], ["earth.options-riot-platforms", "earth.keylevels-riot-platforms", "earth.sec-riot-platforms-fundamentals"]),
-    ("earth.sec-cleanspark-filings", "SEC CleanSpark Corporate Filings", 827876, "CLSK", "CLEANSPARK, INC.", "Henderson bitcoin-mining center", 36.04, -115.037, "crypto-equity", ["CLSK", "CleanSpark", "Bitcoin", "crypto-mining", "SEC"], ["earth.options-cleanspark", "earth.keylevels-cleanspark", "earth.sec-cleanspark-fundamentals"]),
+    ("earth.sec-cleanspark-filings", "SEC CleanSpark Corporate Filings", 827876, "CLSK", "CLEANSPARK, INC.", "Henderson bitcoin-mining center", 36.04, -115.037, "crypto-equity", ["CLSK", "CleanSpark", "Bitcoin", "crypto-mining", "SEC"], ["earth.options-cleanspark", "earth.keylevels-cleanspark"]),
     ("earth.sec-hut-8-filings", "SEC Hut 8 Corporate Filings", 1964789, "HUT", "Hut 8 Corp.", "Miami bitcoin-mining center", 25.761, -80.191, "crypto-equity", ["HUT", "Hut 8", "Bitcoin", "crypto-mining", "SEC"], ["earth.options-hut-8", "earth.keylevels-hut-8", "earth.sec-hut-8-fundamentals"]),
-    ("earth.sec-terawulf-filings", "SEC TeraWulf Corporate Filings", 1083301, "WULF", "TERAWULF INC.", "Tustin bitcoin-mining center", 33.74, -117.819, "crypto-equity", ["WULF", "TeraWulf", "Bitcoin", "crypto-mining", "SEC"], ["earth.options-terawulf", "earth.keylevels-terawulf", "earth.sec-terawulf-fundamentals"]),
+    ("earth.sec-terawulf-filings", "SEC TeraWulf Corporate Filings", 1083301, "WULF", "TERAWULF INC.", "Easton Maryland corporate center", 38.774, -76.076, "crypto-equity", ["WULF", "TeraWulf", "Bitcoin", "crypto-mining", "SEC"], ["earth.options-terawulf", "earth.keylevels-terawulf", "earth.sec-terawulf-fundamentals"]),
     ("earth.sec-core-scientific-filings", "SEC Core Scientific Corporate Filings", 1839341, "CORZ", "Core Scientific, Inc./tx", "Austin bitcoin-mining center", 30.267, -97.743, "crypto-equity", ["CORZ", "Core Scientific", "Bitcoin", "crypto-mining", "SEC"], ["earth.options-core-scientific", "earth.keylevels-core-scientific", "earth.sec-core-scientific-fundamentals"]),
     ("earth.sec-roblox-filings", "SEC Roblox Corporate Filings", 1315098, "RBLX", "Roblox Corp", "San Mateo gaming center", 37.562, -122.325, "consumer-equity", ["RBLX", "Roblox", "gaming", "consumer", "SEC"], ["earth.options-roblox", "earth.keylevels-roblox", "earth.sec-roblox-fundamentals"]),
     ("earth.sec-draftkings-filings", "SEC DraftKings Corporate Filings", 1883685, "DKNG", "DraftKings Inc.", "Boston sports-betting center", 42.36, -71.058, "consumer-equity", ["DKNG", "DraftKings", "sports-betting", "gaming", "SEC"], ["earth.options-draftkings", "earth.keylevels-draftkings", "earth.sec-draftkings-fundamentals"]),
@@ -4946,12 +4946,6 @@ NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
     ["RIOT", "Riot Platforms", "Bitcoin", "crypto-mining", "SEC", "fundamentals"], ['earth.options-riot-platforms', 'earth.keylevels-riot-platforms', 'earth.sec-riot-platforms-filings'],
 ))
 NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
-    'earth.sec-cleanspark-fundamentals', "CleanSpark SEC Fundamentals",
-    "CleanSpark SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.", "0000827876", "CLSK", "CleanSpark",
-    "Henderson bitcoin-mining center", 36.04, -115.037,
-    ["CLSK", "CleanSpark", "Bitcoin", "crypto-mining", "SEC", "fundamentals"], ['earth.options-cleanspark', 'earth.keylevels-cleanspark', 'earth.sec-cleanspark-filings'],
-))
-NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
     'earth.sec-hut-8-fundamentals', "Hut 8 SEC Fundamentals",
     "Hut 8 SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.", "0001964789", "HUT", "Hut 8",
     "Miami bitcoin-mining center", 25.761, -80.191,
@@ -4960,7 +4954,7 @@ NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
 NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
     'earth.sec-terawulf-fundamentals', "TeraWulf SEC Fundamentals",
     "TeraWulf SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.", "0001083301", "WULF", "TeraWulf",
-    "Tustin bitcoin-mining center", 33.74, -117.819,
+    "Easton Maryland corporate center", 38.774, -76.076,
     ["WULF", "TeraWulf", "Bitcoin", "crypto-mining", "SEC", "fundamentals"], ['earth.options-terawulf', 'earth.keylevels-terawulf', 'earth.sec-terawulf-filings'],
 ))
 NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(

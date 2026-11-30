@@ -1,8 +1,8 @@
-# FRED Oakland County Median Listing Price
+# FRED Oakland County, Michigan Median Listing Price
 
 WorldWideView Rust data-source package for `earth.fred-medlispri26125`.
 
-Official FRED MEDLISPRI26125 series for fred oakland county median listing price with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED MEDLISPRI26125 series for fred oakland county, michigan median listing price with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/MEDLISPRI26125
 - Runtime contract: `plugin.json`

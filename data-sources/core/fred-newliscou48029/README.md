@@ -1,8 +1,8 @@
-# FRED Bexar County New Listing Count
+# FRED Bexar County, Texas New Listing Count
 
 WorldWideView Rust data-source package for `earth.fred-newliscou48029`.
 
-Official FRED NEWLISCOU48029 series for fred bexar county new listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED NEWLISCOU48029 series for fred bexar county, texas new listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/NEWLISCOU48029
 - Runtime contract: `plugin.json`

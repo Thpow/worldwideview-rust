@@ -1,8 +1,8 @@
-# FRED Kings County Median Listing Price
+# FRED Kings County, New York Median Listing Price
 
 WorldWideView Rust data-source package for `earth.fred-medlispri36047`.
 
-Official FRED MEDLISPRI36047 series for fred kings county median listing price with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED MEDLISPRI36047 series for fred kings county, new york median listing price with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/MEDLISPRI36047
 - Runtime contract: `plugin.json`

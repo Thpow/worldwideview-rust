@@ -1,8 +1,8 @@
-# FRED Hillsborough County Median Days on Market
+# FRED Hillsborough County, Florida Median Days on Market
 
 WorldWideView Rust data-source package for `earth.fred-meddayonmar12057`.
 
-Official FRED MEDDAYONMAR12057 series for fred hillsborough county median days on market with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED MEDDAYONMAR12057 series for fred hillsborough county, florida median days on market with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/MEDDAYONMAR12057
 - Runtime contract: `plugin.json`

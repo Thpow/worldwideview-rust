@@ -1,8 +1,8 @@
-# FRED Hillsborough County Price Reduced Count
+# FRED Hillsborough County, Florida Price Reduced Count
 
 WorldWideView Rust data-source package for `earth.fred-priredcou12057`.
 
-Official FRED PRIREDCOU12057 series for fred hillsborough county price reduced count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED PRIREDCOU12057 series for fred hillsborough county, florida price reduced count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/PRIREDCOU12057
 - Runtime contract: `plugin.json`

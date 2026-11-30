@@ -1,8 +1,8 @@
-# FRED Orange County Median Listing Price (economic)
+# FRED Orange County, California Median Listing Price
 
 WorldWideView Rust data-source package for `earth.fred-medlispri6059`.
 
-Official FRED MEDLISPRI6059 series for fred orange county median listing price with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED MEDLISPRI6059 series for fred orange county, california median listing price with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/MEDLISPRI6059
 - Runtime contract: `plugin.json`

@@ -1,8 +1,8 @@
-# FRED New York County New Listing Count
+# FRED New York County, New York New Listing Count
 
 WorldWideView Rust data-source package for `earth.fred-newliscou36061`.
 
-Official FRED NEWLISCOU36061 series for fred new york county new listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED NEWLISCOU36061 series for fred new york county, new york new listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/NEWLISCOU36061
 - Runtime contract: `plugin.json`

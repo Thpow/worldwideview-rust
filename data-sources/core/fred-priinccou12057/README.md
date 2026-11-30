@@ -1,8 +1,8 @@
-# FRED Hillsborough County Price Increased Count
+# FRED Hillsborough County, Florida Price Increased Count
 
 WorldWideView Rust data-source package for `earth.fred-priinccou12057`.
 
-Official FRED PRIINCCOU12057 series for fred hillsborough county price increased count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED PRIINCCOU12057 series for fred hillsborough county, florida price increased count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/PRIINCCOU12057
 - Runtime contract: `plugin.json`

@@ -1,8 +1,8 @@
-# FRED Middlesex County Median Listing Price per Square Foot
+# FRED Middlesex County, Massachusetts Median Listing Price per Square Foot
 
 WorldWideView Rust data-source package for `earth.fred-medlispripersqufee25017`.
 
-Official FRED MEDLISPRIPERSQUFEE25017 series for fred middlesex county median listing price per square foot with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED MEDLISPRIPERSQUFEE25017 series for fred middlesex county, massachusetts median listing price per square foot with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/MEDLISPRIPERSQUFEE25017
 - Runtime contract: `plugin.json`

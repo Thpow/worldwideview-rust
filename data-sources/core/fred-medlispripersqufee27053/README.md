@@ -1,8 +1,8 @@
-# FRED Hennepin County Median Listing Price per Square Foot
+# FRED Hennepin County, Minnesota Median Listing Price per Square Foot
 
 WorldWideView Rust data-source package for `earth.fred-medlispripersqufee27053`.
 
-Official FRED MEDLISPRIPERSQUFEE27053 series for fred hennepin county median listing price per square foot with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED MEDLISPRIPERSQUFEE27053 series for fred hennepin county, minnesota median listing price per square foot with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/MEDLISPRIPERSQUFEE27053
 - Runtime contract: `plugin.json`

@@ -1,8 +1,8 @@
-# FRED Cuyahoga County Median Listing Price
+# FRED Cuyahoga County, Ohio Median Listing Price
 
 WorldWideView Rust data-source package for `earth.fred-medlispri39035`.
 
-Official FRED MEDLISPRI39035 series for fred cuyahoga county median listing price with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED MEDLISPRI39035 series for fred cuyahoga county, ohio median listing price with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/MEDLISPRI39035
 - Runtime contract: `plugin.json`

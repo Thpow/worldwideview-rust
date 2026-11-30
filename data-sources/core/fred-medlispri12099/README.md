@@ -1,8 +1,8 @@
-# FRED Palm Beach County Median Listing Price
+# FRED Palm Beach County, Florida Median Listing Price
 
 WorldWideView Rust data-source package for `earth.fred-medlispri12099`.
 
-Official FRED MEDLISPRI12099 series for fred palm beach county median listing price with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED MEDLISPRI12099 series for fred palm beach county, florida median listing price with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/MEDLISPRI12099
 - Runtime contract: `plugin.json`

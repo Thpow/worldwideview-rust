@@ -1,8 +1,8 @@
-# FRED Palm Beach County Median Listing Price per Square Foot
+# FRED Palm Beach County, Florida Median Listing Price per Square Foot
 
 WorldWideView Rust data-source package for `earth.fred-medlispripersqufee12099`.
 
-Official FRED MEDLISPRIPERSQUFEE12099 series for fred palm beach county median listing price per square foot with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED MEDLISPRIPERSQUFEE12099 series for fred palm beach county, florida median listing price per square foot with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/MEDLISPRIPERSQUFEE12099
 - Runtime contract: `plugin.json`

@@ -1,8 +1,8 @@
-# FRED Travis County Median Listing Price per Square Foot
+# FRED Travis County, Texas Median Listing Price per Square Foot
 
 WorldWideView Rust data-source package for `earth.fred-medlispripersqufee48453`.
 
-Official FRED MEDLISPRIPERSQUFEE48453 series for fred travis county median listing price per square foot with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED MEDLISPRIPERSQUFEE48453 series for fred travis county, texas median listing price per square foot with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/MEDLISPRIPERSQUFEE48453
 - Runtime contract: `plugin.json`

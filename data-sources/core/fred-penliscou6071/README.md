@@ -1,8 +1,8 @@
-# FRED San Bernardino County Pending Listing Count
+# FRED San Bernardino County, California Pending Listing Count
 
 WorldWideView Rust data-source package for `earth.fred-penliscou6071`.
 
-Official FRED PENLISCOU6071 series for fred san bernardino county pending listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED PENLISCOU6071 series for fred san bernardino county, california pending listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/PENLISCOU6071
 - Runtime contract: `plugin.json`

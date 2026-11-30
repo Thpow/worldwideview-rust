@@ -1,8 +1,8 @@
-# FRED Franklin County Median Days on Market
+# FRED Franklin County, Ohio Median Days on Market
 
 WorldWideView Rust data-source package for `earth.fred-meddayonmar39049`.
 
-Official FRED MEDDAYONMAR39049 series for fred franklin county median days on market with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED MEDDAYONMAR39049 series for fred franklin county, ohio median days on market with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/MEDDAYONMAR39049
 - Runtime contract: `plugin.json`

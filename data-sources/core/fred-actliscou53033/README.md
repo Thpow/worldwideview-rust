@@ -1,8 +1,8 @@
-# FRED King County Active Listing Count
+# FRED King County, Washington Active Listing Count
 
 WorldWideView Rust data-source package for `earth.fred-actliscou53033`.
 
-Official FRED ACTLISCOU53033 series for fred king county active listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED ACTLISCOU53033 series for fred king county, washington active listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/ACTLISCOU53033
 - Runtime contract: `plugin.json`

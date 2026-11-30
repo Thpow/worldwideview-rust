@@ -1,8 +1,8 @@
-# FRED San Bernardino County New Listing Count
+# FRED San Bernardino County, California New Listing Count
 
 WorldWideView Rust data-source package for `earth.fred-newliscou6071`.
 
-Official FRED NEWLISCOU6071 series for fred san bernardino county new listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED NEWLISCOU6071 series for fred san bernardino county, california new listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/NEWLISCOU6071
 - Runtime contract: `plugin.json`

@@ -1,8 +1,8 @@
-# FRED New York County Active Listing Count
+# FRED New York County, New York Active Listing Count
 
 WorldWideView Rust data-source package for `earth.fred-actliscou36061`.
 
-Official FRED ACTLISCOU36061 series for fred new york county active listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED ACTLISCOU36061 series for fred new york county, new york active listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/ACTLISCOU36061
 - Runtime contract: `plugin.json`

@@ -1,8 +1,8 @@
-# FRED Orange County Price Increased Count
+# FRED Orange County, Florida Price Increased Count
 
 WorldWideView Rust data-source package for `earth.fred-priinccou12095`.
 
-Official FRED PRIINCCOU12095 series for fred orange county price increased count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED PRIINCCOU12095 series for fred orange county, florida price increased count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/PRIINCCOU12095
 - Runtime contract: `plugin.json`

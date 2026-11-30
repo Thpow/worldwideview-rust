@@ -1,8 +1,8 @@
-# FRED Palm Beach County New Listing Count
+# FRED Palm Beach County, Florida New Listing Count
 
 WorldWideView Rust data-source package for `earth.fred-newliscou12099`.
 
-Official FRED NEWLISCOU12099 series for fred palm beach county new listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED NEWLISCOU12099 series for fred palm beach county, florida new listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/NEWLISCOU12099
 - Runtime contract: `plugin.json`

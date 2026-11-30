@@ -1,8 +1,8 @@
-# FRED Suffolk County Price Increased Count
+# FRED Suffolk County, New York Price Increased Count
 
 WorldWideView Rust data-source package for `earth.fred-priinccou36103`.
 
-Official FRED PRIINCCOU36103 series for fred suffolk county price increased count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED PRIINCCOU36103 series for fred suffolk county, new york price increased count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/PRIINCCOU36103
 - Runtime contract: `plugin.json`

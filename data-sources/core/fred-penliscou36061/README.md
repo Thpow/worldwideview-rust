@@ -1,8 +1,8 @@
-# FRED New York County Pending Listing Count
+# FRED New York County, New York Pending Listing Count
 
 WorldWideView Rust data-source package for `earth.fred-penliscou36061`.
 
-Official FRED PENLISCOU36061 series for fred new york county pending listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED PENLISCOU36061 series for fred new york county, new york pending listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/PENLISCOU36061
 - Runtime contract: `plugin.json`

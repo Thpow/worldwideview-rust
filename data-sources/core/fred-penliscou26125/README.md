@@ -1,8 +1,8 @@
-# FRED Oakland County Pending Listing Count
+# FRED Oakland County, Michigan Pending Listing Count
 
 WorldWideView Rust data-source package for `earth.fred-penliscou26125`.
 
-Official FRED PENLISCOU26125 series for fred oakland county pending listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED PENLISCOU26125 series for fred oakland county, michigan pending listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/PENLISCOU26125
 - Runtime contract: `plugin.json`

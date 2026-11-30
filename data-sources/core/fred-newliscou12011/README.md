@@ -1,8 +1,8 @@
-# FRED Broward County New Listing Count
+# FRED Broward County, Florida New Listing Count
 
 WorldWideView Rust data-source package for `earth.fred-newliscou12011`.
 
-Official FRED NEWLISCOU12011 series for fred broward county new listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED NEWLISCOU12011 series for fred broward county, florida new listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/NEWLISCOU12011
 - Runtime contract: `plugin.json`

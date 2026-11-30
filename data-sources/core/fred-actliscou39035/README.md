@@ -1,8 +1,8 @@
-# FRED Cuyahoga County Active Listing Count
+# FRED Cuyahoga County, Ohio Active Listing Count
 
 WorldWideView Rust data-source package for `earth.fred-actliscou39035`.
 
-Official FRED ACTLISCOU39035 series for fred cuyahoga county active listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED ACTLISCOU39035 series for fred cuyahoga county, ohio active listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/ACTLISCOU39035
 - Runtime contract: `plugin.json`

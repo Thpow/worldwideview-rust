@@ -1,8 +1,8 @@
-# FRED Dallas County Median Days on Market
+# FRED Dallas County, Texas Median Days on Market
 
 WorldWideView Rust data-source package for `earth.fred-meddayonmar48113`.
 
-Official FRED MEDDAYONMAR48113 series for fred dallas county median days on market with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED MEDDAYONMAR48113 series for fred dallas county, texas median days on market with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/MEDDAYONMAR48113
 - Runtime contract: `plugin.json`

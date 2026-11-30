@@ -1,8 +1,8 @@
-# FRED Hennepin County New Listing Count
+# FRED Hennepin County, Minnesota New Listing Count
 
 WorldWideView Rust data-source package for `earth.fred-newliscou27053`.
 
-Official FRED NEWLISCOU27053 series for fred hennepin county new listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED NEWLISCOU27053 series for fred hennepin county, minnesota new listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/NEWLISCOU27053
 - Runtime contract: `plugin.json`

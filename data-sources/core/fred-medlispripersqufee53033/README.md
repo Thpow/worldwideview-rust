@@ -1,8 +1,8 @@
-# FRED King County Median Listing Price per Square Foot
+# FRED King County, Washington Median Listing Price per Square Foot
 
 WorldWideView Rust data-source package for `earth.fred-medlispripersqufee53033`.
 
-Official FRED MEDLISPRIPERSQUFEE53033 series for fred king county median listing price per square foot with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED MEDLISPRIPERSQUFEE53033 series for fred king county, washington median listing price per square foot with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/MEDLISPRIPERSQUFEE53033
 - Runtime contract: `plugin.json`

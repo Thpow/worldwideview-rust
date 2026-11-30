@@ -1,8 +1,8 @@
-# FRED Bexar County Price Reduced Count
+# FRED Bexar County, Texas Price Reduced Count
 
 WorldWideView Rust data-source package for `earth.fred-priredcou48029`.
 
-Official FRED PRIREDCOU48029 series for fred bexar county price reduced count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED PRIREDCOU48029 series for fred bexar county, texas price reduced count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/PRIREDCOU48029
 - Runtime contract: `plugin.json`

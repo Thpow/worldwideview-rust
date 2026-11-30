@@ -1,8 +1,8 @@
-# FRED Travis County Price Reduced Count
+# FRED Travis County, Texas Price Reduced Count
 
 WorldWideView Rust data-source package for `earth.fred-priredcou48453`.
 
-Official FRED PRIREDCOU48453 series for fred travis county price reduced count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED PRIREDCOU48453 series for fred travis county, texas price reduced count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/PRIREDCOU48453
 - Runtime contract: `plugin.json`

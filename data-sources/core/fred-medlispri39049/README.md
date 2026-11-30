@@ -1,8 +1,8 @@
-# FRED Franklin County Median Listing Price
+# FRED Franklin County, Ohio Median Listing Price
 
 WorldWideView Rust data-source package for `earth.fred-medlispri39049`.
 
-Official FRED MEDLISPRI39049 series for fred franklin county median listing price with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED MEDLISPRI39049 series for fred franklin county, ohio median listing price with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/MEDLISPRI39049
 - Runtime contract: `plugin.json`

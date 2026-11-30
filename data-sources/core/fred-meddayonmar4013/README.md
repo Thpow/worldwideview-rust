@@ -1,8 +1,8 @@
-# FRED Maricopa County Median Days on Market
+# FRED Maricopa County, Arizona Median Days on Market
 
 WorldWideView Rust data-source package for `earth.fred-meddayonmar4013`.
 
-Official FRED MEDDAYONMAR4013 series for fred maricopa county median days on market with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED MEDDAYONMAR4013 series for fred maricopa county, arizona median days on market with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/MEDDAYONMAR4013
 - Runtime contract: `plugin.json`

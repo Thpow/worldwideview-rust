@@ -1,8 +1,8 @@
-# FRED Hillsborough County New Listing Count
+# FRED Hillsborough County, Florida New Listing Count
 
 WorldWideView Rust data-source package for `earth.fred-newliscou12057`.
 
-Official FRED NEWLISCOU12057 series for fred hillsborough county new listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED NEWLISCOU12057 series for fred hillsborough county, florida new listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/NEWLISCOU12057
 - Runtime contract: `plugin.json`

@@ -1,8 +1,8 @@
-# FRED Broward County Active Listing Count
+# FRED Broward County, Florida Active Listing Count
 
 WorldWideView Rust data-source package for `earth.fred-actliscou12011`.
 
-Official FRED ACTLISCOU12011 series for fred broward county active listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED ACTLISCOU12011 series for fred broward county, florida active listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/ACTLISCOU12011
 - Runtime contract: `plugin.json`

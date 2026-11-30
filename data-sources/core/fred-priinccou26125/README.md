@@ -1,8 +1,8 @@
-# FRED Oakland County Price Increased Count
+# FRED Oakland County, Michigan Price Increased Count
 
 WorldWideView Rust data-source package for `earth.fred-priinccou26125`.
 
-Official FRED PRIINCCOU26125 series for fred oakland county price increased count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED PRIINCCOU26125 series for fred oakland county, michigan price increased count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/PRIINCCOU26125
 - Runtime contract: `plugin.json`

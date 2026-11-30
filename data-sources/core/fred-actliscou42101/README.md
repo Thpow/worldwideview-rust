@@ -1,8 +1,8 @@
-# FRED Philadelphia County Active Listing Count
+# FRED Philadelphia County, Pennsylvania Active Listing Count
 
 WorldWideView Rust data-source package for `earth.fred-actliscou42101`.
 
-Official FRED ACTLISCOU42101 series for fred philadelphia county active listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED ACTLISCOU42101 series for fred philadelphia county, pennsylvania active listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/ACTLISCOU42101
 - Runtime contract: `plugin.json`

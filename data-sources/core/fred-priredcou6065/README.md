@@ -1,8 +1,8 @@
-# FRED Riverside County Price Reduced Count
+# FRED Riverside County, California Price Reduced Count
 
 WorldWideView Rust data-source package for `earth.fred-priredcou6065`.
 
-Official FRED PRIREDCOU6065 series for fred riverside county price reduced count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED PRIREDCOU6065 series for fred riverside county, california price reduced count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/PRIREDCOU6065
 - Runtime contract: `plugin.json`

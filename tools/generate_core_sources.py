@@ -5712,7 +5712,7 @@ COUNTY_HOUSING_INVENTORY_COUNTIES=[
     ("39035","Cuyahoga County","Ohio",41.448,-81.677),
 ]
 NEWS_AND_TRADING_SOURCES.extend([
-    fred_series_source(metric+str(int(fips)),f"FRED {county_name} {metric_name}",theme,asset,keywords+[f"{county_name} {state_name}",state_name,"county-housing","real-estate"],METRO_HOUSING_RELATED,anchor_label=f"{county_name} {state_name} housing market",latitude=latitude,longitude=longitude,color=color)
+    fred_series_source(metric+str(int(fips)),f"FRED {county_name}, {state_name} {metric_name}",theme,asset,keywords+[f"{county_name} {state_name}",state_name,"county-housing","real-estate"],METRO_HOUSING_RELATED,anchor_label=f"{county_name} {state_name} housing market",latitude=latitude,longitude=longitude,color=color)
     for fips,county_name,state_name,latitude,longitude in COUNTY_HOUSING_INVENTORY_COUNTIES
     for metric,metric_name,theme,asset,color,keywords in METRO_HOUSING_METRICS
 ])

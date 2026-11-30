@@ -1,8 +1,8 @@
-# FRED Cuyahoga County Price Increased Count
+# FRED Cuyahoga County, Ohio Price Increased Count
 
 WorldWideView Rust data-source package for `earth.fred-priinccou39035`.
 
-Official FRED PRIINCCOU39035 series for fred cuyahoga county price increased count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED PRIINCCOU39035 series for fred cuyahoga county, ohio price increased count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/PRIINCCOU39035
 - Runtime contract: `plugin.json`

@@ -1,8 +1,8 @@
-# FRED Hillsborough County Active Listing Count
+# FRED Hillsborough County, Florida Active Listing Count
 
 WorldWideView Rust data-source package for `earth.fred-actliscou12057`.
 
-Official FRED ACTLISCOU12057 series for fred hillsborough county active listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED ACTLISCOU12057 series for fred hillsborough county, florida active listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/ACTLISCOU12057
 - Runtime contract: `plugin.json`

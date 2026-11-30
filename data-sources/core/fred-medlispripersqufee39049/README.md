@@ -1,8 +1,8 @@
-# FRED Franklin County Median Listing Price per Square Foot
+# FRED Franklin County, Ohio Median Listing Price per Square Foot
 
 WorldWideView Rust data-source package for `earth.fred-medlispripersqufee39049`.
 
-Official FRED MEDLISPRIPERSQUFEE39049 series for fred franklin county median listing price per square foot with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED MEDLISPRIPERSQUFEE39049 series for fred franklin county, ohio median listing price per square foot with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/MEDLISPRIPERSQUFEE39049
 - Runtime contract: `plugin.json`

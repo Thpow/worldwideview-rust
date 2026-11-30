@@ -1,8 +1,8 @@
-# FRED Cuyahoga County Pending Listing Count
+# FRED Cuyahoga County, Ohio Pending Listing Count
 
 WorldWideView Rust data-source package for `earth.fred-penliscou39035`.
 
-Official FRED PENLISCOU39035 series for fred cuyahoga county pending listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED PENLISCOU39035 series for fred cuyahoga county, ohio pending listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/PENLISCOU39035
 - Runtime contract: `plugin.json`

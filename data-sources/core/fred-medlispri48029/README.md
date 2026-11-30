@@ -1,8 +1,8 @@
-# FRED Bexar County Median Listing Price
+# FRED Bexar County, Texas Median Listing Price
 
 WorldWideView Rust data-source package for `earth.fred-medlispri48029`.
 
-Official FRED MEDLISPRI48029 series for fred bexar county median listing price with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED MEDLISPRI48029 series for fred bexar county, texas median listing price with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/MEDLISPRI48029
 - Runtime contract: `plugin.json`

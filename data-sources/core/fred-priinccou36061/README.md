@@ -1,8 +1,8 @@
-# FRED New York County Price Increased Count
+# FRED New York County, New York Price Increased Count
 
 WorldWideView Rust data-source package for `earth.fred-priinccou36061`.
 
-Official FRED PRIINCCOU36061 series for fred new york county price increased count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED PRIINCCOU36061 series for fred new york county, new york price increased count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/PRIINCCOU36061
 - Runtime contract: `plugin.json`

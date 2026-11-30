@@ -1,8 +1,8 @@
-# FRED San Diego County New Listing Count
+# FRED San Diego County, California New Listing Count
 
 WorldWideView Rust data-source package for `earth.fred-newliscou6073`.
 
-Official FRED NEWLISCOU6073 series for fred san diego county new listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED NEWLISCOU6073 series for fred san diego county, california new listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/NEWLISCOU6073
 - Runtime contract: `plugin.json`

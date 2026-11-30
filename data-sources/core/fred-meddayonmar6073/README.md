@@ -1,8 +1,8 @@
-# FRED San Diego County Median Days on Market
+# FRED San Diego County, California Median Days on Market
 
 WorldWideView Rust data-source package for `earth.fred-meddayonmar6073`.
 
-Official FRED MEDDAYONMAR6073 series for fred san diego county median days on market with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED MEDDAYONMAR6073 series for fred san diego county, california median days on market with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/MEDDAYONMAR6073
 - Runtime contract: `plugin.json`

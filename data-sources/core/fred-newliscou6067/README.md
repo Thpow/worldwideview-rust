@@ -1,8 +1,8 @@
-# FRED Sacramento County New Listing Count
+# FRED Sacramento County, California New Listing Count
 
 WorldWideView Rust data-source package for `earth.fred-newliscou6067`.
 
-Official FRED NEWLISCOU6067 series for fred sacramento county new listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED NEWLISCOU6067 series for fred sacramento county, california new listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/NEWLISCOU6067
 - Runtime contract: `plugin.json`

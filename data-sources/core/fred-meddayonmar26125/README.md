@@ -1,8 +1,8 @@
-# FRED Oakland County Median Days on Market
+# FRED Oakland County, Michigan Median Days on Market
 
 WorldWideView Rust data-source package for `earth.fred-meddayonmar26125`.
 
-Official FRED MEDDAYONMAR26125 series for fred oakland county median days on market with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED MEDDAYONMAR26125 series for fred oakland county, michigan median days on market with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/MEDDAYONMAR26125
 - Runtime contract: `plugin.json`

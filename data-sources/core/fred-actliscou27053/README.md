@@ -1,8 +1,8 @@
-# FRED Hennepin County Active Listing Count
+# FRED Hennepin County, Minnesota Active Listing Count
 
 WorldWideView Rust data-source package for `earth.fred-actliscou27053`.
 
-Official FRED ACTLISCOU27053 series for fred hennepin county active listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED ACTLISCOU27053 series for fred hennepin county, minnesota active listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/ACTLISCOU27053
 - Runtime contract: `plugin.json`

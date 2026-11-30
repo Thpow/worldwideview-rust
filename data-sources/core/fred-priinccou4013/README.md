@@ -1,8 +1,8 @@
-# FRED Maricopa County Price Increased Count
+# FRED Maricopa County, Arizona Price Increased Count
 
 WorldWideView Rust data-source package for `earth.fred-priinccou4013`.
 
-Official FRED PRIINCCOU4013 series for fred maricopa county price increased count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED PRIINCCOU4013 series for fred maricopa county, arizona price increased count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/PRIINCCOU4013
 - Runtime contract: `plugin.json`

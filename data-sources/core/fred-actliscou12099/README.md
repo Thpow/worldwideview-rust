@@ -1,8 +1,8 @@
-# FRED Palm Beach County Active Listing Count
+# FRED Palm Beach County, Florida Active Listing Count
 
 WorldWideView Rust data-source package for `earth.fred-actliscou12099`.
 
-Official FRED ACTLISCOU12099 series for fred palm beach county active listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED ACTLISCOU12099 series for fred palm beach county, florida active listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/ACTLISCOU12099
 - Runtime contract: `plugin.json`

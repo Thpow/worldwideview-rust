@@ -1,8 +1,8 @@
-# FRED New York County Median Days on Market
+# FRED New York County, New York Median Days on Market
 
 WorldWideView Rust data-source package for `earth.fred-meddayonmar36061`.
 
-Official FRED MEDDAYONMAR36061 series for fred new york county median days on market with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED MEDDAYONMAR36061 series for fred new york county, new york median days on market with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/MEDDAYONMAR36061
 - Runtime contract: `plugin.json`

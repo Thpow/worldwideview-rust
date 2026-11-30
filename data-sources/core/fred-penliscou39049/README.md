@@ -1,8 +1,8 @@
-# FRED Franklin County Pending Listing Count
+# FRED Franklin County, Ohio Pending Listing Count
 
 WorldWideView Rust data-source package for `earth.fred-penliscou39049`.
 
-Official FRED PENLISCOU39049 series for fred franklin county pending listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED PENLISCOU39049 series for fred franklin county, ohio pending listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/PENLISCOU39049
 - Runtime contract: `plugin.json`

@@ -1,8 +1,8 @@
-# FRED Hennepin County Median Days on Market
+# FRED Hennepin County, Minnesota Median Days on Market
 
 WorldWideView Rust data-source package for `earth.fred-meddayonmar27053`.
 
-Official FRED MEDDAYONMAR27053 series for fred hennepin county median days on market with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED MEDDAYONMAR27053 series for fred hennepin county, minnesota median days on market with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/MEDDAYONMAR27053
 - Runtime contract: `plugin.json`

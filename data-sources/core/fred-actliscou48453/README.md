@@ -1,8 +1,8 @@
-# FRED Travis County Active Listing Count
+# FRED Travis County, Texas Active Listing Count
 
 WorldWideView Rust data-source package for `earth.fred-actliscou48453`.
 
-Official FRED ACTLISCOU48453 series for fred travis county active listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED ACTLISCOU48453 series for fred travis county, texas active listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/ACTLISCOU48453
 - Runtime contract: `plugin.json`

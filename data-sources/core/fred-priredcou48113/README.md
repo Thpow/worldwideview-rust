@@ -1,8 +1,8 @@
-# FRED Dallas County Price Reduced Count
+# FRED Dallas County, Texas Price Reduced Count
 
 WorldWideView Rust data-source package for `earth.fred-priredcou48113`.
 
-Official FRED PRIREDCOU48113 series for fred dallas county price reduced count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED PRIREDCOU48113 series for fred dallas county, texas price reduced count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/PRIREDCOU48113
 - Runtime contract: `plugin.json`

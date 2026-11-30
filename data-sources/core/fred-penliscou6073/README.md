@@ -1,8 +1,8 @@
-# FRED San Diego County Pending Listing Count
+# FRED San Diego County, California Pending Listing Count
 
 WorldWideView Rust data-source package for `earth.fred-penliscou6073`.
 
-Official FRED PENLISCOU6073 series for fred san diego county pending listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED PENLISCOU6073 series for fred san diego county, california pending listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/PENLISCOU6073
 - Runtime contract: `plugin.json`

@@ -1,8 +1,8 @@
-# FRED Middlesex County Pending Listing Count
+# FRED Middlesex County, Massachusetts Pending Listing Count
 
 WorldWideView Rust data-source package for `earth.fred-penliscou25017`.
 
-Official FRED PENLISCOU25017 series for fred middlesex county pending listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED PENLISCOU25017 series for fred middlesex county, massachusetts pending listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/PENLISCOU25017
 - Runtime contract: `plugin.json`

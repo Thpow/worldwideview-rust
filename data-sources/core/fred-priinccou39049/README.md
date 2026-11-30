@@ -1,8 +1,8 @@
-# FRED Franklin County Price Increased Count
+# FRED Franklin County, Ohio Price Increased Count
 
 WorldWideView Rust data-source package for `earth.fred-priinccou39049`.
 
-Official FRED PRIINCCOU39049 series for fred franklin county price increased count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED PRIINCCOU39049 series for fred franklin county, ohio price increased count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/PRIINCCOU39049
 - Runtime contract: `plugin.json`

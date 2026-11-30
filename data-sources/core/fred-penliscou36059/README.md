@@ -1,8 +1,8 @@
-# FRED Nassau County Pending Listing Count
+# FRED Nassau County, New York Pending Listing Count
 
 WorldWideView Rust data-source package for `earth.fred-penliscou36059`.
 
-Official FRED PENLISCOU36059 series for fred nassau county pending listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED PENLISCOU36059 series for fred nassau county, new york pending listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/PENLISCOU36059
 - Runtime contract: `plugin.json`

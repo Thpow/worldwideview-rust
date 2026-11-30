@@ -1,8 +1,8 @@
-# FRED Palm Beach County Price Increased Count
+# FRED Palm Beach County, Florida Price Increased Count
 
 WorldWideView Rust data-source package for `earth.fred-priinccou12099`.
 
-Official FRED PRIINCCOU12099 series for fred palm beach county price increased count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED PRIINCCOU12099 series for fred palm beach county, florida price increased count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/PRIINCCOU12099
 - Runtime contract: `plugin.json`

@@ -1,8 +1,8 @@
-# FRED Riverside County Median Days on Market
+# FRED Riverside County, California Median Days on Market
 
 WorldWideView Rust data-source package for `earth.fred-meddayonmar6065`.
 
-Official FRED MEDDAYONMAR6065 series for fred riverside county median days on market with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED MEDDAYONMAR6065 series for fred riverside county, california median days on market with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/MEDDAYONMAR6065
 - Runtime contract: `plugin.json`

@@ -1,8 +1,8 @@
-# FRED Maricopa County Active Listing Count
+# FRED Maricopa County, Arizona Active Listing Count
 
 WorldWideView Rust data-source package for `earth.fred-actliscou4013`.
 
-Official FRED ACTLISCOU4013 series for fred maricopa county active listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED ACTLISCOU4013 series for fred maricopa county, arizona active listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/ACTLISCOU4013
 - Runtime contract: `plugin.json`

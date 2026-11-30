@@ -1,8 +1,8 @@
-# FRED Riverside County Pending Listing Count
+# FRED Riverside County, California Pending Listing Count
 
 WorldWideView Rust data-source package for `earth.fred-penliscou6065`.
 
-Official FRED PENLISCOU6065 series for fred riverside county pending listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED PENLISCOU6065 series for fred riverside county, california pending listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/PENLISCOU6065
 - Runtime contract: `plugin.json`

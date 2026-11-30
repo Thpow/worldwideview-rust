@@ -1,8 +1,8 @@
-# FRED Hennepin County Median Listing Price
+# FRED Hennepin County, Minnesota Median Listing Price
 
 WorldWideView Rust data-source package for `earth.fred-medlispri27053`.
 
-Official FRED MEDLISPRI27053 series for fred hennepin county median listing price with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED MEDLISPRI27053 series for fred hennepin county, minnesota median listing price with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/MEDLISPRI27053
 - Runtime contract: `plugin.json`

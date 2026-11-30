@@ -1,8 +1,8 @@
-# FRED Wayne County Median Listing Price
+# FRED Wayne County, Michigan Median Listing Price
 
 WorldWideView Rust data-source package for `earth.fred-medlispri26163`.
 
-Official FRED MEDLISPRI26163 series for fred wayne county median listing price with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED MEDLISPRI26163 series for fred wayne county, michigan median listing price with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/MEDLISPRI26163
 - Runtime contract: `plugin.json`

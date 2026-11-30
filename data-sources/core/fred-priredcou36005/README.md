@@ -1,8 +1,8 @@
-# FRED Bronx County Price Reduced Count
+# FRED Bronx County, New York Price Reduced Count
 
 WorldWideView Rust data-source package for `earth.fred-priredcou36005`.
 
-Official FRED PRIREDCOU36005 series for fred bronx county price reduced count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED PRIREDCOU36005 series for fred bronx county, new york price reduced count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/PRIREDCOU36005
 - Runtime contract: `plugin.json`

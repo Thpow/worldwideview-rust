@@ -1,8 +1,8 @@
-# FRED Hennepin County Pending Listing Count
+# FRED Hennepin County, Minnesota Pending Listing Count
 
 WorldWideView Rust data-source package for `earth.fred-penliscou27053`.
 
-Official FRED PENLISCOU27053 series for fred hennepin county pending listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED PENLISCOU27053 series for fred hennepin county, minnesota pending listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/PENLISCOU27053
 - Runtime contract: `plugin.json`

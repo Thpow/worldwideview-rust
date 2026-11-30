@@ -1,8 +1,8 @@
-# FRED Orange County Price Reduced Count
+# FRED Orange County, Florida Price Reduced Count
 
 WorldWideView Rust data-source package for `earth.fred-priredcou12095`.
 
-Official FRED PRIREDCOU12095 series for fred orange county price reduced count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED PRIREDCOU12095 series for fred orange county, florida price reduced count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/PRIREDCOU12095
 - Runtime contract: `plugin.json`

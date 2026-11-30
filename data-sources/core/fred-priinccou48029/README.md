@@ -1,8 +1,8 @@
-# FRED Bexar County Price Increased Count
+# FRED Bexar County, Texas Price Increased Count
 
 WorldWideView Rust data-source package for `earth.fred-priinccou48029`.
 
-Official FRED PRIINCCOU48029 series for fred bexar county price increased count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED PRIINCCOU48029 series for fred bexar county, texas price increased count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/PRIINCCOU48029
 - Runtime contract: `plugin.json`

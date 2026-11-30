@@ -1,8 +1,8 @@
-# FRED Middlesex County New Listing Count
+# FRED Middlesex County, Massachusetts New Listing Count
 
 WorldWideView Rust data-source package for `earth.fred-newliscou25017`.
 
-Official FRED NEWLISCOU25017 series for fred middlesex county new listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED NEWLISCOU25017 series for fred middlesex county, massachusetts new listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/NEWLISCOU25017
 - Runtime contract: `plugin.json`

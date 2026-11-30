@@ -1,8 +1,8 @@
-# FRED Bexar County Median Listing Price per Square Foot
+# FRED Bexar County, Texas Median Listing Price per Square Foot
 
 WorldWideView Rust data-source package for `earth.fred-medlispripersqufee48029`.
 
-Official FRED MEDLISPRIPERSQUFEE48029 series for fred bexar county median listing price per square foot with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED MEDLISPRIPERSQUFEE48029 series for fred bexar county, texas median listing price per square foot with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/MEDLISPRIPERSQUFEE48029
 - Runtime contract: `plugin.json`

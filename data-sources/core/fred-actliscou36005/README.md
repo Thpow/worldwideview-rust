@@ -1,8 +1,8 @@
-# FRED Bronx County Active Listing Count
+# FRED Bronx County, New York Active Listing Count
 
 WorldWideView Rust data-source package for `earth.fred-actliscou36005`.
 
-Official FRED ACTLISCOU36005 series for fred bronx county active listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED ACTLISCOU36005 series for fred bronx county, new york active listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/ACTLISCOU36005
 - Runtime contract: `plugin.json`

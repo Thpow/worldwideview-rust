@@ -1,8 +1,8 @@
-# FRED Orange County Median Days on Market
+# FRED Orange County, Florida Median Days on Market
 
 WorldWideView Rust data-source package for `earth.fred-meddayonmar12095`.
 
-Official FRED MEDDAYONMAR12095 series for fred orange county median days on market with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED MEDDAYONMAR12095 series for fred orange county, florida median days on market with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/MEDDAYONMAR12095
 - Runtime contract: `plugin.json`

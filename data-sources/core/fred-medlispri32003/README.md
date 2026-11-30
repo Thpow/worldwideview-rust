@@ -1,8 +1,8 @@
-# FRED Clark County Median Listing Price
+# FRED Clark County, Nevada Median Listing Price
 
 WorldWideView Rust data-source package for `earth.fred-medlispri32003`.
 
-Official FRED MEDLISPRI32003 series for fred clark county median listing price with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED MEDLISPRI32003 series for fred clark county, nevada median listing price with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/MEDLISPRI32003
 - Runtime contract: `plugin.json`

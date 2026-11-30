@@ -1,8 +1,8 @@
-# FRED Cook County Median Listing Price
+# FRED Cook County, Illinois Median Listing Price
 
 WorldWideView Rust data-source package for `earth.fred-medlispri17031`.
 
-Official FRED MEDLISPRI17031 series for fred cook county median listing price with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED MEDLISPRI17031 series for fred cook county, illinois median listing price with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/MEDLISPRI17031
 - Runtime contract: `plugin.json`

@@ -1,8 +1,8 @@
-# FRED San Diego County Median Listing Price
+# FRED San Diego County, California Median Listing Price
 
 WorldWideView Rust data-source package for `earth.fred-medlispri6073`.
 
-Official FRED MEDLISPRI6073 series for fred san diego county median listing price with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED MEDLISPRI6073 series for fred san diego county, california median listing price with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/MEDLISPRI6073
 - Runtime contract: `plugin.json`

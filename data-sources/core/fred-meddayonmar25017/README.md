@@ -1,8 +1,8 @@
-# FRED Middlesex County Median Days on Market
+# FRED Middlesex County, Massachusetts Median Days on Market
 
 WorldWideView Rust data-source package for `earth.fred-meddayonmar25017`.
 
-Official FRED MEDDAYONMAR25017 series for fred middlesex county median days on market with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED MEDDAYONMAR25017 series for fred middlesex county, massachusetts median days on market with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/MEDDAYONMAR25017
 - Runtime contract: `plugin.json`

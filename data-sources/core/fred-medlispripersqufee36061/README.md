@@ -1,8 +1,8 @@
-# FRED New York County Median Listing Price per Square Foot
+# FRED New York County, New York Median Listing Price per Square Foot
 
 WorldWideView Rust data-source package for `earth.fred-medlispripersqufee36061`.
 
-Official FRED MEDLISPRIPERSQUFEE36061 series for fred new york county median listing price per square foot with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED MEDLISPRIPERSQUFEE36061 series for fred new york county, new york median listing price per square foot with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/MEDLISPRIPERSQUFEE36061
 - Runtime contract: `plugin.json`

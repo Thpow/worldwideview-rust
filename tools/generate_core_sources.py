@@ -5740,6 +5740,21 @@ COUNTY_HOUSING_INVENTORY_COUNTIES=[
     ("48121","Denton County","Texas",33.116,-97.015),
     ("06099","Stanislaus County","California",37.618,-120.956),
     ("26099","Macomb County","Michigan",42.589,-82.958),
+    ("06075","San Francisco County","California",37.761,-122.436),
+    ("48215","Hidalgo County","Texas",26.236,-98.185),
+    ("48141","El Paso County","Texas",31.783,-106.366),
+    ("27123","Ramsey County","Minnesota",44.993,-93.106),
+    ("34013","Essex County","New Jersey",40.768,-74.216),
+    ("34023","Middlesex County","New Jersey",40.484,-74.389),
+    ("25027","Worcester County","Massachusetts",42.303,-71.803),
+    ("42091","Montgomery County","Pennsylvania",40.169,-75.314),
+    ("24005","Baltimore County","Maryland",39.369,-76.620),
+    ("06111","Ventura County","California",34.243,-119.025),
+    ("39061","Hamilton County","Ohio",39.181,-84.509),
+    ("53061","Snohomish County","Washington",47.928,-122.189),
+    ("48157","Fort Bend County","Texas",29.620,-95.681),
+    ("41051","Multnomah County","Oregon",45.518,-122.591),
+    ("25009","Essex County","Massachusetts",42.625,-70.991),
 ]
 NEWS_AND_TRADING_SOURCES.extend([
     fred_series_source(metric+str(int(fips)),f"FRED {county_name}, {state_name} {metric_name}",theme,asset,keywords+[f"{county_name} {state_name}",state_name,"county-housing","real-estate"],METRO_HOUSING_RELATED,anchor_label=f"{county_name} {state_name} housing market",latitude=latitude,longitude=longitude,color=color)

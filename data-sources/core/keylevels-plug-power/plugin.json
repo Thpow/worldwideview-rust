@@ -1,0 +1,59 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "yahoo-chart-levels",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/PLUG?range=1y&interval=1d"
+  },
+  "description": "Daily market key levels for PLUG: moving averages (MSA), market-structure trend, 20-day and 52-week support/resistance, ATR, volatility, volume context, and pivot levels derived from one year of Yahoo Finance daily bars.",
+  "format": "declarative",
+  "id": "earth.keylevels-plug-power",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "PLUG Plug Power Key Levels",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 1
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Latham hydrogen center",
+    "anchorLatitude": 42.73,
+    "anchorLongitude": -73.78,
+    "assetClass": "single-stock",
+    "correlationKeywords": [
+      "PLUG",
+      "Plug Power",
+      "hydrogen",
+      "renewable-energy",
+      "key-levels"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://finance.yahoo.com/quote/PLUG",
+    "license": "public Yahoo Finance chart API response",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.options-plug-power",
+      "earth.options-energy-xle"
+    ],
+    "theme": "market-key-levels",
+    "updateStrategy": "poll"
+  }
+}

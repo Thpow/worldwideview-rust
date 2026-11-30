@@ -1,0 +1,59 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "yahoo-options",
+    "method": "GET",
+    "pollInterval": 1800000,
+    "url": "https://query1.finance.yahoo.com/v7/finance/options/RKLB"
+  },
+  "description": "Nearest-expiry options positioning for RKLB: open-interest support/resistance, max pain, put/call ratios, ATM implied volatility, expected move, and options key levels for market-structure analysis (MSA).",
+  "format": "declarative",
+  "id": "earth.options-rocket-lab",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "RKLB Rocket Lab Options Positioning",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#c084fc",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/space.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 1
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Long Beach space-launch center",
+    "anchorLatitude": 33.77,
+    "anchorLongitude": -118.193,
+    "assetClass": "single-stock",
+    "correlationKeywords": [
+      "RKLB",
+      "Rocket Lab",
+      "space",
+      "launch-services",
+      "volatility"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://finance.yahoo.com/quote/RKLB/options/",
+    "license": "public Yahoo Finance options API response",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.keylevels-rocket-lab",
+      "earth.options-technology-xlk"
+    ],
+    "theme": "options-positioning",
+    "updateStrategy": "poll"
+  }
+}

@@ -3658,6 +3658,44 @@ SEC_COMPANY_FILINGS_SPECS = [
     ("earth.sec-sp-global-filings", "SEC S&P Global Inc. Corporate Filings", 64040, "SPGI", "S&P Global Inc.", "New York financial-data center", 40.706, -74.011, "financial-equity", ['SPGI','financial-data','credit-ratings','SEC'], ["earth.options-sp-global", "earth.keylevels-sp-global"]),
     ("earth.sec-johnson-johnson-filings", "SEC Johnson & Johnson Corporate Filings", 200406, "JNJ", "Johnson & Johnson", "New Brunswick healthcare center", 40.487, -74.444, "healthcare-equity", ['JNJ', 'healthcare', 'pharmaceuticals', 'SEC'], ["earth.options-johnson-johnson", "earth.keylevels-johnson-johnson"]),
     ("earth.sec-pepsico-filings", "SEC PepsiCo Corporate Filings", 77476, "PEP", "PepsiCo Inc.", "Purchase consumer center", 41.040, -73.715, "consumer-equity", ['PEP', 'consumer-staples', 'beverages', 'SEC'], ["earth.options-pepsico", "earth.keylevels-pepsico"]),
+
+    ("earth.sec-mara-filings", "SEC MARA Holdings Corporate Filings", 1507605, "MARA", "MARA Holdings, Inc.", "Fort Lauderdale bitcoin-mining center", 26.122, -80.137, "crypto-equity", ["MARA", "MARA Holdings", "Bitcoin", "crypto-mining", "SEC"], ["earth.options-mara", "earth.keylevels-mara", "earth.sec-mara-fundamentals"]),
+    ("earth.sec-riot-platforms-filings", "SEC Riot Platforms Corporate Filings", 1167419, "RIOT", "Riot Platforms, Inc.", "Castle Rock bitcoin-mining center", 39.372, -104.856, "crypto-equity", ["RIOT", "Riot Platforms", "Bitcoin", "crypto-mining", "SEC"], ["earth.options-riot-platforms", "earth.keylevels-riot-platforms", "earth.sec-riot-platforms-fundamentals"]),
+    ("earth.sec-cleanspark-filings", "SEC CleanSpark Corporate Filings", 827876, "CLSK", "CLEANSPARK, INC.", "Henderson bitcoin-mining center", 36.04, -115.037, "crypto-equity", ["CLSK", "CleanSpark", "Bitcoin", "crypto-mining", "SEC"], ["earth.options-cleanspark", "earth.keylevels-cleanspark", "earth.sec-cleanspark-fundamentals"]),
+    ("earth.sec-hut-8-filings", "SEC Hut 8 Corporate Filings", 1964789, "HUT", "Hut 8 Corp.", "Miami bitcoin-mining center", 25.761, -80.191, "crypto-equity", ["HUT", "Hut 8", "Bitcoin", "crypto-mining", "SEC"], ["earth.options-hut-8", "earth.keylevels-hut-8", "earth.sec-hut-8-fundamentals"]),
+    ("earth.sec-terawulf-filings", "SEC TeraWulf Corporate Filings", 1083301, "WULF", "TERAWULF INC.", "Tustin bitcoin-mining center", 33.74, -117.819, "crypto-equity", ["WULF", "TeraWulf", "Bitcoin", "crypto-mining", "SEC"], ["earth.options-terawulf", "earth.keylevels-terawulf", "earth.sec-terawulf-fundamentals"]),
+    ("earth.sec-core-scientific-filings", "SEC Core Scientific Corporate Filings", 1839341, "CORZ", "Core Scientific, Inc./tx", "Austin bitcoin-mining center", 30.267, -97.743, "crypto-equity", ["CORZ", "Core Scientific", "Bitcoin", "crypto-mining", "SEC"], ["earth.options-core-scientific", "earth.keylevels-core-scientific", "earth.sec-core-scientific-fundamentals"]),
+    ("earth.sec-roblox-filings", "SEC Roblox Corporate Filings", 1315098, "RBLX", "Roblox Corp", "San Mateo gaming center", 37.562, -122.325, "consumer-equity", ["RBLX", "Roblox", "gaming", "consumer", "SEC"], ["earth.options-roblox", "earth.keylevels-roblox", "earth.sec-roblox-fundamentals"]),
+    ("earth.sec-draftkings-filings", "SEC DraftKings Corporate Filings", 1883685, "DKNG", "DraftKings Inc.", "Boston sports-betting center", 42.36, -71.058, "consumer-equity", ["DKNG", "DraftKings", "sports-betting", "gaming", "SEC"], ["earth.options-draftkings", "earth.keylevels-draftkings", "earth.sec-draftkings-fundamentals"]),
+    ("earth.sec-gamestop-filings", "SEC GameStop Corporate Filings", 1326380, "GME", "GameStop Corp.", "Grapevine retail center", 32.934, -97.078, "consumer-equity", ["GME", "GameStop", "retail", "meme-stocks", "SEC"], ["earth.options-gamestop", "earth.keylevels-gamestop", "earth.sec-gamestop-fundamentals"]),
+    ("earth.sec-amc-entertainment-filings", "SEC AMC Entertainment Corporate Filings", 1411579, "AMC", "AMC ENTERTAINMENT HOLDINGS, INC.", "Leawood cinema center", 38.922, -94.616, "consumer-equity", ["AMC", "AMC Entertainment", "entertainment", "meme-stocks", "SEC"], ["earth.options-amc-entertainment", "earth.keylevels-amc-entertainment", "earth.sec-amc-entertainment-fundamentals"]),
+    ("earth.sec-carvana-filings", "SEC Carvana Corporate Filings", 1690820, "CVNA", "CARVANA CO.", "Tempe ecommerce-auto center", 33.414, -111.943, "financial-equity", ["CVNA", "Carvana", "used-cars", "consumer-credit", "SEC"], ["earth.options-carvana", "earth.keylevels-carvana", "earth.sec-carvana-fundamentals"]),
+    ("earth.sec-affirm-filings", "SEC Affirm Corporate Filings", 1820953, "AFRM", "Affirm Holdings, Inc.", "San Francisco consumer-credit center", 37.774, -122.419, "financial-equity", ["AFRM", "Affirm", "fintech", "consumer-credit", "SEC"], ["earth.options-affirm", "earth.keylevels-affirm", "earth.sec-affirm-fundamentals"]),
+    ("earth.sec-upstart-filings", "SEC Upstart Corporate Filings", 1647639, "UPST", "Upstart Holdings, Inc.", "San Mateo consumer-credit center", 37.562, -122.325, "financial-equity", ["UPST", "Upstart", "fintech", "consumer-credit", "SEC"], ["earth.options-upstart", "earth.keylevels-upstart", "earth.sec-upstart-fundamentals"]),
+    ("earth.sec-c3ai-filings", "SEC C3.ai Corporate Filings", 1577526, "AI", "C3.ai, Inc.", "Redwood City enterprise-AI center", 37.485, -122.236, "technology-equity", ["AI", "C3.ai", "artificial-intelligence", "software", "SEC"], ["earth.options-c3ai", "earth.keylevels-c3ai", "earth.sec-c3ai-fundamentals"]),
+    ("earth.sec-supermicro-filings", "SEC Super Micro Computer Corporate Filings", 1375365, "SMCI", "Super Micro Computer, Inc.", "San Jose AI-server center", 37.338, -121.895, "semiconductor-equity", ["SMCI", "Super Micro Computer", "AI-servers", "semiconductors", "SEC"], ["earth.options-supermicro", "earth.keylevels-supermicro", "earth.sec-supermicro-fundamentals"]),
+    ("earth.sec-dell-filings", "SEC Dell Technologies Corporate Filings", 1571996, "DELL", "Dell Technologies Inc.", "Round Rock computing center", 30.508, -97.678, "semiconductor-equity", ["DELL", "Dell Technologies", "AI-servers", "computing", "SEC"], ["earth.options-dell", "earth.keylevels-dell", "earth.sec-dell-fundamentals"]),
+    ("earth.sec-arista-networks-filings", "SEC Arista Networks Corporate Filings", 1596532, "ANET", "Arista Networks, Inc.", "Santa Clara networking center", 37.354, -121.955, "technology-equity", ["ANET", "Arista Networks", "networking", "AI-infrastructure", "SEC"], ["earth.options-arista-networks", "earth.keylevels-arista-networks", "earth.sec-arista-networks-fundamentals"]),
+    ("earth.sec-marvell-filings", "SEC Marvell Technology Corporate Filings", 1835632, "MRVL", "Marvell Technology, Inc.", "Santa Clara semiconductor center", 37.354, -121.955, "semiconductor-equity", ["MRVL", "Marvell Technology", "semiconductors", "AI-infrastructure", "SEC"], ["earth.options-marvell", "earth.keylevels-marvell", "earth.sec-marvell-fundamentals"]),
+    ("earth.sec-lam-research-filings", "SEC Lam Research Corporate Filings", 707549, "LRCX", "LAM RESEARCH CORP", "Fremont semiconductor-equipment center", 37.548, -121.988, "semiconductor-equity", ["LRCX", "Lam Research", "semiconductor-equipment", "AI", "SEC"], ["earth.options-lam-research", "earth.keylevels-lam-research", "earth.sec-lam-research-fundamentals"]),
+    ("earth.sec-kla-filings", "SEC KLA Corp Corporate Filings", 319201, "KLAC", "KLA CORP", "Milpitas semiconductor-equipment center", 37.428, -121.907, "semiconductor-equity", ["KLAC", "KLA Corp", "semiconductor-equipment", "AI", "SEC"], ["earth.options-kla", "earth.keylevels-kla", "earth.sec-kla-fundamentals"]),
+    ("earth.sec-applovin-filings", "SEC AppLovin Corporate Filings", 1751008, "APP", "AppLovin Corp", "Palo Alto advertising-technology center", 37.441, -122.143, "technology-equity", ["APP", "AppLovin", "advertising", "software", "SEC"], ["earth.options-applovin", "earth.keylevels-applovin", "earth.sec-applovin-fundamentals"]),
+    ("earth.sec-take-two-filings", "SEC Take-Two Interactive Corporate Filings", 946581, "TTWO", "TAKE TWO INTERACTIVE SOFTWARE INC", "New York gaming center", 40.706, -74.011, "consumer-equity", ["TTWO", "Take-Two Interactive", "gaming", "entertainment", "SEC"], ["earth.options-take-two", "earth.keylevels-take-two", "earth.sec-take-two-fundamentals"]),
+    ("earth.sec-lucid-filings", "SEC Lucid Group Corporate Filings", 1811210, "LCID", "Lucid Group, Inc.", "Newark electric-vehicle center", 37.52, -122.03, "consumer-equity", ["LCID", "Lucid Group", "electric-vehicles", "automobiles", "SEC"], ["earth.options-lucid", "earth.keylevels-lucid", "earth.sec-lucid-fundamentals"]),
+    ("earth.sec-first-solar-filings", "SEC First Solar Corporate Filings", 1274494, "FSLR", "FIRST SOLAR, INC.", "Tempe solar center", 33.414, -111.943, "energy-equity", ["FSLR", "First Solar", "solar", "renewable-energy", "SEC"], ["earth.options-first-solar", "earth.keylevels-first-solar", "earth.sec-first-solar-fundamentals"]),
+    ("earth.sec-enphase-filings", "SEC Enphase Energy Corporate Filings", 1463101, "ENPH", "Enphase Energy, Inc.", "Fremont solar-electronics center", 37.548, -121.988, "energy-equity", ["ENPH", "Enphase Energy", "solar", "renewable-energy", "SEC"], ["earth.options-enphase", "earth.keylevels-enphase", "earth.sec-enphase-fundamentals"]),
+    ("earth.sec-oklo-filings", "SEC Oklo Corporate Filings", 1849056, "OKLO", "Oklo Inc.", "Santa Clara nuclear-energy center", 37.354, -121.955, "energy-equity", ["OKLO", "Oklo", "nuclear-energy", "power", "SEC"], ["earth.options-oklo", "earth.keylevels-oklo", "earth.sec-oklo-fundamentals"]),
+    ("earth.sec-nuscale-filings", "SEC NuScale Power Corporate Filings", 1822966, "SMR", "NUSCALE POWER Corp", "Portland nuclear-energy center", 45.515, -122.678, "energy-equity", ["SMR", "NuScale Power", "nuclear-energy", "power", "SEC"], ["earth.options-nuscale", "earth.keylevels-nuscale", "earth.sec-nuscale-fundamentals"]),
+    ("earth.sec-nano-nuclear-filings", "SEC Nano Nuclear Energy Corporate Filings", 1923891, "NNE", "Nano Nuclear Energy Inc.", "New York nuclear-energy center", 40.706, -74.011, "energy-equity", ["NNE", "Nano Nuclear Energy", "nuclear-energy", "power", "SEC"], ["earth.options-nano-nuclear", "earth.keylevels-nano-nuclear", "earth.sec-nano-nuclear-fundamentals"]),
+    ("earth.sec-ionq-filings", "SEC IonQ Corporate Filings", 1824920, "IONQ", "IonQ, Inc.", "College Park quantum-computing center", 38.98, -76.937, "technology-equity", ["IONQ", "IonQ", "quantum-computing", "technology", "SEC"], ["earth.options-ionq", "earth.keylevels-ionq", "earth.sec-ionq-fundamentals"]),
+    ("earth.sec-rigetti-filings", "SEC Rigetti Computing Corporate Filings", 1838359, "RGTI", "Rigetti Computing, Inc.", "Berkeley quantum-computing center", 37.871, -122.272, "technology-equity", ["RGTI", "Rigetti Computing", "quantum-computing", "technology", "SEC"], ["earth.options-rigetti", "earth.keylevels-rigetti", "earth.sec-rigetti-fundamentals"]),
+    ("earth.sec-dwave-quantum-filings", "SEC D-Wave Quantum Corporate Filings", 1907982, "QBTS", "D-Wave Quantum Inc.", "Burnaby quantum-computing center", 49.248, -122.98, "technology-equity", ["QBTS", "D-Wave Quantum", "quantum-computing", "technology", "SEC"], ["earth.options-dwave-quantum", "earth.keylevels-dwave-quantum", "earth.sec-dwave-quantum-fundamentals"]),
+    ("earth.sec-quantum-computing-inc-filings", "SEC Quantum Computing Inc Corporate Filings", 1758009, "QUBT", "Quantum Computing Inc.", "Hoboken quantum-computing center", 40.743, -74.032, "technology-equity", ["QUBT", "Quantum Computing Inc", "quantum-computing", "technology", "SEC"], ["earth.options-quantum-computing-inc", "earth.keylevels-quantum-computing-inc", "earth.sec-quantum-computing-inc-fundamentals"]),
+    ("earth.sec-ast-spacemobile-filings", "SEC AST SpaceMobile Corporate Filings", 1780312, "ASTS", "AST SpaceMobile, Inc.", "Midland satellite-connectivity center", 31.997, -102.078, "space-equity", ["ASTS", "AST SpaceMobile", "satellites", "communications", "SEC"], ["earth.options-ast-spacemobile", "earth.keylevels-ast-spacemobile", "earth.sec-ast-spacemobile-fundamentals"]),
+    ("earth.sec-rocket-lab-filings", "SEC Rocket Lab Corporate Filings", 1819994, "RKLB", "Rocket Lab Corp", "Long Beach space-launch center", 33.77, -118.193, "space-equity", ["RKLB", "Rocket Lab", "space", "launch-services", "SEC"], ["earth.options-rocket-lab", "earth.keylevels-rocket-lab", "earth.sec-rocket-lab-fundamentals"]),
+    ("earth.sec-intuitive-machines-filings", "SEC Intuitive Machines Corporate Filings", 1844452, "LUNR", "Intuitive Machines, Inc.", "Houston lunar-exploration center", 29.76, -95.363, "space-equity", ["LUNR", "Intuitive Machines", "space", "lunar-exploration", "SEC"], ["earth.options-intuitive-machines", "earth.keylevels-intuitive-machines", "earth.sec-intuitive-machines-fundamentals"]),
+    ("earth.sec-plug-power-filings", "SEC Plug Power Corporate Filings", 1093691, "PLUG", "PLUG POWER INC", "Latham hydrogen center", 42.73, -73.78, "energy-equity", ["PLUG", "Plug Power", "hydrogen", "renewable-energy", "SEC"], ["earth.options-plug-power", "earth.keylevels-plug-power", "earth.sec-plug-power-fundamentals"]),
+    ("earth.sec-fuelcell-filings", "SEC FuelCell Energy Corporate Filings", 886128, "FCEL", "FUELCELL ENERGY INC", "Danbury fuel-cell center", 41.394, -73.454, "energy-equity", ["FCEL", "FuelCell Energy", "hydrogen", "renewable-energy", "SEC"], ["earth.options-fuelcell", "earth.keylevels-fuelcell", "earth.sec-fuelcell-fundamentals"]),
 ]
 NEWS_AND_TRADING_SOURCES.extend(sec_company_filings_source(*spec) for spec in SEC_COMPANY_FILINGS_SPECS)
 
@@ -4894,6 +4932,228 @@ NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
     'SAP SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.', '0001000184', 'SAP', 'SAP',
     'Walldorf software center', 49.306, 8.642,
     ['SAP', 'software', 'enterprise-software', 'SEC', 'fundamentals'], ['earth.options-sap', 'earth.keylevels-sap', 'earth.sec-sap-filings'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-mara-fundamentals', "MARA Holdings SEC Fundamentals",
+    "MARA Holdings SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.", "0001507605", "MARA", "MARA Holdings",
+    "Fort Lauderdale bitcoin-mining center", 26.122, -80.137,
+    ["MARA", "MARA Holdings", "Bitcoin", "crypto-mining", "SEC", "fundamentals"], ['earth.options-mara', 'earth.keylevels-mara', 'earth.sec-mara-filings'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-riot-platforms-fundamentals', "Riot Platforms SEC Fundamentals",
+    "Riot Platforms SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.", "0001167419", "RIOT", "Riot Platforms",
+    "Castle Rock bitcoin-mining center", 39.372, -104.856,
+    ["RIOT", "Riot Platforms", "Bitcoin", "crypto-mining", "SEC", "fundamentals"], ['earth.options-riot-platforms', 'earth.keylevels-riot-platforms', 'earth.sec-riot-platforms-filings'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-cleanspark-fundamentals', "CleanSpark SEC Fundamentals",
+    "CleanSpark SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.", "0000827876", "CLSK", "CleanSpark",
+    "Henderson bitcoin-mining center", 36.04, -115.037,
+    ["CLSK", "CleanSpark", "Bitcoin", "crypto-mining", "SEC", "fundamentals"], ['earth.options-cleanspark', 'earth.keylevels-cleanspark', 'earth.sec-cleanspark-filings'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-hut-8-fundamentals', "Hut 8 SEC Fundamentals",
+    "Hut 8 SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.", "0001964789", "HUT", "Hut 8",
+    "Miami bitcoin-mining center", 25.761, -80.191,
+    ["HUT", "Hut 8", "Bitcoin", "crypto-mining", "SEC", "fundamentals"], ['earth.options-hut-8', 'earth.keylevels-hut-8', 'earth.sec-hut-8-filings'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-terawulf-fundamentals', "TeraWulf SEC Fundamentals",
+    "TeraWulf SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.", "0001083301", "WULF", "TeraWulf",
+    "Tustin bitcoin-mining center", 33.74, -117.819,
+    ["WULF", "TeraWulf", "Bitcoin", "crypto-mining", "SEC", "fundamentals"], ['earth.options-terawulf', 'earth.keylevels-terawulf', 'earth.sec-terawulf-filings'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-core-scientific-fundamentals', "Core Scientific SEC Fundamentals",
+    "Core Scientific SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.", "0001839341", "CORZ", "Core Scientific",
+    "Austin bitcoin-mining center", 30.267, -97.743,
+    ["CORZ", "Core Scientific", "Bitcoin", "crypto-mining", "SEC", "fundamentals"], ['earth.options-core-scientific', 'earth.keylevels-core-scientific', 'earth.sec-core-scientific-filings'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-roblox-fundamentals', "Roblox SEC Fundamentals",
+    "Roblox SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.", "0001315098", "RBLX", "Roblox",
+    "San Mateo gaming center", 37.562, -122.325,
+    ["RBLX", "Roblox", "gaming", "consumer", "SEC", "fundamentals"], ['earth.options-roblox', 'earth.keylevels-roblox', 'earth.sec-roblox-filings'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-draftkings-fundamentals', "DraftKings SEC Fundamentals",
+    "DraftKings SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.", "0001883685", "DKNG", "DraftKings",
+    "Boston sports-betting center", 42.36, -71.058,
+    ["DKNG", "DraftKings", "sports-betting", "gaming", "SEC", "fundamentals"], ['earth.options-draftkings', 'earth.keylevels-draftkings', 'earth.sec-draftkings-filings'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-gamestop-fundamentals', "GameStop SEC Fundamentals",
+    "GameStop SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.", "0001326380", "GME", "GameStop",
+    "Grapevine retail center", 32.934, -97.078,
+    ["GME", "GameStop", "retail", "meme-stocks", "SEC", "fundamentals"], ['earth.options-gamestop', 'earth.keylevels-gamestop', 'earth.sec-gamestop-filings'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-amc-entertainment-fundamentals', "AMC Entertainment SEC Fundamentals",
+    "AMC Entertainment SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.", "0001411579", "AMC", "AMC Entertainment",
+    "Leawood cinema center", 38.922, -94.616,
+    ["AMC", "AMC Entertainment", "entertainment", "meme-stocks", "SEC", "fundamentals"], ['earth.options-amc-entertainment', 'earth.keylevels-amc-entertainment', 'earth.sec-amc-entertainment-filings'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-carvana-fundamentals', "Carvana SEC Fundamentals",
+    "Carvana SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.", "0001690820", "CVNA", "Carvana",
+    "Tempe ecommerce-auto center", 33.414, -111.943,
+    ["CVNA", "Carvana", "used-cars", "consumer-credit", "SEC", "fundamentals"], ['earth.options-carvana', 'earth.keylevels-carvana', 'earth.sec-carvana-filings'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-affirm-fundamentals', "Affirm SEC Fundamentals",
+    "Affirm SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.", "0001820953", "AFRM", "Affirm",
+    "San Francisco consumer-credit center", 37.774, -122.419,
+    ["AFRM", "Affirm", "fintech", "consumer-credit", "SEC", "fundamentals"], ['earth.options-affirm', 'earth.keylevels-affirm', 'earth.sec-affirm-filings'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-upstart-fundamentals', "Upstart SEC Fundamentals",
+    "Upstart SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.", "0001647639", "UPST", "Upstart",
+    "San Mateo consumer-credit center", 37.562, -122.325,
+    ["UPST", "Upstart", "fintech", "consumer-credit", "SEC", "fundamentals"], ['earth.options-upstart', 'earth.keylevels-upstart', 'earth.sec-upstart-filings'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-c3ai-fundamentals', "C3.ai SEC Fundamentals",
+    "C3.ai SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.", "0001577526", "AI", "C3.ai",
+    "Redwood City enterprise-AI center", 37.485, -122.236,
+    ["AI", "C3.ai", "artificial-intelligence", "software", "SEC", "fundamentals"], ['earth.options-c3ai', 'earth.keylevels-c3ai', 'earth.sec-c3ai-filings'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-supermicro-fundamentals', "Super Micro Computer SEC Fundamentals",
+    "Super Micro Computer SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.", "0001375365", "SMCI", "Super Micro Computer",
+    "San Jose AI-server center", 37.338, -121.895,
+    ["SMCI", "Super Micro Computer", "AI-servers", "semiconductors", "SEC", "fundamentals"], ['earth.options-supermicro', 'earth.keylevels-supermicro', 'earth.sec-supermicro-filings'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-dell-fundamentals', "Dell Technologies SEC Fundamentals",
+    "Dell Technologies SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.", "0001571996", "DELL", "Dell Technologies",
+    "Round Rock computing center", 30.508, -97.678,
+    ["DELL", "Dell Technologies", "AI-servers", "computing", "SEC", "fundamentals"], ['earth.options-dell', 'earth.keylevels-dell', 'earth.sec-dell-filings'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-arista-networks-fundamentals', "Arista Networks SEC Fundamentals",
+    "Arista Networks SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.", "0001596532", "ANET", "Arista Networks",
+    "Santa Clara networking center", 37.354, -121.955,
+    ["ANET", "Arista Networks", "networking", "AI-infrastructure", "SEC", "fundamentals"], ['earth.options-arista-networks', 'earth.keylevels-arista-networks', 'earth.sec-arista-networks-filings'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-marvell-fundamentals', "Marvell Technology SEC Fundamentals",
+    "Marvell Technology SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.", "0001835632", "MRVL", "Marvell Technology",
+    "Santa Clara semiconductor center", 37.354, -121.955,
+    ["MRVL", "Marvell Technology", "semiconductors", "AI-infrastructure", "SEC", "fundamentals"], ['earth.options-marvell', 'earth.keylevels-marvell', 'earth.sec-marvell-filings'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-lam-research-fundamentals', "Lam Research SEC Fundamentals",
+    "Lam Research SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.", "0000707549", "LRCX", "Lam Research",
+    "Fremont semiconductor-equipment center", 37.548, -121.988,
+    ["LRCX", "Lam Research", "semiconductor-equipment", "AI", "SEC", "fundamentals"], ['earth.options-lam-research', 'earth.keylevels-lam-research', 'earth.sec-lam-research-filings'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-kla-fundamentals', "KLA Corp SEC Fundamentals",
+    "KLA Corp SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.", "0000319201", "KLAC", "KLA Corp",
+    "Milpitas semiconductor-equipment center", 37.428, -121.907,
+    ["KLAC", "KLA Corp", "semiconductor-equipment", "AI", "SEC", "fundamentals"], ['earth.options-kla', 'earth.keylevels-kla', 'earth.sec-kla-filings'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-applovin-fundamentals', "AppLovin SEC Fundamentals",
+    "AppLovin SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.", "0001751008", "APP", "AppLovin",
+    "Palo Alto advertising-technology center", 37.441, -122.143,
+    ["APP", "AppLovin", "advertising", "software", "SEC", "fundamentals"], ['earth.options-applovin', 'earth.keylevels-applovin', 'earth.sec-applovin-filings'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-take-two-fundamentals', "Take-Two Interactive SEC Fundamentals",
+    "Take-Two Interactive SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.", "0000946581", "TTWO", "Take-Two Interactive",
+    "New York gaming center", 40.706, -74.011,
+    ["TTWO", "Take-Two Interactive", "gaming", "entertainment", "SEC", "fundamentals"], ['earth.options-take-two', 'earth.keylevels-take-two', 'earth.sec-take-two-filings'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-lucid-fundamentals', "Lucid Group SEC Fundamentals",
+    "Lucid Group SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.", "0001811210", "LCID", "Lucid Group",
+    "Newark electric-vehicle center", 37.52, -122.03,
+    ["LCID", "Lucid Group", "electric-vehicles", "automobiles", "SEC", "fundamentals"], ['earth.options-lucid', 'earth.keylevels-lucid', 'earth.sec-lucid-filings'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-first-solar-fundamentals', "First Solar SEC Fundamentals",
+    "First Solar SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.", "0001274494", "FSLR", "First Solar",
+    "Tempe solar center", 33.414, -111.943,
+    ["FSLR", "First Solar", "solar", "renewable-energy", "SEC", "fundamentals"], ['earth.options-first-solar', 'earth.keylevels-first-solar', 'earth.sec-first-solar-filings'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-enphase-fundamentals', "Enphase Energy SEC Fundamentals",
+    "Enphase Energy SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.", "0001463101", "ENPH", "Enphase Energy",
+    "Fremont solar-electronics center", 37.548, -121.988,
+    ["ENPH", "Enphase Energy", "solar", "renewable-energy", "SEC", "fundamentals"], ['earth.options-enphase', 'earth.keylevels-enphase', 'earth.sec-enphase-filings'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-oklo-fundamentals', "Oklo SEC Fundamentals",
+    "Oklo SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.", "0001849056", "OKLO", "Oklo",
+    "Santa Clara nuclear-energy center", 37.354, -121.955,
+    ["OKLO", "Oklo", "nuclear-energy", "power", "SEC", "fundamentals"], ['earth.options-oklo', 'earth.keylevels-oklo', 'earth.sec-oklo-filings'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-nuscale-fundamentals', "NuScale Power SEC Fundamentals",
+    "NuScale Power SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.", "0001822966", "SMR", "NuScale Power",
+    "Portland nuclear-energy center", 45.515, -122.678,
+    ["SMR", "NuScale Power", "nuclear-energy", "power", "SEC", "fundamentals"], ['earth.options-nuscale', 'earth.keylevels-nuscale', 'earth.sec-nuscale-filings'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-nano-nuclear-fundamentals', "Nano Nuclear Energy SEC Fundamentals",
+    "Nano Nuclear Energy SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.", "0001923891", "NNE", "Nano Nuclear Energy",
+    "New York nuclear-energy center", 40.706, -74.011,
+    ["NNE", "Nano Nuclear Energy", "nuclear-energy", "power", "SEC", "fundamentals"], ['earth.options-nano-nuclear', 'earth.keylevels-nano-nuclear', 'earth.sec-nano-nuclear-filings'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-ionq-fundamentals', "IonQ SEC Fundamentals",
+    "IonQ SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.", "0001824920", "IONQ", "IonQ",
+    "College Park quantum-computing center", 38.98, -76.937,
+    ["IONQ", "IonQ", "quantum-computing", "technology", "SEC", "fundamentals"], ['earth.options-ionq', 'earth.keylevels-ionq', 'earth.sec-ionq-filings'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-rigetti-fundamentals', "Rigetti Computing SEC Fundamentals",
+    "Rigetti Computing SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.", "0001838359", "RGTI", "Rigetti Computing",
+    "Berkeley quantum-computing center", 37.871, -122.272,
+    ["RGTI", "Rigetti Computing", "quantum-computing", "technology", "SEC", "fundamentals"], ['earth.options-rigetti', 'earth.keylevels-rigetti', 'earth.sec-rigetti-filings'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-dwave-quantum-fundamentals', "D-Wave Quantum SEC Fundamentals",
+    "D-Wave Quantum SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.", "0001907982", "QBTS", "D-Wave Quantum",
+    "Burnaby quantum-computing center", 49.248, -122.98,
+    ["QBTS", "D-Wave Quantum", "quantum-computing", "technology", "SEC", "fundamentals"], ['earth.options-dwave-quantum', 'earth.keylevels-dwave-quantum', 'earth.sec-dwave-quantum-filings'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-quantum-computing-inc-fundamentals', "Quantum Computing Inc SEC Fundamentals",
+    "Quantum Computing Inc SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.", "0001758009", "QUBT", "Quantum Computing Inc",
+    "Hoboken quantum-computing center", 40.743, -74.032,
+    ["QUBT", "Quantum Computing Inc", "quantum-computing", "technology", "SEC", "fundamentals"], ['earth.options-quantum-computing-inc', 'earth.keylevels-quantum-computing-inc', 'earth.sec-quantum-computing-inc-filings'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-ast-spacemobile-fundamentals', "AST SpaceMobile SEC Fundamentals",
+    "AST SpaceMobile SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.", "0001780312", "ASTS", "AST SpaceMobile",
+    "Midland satellite-connectivity center", 31.997, -102.078,
+    ["ASTS", "AST SpaceMobile", "satellites", "communications", "SEC", "fundamentals"], ['earth.options-ast-spacemobile', 'earth.keylevels-ast-spacemobile', 'earth.sec-ast-spacemobile-filings'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-rocket-lab-fundamentals', "Rocket Lab SEC Fundamentals",
+    "Rocket Lab SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.", "0001819994", "RKLB", "Rocket Lab",
+    "Long Beach space-launch center", 33.77, -118.193,
+    ["RKLB", "Rocket Lab", "space", "launch-services", "SEC", "fundamentals"], ['earth.options-rocket-lab', 'earth.keylevels-rocket-lab', 'earth.sec-rocket-lab-filings'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-intuitive-machines-fundamentals', "Intuitive Machines SEC Fundamentals",
+    "Intuitive Machines SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.", "0001844452", "LUNR", "Intuitive Machines",
+    "Houston lunar-exploration center", 29.76, -95.363,
+    ["LUNR", "Intuitive Machines", "space", "lunar-exploration", "SEC", "fundamentals"], ['earth.options-intuitive-machines', 'earth.keylevels-intuitive-machines', 'earth.sec-intuitive-machines-filings'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-plug-power-fundamentals', "Plug Power SEC Fundamentals",
+    "Plug Power SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.", "0001093691", "PLUG", "Plug Power",
+    "Latham hydrogen center", 42.73, -73.78,
+    ["PLUG", "Plug Power", "hydrogen", "renewable-energy", "SEC", "fundamentals"], ['earth.options-plug-power', 'earth.keylevels-plug-power', 'earth.sec-plug-power-filings'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-fuelcell-fundamentals', "FuelCell Energy SEC Fundamentals",
+    "FuelCell Energy SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.", "0000886128", "FCEL", "FuelCell Energy",
+    "Danbury fuel-cell center", 41.394, -73.454,
+    ["FCEL", "FuelCell Energy", "hydrogen", "renewable-energy", "SEC", "fundamentals"], ['earth.options-fuelcell', 'earth.keylevels-fuelcell', 'earth.sec-fuelcell-filings'],
 ))
 NEWS_AND_TRADING_SOURCES.append(kalshi_source(
     'earth.kalshi-gold-silver-relative-value', 'Kalshi Gold vs Silver Relative Value',

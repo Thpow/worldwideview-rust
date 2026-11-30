@@ -1,0 +1,66 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "corporate-fundamentals",
+  "dataSource": {
+    "format": "sec-company-facts",
+    "headers": {
+      "user-agent": "WorldWideView/0.1 market-intelligence-research"
+    },
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001274494.json"
+  },
+  "description": "First Solar SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.",
+  "format": "declarative",
+  "id": "earth.sec-first-solar-fundamentals",
+  "mcpCapabilities": [
+    "point-layer",
+    "corporate-fundamentals",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "First Solar SEC Fundamentals",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 12
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Tempe solar center",
+    "anchorLatitude": 33.414,
+    "anchorLongitude": -111.943,
+    "assetClass": "equities",
+    "companyName": "First Solar",
+    "correlationKeywords": [
+      "FSLR",
+      "First Solar",
+      "solar",
+      "renewable-energy",
+      "SEC",
+      "fundamentals"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://data.sec.gov/api/xbrl",
+    "license": "SEC EDGAR public companyfacts API; US government/public filing data",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.options-first-solar",
+      "earth.keylevels-first-solar",
+      "earth.sec-first-solar-filings"
+    ],
+    "theme": "company-fundamentals",
+    "ticker": "FSLR",
+    "updateStrategy": "poll"
+  }
+}

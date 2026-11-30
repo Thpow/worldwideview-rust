@@ -1,4 +1,4 @@
-# SEC Rivian Corporate Filings
+# SEC Rivian Corporate Filings (economic)
 
 WorldWideView Rust data-source package for `earth.sec-rivn-filings`.
 

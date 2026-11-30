@@ -159,8 +159,56 @@ fn comparable_duration_rows(rows: Vec<Value>) -> Vec<Value> {
     if !has_quarterly {
         return rows;
     }
+
+    let mut rows = rows;
+    let mut cumulative = rows
+        .iter()
+        .filter(|row| {
+            duration_days(row).is_some_and(|days| days > 110)
+                && as_f64(row.get("val")).is_some()
+                && text(row.get("start")).is_some()
+                && text(row.get("end")).is_some()
+        })
+        .cloned()
+        .collect::<Vec<_>>();
+    cumulative.sort_by_key(|row| {
+        (
+            text(row.get("start")).unwrap_or_default(),
+            text(row.get("end")).unwrap_or_default(),
+            text(row.get("filed")).unwrap_or_default(),
+        )
+    });
+    let mut derived = Vec::new();
+    for pair in cumulative.windows(2) {
+        let prior = &pair[0];
+        let later = &pair[1];
+        if text(prior.get("start")) != text(later.get("start")) {
+            continue;
+        }
+        let (Some(prior_value), Some(later_value)) =
+            (as_f64(prior.get("val")), as_f64(later.get("val")))
+        else {
+            continue;
+        };
+        let end = text(later.get("end")).unwrap_or_default();
+        let already_quarterly = rows.iter().any(|row| {
+            text(row.get("end")).as_deref() == Some(end.as_str())
+                && duration_days(row).is_some_and(|days| (70..=110).contains(&days))
+        });
+        if already_quarterly {
+            continue;
+        }
+        let mut row = later.clone();
+        row["val"] = json!(later_value - prior_value);
+        row["derivedDuration"] = json!(true);
+        derived.push(row);
+    }
+    rows.extend(derived);
     rows.into_iter()
-        .filter(|row| duration_days(row).is_some_and(|days| (70..=110).contains(&days)))
+        .filter(|row| {
+            duration_days(row).is_some_and(|days| (70..=110).contains(&days))
+                || row.get("derivedDuration") == Some(&json!(true))
+        })
         .collect()
 }
 

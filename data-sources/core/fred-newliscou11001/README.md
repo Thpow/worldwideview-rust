@@ -1,8 +1,8 @@
-# FRED District of Columbia New Listing Count
+# FRED District of Columbia, District of Columbia New Listing Count
 
 WorldWideView Rust data-source package for `earth.fred-newliscou11001`.
 
-Official FRED NEWLISCOU11001 series for fred district of columbia new listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED NEWLISCOU11001 series for fred district of columbia, district of columbia new listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/NEWLISCOU11001
 - Runtime contract: `plugin.json`

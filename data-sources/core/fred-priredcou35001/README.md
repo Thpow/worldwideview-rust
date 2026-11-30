@@ -1,8 +1,8 @@
-# FRED Bernalillo County Price Reduced Count
+# FRED Bernalillo County, New Mexico Price Reduced Count
 
 WorldWideView Rust data-source package for `earth.fred-priredcou35001`.
 
-Official FRED PRIREDCOU35001 series for fred bernalillo county price reduced count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED PRIREDCOU35001 series for fred bernalillo county, new mexico price reduced count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/PRIREDCOU35001
 - Runtime contract: `plugin.json`

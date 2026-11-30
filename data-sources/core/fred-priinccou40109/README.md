@@ -1,8 +1,8 @@
-# FRED Oklahoma County Price Increased Count
+# FRED Oklahoma County, Oklahoma Price Increased Count
 
 WorldWideView Rust data-source package for `earth.fred-priinccou40109`.
 
-Official FRED PRIINCCOU40109 series for fred oklahoma county price increased count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED PRIINCCOU40109 series for fred oklahoma county, oklahoma price increased count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/PRIINCCOU40109
 - Runtime contract: `plugin.json`

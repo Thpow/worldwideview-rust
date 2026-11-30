@@ -1,8 +1,8 @@
-# FRED Monmouth County Price Increased Count
+# FRED Monmouth County, New Jersey Price Increased Count
 
 WorldWideView Rust data-source package for `earth.fred-priinccou34025`.
 
-Official FRED PRIINCCOU34025 series for fred monmouth county price increased count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED PRIINCCOU34025 series for fred monmouth county, new jersey price increased count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/PRIINCCOU34025
 - Runtime contract: `plugin.json`

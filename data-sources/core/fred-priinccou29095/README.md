@@ -1,8 +1,8 @@
-# FRED Jackson County Price Increased Count
+# FRED Jackson County, Missouri Price Increased Count
 
 WorldWideView Rust data-source package for `earth.fred-priinccou29095`.
 
-Official FRED PRIINCCOU29095 series for fred jackson county price increased count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED PRIINCCOU29095 series for fred jackson county, missouri price increased count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/PRIINCCOU29095
 - Runtime contract: `plugin.json`

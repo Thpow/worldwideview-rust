@@ -1,8 +1,8 @@
-# FRED DeKalb County Median Listing Price
+# FRED DeKalb County, Georgia Median Listing Price
 
 WorldWideView Rust data-source package for `earth.fred-medlispri13089`.
 
-Official FRED MEDLISPRI13089 series for fred dekalb county median listing price with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED MEDLISPRI13089 series for fred dekalb county, georgia median listing price with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/MEDLISPRI13089
 - Runtime contract: `plugin.json`

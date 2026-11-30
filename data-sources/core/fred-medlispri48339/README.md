@@ -1,8 +1,8 @@
-# FRED Montgomery County Median Listing Price (378e13)
+# FRED Montgomery County, Texas Median Listing Price
 
 WorldWideView Rust data-source package for `earth.fred-medlispri48339`.
 
-Official FRED MEDLISPRI48339 series for fred montgomery county median listing price with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED MEDLISPRI48339 series for fred montgomery county, texas median listing price with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/MEDLISPRI48339
 - Runtime contract: `plugin.json`

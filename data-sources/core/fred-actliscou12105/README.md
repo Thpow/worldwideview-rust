@@ -1,8 +1,8 @@
-# FRED Polk County Active Listing Count
+# FRED Polk County, Florida Active Listing Count
 
 WorldWideView Rust data-source package for `earth.fred-actliscou12105`.
 
-Official FRED ACTLISCOU12105 series for fred polk county active listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED ACTLISCOU12105 series for fred polk county, florida active listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/ACTLISCOU12105
 - Runtime contract: `plugin.json`

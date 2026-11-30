@@ -1,8 +1,8 @@
-# FRED Lee County New Listing Count
+# FRED Lee County, Florida New Listing Count
 
 WorldWideView Rust data-source package for `earth.fred-newliscou12071`.
 
-Official FRED NEWLISCOU12071 series for fred lee county new listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED NEWLISCOU12071 series for fred lee county, florida new listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/NEWLISCOU12071
 - Runtime contract: `plugin.json`

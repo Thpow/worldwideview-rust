@@ -1,8 +1,8 @@
-# FRED Utah County Price Increased Count
+# FRED Utah County, Utah Price Increased Count
 
 WorldWideView Rust data-source package for `earth.fred-priinccou49049`.
 
-Official FRED PRIINCCOU49049 series for fred utah county price increased count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED PRIINCCOU49049 series for fred utah county, utah price increased count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/PRIINCCOU49049
 - Runtime contract: `plugin.json`

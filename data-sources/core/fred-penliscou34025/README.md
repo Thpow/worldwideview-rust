@@ -1,8 +1,8 @@
-# FRED Monmouth County Pending Listing Count
+# FRED Monmouth County, New Jersey Pending Listing Count
 
 WorldWideView Rust data-source package for `earth.fred-penliscou34025`.
 
-Official FRED PENLISCOU34025 series for fred monmouth county pending listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED PENLISCOU34025 series for fred monmouth county, new jersey pending listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/PENLISCOU34025
 - Runtime contract: `plugin.json`

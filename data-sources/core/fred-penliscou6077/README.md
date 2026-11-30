@@ -1,8 +1,8 @@
-# FRED San Joaquin County Pending Listing Count
+# FRED San Joaquin County, California Pending Listing Count
 
 WorldWideView Rust data-source package for `earth.fred-penliscou6077`.
 
-Official FRED PENLISCOU6077 series for fred san joaquin county pending listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED PENLISCOU6077 series for fred san joaquin county, california pending listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/PENLISCOU6077
 - Runtime contract: `plugin.json`

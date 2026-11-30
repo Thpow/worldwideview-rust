@@ -1,8 +1,8 @@
-# FRED Kent County New Listing Count
+# FRED Kent County, Michigan New Listing Count
 
 WorldWideView Rust data-source package for `earth.fred-newliscou26081`.
 
-Official FRED NEWLISCOU26081 series for fred kent county new listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED NEWLISCOU26081 series for fred kent county, michigan new listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/NEWLISCOU26081
 - Runtime contract: `plugin.json`

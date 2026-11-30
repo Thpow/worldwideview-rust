@@ -1,8 +1,8 @@
-# FRED Hudson County Active Listing Count
+# FRED Hudson County, New Jersey Active Listing Count
 
 WorldWideView Rust data-source package for `earth.fred-actliscou34017`.
 
-Official FRED ACTLISCOU34017 series for fred hudson county active listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED ACTLISCOU34017 series for fred hudson county, new jersey active listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/ACTLISCOU34017
 - Runtime contract: `plugin.json`

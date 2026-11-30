@@ -1,8 +1,8 @@
-# FRED Bernalillo County Median Listing Price per Square Foot
+# FRED Bernalillo County, New Mexico Median Listing Price per Square Foot
 
 WorldWideView Rust data-source package for `earth.fred-medlispripersqufee35001`.
 
-Official FRED MEDLISPRIPERSQUFEE35001 series for fred bernalillo county median listing price per square foot with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED MEDLISPRIPERSQUFEE35001 series for fred bernalillo county, new mexico median listing price per square foot with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/MEDLISPRIPERSQUFEE35001
 - Runtime contract: `plugin.json`

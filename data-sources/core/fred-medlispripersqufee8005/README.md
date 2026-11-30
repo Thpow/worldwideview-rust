@@ -1,8 +1,8 @@
-# FRED Arapahoe County Median Listing Price per Square Foot
+# FRED Arapahoe County, Colorado Median Listing Price per Square Foot
 
 WorldWideView Rust data-source package for `earth.fred-medlispripersqufee8005`.
 
-Official FRED MEDLISPRIPERSQUFEE8005 series for fred arapahoe county median listing price per square foot with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED MEDLISPRIPERSQUFEE8005 series for fred arapahoe county, colorado median listing price per square foot with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/MEDLISPRIPERSQUFEE8005
 - Runtime contract: `plugin.json`

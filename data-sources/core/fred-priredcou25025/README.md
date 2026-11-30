@@ -1,8 +1,8 @@
-# FRED Suffolk County Price Reduced Count
+# FRED Suffolk County, Massachusetts Price Reduced Count
 
 WorldWideView Rust data-source package for `earth.fred-priredcou25025`.
 
-Official FRED PRIREDCOU25025 series for fred suffolk county price reduced count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED PRIREDCOU25025 series for fred suffolk county, massachusetts price reduced count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/PRIREDCOU25025
 - Runtime contract: `plugin.json`

@@ -1,8 +1,8 @@
-# FRED Monmouth County New Listing Count
+# FRED Monmouth County, New Jersey New Listing Count
 
 WorldWideView Rust data-source package for `earth.fred-newliscou34025`.
 
-Official FRED NEWLISCOU34025 series for fred monmouth county new listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED NEWLISCOU34025 series for fred monmouth county, new jersey new listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/NEWLISCOU34025
 - Runtime contract: `plugin.json`

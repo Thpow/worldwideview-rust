@@ -1,8 +1,8 @@
-# FRED Polk County Median Listing Price
+# FRED Polk County, Florida Median Listing Price
 
 WorldWideView Rust data-source package for `earth.fred-medlispri12105`.
 
-Official FRED MEDLISPRI12105 series for fred polk county median listing price with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED MEDLISPRI12105 series for fred polk county, florida median listing price with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/MEDLISPRI12105
 - Runtime contract: `plugin.json`

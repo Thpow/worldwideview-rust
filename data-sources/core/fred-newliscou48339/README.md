@@ -1,8 +1,8 @@
-# FRED Montgomery County New Listing Count (81242e)
+# FRED Montgomery County, Texas New Listing Count
 
 WorldWideView Rust data-source package for `earth.fred-newliscou48339`.
 
-Official FRED NEWLISCOU48339 series for fred montgomery county new listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED NEWLISCOU48339 series for fred montgomery county, texas new listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/NEWLISCOU48339
 - Runtime contract: `plugin.json`

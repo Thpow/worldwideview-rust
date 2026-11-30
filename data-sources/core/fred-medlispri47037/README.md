@@ -1,8 +1,8 @@
-# FRED Davidson County Median Listing Price
+# FRED Davidson County, Tennessee Median Listing Price
 
 WorldWideView Rust data-source package for `earth.fred-medlispri47037`.
 
-Official FRED MEDLISPRI47037 series for fred davidson county median listing price with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED MEDLISPRI47037 series for fred davidson county, tennessee median listing price with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/MEDLISPRI47037
 - Runtime contract: `plugin.json`

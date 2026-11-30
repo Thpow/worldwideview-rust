@@ -1,8 +1,8 @@
-# FRED Suffolk County Median Listing Price per Square Foot
+# FRED Suffolk County, Massachusetts Median Listing Price per Square Foot
 
 WorldWideView Rust data-source package for `earth.fred-medlispripersqufee25025`.
 
-Official FRED MEDLISPRIPERSQUFEE25025 series for fred suffolk county median listing price per square foot with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED MEDLISPRIPERSQUFEE25025 series for fred suffolk county, massachusetts median listing price per square foot with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/MEDLISPRIPERSQUFEE25025
 - Runtime contract: `plugin.json`

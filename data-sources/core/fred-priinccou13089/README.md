@@ -1,8 +1,8 @@
-# FRED DeKalb County Price Increased Count
+# FRED DeKalb County, Georgia Price Increased Count
 
 WorldWideView Rust data-source package for `earth.fred-priinccou13089`.
 
-Official FRED PRIINCCOU13089 series for fred dekalb county price increased count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED PRIINCCOU13089 series for fred dekalb county, georgia price increased count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/PRIINCCOU13089
 - Runtime contract: `plugin.json`

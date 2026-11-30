@@ -1,8 +1,8 @@
-# FRED Providence County Median Listing Price per Square Foot
+# FRED Providence County, Rhode Island Median Listing Price per Square Foot
 
 WorldWideView Rust data-source package for `earth.fred-medlispripersqufee44007`.
 
-Official FRED MEDLISPRIPERSQUFEE44007 series for fred providence county median listing price per square foot with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED MEDLISPRIPERSQUFEE44007 series for fred providence county, rhode island median listing price per square foot with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/MEDLISPRIPERSQUFEE44007
 - Runtime contract: `plugin.json`

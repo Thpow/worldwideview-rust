@@ -1,8 +1,8 @@
-# FRED Tulsa County Price Reduced Count
+# FRED Tulsa County, Oklahoma Price Reduced Count
 
 WorldWideView Rust data-source package for `earth.fred-priredcou40143`.
 
-Official FRED PRIREDCOU40143 series for fred tulsa county price reduced count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED PRIREDCOU40143 series for fred tulsa county, oklahoma price reduced count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/PRIREDCOU40143
 - Runtime contract: `plugin.json`

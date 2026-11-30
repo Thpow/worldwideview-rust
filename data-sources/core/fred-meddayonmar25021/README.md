@@ -1,8 +1,8 @@
-# FRED Norfolk County Median Days on Market
+# FRED Norfolk County, Massachusetts Median Days on Market
 
 WorldWideView Rust data-source package for `earth.fred-meddayonmar25021`.
 
-Official FRED MEDDAYONMAR25021 series for fred norfolk county median days on market with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED MEDDAYONMAR25021 series for fred norfolk county, massachusetts median days on market with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/MEDDAYONMAR25021
 - Runtime contract: `plugin.json`

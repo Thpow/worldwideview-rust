@@ -1,8 +1,8 @@
-# FRED Hudson County Price Reduced Count
+# FRED Hudson County, New Jersey Price Reduced Count
 
 WorldWideView Rust data-source package for `earth.fred-priredcou34017`.
 
-Official FRED PRIREDCOU34017 series for fred hudson county price reduced count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED PRIREDCOU34017 series for fred hudson county, new jersey price reduced count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/PRIREDCOU34017
 - Runtime contract: `plugin.json`

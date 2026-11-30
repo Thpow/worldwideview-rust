@@ -1,8 +1,8 @@
-# FRED Providence County Active Listing Count
+# FRED Providence County, Rhode Island Active Listing Count
 
 WorldWideView Rust data-source package for `earth.fred-actliscou44007`.
 
-Official FRED ACTLISCOU44007 series for fred providence county active listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED ACTLISCOU44007 series for fred providence county, rhode island active listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/ACTLISCOU44007
 - Runtime contract: `plugin.json`

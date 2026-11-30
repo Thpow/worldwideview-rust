@@ -1,8 +1,8 @@
-# FRED Utah County Median Listing Price
+# FRED Utah County, Utah Median Listing Price
 
 WorldWideView Rust data-source package for `earth.fred-medlispri49049`.
 
-Official FRED MEDLISPRI49049 series for fred utah county median listing price with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED MEDLISPRI49049 series for fred utah county, utah median listing price with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/MEDLISPRI49049
 - Runtime contract: `plugin.json`

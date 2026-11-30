@@ -1,8 +1,8 @@
-# FRED Montgomery County Active Listing Count (573b80)
+# FRED Montgomery County, Texas Active Listing Count
 
 WorldWideView Rust data-source package for `earth.fred-actliscou48339`.
 
-Official FRED ACTLISCOU48339 series for fred montgomery county active listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED ACTLISCOU48339 series for fred montgomery county, texas active listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/ACTLISCOU48339
 - Runtime contract: `plugin.json`

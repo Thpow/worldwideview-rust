@@ -1,8 +1,8 @@
-# FRED Bernalillo County Median Listing Price
+# FRED Bernalillo County, New Mexico Median Listing Price
 
 WorldWideView Rust data-source package for `earth.fred-medlispri35001`.
 
-Official FRED MEDLISPRI35001 series for fred bernalillo county median listing price with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED MEDLISPRI35001 series for fred bernalillo county, new mexico median listing price with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/MEDLISPRI35001
 - Runtime contract: `plugin.json`

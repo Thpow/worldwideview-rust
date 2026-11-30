@@ -1,8 +1,8 @@
-# FRED El Paso County Pending Listing Count (economic)
+# FRED El Paso County, Colorado Pending Listing Count
 
 WorldWideView Rust data-source package for `earth.fred-penliscou8041`.
 
-Official FRED PENLISCOU8041 series for fred el paso county pending listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED PENLISCOU8041 series for fred el paso county, colorado pending listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/PENLISCOU8041
 - Runtime contract: `plugin.json`

@@ -1,8 +1,8 @@
-# FRED Will County Pending Listing Count
+# FRED Will County, Illinois Pending Listing Count
 
 WorldWideView Rust data-source package for `earth.fred-penliscou17197`.
 
-Official FRED PENLISCOU17197 series for fred will county pending listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED PENLISCOU17197 series for fred will county, illinois pending listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/PENLISCOU17197
 - Runtime contract: `plugin.json`

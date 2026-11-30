@@ -1,8 +1,8 @@
-# FRED Jefferson County Price Increased Count (economic)
+# FRED Jefferson County, Kentucky Price Increased Count
 
 WorldWideView Rust data-source package for `earth.fred-priinccou21111`.
 
-Official FRED PRIINCCOU21111 series for fred jefferson county price increased count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED PRIINCCOU21111 series for fred jefferson county, kentucky price increased count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/PRIINCCOU21111
 - Runtime contract: `plugin.json`

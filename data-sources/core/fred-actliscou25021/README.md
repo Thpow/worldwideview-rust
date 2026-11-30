@@ -1,8 +1,8 @@
-# FRED Norfolk County Active Listing Count
+# FRED Norfolk County, Massachusetts Active Listing Count
 
 WorldWideView Rust data-source package for `earth.fred-actliscou25021`.
 
-Official FRED ACTLISCOU25021 series for fred norfolk county active listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED ACTLISCOU25021 series for fred norfolk county, massachusetts active listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/ACTLISCOU25021
 - Runtime contract: `plugin.json`

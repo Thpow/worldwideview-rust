@@ -1,8 +1,8 @@
-# FRED Bucks County Median Days on Market
+# FRED Bucks County, Pennsylvania Median Days on Market
 
 WorldWideView Rust data-source package for `earth.fred-meddayonmar42017`.
 
-Official FRED MEDDAYONMAR42017 series for fred bucks county median days on market with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED MEDDAYONMAR42017 series for fred bucks county, pennsylvania median days on market with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/MEDDAYONMAR42017
 - Runtime contract: `plugin.json`

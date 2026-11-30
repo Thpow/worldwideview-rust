@@ -1,8 +1,8 @@
-# FRED Utah County Median Days on Market
+# FRED Utah County, Utah Median Days on Market
 
 WorldWideView Rust data-source package for `earth.fred-meddayonmar49049`.
 
-Official FRED MEDDAYONMAR49049 series for fred utah county median days on market with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED MEDDAYONMAR49049 series for fred utah county, utah median days on market with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/MEDDAYONMAR49049
 - Runtime contract: `plugin.json`

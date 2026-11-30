@@ -1,8 +1,8 @@
-# FRED Bernalillo County Pending Listing Count
+# FRED Bernalillo County, New Mexico Pending Listing Count
 
 WorldWideView Rust data-source package for `earth.fred-penliscou35001`.
 
-Official FRED PENLISCOU35001 series for fred bernalillo county pending listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED PENLISCOU35001 series for fred bernalillo county, new mexico pending listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/PENLISCOU35001
 - Runtime contract: `plugin.json`

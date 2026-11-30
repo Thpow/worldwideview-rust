@@ -5785,6 +5785,21 @@ COUNTY_HOUSING_INVENTORY_COUNTIES=[
     ("34025","Monmouth County","New Jersey",40.291,-74.149),
     ("34029","Ocean County","New Jersey",39.979,-74.216),
     ("48339","Montgomery County","Texas",30.229,-95.462),
+    ("20091","Johnson County","Kansas",38.925,-94.740),
+    ("48491","Williamson County","Texas",30.561,-97.717),
+    ("12009","Brevard County","Florida",28.225,-80.691),
+    ("41067","Washington County","Oregon",45.486,-122.871),
+    ("24003","Anne Arundel County","Maryland",39.071,-76.604),
+    ("24510","Baltimore City","Maryland",39.314,-76.618),
+    ("31055","Douglas County","Nebraska",41.262,-96.070),
+    ("08059","Jefferson County","Colorado",39.724,-105.130),
+    ("25005","Bristol County","Massachusetts",41.794,-71.109),
+    ("42045","Delaware County","Pennsylvania",39.923,-75.349),
+    ("34039","Union County","New Jersey",40.659,-74.294),
+    ("10003","New Castle County","Delaware",39.679,-75.635),
+    ("12101","Pasco County","Florida",28.258,-82.510),
+    ("55025","Dane County","Wisconsin",43.076,-89.396),
+    ("12127","Volusia County","Florida",29.072,-81.126),
 ]
 NEWS_AND_TRADING_SOURCES.extend([
     fred_series_source(metric+str(int(fips)),f"FRED {county_name}, {state_name} {metric_name}",theme,asset,keywords+[f"{county_name} {state_name}",state_name,"county-housing","real-estate"],METRO_HOUSING_RELATED,anchor_label=f"{county_name} {state_name} housing market",latitude=latitude,longitude=longitude,color=color)

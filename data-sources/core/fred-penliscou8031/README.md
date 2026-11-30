@@ -1,8 +1,8 @@
-# FRED Denver County Pending Listing Count
+# FRED Denver County, Colorado Pending Listing Count
 
 WorldWideView Rust data-source package for `earth.fred-penliscou8031`.
 
-Official FRED PENLISCOU8031 series for fred denver county pending listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED PENLISCOU8031 series for fred denver county, colorado pending listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/PENLISCOU8031
 - Runtime contract: `plugin.json`

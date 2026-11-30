@@ -1,8 +1,8 @@
-# FRED Oklahoma County New Listing Count
+# FRED Oklahoma County, Oklahoma New Listing Count
 
 WorldWideView Rust data-source package for `earth.fred-newliscou40109`.
 
-Official FRED NEWLISCOU40109 series for fred oklahoma county new listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED NEWLISCOU40109 series for fred oklahoma county, oklahoma new listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/NEWLISCOU40109
 - Runtime contract: `plugin.json`

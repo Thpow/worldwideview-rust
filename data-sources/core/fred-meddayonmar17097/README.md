@@ -1,8 +1,8 @@
-# FRED Lake County Median Days on Market
+# FRED Lake County, Illinois Median Days on Market
 
 WorldWideView Rust data-source package for `earth.fred-meddayonmar17097`.
 
-Official FRED MEDDAYONMAR17097 series for fred lake county median days on market with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED MEDDAYONMAR17097 series for fred lake county, illinois median days on market with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/MEDDAYONMAR17097
 - Runtime contract: `plugin.json`

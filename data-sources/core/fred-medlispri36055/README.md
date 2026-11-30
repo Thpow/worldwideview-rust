@@ -1,8 +1,8 @@
-# FRED Monroe County Median Listing Price
+# FRED Monroe County, New York Median Listing Price
 
 WorldWideView Rust data-source package for `earth.fred-medlispri36055`.
 
-Official FRED MEDLISPRI36055 series for fred monroe county median listing price with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED MEDLISPRI36055 series for fred monroe county, new york median listing price with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/MEDLISPRI36055
 - Runtime contract: `plugin.json`

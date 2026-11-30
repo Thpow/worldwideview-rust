@@ -1,8 +1,8 @@
-# FRED Lake County Pending Listing Count
+# FRED Lake County, Illinois Pending Listing Count
 
 WorldWideView Rust data-source package for `earth.fred-penliscou17097`.
 
-Official FRED PENLISCOU17097 series for fred lake county pending listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED PENLISCOU17097 series for fred lake county, illinois pending listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/PENLISCOU17097
 - Runtime contract: `plugin.json`

@@ -1,8 +1,8 @@
-# FRED Polk County Median Days on Market
+# FRED Polk County, Florida Median Days on Market
 
 WorldWideView Rust data-source package for `earth.fred-meddayonmar12105`.
 
-Official FRED MEDDAYONMAR12105 series for fred polk county median days on market with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED MEDDAYONMAR12105 series for fred polk county, florida median days on market with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/MEDDAYONMAR12105
 - Runtime contract: `plugin.json`

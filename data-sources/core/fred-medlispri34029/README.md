@@ -1,8 +1,8 @@
-# FRED Ocean County Median Listing Price
+# FRED Ocean County, New Jersey Median Listing Price
 
 WorldWideView Rust data-source package for `earth.fred-medlispri34029`.
 
-Official FRED MEDLISPRI34029 series for fred ocean county median listing price with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED MEDLISPRI34029 series for fred ocean county, new jersey median listing price with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/MEDLISPRI34029
 - Runtime contract: `plugin.json`

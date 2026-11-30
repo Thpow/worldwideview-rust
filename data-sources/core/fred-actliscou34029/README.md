@@ -1,8 +1,8 @@
-# FRED Ocean County Active Listing Count
+# FRED Ocean County, New Jersey Active Listing Count
 
 WorldWideView Rust data-source package for `earth.fred-actliscou34029`.
 
-Official FRED ACTLISCOU34029 series for fred ocean county active listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED ACTLISCOU34029 series for fred ocean county, new jersey active listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/ACTLISCOU34029
 - Runtime contract: `plugin.json`

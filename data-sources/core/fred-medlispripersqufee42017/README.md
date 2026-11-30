@@ -1,8 +1,8 @@
-# FRED Bucks County Median Listing Price per Square Foot
+# FRED Bucks County, Pennsylvania Median Listing Price per Square Foot
 
 WorldWideView Rust data-source package for `earth.fred-medlispripersqufee42017`.
 
-Official FRED MEDLISPRIPERSQUFEE42017 series for fred bucks county median listing price per square foot with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED MEDLISPRIPERSQUFEE42017 series for fred bucks county, pennsylvania median listing price per square foot with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/MEDLISPRIPERSQUFEE42017
 - Runtime contract: `plugin.json`

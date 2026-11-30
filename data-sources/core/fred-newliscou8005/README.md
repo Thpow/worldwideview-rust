@@ -1,8 +1,8 @@
-# FRED Arapahoe County New Listing Count
+# FRED Arapahoe County, Colorado New Listing Count
 
 WorldWideView Rust data-source package for `earth.fred-newliscou8005`.
 
-Official FRED NEWLISCOU8005 series for fred arapahoe county new listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED NEWLISCOU8005 series for fred arapahoe county, colorado new listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/NEWLISCOU8005
 - Runtime contract: `plugin.json`

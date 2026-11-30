@@ -1,8 +1,8 @@
-# FRED Kent County Median Days on Market
+# FRED Kent County, Michigan Median Days on Market
 
 WorldWideView Rust data-source package for `earth.fred-meddayonmar26081`.
 
-Official FRED MEDDAYONMAR26081 series for fred kent county median days on market with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED MEDDAYONMAR26081 series for fred kent county, michigan median days on market with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/MEDDAYONMAR26081
 - Runtime contract: `plugin.json`

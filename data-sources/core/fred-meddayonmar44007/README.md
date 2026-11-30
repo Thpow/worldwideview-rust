@@ -1,8 +1,8 @@
-# FRED Providence County Median Days on Market
+# FRED Providence County, Rhode Island Median Days on Market
 
 WorldWideView Rust data-source package for `earth.fred-meddayonmar44007`.
 
-Official FRED MEDDAYONMAR44007 series for fred providence county median days on market with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED MEDDAYONMAR44007 series for fred providence county, rhode island median days on market with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/MEDDAYONMAR44007
 - Runtime contract: `plugin.json`

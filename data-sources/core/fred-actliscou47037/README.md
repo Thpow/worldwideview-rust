@@ -1,8 +1,8 @@
-# FRED Davidson County Active Listing Count
+# FRED Davidson County, Tennessee Active Listing Count
 
 WorldWideView Rust data-source package for `earth.fred-actliscou47037`.
 
-Official FRED ACTLISCOU47037 series for fred davidson county active listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED ACTLISCOU47037 series for fred davidson county, tennessee active listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/ACTLISCOU47037
 - Runtime contract: `plugin.json`

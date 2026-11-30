@@ -1,8 +1,8 @@
-# FRED Denver County Price Increased Count
+# FRED Denver County, Colorado Price Increased Count
 
 WorldWideView Rust data-source package for `earth.fred-priinccou8031`.
 
-Official FRED PRIINCCOU8031 series for fred denver county price increased count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED PRIINCCOU8031 series for fred denver county, colorado price increased count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/PRIINCCOU8031
 - Runtime contract: `plugin.json`

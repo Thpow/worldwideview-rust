@@ -1,8 +1,8 @@
-# FRED Kent County Pending Listing Count
+# FRED Kent County, Michigan Pending Listing Count
 
 WorldWideView Rust data-source package for `earth.fred-penliscou26081`.
 
-Official FRED PENLISCOU26081 series for fred kent county pending listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED PENLISCOU26081 series for fred kent county, michigan pending listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/PENLISCOU26081
 - Runtime contract: `plugin.json`

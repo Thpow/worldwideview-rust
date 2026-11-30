@@ -1,8 +1,8 @@
-# FRED Arapahoe County Median Days on Market
+# FRED Arapahoe County, Colorado Median Days on Market
 
 WorldWideView Rust data-source package for `earth.fred-meddayonmar8005`.
 
-Official FRED MEDDAYONMAR8005 series for fred arapahoe county median days on market with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED MEDDAYONMAR8005 series for fred arapahoe county, colorado median days on market with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/MEDDAYONMAR8005
 - Runtime contract: `plugin.json`

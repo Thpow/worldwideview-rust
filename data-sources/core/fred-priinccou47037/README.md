@@ -1,8 +1,8 @@
-# FRED Davidson County Price Increased Count
+# FRED Davidson County, Tennessee Price Increased Count
 
 WorldWideView Rust data-source package for `earth.fred-priinccou47037`.
 
-Official FRED PRIINCCOU47037 series for fred davidson county price increased count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED PRIINCCOU47037 series for fred davidson county, tennessee price increased count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/PRIINCCOU47037
 - Runtime contract: `plugin.json`

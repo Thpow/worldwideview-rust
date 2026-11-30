@@ -1,8 +1,8 @@
-# FRED Denver County Median Days on Market
+# FRED Denver County, Colorado Median Days on Market
 
 WorldWideView Rust data-source package for `earth.fred-meddayonmar8031`.
 
-Official FRED MEDDAYONMAR8031 series for fred denver county median days on market with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED MEDDAYONMAR8031 series for fred denver county, colorado median days on market with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/MEDDAYONMAR8031
 - Runtime contract: `plugin.json`

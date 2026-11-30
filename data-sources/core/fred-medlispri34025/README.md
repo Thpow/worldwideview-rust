@@ -1,8 +1,8 @@
-# FRED Monmouth County Median Listing Price
+# FRED Monmouth County, New Jersey Median Listing Price
 
 WorldWideView Rust data-source package for `earth.fred-medlispri34025`.
 
-Official FRED MEDLISPRI34025 series for fred monmouth county median listing price with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED MEDLISPRI34025 series for fred monmouth county, new jersey median listing price with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/MEDLISPRI34025
 - Runtime contract: `plugin.json`

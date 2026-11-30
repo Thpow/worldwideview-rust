@@ -1,8 +1,8 @@
-# FRED Davidson County New Listing Count
+# FRED Davidson County, Tennessee New Listing Count
 
 WorldWideView Rust data-source package for `earth.fred-newliscou47037`.
 
-Official FRED NEWLISCOU47037 series for fred davidson county new listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED NEWLISCOU47037 series for fred davidson county, tennessee new listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/NEWLISCOU47037
 - Runtime contract: `plugin.json`

@@ -1,8 +1,8 @@
-# FRED Norfolk County New Listing Count
+# FRED Norfolk County, Massachusetts New Listing Count
 
 WorldWideView Rust data-source package for `earth.fred-newliscou25021`.
 
-Official FRED NEWLISCOU25021 series for fred norfolk county new listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED NEWLISCOU25021 series for fred norfolk county, massachusetts new listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/NEWLISCOU25021
 - Runtime contract: `plugin.json`

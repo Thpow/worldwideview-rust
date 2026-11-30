@@ -1,8 +1,8 @@
-# FRED Bernalillo County New Listing Count
+# FRED Bernalillo County, New Mexico New Listing Count
 
 WorldWideView Rust data-source package for `earth.fred-newliscou35001`.
 
-Official FRED NEWLISCOU35001 series for fred bernalillo county new listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED NEWLISCOU35001 series for fred bernalillo county, new mexico new listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/NEWLISCOU35001
 - Runtime contract: `plugin.json`

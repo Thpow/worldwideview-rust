@@ -1,8 +1,8 @@
-# FRED Suffolk County Median Listing Price
+# FRED Suffolk County, Massachusetts Median Listing Price
 
 WorldWideView Rust data-source package for `earth.fred-medlispri25025`.
 
-Official FRED MEDLISPRI25025 series for fred suffolk county median listing price with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED MEDLISPRI25025 series for fred suffolk county, massachusetts median listing price with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/MEDLISPRI25025
 - Runtime contract: `plugin.json`

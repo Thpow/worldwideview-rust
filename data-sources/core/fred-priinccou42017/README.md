@@ -1,8 +1,8 @@
-# FRED Bucks County Price Increased Count
+# FRED Bucks County, Pennsylvania Price Increased Count
 
 WorldWideView Rust data-source package for `earth.fred-priinccou42017`.
 
-Official FRED PRIINCCOU42017 series for fred bucks county price increased count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED PRIINCCOU42017 series for fred bucks county, pennsylvania price increased count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/PRIINCCOU42017
 - Runtime contract: `plugin.json`

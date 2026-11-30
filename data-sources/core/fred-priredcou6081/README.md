@@ -1,8 +1,8 @@
-# FRED San Mateo County Price Reduced Count
+# FRED San Mateo County, California Price Reduced Count
 
 WorldWideView Rust data-source package for `earth.fred-priredcou6081`.
 
-Official FRED PRIREDCOU6081 series for fred san mateo county price reduced count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED PRIREDCOU6081 series for fred san mateo county, california price reduced count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/PRIREDCOU6081
 - Runtime contract: `plugin.json`

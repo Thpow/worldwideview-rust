@@ -1,8 +1,8 @@
-# FRED Jackson County Active Listing Count
+# FRED Jackson County, Missouri Active Listing Count
 
 WorldWideView Rust data-source package for `earth.fred-actliscou29095`.
 
-Official FRED ACTLISCOU29095 series for fred jackson county active listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED ACTLISCOU29095 series for fred jackson county, missouri active listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/ACTLISCOU29095
 - Runtime contract: `plugin.json`

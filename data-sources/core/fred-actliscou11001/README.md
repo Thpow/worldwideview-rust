@@ -1,8 +1,8 @@
-# FRED District of Columbia Active Listing Count
+# FRED District of Columbia, District of Columbia Active Listing Count
 
 WorldWideView Rust data-source package for `earth.fred-actliscou11001`.
 
-Official FRED ACTLISCOU11001 series for fred district of columbia active listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED ACTLISCOU11001 series for fred district of columbia, district of columbia active listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/ACTLISCOU11001
 - Runtime contract: `plugin.json`

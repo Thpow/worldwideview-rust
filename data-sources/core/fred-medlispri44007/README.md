@@ -1,8 +1,8 @@
-# FRED Providence County Median Listing Price
+# FRED Providence County, Rhode Island Median Listing Price
 
 WorldWideView Rust data-source package for `earth.fred-medlispri44007`.
 
-Official FRED MEDLISPRI44007 series for fred providence county median listing price with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED MEDLISPRI44007 series for fred providence county, rhode island median listing price with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/MEDLISPRI44007
 - Runtime contract: `plugin.json`

@@ -1,8 +1,8 @@
-# FRED Ocean County Median Days on Market
+# FRED Ocean County, New Jersey Median Days on Market
 
 WorldWideView Rust data-source package for `earth.fred-meddayonmar34029`.
 
-Official FRED MEDDAYONMAR34029 series for fred ocean county median days on market with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED MEDDAYONMAR34029 series for fred ocean county, new jersey median days on market with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/MEDDAYONMAR34029
 - Runtime contract: `plugin.json`

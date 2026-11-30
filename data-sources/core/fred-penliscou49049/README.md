@@ -1,8 +1,8 @@
-# FRED Utah County Pending Listing Count
+# FRED Utah County, Utah Pending Listing Count
 
 WorldWideView Rust data-source package for `earth.fred-penliscou49049`.
 
-Official FRED PENLISCOU49049 series for fred utah county pending listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED PENLISCOU49049 series for fred utah county, utah pending listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/PENLISCOU49049
 - Runtime contract: `plugin.json`

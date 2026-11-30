@@ -1,8 +1,8 @@
-# FRED Cobb County Price Reduced Count
+# FRED Cobb County, Georgia Price Reduced Count
 
 WorldWideView Rust data-source package for `earth.fred-priredcou13067`.
 
-Official FRED PRIREDCOU13067 series for fred cobb county price reduced count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED PRIREDCOU13067 series for fred cobb county, georgia price reduced count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/PRIREDCOU13067
 - Runtime contract: `plugin.json`

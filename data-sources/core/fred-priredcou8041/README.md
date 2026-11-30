@@ -1,8 +1,8 @@
-# FRED El Paso County Price Reduced Count (economic)
+# FRED El Paso County, Colorado Price Reduced Count
 
 WorldWideView Rust data-source package for `earth.fred-priredcou8041`.
 
-Official FRED PRIREDCOU8041 series for fred el paso county price reduced count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED PRIREDCOU8041 series for fred el paso county, colorado price reduced count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/PRIREDCOU8041
 - Runtime contract: `plugin.json`

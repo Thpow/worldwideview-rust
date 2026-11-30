@@ -1,8 +1,8 @@
-# FRED Will County Active Listing Count
+# FRED Will County, Illinois Active Listing Count
 
 WorldWideView Rust data-source package for `earth.fred-actliscou17197`.
 
-Official FRED ACTLISCOU17197 series for fred will county active listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED ACTLISCOU17197 series for fred will county, illinois active listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/ACTLISCOU17197
 - Runtime contract: `plugin.json`

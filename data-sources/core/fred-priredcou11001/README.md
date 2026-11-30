@@ -1,8 +1,8 @@
-# FRED District of Columbia Price Reduced Count
+# FRED District of Columbia, District of Columbia Price Reduced Count
 
 WorldWideView Rust data-source package for `earth.fred-priredcou11001`.
 
-Official FRED PRIREDCOU11001 series for fred district of columbia price reduced count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED PRIREDCOU11001 series for fred district of columbia, district of columbia price reduced count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/PRIREDCOU11001
 - Runtime contract: `plugin.json`

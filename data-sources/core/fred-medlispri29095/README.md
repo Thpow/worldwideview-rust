@@ -1,8 +1,8 @@
-# FRED Jackson County Median Listing Price
+# FRED Jackson County, Missouri Median Listing Price
 
 WorldWideView Rust data-source package for `earth.fred-medlispri29095`.
 
-Official FRED MEDLISPRI29095 series for fred jackson county median listing price with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED MEDLISPRI29095 series for fred jackson county, missouri median listing price with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/MEDLISPRI29095
 - Runtime contract: `plugin.json`

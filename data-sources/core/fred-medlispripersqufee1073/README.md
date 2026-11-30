@@ -1,8 +1,8 @@
-# FRED Jefferson County Median Listing Price per Square Foot
+# FRED Jefferson County, Alabama Median Listing Price per Square Foot
 
 WorldWideView Rust data-source package for `earth.fred-medlispripersqufee1073`.
 
-Official FRED MEDLISPRIPERSQUFEE1073 series for fred jefferson county median listing price per square foot with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED MEDLISPRIPERSQUFEE1073 series for fred jefferson county, alabama median listing price per square foot with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/MEDLISPRIPERSQUFEE1073
 - Runtime contract: `plugin.json`

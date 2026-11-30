@@ -1,8 +1,8 @@
-# FRED Utah County New Listing Count
+# FRED Utah County, Utah New Listing Count
 
 WorldWideView Rust data-source package for `earth.fred-newliscou49049`.
 
-Official FRED NEWLISCOU49049 series for fred utah county new listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED NEWLISCOU49049 series for fred utah county, utah new listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/NEWLISCOU49049
 - Runtime contract: `plugin.json`

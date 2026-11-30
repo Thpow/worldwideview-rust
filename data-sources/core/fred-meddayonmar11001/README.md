@@ -1,8 +1,8 @@
-# FRED District of Columbia Median Days on Market
+# FRED District of Columbia, District of Columbia Median Days on Market
 
 WorldWideView Rust data-source package for `earth.fred-meddayonmar11001`.
 
-Official FRED MEDDAYONMAR11001 series for fred district of columbia median days on market with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED MEDDAYONMAR11001 series for fred district of columbia, district of columbia median days on market with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/MEDDAYONMAR11001
 - Runtime contract: `plugin.json`

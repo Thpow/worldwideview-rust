@@ -1,8 +1,8 @@
-# FRED Ocean County Price Reduced Count
+# FRED Ocean County, New Jersey Price Reduced Count
 
 WorldWideView Rust data-source package for `earth.fred-priredcou34029`.
 
-Official FRED PRIREDCOU34029 series for fred ocean county price reduced count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED PRIREDCOU34029 series for fred ocean county, new jersey price reduced count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/PRIREDCOU34029
 - Runtime contract: `plugin.json`

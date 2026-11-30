@@ -1,8 +1,8 @@
-# FRED Cobb County Median Listing Price
+# FRED Cobb County, Georgia Median Listing Price
 
 WorldWideView Rust data-source package for `earth.fred-medlispri13067`.
 
-Official FRED MEDLISPRI13067 series for fred cobb county median listing price with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED MEDLISPRI13067 series for fred cobb county, georgia median listing price with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/MEDLISPRI13067
 - Runtime contract: `plugin.json`

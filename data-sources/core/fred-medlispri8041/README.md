@@ -1,8 +1,8 @@
-# FRED El Paso County Median Listing Price (economic)
+# FRED El Paso County, Colorado Median Listing Price
 
 WorldWideView Rust data-source package for `earth.fred-medlispri8041`.
 
-Official FRED MEDLISPRI8041 series for fred el paso county median listing price with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED MEDLISPRI8041 series for fred el paso county, colorado median listing price with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/MEDLISPRI8041
 - Runtime contract: `plugin.json`

@@ -1,8 +1,8 @@
-# FRED Tulsa County Median Listing Price
+# FRED Tulsa County, Oklahoma Median Listing Price
 
 WorldWideView Rust data-source package for `earth.fred-medlispri40143`.
 
-Official FRED MEDLISPRI40143 series for fred tulsa county median listing price with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED MEDLISPRI40143 series for fred tulsa county, oklahoma median listing price with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/MEDLISPRI40143
 - Runtime contract: `plugin.json`

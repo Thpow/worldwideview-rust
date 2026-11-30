@@ -1,8 +1,8 @@
-# FRED Cobb County Median Days on Market
+# FRED Cobb County, Georgia Median Days on Market
 
 WorldWideView Rust data-source package for `earth.fred-meddayonmar13067`.
 
-Official FRED MEDDAYONMAR13067 series for fred cobb county median days on market with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED MEDDAYONMAR13067 series for fred cobb county, georgia median days on market with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/MEDDAYONMAR13067
 - Runtime contract: `plugin.json`

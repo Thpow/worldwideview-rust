@@ -1,8 +1,8 @@
-# FRED El Paso County New Listing Count (economic)
+# FRED El Paso County, Colorado New Listing Count
 
 WorldWideView Rust data-source package for `earth.fred-newliscou8041`.
 
-Official FRED NEWLISCOU8041 series for fred el paso county new listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED NEWLISCOU8041 series for fred el paso county, colorado new listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/NEWLISCOU8041
 - Runtime contract: `plugin.json`

@@ -1,8 +1,8 @@
-# FRED Jefferson County Median Days on Market
+# FRED Jefferson County, Alabama Median Days on Market
 
 WorldWideView Rust data-source package for `earth.fred-meddayonmar1073`.
 
-Official FRED MEDDAYONMAR1073 series for fred jefferson county median days on market with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED MEDDAYONMAR1073 series for fred jefferson county, alabama median days on market with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/MEDDAYONMAR1073
 - Runtime contract: `plugin.json`

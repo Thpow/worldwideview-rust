@@ -1,8 +1,8 @@
-# FRED Hudson County Price Increased Count
+# FRED Hudson County, New Jersey Price Increased Count
 
 WorldWideView Rust data-source package for `earth.fred-priinccou34017`.
 
-Official FRED PRIINCCOU34017 series for fred hudson county price increased count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED PRIINCCOU34017 series for fred hudson county, new jersey price increased count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/PRIINCCOU34017
 - Runtime contract: `plugin.json`

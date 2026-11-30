@@ -1,8 +1,8 @@
-# FRED Jefferson County Active Listing Count
+# FRED Jefferson County, Alabama Active Listing Count
 
 WorldWideView Rust data-source package for `earth.fred-actliscou1073`.
 
-Official FRED ACTLISCOU1073 series for fred jefferson county active listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED ACTLISCOU1073 series for fred jefferson county, alabama active listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/ACTLISCOU1073
 - Runtime contract: `plugin.json`

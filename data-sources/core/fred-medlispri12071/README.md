@@ -1,8 +1,8 @@
-# FRED Lee County Median Listing Price
+# FRED Lee County, Florida Median Listing Price
 
 WorldWideView Rust data-source package for `earth.fred-medlispri12071`.
 
-Official FRED MEDLISPRI12071 series for fred lee county median listing price with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED MEDLISPRI12071 series for fred lee county, florida median listing price with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/MEDLISPRI12071
 - Runtime contract: `plugin.json`

@@ -1,8 +1,8 @@
-# FRED Bernalillo County Price Increased Count
+# FRED Bernalillo County, New Mexico Price Increased Count
 
 WorldWideView Rust data-source package for `earth.fred-priinccou35001`.
 
-Official FRED PRIINCCOU35001 series for fred bernalillo county price increased count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED PRIINCCOU35001 series for fred bernalillo county, new mexico price increased count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/PRIINCCOU35001
 - Runtime contract: `plugin.json`

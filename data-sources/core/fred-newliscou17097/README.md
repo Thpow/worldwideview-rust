@@ -1,8 +1,8 @@
-# FRED Lake County New Listing Count
+# FRED Lake County, Illinois New Listing Count
 
 WorldWideView Rust data-source package for `earth.fred-newliscou17097`.
 
-Official FRED NEWLISCOU17097 series for fred lake county new listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED NEWLISCOU17097 series for fred lake county, illinois new listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/NEWLISCOU17097
 - Runtime contract: `plugin.json`

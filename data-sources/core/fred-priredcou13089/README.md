@@ -1,8 +1,8 @@
-# FRED DeKalb County Price Reduced Count
+# FRED DeKalb County, Georgia Price Reduced Count
 
 WorldWideView Rust data-source package for `earth.fred-priredcou13089`.
 
-Official FRED PRIREDCOU13089 series for fred dekalb county price reduced count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED PRIREDCOU13089 series for fred dekalb county, georgia price reduced count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/PRIREDCOU13089
 - Runtime contract: `plugin.json`

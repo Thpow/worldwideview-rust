@@ -1,8 +1,8 @@
-# FRED Jefferson County Median Listing Price per Square Foot (economic)
+# FRED Jefferson County, Kentucky Median Listing Price per Square Foot
 
 WorldWideView Rust data-source package for `earth.fred-medlispripersqufee21111`.
 
-Official FRED MEDLISPRIPERSQUFEE21111 series for fred jefferson county median listing price per square foot with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED MEDLISPRIPERSQUFEE21111 series for fred jefferson county, kentucky median listing price per square foot with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/MEDLISPRIPERSQUFEE21111
 - Runtime contract: `plugin.json`

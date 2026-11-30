@@ -1,8 +1,8 @@
-# FRED Jefferson County Pending Listing Count
+# FRED Jefferson County, Alabama Pending Listing Count
 
 WorldWideView Rust data-source package for `earth.fred-penliscou1073`.
 
-Official FRED PENLISCOU1073 series for fred jefferson county pending listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED PENLISCOU1073 series for fred jefferson county, alabama pending listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/PENLISCOU1073
 - Runtime contract: `plugin.json`

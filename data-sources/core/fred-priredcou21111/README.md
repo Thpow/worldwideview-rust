@@ -1,8 +1,8 @@
-# FRED Jefferson County Price Reduced Count (economic)
+# FRED Jefferson County, Kentucky Price Reduced Count
 
 WorldWideView Rust data-source package for `earth.fred-priredcou21111`.
 
-Official FRED PRIREDCOU21111 series for fred jefferson county price reduced count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED PRIREDCOU21111 series for fred jefferson county, kentucky price reduced count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/PRIREDCOU21111
 - Runtime contract: `plugin.json`

@@ -1,8 +1,8 @@
-# FRED Lake County Median Listing Price
+# FRED Lake County, Illinois Median Listing Price
 
 WorldWideView Rust data-source package for `earth.fred-medlispri17097`.
 
-Official FRED MEDLISPRI17097 series for fred lake county median listing price with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED MEDLISPRI17097 series for fred lake county, illinois median listing price with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/MEDLISPRI17097
 - Runtime contract: `plugin.json`

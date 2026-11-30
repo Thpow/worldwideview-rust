@@ -1,8 +1,8 @@
-# FRED Denver County Active Listing Count
+# FRED Denver County, Colorado Active Listing Count
 
 WorldWideView Rust data-source package for `earth.fred-actliscou8031`.
 
-Official FRED ACTLISCOU8031 series for fred denver county active listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED ACTLISCOU8031 series for fred denver county, colorado active listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/ACTLISCOU8031
 - Runtime contract: `plugin.json`

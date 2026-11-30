@@ -1,8 +1,8 @@
-# FRED Jefferson County Active Listing Count (economic)
+# FRED Jefferson County, Kentucky Active Listing Count
 
 WorldWideView Rust data-source package for `earth.fred-actliscou21111`.
 
-Official FRED ACTLISCOU21111 series for fred jefferson county active listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED ACTLISCOU21111 series for fred jefferson county, kentucky active listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/ACTLISCOU21111
 - Runtime contract: `plugin.json`

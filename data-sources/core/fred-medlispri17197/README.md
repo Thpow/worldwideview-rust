@@ -1,8 +1,8 @@
-# FRED Will County Median Listing Price
+# FRED Will County, Illinois Median Listing Price
 
 WorldWideView Rust data-source package for `earth.fred-medlispri17197`.
 
-Official FRED MEDLISPRI17197 series for fred will county median listing price with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED MEDLISPRI17197 series for fred will county, illinois median listing price with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/MEDLISPRI17197
 - Runtime contract: `plugin.json`

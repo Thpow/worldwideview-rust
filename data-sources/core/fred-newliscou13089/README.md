@@ -1,8 +1,8 @@
-# FRED DeKalb County New Listing Count
+# FRED DeKalb County, Georgia New Listing Count
 
 WorldWideView Rust data-source package for `earth.fred-newliscou13089`.
 
-Official FRED NEWLISCOU13089 series for fred dekalb county new listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED NEWLISCOU13089 series for fred dekalb county, georgia new listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/NEWLISCOU13089
 - Runtime contract: `plugin.json`

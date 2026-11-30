@@ -1,8 +1,8 @@
-# FRED Jefferson County Price Reduced Count
+# FRED Jefferson County, Alabama Price Reduced Count
 
 WorldWideView Rust data-source package for `earth.fred-priredcou1073`.
 
-Official FRED PRIREDCOU1073 series for fred jefferson county price reduced count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED PRIREDCOU1073 series for fred jefferson county, alabama price reduced count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/PRIREDCOU1073
 - Runtime contract: `plugin.json`

@@ -1,8 +1,8 @@
-# FRED Oklahoma County Median Listing Price
+# FRED Oklahoma County, Oklahoma Median Listing Price
 
 WorldWideView Rust data-source package for `earth.fred-medlispri40109`.
 
-Official FRED MEDLISPRI40109 series for fred oklahoma county median listing price with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED MEDLISPRI40109 series for fred oklahoma county, oklahoma median listing price with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/MEDLISPRI40109
 - Runtime contract: `plugin.json`

@@ -1,8 +1,8 @@
-# FRED Providence County Pending Listing Count
+# FRED Providence County, Rhode Island Pending Listing Count
 
 WorldWideView Rust data-source package for `earth.fred-penliscou44007`.
 
-Official FRED PENLISCOU44007 series for fred providence county pending listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED PENLISCOU44007 series for fred providence county, rhode island pending listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/PENLISCOU44007
 - Runtime contract: `plugin.json`

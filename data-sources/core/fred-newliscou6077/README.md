@@ -1,8 +1,8 @@
-# FRED San Joaquin County New Listing Count
+# FRED San Joaquin County, California New Listing Count
 
 WorldWideView Rust data-source package for `earth.fred-newliscou6077`.
 
-Official FRED NEWLISCOU6077 series for fred san joaquin county new listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED NEWLISCOU6077 series for fred san joaquin county, california new listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/NEWLISCOU6077
 - Runtime contract: `plugin.json`

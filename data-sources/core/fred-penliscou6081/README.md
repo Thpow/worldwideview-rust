@@ -1,8 +1,8 @@
-# FRED San Mateo County Pending Listing Count
+# FRED San Mateo County, California Pending Listing Count
 
 WorldWideView Rust data-source package for `earth.fred-penliscou6081`.
 
-Official FRED PENLISCOU6081 series for fred san mateo county pending listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED PENLISCOU6081 series for fred san mateo county, california pending listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/PENLISCOU6081
 - Runtime contract: `plugin.json`

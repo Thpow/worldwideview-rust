@@ -1,8 +1,8 @@
-# FRED Hudson County Median Listing Price
+# FRED Hudson County, New Jersey Median Listing Price
 
 WorldWideView Rust data-source package for `earth.fred-medlispri34017`.
 
-Official FRED MEDLISPRI34017 series for fred hudson county median listing price with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED MEDLISPRI34017 series for fred hudson county, new jersey median listing price with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/MEDLISPRI34017
 - Runtime contract: `plugin.json`

@@ -1,8 +1,8 @@
-# FRED Polk County Price Reduced Count
+# FRED Polk County, Florida Price Reduced Count
 
 WorldWideView Rust data-source package for `earth.fred-priredcou12105`.
 
-Official FRED PRIREDCOU12105 series for fred polk county price reduced count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED PRIREDCOU12105 series for fred polk county, florida price reduced count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/PRIREDCOU12105
 - Runtime contract: `plugin.json`

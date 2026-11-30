@@ -1,8 +1,8 @@
-# FRED Arapahoe County Median Listing Price
+# FRED Arapahoe County, Colorado Median Listing Price
 
 WorldWideView Rust data-source package for `earth.fred-medlispri8005`.
 
-Official FRED MEDLISPRI8005 series for fred arapahoe county median listing price with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED MEDLISPRI8005 series for fred arapahoe county, colorado median listing price with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/MEDLISPRI8005
 - Runtime contract: `plugin.json`

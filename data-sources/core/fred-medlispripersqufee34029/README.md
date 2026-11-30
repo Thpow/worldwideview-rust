@@ -1,8 +1,8 @@
-# FRED Ocean County Median Listing Price per Square Foot
+# FRED Ocean County, New Jersey Median Listing Price per Square Foot
 
 WorldWideView Rust data-source package for `earth.fred-medlispripersqufee34029`.
 
-Official FRED MEDLISPRIPERSQUFEE34029 series for fred ocean county median listing price per square foot with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED MEDLISPRIPERSQUFEE34029 series for fred ocean county, new jersey median listing price per square foot with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/MEDLISPRIPERSQUFEE34029
 - Runtime contract: `plugin.json`

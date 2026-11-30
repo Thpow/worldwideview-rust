@@ -1,8 +1,8 @@
-# FRED Ocean County Pending Listing Count
+# FRED Ocean County, New Jersey Pending Listing Count
 
 WorldWideView Rust data-source package for `earth.fred-penliscou34029`.
 
-Official FRED PENLISCOU34029 series for fred ocean county pending listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED PENLISCOU34029 series for fred ocean county, new jersey pending listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/PENLISCOU34029
 - Runtime contract: `plugin.json`

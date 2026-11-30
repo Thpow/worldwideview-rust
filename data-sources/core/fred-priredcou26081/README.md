@@ -1,8 +1,8 @@
-# FRED Kent County Price Reduced Count
+# FRED Kent County, Michigan Price Reduced Count
 
 WorldWideView Rust data-source package for `earth.fred-priredcou26081`.
 
-Official FRED PRIREDCOU26081 series for fred kent county price reduced count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED PRIREDCOU26081 series for fred kent county, michigan price reduced count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/PRIREDCOU26081
 - Runtime contract: `plugin.json`

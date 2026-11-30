@@ -1,8 +1,8 @@
-# FRED DeKalb County Median Days on Market
+# FRED DeKalb County, Georgia Median Days on Market
 
 WorldWideView Rust data-source package for `earth.fred-meddayonmar13089`.
 
-Official FRED MEDDAYONMAR13089 series for fred dekalb county median days on market with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED MEDDAYONMAR13089 series for fred dekalb county, georgia median days on market with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/MEDDAYONMAR13089
 - Runtime contract: `plugin.json`

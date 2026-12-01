@@ -9,6 +9,6 @@ Intraday tactical momentum for NVIDIA: first-30-minute opening range, VWAP, same
 - Format adapter: `yahoo-intraday-momentum`
 - Poll interval: 300000 ms
 
-No credentials are committed here. This source is read-only market context; it
-never places trades and must be validated against liquidity, catalyst, and
-option-chain pricing before use.
+This directory is deliberately repo-ready. To use it as a standalone private repository, copy or split this directory into a repository, clone that repository under a WorldWideView Rust `data-sources/` directory (or another directory listed in `WWV_DATA_SOURCE_DIRS`), and restart `wwv-server`. The Rust ingestion runtime validates the manifest, applies the format adapter, polls the upstream source, normalizes entities into the upstream `GeoEntity` contract, indexes them, and streams them to the globe.
+
+No credentials are committed here. Keyed sources declare required environment variables in `plugin.json`.

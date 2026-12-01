@@ -97,7 +97,8 @@ use crate::xml_feeds::{
     parse_unesco_world_heritage,
 };
 use crate::yahoo::{
-    context_from_metadata, parse_yahoo_chart_levels, parse_yahoo_news, parse_yahoo_options_chain,
+    context_from_metadata, parse_yahoo_chart_levels, parse_yahoo_intraday_momentum,
+    parse_yahoo_news, parse_yahoo_options_chain,
 };
 use crate::{EntitySource, IngestError};
 use serde_json::Value;
@@ -1941,7 +1942,7 @@ fn parser_for_manifest(manifest: &PluginManifest) -> Result<BytesParser, String>
 
     if matches!(
         format.as_str(),
-        "yahoo-news" | "yahoo-chart-levels" | "yahoo-options"
+        "yahoo-news" | "yahoo-chart-levels" | "yahoo-intraday-momentum" | "yahoo-options"
     ) {
         let context =
             context_from_metadata(manifest.source_metadata.as_ref()).ok_or_else(|| {
@@ -1953,6 +1954,9 @@ fn parser_for_manifest(manifest: &PluginManifest) -> Result<BytesParser, String>
             Ok(match format.as_str() {
                 "yahoo-news" => parse_yahoo_news(&payload, &plugin_id, &context, limit),
                 "yahoo-chart-levels" => parse_yahoo_chart_levels(&payload, &plugin_id, &context),
+                "yahoo-intraday-momentum" => {
+                    parse_yahoo_intraday_momentum(&payload, &plugin_id, &context)
+                }
                 "yahoo-options" => parse_yahoo_options_chain(&payload, &plugin_id, &context),
                 _ => vec![],
             })

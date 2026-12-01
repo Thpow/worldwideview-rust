@@ -536,6 +536,8 @@ fn impact_rules() -> Vec<ImpactRule> {
                 "shortage of copper",
                 "metal shortage",
                 "metal supply disruption",
+                "metals supply disruption",
+                "copper supply disruption",
                 "mining strike",
                 "mine closure",
             ],

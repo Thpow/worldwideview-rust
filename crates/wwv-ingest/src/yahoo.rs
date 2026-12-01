@@ -1,5 +1,6 @@
 use crate::support::{as_f64, as_string, valid_coordinates};
-use chrono::{DateTime, Utc};
+use chrono::{DateTime, Datelike, Utc};
+use chrono_tz::America::New_York;
 use serde_json::{json, Map, Value};
 use wwv_core::GeoEntity;
 
@@ -372,6 +373,335 @@ pub fn parse_yahoo_chart_levels(
     vec![entity]
 }
 
+#[derive(Debug, Clone)]
+struct IntradayBar {
+    timestamp: DateTime<Utc>,
+    open: f64,
+    high: f64,
+    low: f64,
+    close: f64,
+    volume: f64,
+}
+
+fn percent_change(current: f64, reference: f64) -> Option<f64> {
+    (reference != 0.0).then_some(((current / reference) - 1.0) * 100.0)
+}
+
+/// Parse Yahoo 5-minute chart data into an intraday tactical momentum entity.
+///
+/// This is deliberately separate from the daily key-levels parser: intraday
+/// trading needs opening-range, VWAP, relative-volume, and short-horizon
+/// momentum state rather than slow daily moving-average structure.
+pub fn parse_yahoo_intraday_momentum(
+    payload: &Value,
+    plugin_id: &str,
+    context: &SourceContext,
+) -> Vec<GeoEntity> {
+    let Some(result) = payload
+        .pointer("/chart/result/0")
+        .filter(|value| value.is_object())
+    else {
+        return vec![];
+    };
+    let Some(quote) = result.pointer("/indicators/quote/0") else {
+        return vec![];
+    };
+    let empty = Vec::new();
+    let timestamps_raw = result
+        .get("timestamp")
+        .and_then(Value::as_array)
+        .unwrap_or(&empty);
+    let opens_raw = quote
+        .get("open")
+        .and_then(Value::as_array)
+        .unwrap_or(&empty);
+    let highs_raw = quote
+        .get("high")
+        .and_then(Value::as_array)
+        .unwrap_or(&empty);
+    let lows_raw = quote.get("low").and_then(Value::as_array).unwrap_or(&empty);
+    let closes_raw = quote
+        .get("close")
+        .and_then(Value::as_array)
+        .unwrap_or(&empty);
+    let volumes_raw = quote
+        .get("volume")
+        .and_then(Value::as_array)
+        .unwrap_or(&empty);
+    let regular_open = chrono::NaiveTime::from_hms_opt(9, 30, 0).unwrap();
+    let regular_close = chrono::NaiveTime::from_hms_opt(16, 0, 0).unwrap();
+    let mut bars = Vec::new();
+    for ((((timestamp, open), high), low), close_volume) in timestamps_raw
+        .iter()
+        .zip(opens_raw.iter())
+        .zip(highs_raw.iter())
+        .zip(lows_raw.iter())
+        .zip(closes_raw.iter().zip(volumes_raw.iter()))
+    {
+        let (close, volume) = close_volume;
+        let (Some(seconds), Some(open), Some(high), Some(low), Some(close)) = (
+            timestamp.as_i64(),
+            as_f64(Some(open)),
+            as_f64(Some(high)),
+            as_f64(Some(low)),
+            as_f64(Some(close)),
+        ) else {
+            continue;
+        };
+        let Some(timestamp) = DateTime::from_timestamp(seconds, 0) else {
+            continue;
+        };
+        let eastern = timestamp.with_timezone(&New_York);
+        let time = eastern.time();
+        if time < regular_open || time >= regular_close {
+            continue;
+        }
+        bars.push(IntradayBar {
+            timestamp,
+            open,
+            high,
+            low,
+            close,
+            volume: as_f64(Some(volume)).unwrap_or(0.0),
+        });
+    }
+    if bars.len() < 12 {
+        return vec![];
+    }
+    bars.sort_by_key(|bar| bar.timestamp);
+
+    let mut by_day: std::collections::BTreeMap<chrono::NaiveDate, Vec<IntradayBar>> =
+        Default::default();
+    for bar in bars {
+        by_day
+            .entry(bar.timestamp.with_timezone(&New_York).date_naive())
+            .or_default()
+            .push(bar);
+    }
+    let Some((latest_date, today)) = by_day.iter().next_back() else {
+        return vec![];
+    };
+
+    let last = today.last().unwrap();
+    let price = result
+        .pointer("/meta/regularMarketPrice")
+        .and_then(|value| as_f64(Some(value)))
+        .unwrap_or(last.close);
+    let day_open = today.first().map(|bar| bar.open).unwrap_or(last.open);
+    let prior_session_close = by_day
+        .iter()
+        .rev()
+        .nth(1)
+        .and_then(|(_, rows)| rows.last())
+        .map(|bar| bar.close);
+    let previous_close = prior_session_close
+        .or_else(|| {
+            result
+                .pointer("/meta/chartPreviousClose")
+                .or_else(|| result.pointer("/meta/previousClose"))
+                .and_then(|value| as_f64(Some(value)))
+        })
+        .unwrap_or(day_open);
+    let day_high = today
+        .iter()
+        .map(|bar| bar.high)
+        .fold(f64::NEG_INFINITY, f64::max);
+    let day_low = today
+        .iter()
+        .map(|bar| bar.low)
+        .fold(f64::INFINITY, f64::min);
+    let opening: &[IntradayBar] = &today[..today.len().min(6)];
+    let opening_high = opening
+        .iter()
+        .map(|bar| bar.high)
+        .fold(f64::NEG_INFINITY, f64::max);
+    let opening_low = opening
+        .iter()
+        .map(|bar| bar.low)
+        .fold(f64::INFINITY, f64::min);
+    let volume_sum: f64 = today.iter().map(|bar| bar.volume).sum();
+    let typical_volume: f64 = today
+        .iter()
+        .map(|bar| ((bar.high + bar.low + bar.close) / 3.0) * bar.volume)
+        .sum();
+    let vwap = if volume_sum > 0.0 {
+        typical_volume / volume_sum
+    } else {
+        today.iter().map(|bar| bar.close).sum::<f64>() / today.len() as f64
+    };
+    let closes: Vec<f64> = today.iter().map(|bar| bar.close).collect();
+    let sma20 = sma(&closes, 20);
+    let sma50 = sma(&closes, 50);
+    let momentum5 = closes
+        .get(closes.len().saturating_sub(6))
+        .and_then(|reference| percent_change(price, *reference));
+    let momentum20 = (closes.len() >= 21)
+        .then(|| closes.len() - 21)
+        .and_then(|index| closes.get(index))
+        .and_then(|reference| percent_change(price, *reference));
+
+    let prior_cumulative: Vec<f64> = by_day
+        .iter()
+        .filter(|(date, rows)| *date < latest_date && !rows.is_empty())
+        .map(|(_, rows)| {
+            rows.iter()
+                .take(today.len())
+                .map(|bar| bar.volume)
+                .sum::<f64>()
+        })
+        .filter(|volume| *volume > 0.0)
+        .collect();
+    let relative_volume = if !prior_cumulative.is_empty() && volume_sum > 0.0 {
+        let average_prior = prior_cumulative.iter().sum::<f64>() / prior_cumulative.len() as f64;
+        (average_prior > 0.0).then_some(volume_sum / average_prior)
+    } else {
+        None
+    };
+
+    let opening_position = if price > opening_high {
+        "above-opening-range"
+    } else if price < opening_low {
+        "below-opening-range"
+    } else {
+        "inside-opening-range"
+    };
+    let momentum5_positive = momentum5.unwrap_or(0.0) > 0.0;
+    let momentum5_negative = momentum5.unwrap_or(0.0) < 0.0;
+    let trend = if price > opening_high && price > vwap && momentum5_positive {
+        "bullish-opening-range-breakout"
+    } else if price < opening_low && price < vwap && momentum5_negative {
+        "bearish-opening-range-breakdown"
+    } else if price > vwap && momentum5_positive {
+        "bullish-above-vwap"
+    } else if price < vwap && momentum5_negative {
+        "bearish-below-vwap"
+    } else {
+        "mixed-or-rangebound"
+    };
+
+    let now = Utc::now();
+    let now_eastern = now.with_timezone(&New_York);
+    let regular_session_now = now_eastern.weekday().num_days_from_monday() < 5
+        && now_eastern.time() >= regular_open
+        && now_eastern.time() < regular_close;
+    let data_age_minutes = (now - last.timestamp).num_minutes();
+    let market_open = regular_session_now && (0..=15).contains(&data_age_minutes);
+    let symbol = result
+        .pointer("/meta/symbol")
+        .and_then(|value| as_string(Some(value)))
+        .unwrap_or_else(|| context.theme.clone());
+    let timestamp = result
+        .pointer("/meta/regularMarketTime")
+        .and_then(|value| as_f64(Some(value)))
+        .and_then(|seconds| DateTime::from_timestamp(seconds as i64, 0))
+        .unwrap_or(last.timestamp);
+
+    let mut entity = entity_with_context(
+        format!("{symbol}-intraday"),
+        plugin_id,
+        context,
+        timestamp,
+        format!("{symbol} intraday momentum — {trend}"),
+    );
+    let mut properties = shared_correlation_properties(context);
+    properties.insert("symbol".into(), json!(symbol));
+    properties.insert("newsCategory".into(), json!("intraday-market-momentum"));
+    properties.insert("price".into(), json!(round_price(price)));
+    properties.insert(
+        "dayChangePct".into(),
+        percent_change(price, previous_close)
+            .map(round_price)
+            .map(Value::from)
+            .unwrap_or(Value::Null),
+    );
+    properties.insert("dayOpen".into(), json!(round_price(day_open)));
+    properties.insert("dayHigh".into(), json!(round_price(day_high)));
+    properties.insert("dayLow".into(), json!(round_price(day_low)));
+    properties.insert("previousClose".into(), json!(round_price(previous_close)));
+    properties.insert("vwap".into(), json!(round_price(vwap)));
+    properties.insert(
+        "vwapDeviationPct".into(),
+        percent_change(price, vwap)
+            .map(round_price)
+            .map(Value::from)
+            .unwrap_or(Value::Null),
+    );
+    properties.insert("openingRangeHigh".into(), json!(round_price(opening_high)));
+    properties.insert("openingRangeLow".into(), json!(round_price(opening_low)));
+    properties.insert("openingRangePosition".into(), json!(opening_position));
+    properties.insert(
+        "relativeVolumeVs5dSameTime".into(),
+        relative_volume
+            .map(round_price)
+            .map(Value::from)
+            .unwrap_or(Value::Null),
+    );
+    properties.insert(
+        "momentum5BarsPct".into(),
+        momentum5
+            .map(round_price)
+            .map(Value::from)
+            .unwrap_or(Value::Null),
+    );
+    properties.insert(
+        "momentum20BarsPct".into(),
+        momentum20
+            .map(round_price)
+            .map(Value::from)
+            .unwrap_or(Value::Null),
+    );
+    properties.insert(
+        "sma20Intraday".into(),
+        sma20
+            .map(round_price)
+            .map(Value::from)
+            .unwrap_or(Value::Null),
+    );
+    properties.insert(
+        "sma50Intraday".into(),
+        sma50
+            .map(round_price)
+            .map(Value::from)
+            .unwrap_or(Value::Null),
+    );
+    properties.insert("regularBarsToday".into(), json!(today.len()));
+    properties.insert("sessionVolume".into(), json!(volume_sum));
+    properties.insert("marketOpen".into(), json!(market_open));
+    properties.insert("dataAgeMinutes".into(), json!(data_age_minutes));
+    let key_levels: Vec<Value> = [
+        key_level(
+            "opening range resistance",
+            Some(opening_high),
+            "intraday-resistance",
+        ),
+        key_level(
+            "opening range support",
+            Some(opening_low),
+            "intraday-support",
+        ),
+        key_level("session high", Some(day_high), "intraday-resistance"),
+        key_level("session low", Some(day_low), "intraday-support"),
+        key_level("VWAP", Some(vwap), "intraday-pivot"),
+        key_level("previous close", Some(previous_close), "reference"),
+    ]
+    .into_iter()
+    .flatten()
+    .collect();
+    properties.insert("keyLevels".into(), json!(key_levels));
+    properties.insert("marketStructureAnalysis".into(), json!({
+        "alias": "MSA",
+        "trend": trend,
+        "openingRangePosition": opening_position,
+        "priceAboveVwap": price > vwap,
+        "momentum5BarsPct": momentum5,
+        "momentum20BarsPct": momentum20,
+        "relativeVolumeVs5dSameTime": relative_volume,
+        "method": "Derived from five days of regular-hours 5-minute bars: first-30-minute opening range, VWAP, same-time relative volume, intraday moving averages, and short-horizon momentum."
+    }));
+    entity.properties = properties;
+    vec![entity]
+}
+
 fn option_mid(contract: &Value) -> Option<f64> {
     let bid = as_f64(contract.get("bid")).unwrap_or(0.0);
     let ask = as_f64(contract.get("ask")).unwrap_or(0.0);
@@ -672,5 +1002,47 @@ mod tests {
                 .len()
                 >= 7
         );
+    }
+
+    #[test]
+    fn derives_intraday_opening_range_vwap_and_relative_volume() {
+        let mut timestamps = Vec::new();
+        let mut opens = Vec::new();
+        let mut highs = Vec::new();
+        let mut lows = Vec::new();
+        let mut closes = Vec::new();
+        let mut volumes = Vec::new();
+        for start in ["2026-11-27T14:30:00Z", "2026-11-30T14:30:00Z"] {
+            let start = DateTime::parse_from_rfc3339(start).unwrap().timestamp();
+            for index in 0..12 {
+                let price = if index < 6 {
+                    100.0 + index as f64 * 0.05
+                } else {
+                    100.5 + (index - 5) as f64 * 0.4
+                };
+                timestamps.push(json!(start + index * 300));
+                opens.push(json!(price - 0.03));
+                highs.push(json!(price + 0.12));
+                lows.push(json!(price - 0.12));
+                closes.push(json!(price));
+                volumes.push(json!(1000.0 + index as f64));
+            }
+        }
+        let payload = json!({"chart":{"result":[{"meta":{"symbol":"TEST","regularMarketPrice":103.2,"regularMarketTime":1795000000,"chartPreviousClose":99.8},"timestamp":timestamps,"indicators":{"quote":[{"open":opens,"high":highs,"low":lows,"close":closes,"volume":volumes}]}}]}});
+        let entities = parse_yahoo_intraday_momentum(&payload, "test.intraday", &context());
+        assert_eq!(entities.len(), 1);
+        let properties = &entities[0].properties;
+        assert_eq!(
+            properties["openingRangePosition"],
+            json!("above-opening-range")
+        );
+        assert_eq!(properties["previousClose"], json!(102.9));
+        assert!(properties["vwap"].as_f64().unwrap() > 100.0);
+        assert_eq!(properties["relativeVolumeVs5dSameTime"], json!(1.0));
+        assert!(properties["keyLevels"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .any(|level| level["name"] == "VWAP"));
     }
 }

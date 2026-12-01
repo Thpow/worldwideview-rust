@@ -398,11 +398,9 @@ fn impact_rules() -> Vec<ImpactRule> {
         ImpactRule {
             topic: "bank-credit",
             keywords: &[
-                "bank failure",
                 "credit spread",
-                "default",
-                "liquidity",
-                "regional bank",
+                "credit default",
+                "liquidity crunch",
                 "debt ceiling",
             ],
             assets: &["XLF", "HYG", "SPY"],

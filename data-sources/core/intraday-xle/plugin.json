@@ -1,0 +1,63 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "yahoo-intraday-momentum",
+    "headers": {
+      "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131 Safari/537.36"
+    },
+    "method": "GET",
+    "pollInterval": 300000,
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/XLE?range=6d&interval=5m"
+  },
+  "description": "Intraday tactical momentum for Energy Sector ETF: first-30-minute opening range, VWAP, same-time relative volume versus five days, 5/20-bar momentum, intraday moving averages, session high/low, and regular-hours data freshness derived from Yahoo Finance 5-minute bars.",
+  "format": "declarative",
+  "id": "earth.intraday-xle",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "XLE Energy Sector ETF Intraday Momentum",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 1
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "New York financial center",
+    "anchorLatitude": 40.706,
+    "anchorLongitude": -74.011,
+    "assetClass": "equity-sector",
+    "correlationKeywords": [
+      "XLE",
+      "intraday",
+      "vwap",
+      "opening-range",
+      "relative-volume",
+      "momentum"
+    ],
+    "generatedBy": "tools/generate_intraday_momentum_sources.py",
+    "homepage": "https://finance.yahoo.com/quote/XLE",
+    "license": "public Yahoo Finance chart API response",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.keylevels-energy-xle",
+      "earth.options-energy-xle"
+    ],
+    "theme": "intraday-market-momentum",
+    "updateStrategy": "poll"
+  }
+}

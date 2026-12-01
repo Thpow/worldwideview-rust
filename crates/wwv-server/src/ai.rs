@@ -530,25 +530,11 @@ fn impact_rules() -> Vec<ImpactRule> {
             weight: 2.0,
         },
         ImpactRule {
-            topic: "crop-shock",
-            keywords: &[
-                "crop failure",
-                "wheat",
-                "corn yield",
-                "soybean",
-                "food shortage",
-            ],
-            assets: &["DBA"],
-            sectors: &["agriculture"],
-            direction: 1,
-            weight: 2.2,
-        },
-        ImpactRule {
             topic: "metals-supply-shock",
             keywords: &[
                 "copper",
                 "lumber",
-                "commodity shortage",
+                "metal supply",
                 "mining strike",
                 "mine closure",
             ],

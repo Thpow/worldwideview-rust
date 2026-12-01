@@ -1,4 +1,4 @@
-# NVDA NVIDIA Intraday Momentum
+# NVDA Nvidia Intraday Momentum
 
 WorldWideView Rust data-source package for `earth.intraday-nvda`.
 

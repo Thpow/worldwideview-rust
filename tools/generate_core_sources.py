@@ -20,6 +20,11 @@ def slugify(value):
     return re.sub(r"[^a-z0-9]+", "-", value.lower()).strip("-")
 
 
+YAHOO_BROWSER_HEADERS = {
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131 Safari/537.36",
+}
+
+
 def manifest(id_, name, description, category, url, fmt, poll_ms, color, max_entities,
              mapping=None, headers=None, auth=None, requires=None, array_path=None,
              license_name="public/open data", homepage=None, trust="built-in", cluster_enabled=None):
@@ -29,6 +34,8 @@ def manifest(id_, name, description, category, url, fmt, poll_ms, color, max_ent
         "pollInterval": poll_ms,
         "format": fmt,
     }
+    if fmt.startswith("yahoo") and not headers:
+        headers = dict(YAHOO_BROWSER_HEADERS)
     if headers:
         data_source["headers"] = headers
     if auth:

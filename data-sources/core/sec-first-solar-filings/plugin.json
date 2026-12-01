@@ -1,0 +1,64 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "sec-company-filings",
+    "headers": {
+      "accept": "application/json",
+      "user-agent": "WorldWideView data integration contact@worldwideview.dev"
+    },
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.sec.gov/submissions/CIK0001274494.json"
+  },
+  "description": "Official SEC EDGAR corporate filings for FIRST SOLAR, INC. (FSLR): material 8-K events, annual/quarterly results, ownership disclosures, insider filings, offering documents, report dates, accession identifiers, and filing links for event-driven trading correlation.",
+  "format": "declarative",
+  "id": "earth.sec-first-solar-filings",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "SEC First Solar Corporate Filings",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 30
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Tempe solar center",
+    "anchorLatitude": 33.414,
+    "anchorLongitude": -111.943,
+    "assetClass": "energy-equity",
+    "correlationKeywords": [
+      "FSLR",
+      "First Solar",
+      "solar",
+      "renewable-energy",
+      "SEC"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.sec.gov/edgar/browse/?CIK=1274494&owner=exclude",
+    "license": "US SEC EDGAR public filing data",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.options-first-solar",
+      "earth.keylevels-first-solar",
+      "earth.sec-first-solar-fundamentals"
+    ],
+    "theme": "corporate-filings",
+    "updateStrategy": "poll"
+  }
+}

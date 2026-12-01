@@ -1,0 +1,64 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "sec-company-filings",
+    "headers": {
+      "accept": "application/json",
+      "user-agent": "WorldWideView data integration contact@worldwideview.dev"
+    },
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.sec.gov/submissions/CIK0001463101.json"
+  },
+  "description": "Official SEC EDGAR corporate filings for Enphase Energy, Inc. (ENPH): material 8-K events, annual/quarterly results, ownership disclosures, insider filings, offering documents, report dates, accession identifiers, and filing links for event-driven trading correlation.",
+  "format": "declarative",
+  "id": "earth.sec-enphase-filings",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "SEC Enphase Energy Corporate Filings",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 30
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Fremont solar-electronics center",
+    "anchorLatitude": 37.548,
+    "anchorLongitude": -121.988,
+    "assetClass": "energy-equity",
+    "correlationKeywords": [
+      "ENPH",
+      "Enphase Energy",
+      "solar",
+      "renewable-energy",
+      "SEC"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.sec.gov/edgar/browse/?CIK=1463101&owner=exclude",
+    "license": "US SEC EDGAR public filing data",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.options-enphase",
+      "earth.keylevels-enphase",
+      "earth.sec-enphase-fundamentals"
+    ],
+    "theme": "corporate-filings",
+    "updateStrategy": "poll"
+  }
+}

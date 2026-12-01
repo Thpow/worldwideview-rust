@@ -1,0 +1,64 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "sec-company-filings",
+    "headers": {
+      "accept": "application/json",
+      "user-agent": "WorldWideView data integration contact@worldwideview.dev"
+    },
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.sec.gov/submissions/CIK0001819994.json"
+  },
+  "description": "Official SEC EDGAR corporate filings for Rocket Lab Corp (RKLB): material 8-K events, annual/quarterly results, ownership disclosures, insider filings, offering documents, report dates, accession identifiers, and filing links for event-driven trading correlation.",
+  "format": "declarative",
+  "id": "earth.sec-rocket-lab-filings",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "SEC Rocket Lab Corporate Filings",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#c084fc",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/space.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 30
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Long Beach space-launch center",
+    "anchorLatitude": 33.77,
+    "anchorLongitude": -118.193,
+    "assetClass": "space-equity",
+    "correlationKeywords": [
+      "RKLB",
+      "Rocket Lab",
+      "space",
+      "launch-services",
+      "SEC"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.sec.gov/edgar/browse/?CIK=1819994&owner=exclude",
+    "license": "US SEC EDGAR public filing data",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.options-rocket-lab",
+      "earth.keylevels-rocket-lab",
+      "earth.sec-rocket-lab-fundamentals"
+    ],
+    "theme": "corporate-filings",
+    "updateStrategy": "poll"
+  }
+}

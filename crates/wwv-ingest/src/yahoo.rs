@@ -481,9 +481,6 @@ pub fn parse_yahoo_intraday_momentum(
     let Some((latest_date, today)) = by_day.iter().next_back() else {
         return vec![];
     };
-    if today.len() < 6 {
-        return vec![];
-    }
 
     let last = today.last().unwrap();
     let price = result
@@ -538,8 +535,9 @@ pub fn parse_yahoo_intraday_momentum(
     let momentum5 = closes
         .get(closes.len().saturating_sub(6))
         .and_then(|reference| percent_change(price, *reference));
-    let momentum20 = closes
-        .get(closes.len().saturating_sub(21))
+    let momentum20 = (closes.len() >= 21)
+        .then(|| closes.len() - 21)
+        .and_then(|index| closes.get(index))
         .and_then(|reference| percent_change(price, *reference));
 
     let prior_cumulative: Vec<f64> = by_day

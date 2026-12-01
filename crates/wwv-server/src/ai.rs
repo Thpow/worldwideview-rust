@@ -533,8 +533,9 @@ fn impact_rules() -> Vec<ImpactRule> {
             topic: "metals-supply-shock",
             keywords: &[
                 "copper shortage",
+                "shortage of copper",
                 "metal shortage",
-                "supply disruption",
+                "metal supply disruption",
                 "mining strike",
                 "mine closure",
             ],

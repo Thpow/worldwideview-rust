@@ -702,6 +702,269 @@ pub fn parse_yahoo_intraday_momentum(
     vec![entity]
 }
 
+/// Parse Yahoo premarket 5-minute chart data into a tactical pre-open momentum entity.
+///
+/// Regular-hours intraday structure is intentionally unavailable before 9:30 ET,
+/// so this adapter isolates the premarket session: gap versus prior close,
+/// premarket VWAP, high/low, volume, and short-horizon momentum.
+pub fn parse_yahoo_premarket_momentum(
+    payload: &Value,
+    plugin_id: &str,
+    context: &SourceContext,
+) -> Vec<GeoEntity> {
+    let Some(result) = payload
+        .pointer("/chart/result/0")
+        .filter(|value| value.is_object())
+    else {
+        return vec![];
+    };
+    let Some(quote) = result.pointer("/indicators/quote/0") else {
+        return vec![];
+    };
+    let empty = Vec::new();
+    let timestamps_raw = result
+        .get("timestamp")
+        .and_then(Value::as_array)
+        .unwrap_or(&empty);
+    let opens_raw = quote
+        .get("open")
+        .and_then(Value::as_array)
+        .unwrap_or(&empty);
+    let highs_raw = quote
+        .get("high")
+        .and_then(Value::as_array)
+        .unwrap_or(&empty);
+    let lows_raw = quote.get("low").and_then(Value::as_array).unwrap_or(&empty);
+    let closes_raw = quote
+        .get("close")
+        .and_then(Value::as_array)
+        .unwrap_or(&empty);
+    let volumes_raw = quote
+        .get("volume")
+        .and_then(Value::as_array)
+        .unwrap_or(&empty);
+    let premarket_open = chrono::NaiveTime::from_hms_opt(4, 0, 0).unwrap();
+    let regular_open = chrono::NaiveTime::from_hms_opt(9, 30, 0).unwrap();
+    let regular_close = chrono::NaiveTime::from_hms_opt(16, 0, 0).unwrap();
+    let mut bars = Vec::new();
+    let mut regular_closes_by_day: std::collections::BTreeMap<
+        chrono::NaiveDate,
+        std::collections::BTreeMap<i64, f64>,
+    > = Default::default();
+    for ((((timestamp, open), high), low), close_volume) in timestamps_raw
+        .iter()
+        .zip(opens_raw.iter())
+        .zip(highs_raw.iter())
+        .zip(lows_raw.iter())
+        .zip(closes_raw.iter().zip(volumes_raw.iter()))
+    {
+        let (close, volume) = close_volume;
+        let (Some(seconds), Some(open), Some(high), Some(low), Some(close)) = (
+            timestamp.as_i64(),
+            as_f64(Some(open)),
+            as_f64(Some(high)),
+            as_f64(Some(low)),
+            as_f64(Some(close)),
+        ) else {
+            continue;
+        };
+        let Some(timestamp) = DateTime::from_timestamp(seconds, 0) else {
+            continue;
+        };
+        let eastern = timestamp.with_timezone(&New_York);
+        let time = eastern.time();
+        if time >= regular_open && time < regular_close {
+            regular_closes_by_day
+                .entry(eastern.date_naive())
+                .or_default()
+                .insert(seconds, close);
+        }
+        if time < premarket_open || time >= regular_open {
+            continue;
+        }
+        bars.push(IntradayBar {
+            timestamp,
+            open,
+            high,
+            low,
+            close,
+            volume: as_f64(Some(volume)).unwrap_or(0.0),
+        });
+    }
+    if bars.is_empty() {
+        return vec![];
+    }
+    bars.sort_by_key(|bar| bar.timestamp);
+    bars.dedup_by_key(|bar| bar.timestamp);
+    let mut by_day: std::collections::BTreeMap<chrono::NaiveDate, Vec<IntradayBar>> =
+        Default::default();
+    for bar in bars {
+        by_day
+            .entry(bar.timestamp.with_timezone(&New_York).date_naive())
+            .or_default()
+            .push(bar);
+    }
+    let Some((today_date, today)) = by_day.iter().next_back() else {
+        return vec![];
+    };
+    // A multi-day chart can lack today's premarket bars entirely (data lag,
+    // holiday, pre-4am poll): without this guard the entity would report
+    // yesterday's session as if it were live.
+    if *today_date != Utc::now().with_timezone(&New_York).date_naive() {
+        return vec![];
+    }
+
+    let last = today.last().unwrap();
+    let price = last.close;
+    let session_open = today.first().map(|bar| bar.open).unwrap_or(last.open);
+    let derived_previous_close = regular_closes_by_day
+        .range(..*today_date)
+        .next_back()
+        .and_then(|(_, closes)| closes.iter().next_back().map(|(_, close)| *close));
+    let meta_previous_close = result
+        .pointer("/meta/chartPreviousClose")
+        .or_else(|| result.pointer("/meta/previousClose"))
+        .and_then(|value| as_f64(Some(value)));
+    let previous_close = derived_previous_close
+        .or(meta_previous_close)
+        .unwrap_or(session_open);
+    let session_high = today
+        .iter()
+        .map(|bar| bar.high)
+        .fold(f64::NEG_INFINITY, f64::max);
+    let session_low = today
+        .iter()
+        .map(|bar| bar.low)
+        .fold(f64::INFINITY, f64::min);
+    let volume_sum: f64 = today.iter().map(|bar| bar.volume).sum();
+    let typical_volume: f64 = today
+        .iter()
+        .map(|bar| ((bar.high + bar.low + bar.close) / 3.0) * bar.volume)
+        .sum();
+    let vwap = (volume_sum > 0.0).then(|| typical_volume / volume_sum);
+    let closes: Vec<f64> = today.iter().map(|bar| bar.close).collect();
+    // finding 5: a lookback that reaches past the first bar is not the
+    // labeled horizon — report unavailable instead of a shorter return
+    let momentum5 = (closes.len() >= 6)
+        .then(|| closes[closes.len() - 6])
+        .and_then(|reference| percent_change(price, reference));
+    let momentum20 = (closes.len() >= 21)
+        .then(|| closes[closes.len() - 21])
+        .and_then(|reference| percent_change(price, reference));
+    let change_pct = percent_change(price, previous_close);
+    let above_vwap = vwap.map_or_else(|| price >= session_open, |vwap| price >= vwap);
+    let trend = match (change_pct.unwrap_or(0.0), above_vwap) {
+        (change, true) if change >= 0.5 => "bullish-premarket-gap",
+        (change, false) if change <= -0.5 => "bearish-premarket-gap",
+        (change, true) if change > 0.0 => "bullish-premarket",
+        (change, false) if change < 0.0 => "bearish-premarket",
+        _ => "mixed-premarket",
+    };
+
+    let now = Utc::now();
+    let now_eastern = now.with_timezone(&New_York);
+    let weekday = now_eastern.weekday().num_days_from_monday() < 5;
+    let time = now_eastern.time();
+    let postmarket_close = chrono::NaiveTime::from_hms_opt(20, 0, 0).unwrap();
+    let session_state = if !weekday {
+        "closed"
+    } else if time >= premarket_open && time < regular_open {
+        "premarket"
+    } else if time >= regular_open && time < regular_close {
+        "regular"
+    } else if time >= regular_close && time < postmarket_close {
+        "postmarket"
+    } else {
+        "closed"
+    };
+    let data_age_minutes = (now - last.timestamp).num_minutes();
+    let symbol = result
+        .pointer("/meta/symbol")
+        .and_then(|value| as_string(Some(value)))
+        .unwrap_or_else(|| context.theme.clone());
+
+    let mut entity = entity_with_context(
+        format!("{symbol}-premarket"),
+        plugin_id,
+        context,
+        last.timestamp,
+        format!("{symbol} premarket momentum — {trend}"),
+    );
+    let mut properties = shared_correlation_properties(context);
+    properties.insert("symbol".into(), json!(symbol));
+    properties.insert("newsCategory".into(), json!("premarket-market-momentum"));
+    properties.insert("price".into(), json!(round_price(price)));
+    properties.insert("premarketPrice".into(), json!(round_price(price)));
+    properties.insert(
+        "premarketChangePct".into(),
+        change_pct
+            .map(round_price)
+            .map(Value::from)
+            .unwrap_or(Value::Null),
+    );
+    properties.insert("premarketOpen".into(), json!(round_price(session_open)));
+    properties.insert("premarketHigh".into(), json!(round_price(session_high)));
+    properties.insert("premarketLow".into(), json!(round_price(session_low)));
+    properties.insert("previousClose".into(), json!(round_price(previous_close)));
+    properties.insert(
+        "premarketVwap".into(),
+        vwap.map(round_price)
+            .map(Value::from)
+            .unwrap_or(Value::Null),
+    );
+    properties.insert(
+        "premarketVwapDeviationPct".into(),
+        vwap.and_then(|vwap| percent_change(price, vwap))
+            .map(round_price)
+            .map(Value::from)
+            .unwrap_or(Value::Null),
+    );
+    properties.insert(
+        "momentum5BarsPct".into(),
+        momentum5
+            .map(round_price)
+            .map(Value::from)
+            .unwrap_or(Value::Null),
+    );
+    properties.insert(
+        "momentum20BarsPct".into(),
+        momentum20
+            .map(round_price)
+            .map(Value::from)
+            .unwrap_or(Value::Null),
+    );
+    properties.insert("premarketBars".into(), json!(today.len()));
+    properties.insert("premarketVolume".into(), json!(volume_sum));
+    properties.insert("sessionState".into(), json!(session_state));
+    properties.insert("dataAgeMinutes".into(), json!(data_age_minutes));
+    let key_levels: Vec<Value> = [
+        key_level(
+            "premarket resistance",
+            Some(session_high),
+            "premarket-resistance",
+        ),
+        key_level("premarket support", Some(session_low), "premarket-support"),
+        key_level("premarket VWAP", vwap, "premarket-pivot"),
+        key_level("previous close", Some(previous_close), "reference"),
+    ]
+    .into_iter()
+    .flatten()
+    .collect();
+    properties.insert("keyLevels".into(), json!(key_levels));
+    properties.insert("marketStructureAnalysis".into(), json!({
+        "alias": "MSA",
+        "trend": trend,
+        "sessionState": session_state,
+        "priceAbovePremarketVwap": vwap.map(|_| above_vwap),
+        "premarketChangePct": change_pct,
+        "momentum5BarsPct": momentum5,
+        "momentum20BarsPct": momentum20,
+        "method": "Derived from current-day 4:00-9:30 ET Yahoo 5-minute bars: premarket gap versus prior close, premarket VWAP, high/low, volume, and short-horizon momentum."
+    }));
+    entity.properties = properties;
+    vec![entity]
+}
+
 fn option_mid(contract: &Value) -> Option<f64> {
     let bid = as_f64(contract.get("bid")).unwrap_or(0.0);
     let ask = as_f64(contract.get("ask")).unwrap_or(0.0);
@@ -1044,5 +1307,62 @@ mod tests {
             .unwrap()
             .iter()
             .any(|level| level["name"] == "VWAP"));
+    }
+    #[test]
+    fn derives_premarket_gap_vwap_and_levels() {
+        // timestamps must land in today's premarket window (ET) or the
+        // stale-session guard correctly drops the entity
+        let today_et = Utc::now().with_timezone(&New_York).date_naive();
+        let start = today_et
+            .and_hms_opt(4, 0, 0)
+            .unwrap()
+            .and_local_timezone(New_York)
+            .single()
+            .unwrap()
+            .timestamp();
+        let mut timestamps = Vec::new();
+        let mut opens = Vec::new();
+        let mut highs = Vec::new();
+        let mut lows = Vec::new();
+        let mut closes = Vec::new();
+        let mut volumes = Vec::new();
+        let prior_regular_close = (today_et - chrono::Duration::days(1))
+            .and_hms_opt(15, 55, 0)
+            .unwrap()
+            .and_local_timezone(New_York)
+            .single()
+            .unwrap()
+            .timestamp();
+        timestamps.push(json!(prior_regular_close));
+        opens.push(json!(99.9));
+        highs.push(json!(100.1));
+        lows.push(json!(99.8));
+        closes.push(json!(100.0));
+        volumes.push(json!(2000.0));
+        for index in 0..8 {
+            let price = 101.0 + index as f64 * 0.25;
+            timestamps.push(json!(start + index * 300));
+            opens.push(json!(price - 0.04));
+            highs.push(json!(price + 0.10));
+            lows.push(json!(price - 0.10));
+            closes.push(json!(price));
+            volumes.push(json!(1000.0 + index as f64));
+        }
+        let payload = json!({"chart":{"result":[{"meta":{"symbol":"TEST","regularMarketPrice":90.0,"chartPreviousClose":90.0,"previousClose":90.0},"timestamp":timestamps,"indicators":{"quote":[{"open":opens,"high":highs,"low":lows,"close":closes,"volume":volumes}]}}]}});
+        let entities = parse_yahoo_premarket_momentum(&payload, "test.premarket", &context());
+        assert_eq!(entities.len(), 1);
+        let properties = &entities[0].properties;
+        assert_eq!(properties["previousClose"], json!(100.0));
+        assert_eq!(properties["premarketPrice"], json!(102.75));
+        assert!(properties["premarketChangePct"].as_f64().unwrap() > 2.7);
+        assert_eq!(
+            properties["marketStructureAnalysis"]["trend"],
+            json!("bullish-premarket-gap")
+        );
+        assert!(properties["keyLevels"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .any(|level| level["name"] == "premarket VWAP"));
     }
 }

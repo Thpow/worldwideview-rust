@@ -148,6 +148,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     }
 
     state.spawn_seeder_health_collector();
+    wwv_server::alert_eval::spawn_alert_evaluator(state.clone());
     if std::env::var("WWV_DISABLE_AI_INTELLIGENCE").as_deref() != Ok("true") {
         spawn_ai_intelligence(state.clone());
         info!("AI-first market intelligence enabled");

@@ -57,6 +57,18 @@ pub struct NewsItem {
     pub impacted_sectors: Vec<String>,
     pub directional_score: f64,
     pub impact_score: f64,
+    /// Per-asset directional contribution, keyed by asset symbol. Roundup
+    /// items can cover topics with opposing directions (oil supply shock +
+    /// chip investigation); a single scalar nets them and then applies that
+    /// net-zero to every impacted asset. Falls back to directional_score
+    /// when absent.
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub asset_directions: BTreeMap<String, f64>,
+    /// True when the feed item carried no usable date — parse_feed stamps
+    /// such items with the poll time, which would keep them fresh forever
+    /// on every repoll. Aggregation skips them.
+    #[serde(default)]
+    pub undated: bool,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -296,6 +308,10 @@ struct ImpactRule {
     sectors: &'static [&'static str],
     direction: i8,
     weight: f64,
+    /// Equity-momentum themes where scandal/regulatory-risk headlines invert
+    /// the asset impact. Supply-side commodities stay false: sanctions/bans
+    /// on a producer REMOVE supply and are price-bullish, not bearish.
+    sentiment_flip: bool,
 }
 
 fn impact_rules() -> Vec<ImpactRule> {
@@ -314,6 +330,7 @@ fn impact_rules() -> Vec<ImpactRule> {
             sectors: &["energy"],
             direction: 1,
             weight: 3.0,
+            sentiment_flip: false,
         },
         ImpactRule {
             topic: "geopolitical-conflict",
@@ -330,6 +347,7 @@ fn impact_rules() -> Vec<ImpactRule> {
             sectors: &["defense", "precious-metals", "broad-market"],
             direction: 0,
             weight: 3.0,
+            sentiment_flip: false,
         },
         ImpactRule {
             topic: "shipping-disruption",
@@ -346,6 +364,7 @@ fn impact_rules() -> Vec<ImpactRule> {
             sectors: &["industrials", "airlines", "energy"],
             direction: 0,
             weight: 2.2,
+            sentiment_flip: false,
         },
         ImpactRule {
             topic: "fed-rates",
@@ -364,6 +383,7 @@ fn impact_rules() -> Vec<ImpactRule> {
             sectors: &["rates", "broad-market", "currency", "credit"],
             direction: 0,
             weight: 2.7,
+            sentiment_flip: false,
         },
         ImpactRule {
             topic: "ai-semiconductors",
@@ -380,6 +400,7 @@ fn impact_rules() -> Vec<ImpactRule> {
             sectors: &["semiconductors", "technology"],
             direction: 1,
             weight: 2.4,
+            sentiment_flip: true,
         },
         ImpactRule {
             topic: "china-trade",
@@ -394,6 +415,7 @@ fn impact_rules() -> Vec<ImpactRule> {
             sectors: &["semiconductors", "industrials", "technology"],
             direction: 0,
             weight: 2.3,
+            sentiment_flip: false,
         },
         ImpactRule {
             topic: "bank-credit",
@@ -407,6 +429,7 @@ fn impact_rules() -> Vec<ImpactRule> {
             sectors: &["financials", "credit", "broad-market"],
             direction: -1,
             weight: 2.5,
+            sentiment_flip: false,
         },
         ImpactRule {
             topic: "natural-disaster",
@@ -422,6 +445,7 @@ fn impact_rules() -> Vec<ImpactRule> {
             sectors: &["energy", "industrials", "broad-market"],
             direction: 0,
             weight: 2.0,
+            sentiment_flip: false,
         },
         ImpactRule {
             topic: "food-agriculture",
@@ -437,6 +461,7 @@ fn impact_rules() -> Vec<ImpactRule> {
             sectors: &["agriculture"],
             direction: 1,
             weight: 2.0,
+            sentiment_flip: false,
         },
         ImpactRule {
             topic: "health-pharma",
@@ -452,6 +477,7 @@ fn impact_rules() -> Vec<ImpactRule> {
             sectors: &["healthcare", "broad-market"],
             direction: 0,
             weight: 2.0,
+            sentiment_flip: false,
         },
         ImpactRule {
             topic: "ai-power-demand",
@@ -467,6 +493,7 @@ fn impact_rules() -> Vec<ImpactRule> {
             sectors: &["uranium", "utilities"],
             direction: 1,
             weight: 2.4,
+            sentiment_flip: true,
         },
         ImpactRule {
             topic: "semiconductor-cycle",
@@ -482,6 +509,7 @@ fn impact_rules() -> Vec<ImpactRule> {
             sectors: &["semiconductors", "technology"],
             direction: 0,
             weight: 2.6,
+            sentiment_flip: false,
         },
         ImpactRule {
             topic: "banking-stress",
@@ -497,6 +525,7 @@ fn impact_rules() -> Vec<ImpactRule> {
             sectors: &["regional-banks", "financials", "credit-ig"],
             direction: 0,
             weight: 2.8,
+            sentiment_flip: false,
         },
         ImpactRule {
             topic: "real-estate-rates",
@@ -511,6 +540,7 @@ fn impact_rules() -> Vec<ImpactRule> {
             sectors: &["real-estate", "regional-banks", "materials"],
             direction: 0,
             weight: 2.0,
+            sentiment_flip: false,
         },
         ImpactRule {
             topic: "consumer-spending",
@@ -526,6 +556,7 @@ fn impact_rules() -> Vec<ImpactRule> {
             sectors: &["consumer-discretionary", "consumer-staples", "broad-market"],
             direction: 0,
             weight: 2.0,
+            sentiment_flip: false,
         },
         ImpactRule {
             topic: "metals-supply-shock",
@@ -543,6 +574,7 @@ fn impact_rules() -> Vec<ImpactRule> {
             sectors: &["copper", "materials"],
             direction: 1,
             weight: 2.2,
+            sentiment_flip: false,
         },
         ImpactRule {
             topic: "inflation-hedging",
@@ -557,6 +589,7 @@ fn impact_rules() -> Vec<ImpactRule> {
             sectors: &["inflation-protected", "precious-metals"],
             direction: 0,
             weight: 2.3,
+            sentiment_flip: false,
         },
         ImpactRule {
             topic: "cybersecurity",
@@ -571,6 +604,7 @@ fn impact_rules() -> Vec<ImpactRule> {
             sectors: &["technology", "broad-market"],
             direction: 0,
             weight: 1.8,
+            sentiment_flip: false,
         },
     ]
 }
@@ -631,17 +665,159 @@ fn parse_date(value: Option<String>) -> Option<DateTime<Utc>> {
         .ok()
 }
 
+/// True when the text describes a risk event as favorably resolved.
+///
+/// Proximity- and clause-based rather than phrase enumeration: a resolution
+/// root counts only when no negation root appears in the same clause within
+/// ~40 characters before or ~20 after it. This structurally covers
+/// paraphrases ("denies motion to dismiss", "the dismissal was denied")
+/// while unrelated negations in other clauses ("refused to comment",
+/// plaintiffs having once "rejected the settlement") do not veto a genuine
+/// resolution — phrase-list approaches regress on every new paraphrase.
+fn text_resolves_risk(text: &str) -> bool {
+    const RESOLUTION_ROOTS: &[&str] = &[
+        "dismiss",
+        "acquit",
+        "exonerat",
+        "cleared of",
+        "charges dropped",
+        "wins dismissal",
+    ];
+    const NEGATION_ROOTS: &[&str] = &["refus", "deni", "deny", "reject", "fails to"];
+    // Abbreviations whose periods are not clause boundaries.
+    const ABBREVIATIONS: &[&str] = &[
+        "inc", "corp", "ltd", "llc", "plc", "co", "u.s", "u.k", "no", "vs", "mr", "dr", "st",
+    ];
+
+    fn floor_boundary(text: &str, mut idx: usize) -> usize {
+        while idx > 0 && !text.is_char_boundary(idx) {
+            idx -= 1;
+        }
+        idx
+    }
+    fn ceil_boundary(text: &str, mut idx: usize) -> usize {
+        while idx < text.len() && !text.is_char_boundary(idx) {
+            idx += 1;
+        }
+        idx
+    }
+    // Last clause-boundary punctuation in `window`, skipping abbreviation periods.
+    fn clause_boundary(window: &str) -> Option<usize> {
+        let mut search = window.len();
+        while let Some(pos) = window[..search].rfind(['.', ';', '!', '?', '\n']) {
+            if window.as_bytes()[pos] == b'.' && ABBREVIATIONS.contains(&word_before(window, pos)) {
+                search = pos;
+                continue;
+            }
+            return Some(pos);
+        }
+        None
+    }
+
+    for root in RESOLUTION_ROOTS {
+        let mut start = 0usize;
+        while let Some(pos) = text[start..].find(root) {
+            let abs = start + pos;
+            let before_start = floor_boundary(text, abs.saturating_sub(40));
+            let before_full = &text[before_start..abs];
+            let before = match clause_boundary(before_full) {
+                Some(boundary) => &before_full[boundary + 1..],
+                None => before_full,
+            };
+            let after_start = abs + root.len();
+            let after_end = ceil_boundary(text, (after_start + 20).min(text.len()));
+            let after_full = &text[after_start..after_end];
+            // Symmetric clause scope: a denial in the NEXT clause does not
+            // negate this clause's resolution.
+            let after = match after_full.find(['.', ';', '!', '?']) {
+                Some(boundary) if !before_is_abbreviation(after_full, boundary) => {
+                    &after_full[..boundary]
+                }
+                _ => after_full,
+            };
+            let negated = NEGATION_ROOTS
+                .iter()
+                .any(|neg| before.contains(neg) || after.contains(neg));
+            if !negated {
+                return true;
+            }
+            start = abs + root.len();
+        }
+    }
+    false
+}
+
+/// The alphanumeric word immediately before `pos`, or "" when the preceding
+/// character is non-alphanumeric. Char-boundary safe: byte offsets only ever
+/// advance by full characters, so multi-byte input (curly quotes, accents,
+/// emoji) cannot panic the slicing.
+fn word_before(text: &str, pos: usize) -> &str {
+    let mut word_start = 0;
+    let mut in_word = false;
+    for (i, c) in text[..pos].char_indices() {
+        if c.is_alphanumeric() {
+            if !in_word {
+                word_start = i;
+                in_word = true;
+            }
+        } else {
+            in_word = false;
+        }
+    }
+    if in_word {
+        &text[word_start..pos]
+    } else {
+        ""
+    }
+}
+
+fn before_is_abbreviation(text: &str, dot_pos: usize) -> bool {
+    const ABBREVIATIONS: &[&str] = &[
+        "inc", "corp", "ltd", "llc", "plc", "co", "u.s", "u.k", "no", "vs", "mr", "dr", "st",
+    ];
+    ABBREVIATIONS.contains(&word_before(text, dot_pos))
+}
+
 fn classify_news(
     source: &str,
     title: &str,
     summary: &str,
-) -> (Vec<String>, Vec<String>, Vec<String>, f64, f64) {
+) -> (
+    Vec<String>,
+    Vec<String>,
+    Vec<String>,
+    f64,
+    f64,
+    BTreeMap<String, f64>,
+) {
     let text = format!("{} {} {}", source, title, summary).to_lowercase();
     let mut topics = BTreeSet::new();
     let mut assets = BTreeSet::new();
     let mut sectors = BTreeSet::new();
     let mut directional = 0.0;
     let mut impact = 0.0;
+    const RISK_KEYWORDS: &[&str] = &[
+        "willful blindness",
+        "scandal",
+        "lawsuit",
+        "probe",
+        "investigation",
+        "compel",
+        "testify",
+        "fraud",
+        "indict",
+        "recall",
+        "downgrade",
+        "plunge",
+        "tumble",
+        "layoff",
+        "sec charges",
+        "export control",
+        "national security",
+    ];
+    let resolution = text_resolves_risk(&text);
+    let risk_tone = RISK_KEYWORDS.iter().any(|keyword| text.contains(keyword)) && !resolution;
+    let mut per_asset: BTreeMap<String, f64> = BTreeMap::new();
     for rule in impact_rules() {
         if rule.keywords.iter().any(|keyword| text.contains(keyword)) {
             topics.insert(rule.topic.to_owned());
@@ -651,7 +827,16 @@ fn classify_news(
             for sector in rule.sectors {
                 sectors.insert((*sector).to_owned());
             }
-            directional += f64::from(rule.direction) * rule.weight;
+            let direction = if risk_tone && rule.sentiment_flip {
+                -rule.direction
+            } else {
+                rule.direction
+            };
+            let contribution = f64::from(direction) * rule.weight;
+            directional += contribution;
+            for asset in rule.assets {
+                *per_asset.entry((*asset).to_owned()).or_insert(0.0) += contribution;
+            }
             impact += rule.weight;
         }
     }
@@ -661,6 +846,7 @@ fn classify_news(
         sectors.into_iter().collect(),
         directional,
         impact,
+        per_asset,
     )
 }
 
@@ -688,14 +874,22 @@ fn parse_feed(source: &str, xml: &str, limit: usize) -> Vec<NewsItem> {
                     .or_else(|| child.text().map(str::to_owned))
             })
             .unwrap_or_default();
-        let published_at = parse_date(child_text(
-            &node,
-            &["pubDate", "published", "updated", "date"],
-        ))
-        .unwrap_or_else(Utc::now);
+        // Try each date field in turn: an unparseable first field (e.g. a
+        // malformed pubDate) must not hide a valid later one (published).
+        let parsed_date = ["pubDate", "published", "updated", "date"]
+            .iter()
+            .find_map(|name| parse_date(child_text(&node, &[name])));
+        let undated = parsed_date.is_none();
+        let published_at = parsed_date.unwrap_or_else(Utc::now);
         let id = stable_hash(&format!("{source}|{title}|{link}"));
-        let (topics, impacted_assets, impacted_sectors, directional_score, impact_score) =
-            classify_news(source, &title, &summary);
+        let (
+            topics,
+            impacted_assets,
+            impacted_sectors,
+            directional_score,
+            impact_score,
+            asset_directions,
+        ) = classify_news(source, &title, &summary);
         items.push(NewsItem {
             id,
             source: source.into(),
@@ -708,6 +902,8 @@ fn parse_feed(source: &str, xml: &str, limit: usize) -> Vec<NewsItem> {
             impacted_sectors,
             directional_score,
             impact_score,
+            asset_directions,
+            undated,
         });
         if items.len() >= limit {
             break;
@@ -757,16 +953,30 @@ async fn fetch_news(client: &reqwest::Client) -> (Vec<NewsItem>, Vec<String>) {
         async move { fetch_feed(&client, source, url).await }
     }))
     .await;
-    let mut items = Vec::new();
+    let mut items: Vec<NewsItem> = Vec::new();
     let mut errors = Vec::new();
-    let mut seen = BTreeSet::new();
+    let mut seen: BTreeMap<String, usize> = BTreeMap::new();
     for result in results {
         match result {
             Ok(feed_items) => {
                 for item in feed_items {
                     let key = format!("{}|{}", item.source, item.title.to_lowercase());
-                    if seen.insert(key) {
-                        items.push(item);
+                    match seen.get(&key) {
+                        None => {
+                            seen.insert(key, items.len());
+                            items.push(item);
+                        }
+                        // A dated copy is strictly more useful than an undated
+                        // one (undated items are excluded from aggregation);
+                        // likewise prefer the newer copy on a genuine republish.
+                        Some(&index) => {
+                            let replace = (items[index].undated && !item.undated)
+                                || (items[index].undated == item.undated
+                                    && item.published_at > items[index].published_at);
+                            if replace {
+                                items[index] = item;
+                            }
+                        }
                     }
                 }
             }
@@ -1028,6 +1238,12 @@ fn build_signals(
     let mut aggregates: BTreeMap<String, AssetAggregate> = BTreeMap::new();
     for item in news {
         let age_hours = (Utc::now() - item.published_at).num_hours().max(0) as f64;
+        // Archived/republished wire items older than 72h carry a flat 0.4
+        // recency weight forever without this cutoff, permanently polluting
+        // aggregates with stale narratives.
+        if age_hours > 72.0 || item.undated {
+            continue;
+        }
         let recency = if age_hours <= 2.0 {
             1.0
         } else if age_hours <= 8.0 {
@@ -1039,7 +1255,12 @@ fn build_signals(
         };
         for asset in &item.impacted_assets {
             let aggregate = aggregates.entry(asset.clone()).or_default();
-            aggregate.signed_score += item.directional_score * recency;
+            let direction = item
+                .asset_directions
+                .get(asset)
+                .copied()
+                .unwrap_or(item.directional_score);
+            aggregate.signed_score += direction * recency;
             aggregate.volatility_score += item.impact_score.max(1.0) * recency;
             aggregate.evidence.push(item.clone());
             aggregate.topics.extend(item.topics.iter().cloned());
@@ -1272,6 +1493,50 @@ mod tests {
     use super::*;
 
     #[test]
+    fn risk_resolution_proximity_vectors() {
+        // Dismissed lawsuit: resolution, no risk flip
+        assert!(text_resolves_risk(
+            "court dismisses the nvidia fraud lawsuit in a blow to plaintiffs"
+        ));
+        // Ongoing denial: negation governs dismiss within the clause
+        assert!(!text_resolves_risk(
+            "judge denies motion to dismiss nvidia fraud lawsuit"
+        ));
+        assert!(!text_resolves_risk(
+            "judge denies the motion to dismiss the case"
+        ));
+        // Passive voice: negation follows the resolution root
+        assert!(!text_resolves_risk("the dismissal was denied by the judge"));
+        // Unrelated refusal in another clause must not veto the resolution
+        assert!(text_resolves_risk(
+            "court dismisses the lawsuit. nvidia refused to comment on the ruling"
+        ));
+        // Plaintiffs' past settlement rejection must not veto today's dismissal
+        assert!(text_resolves_risk(
+            "judge dismisses nvidia lawsuit; plaintiffs had previously rejected the settlement offer"
+        ));
+        // No resolution language at all
+        assert!(!text_resolves_risk(
+            "nvidia hit by shareholder lawsuit over chip exports"
+        ));
+        // Multi-byte UTF-8 near window edges must not panic
+        assert!(text_resolves_risk(
+            "court dismisses the lawsuit — nvidiâ's €urpean äffärs rally 🚀🚀🚀🚀🚀"
+        ));
+        let _ = text_resolves_risk("🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀 dismisses 🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀");
+        // Abbreviation periods are not clause boundaries
+        assert!(!text_resolves_risk(
+            "nvidia inc. denies motion to dismiss fraud lawsuit"
+        ));
+        // Multi-byte punctuation adjacent to dots must not panic word extraction
+        let _ = text_resolves_risk("court rules on “dismissal”. nvidia inc. denies everything");
+        // Denial in the NEXT clause does not negate this clause's resolution
+        assert!(text_resolves_risk(
+            "court dismisses the case. judge denies separate motion for sanctions"
+        ));
+    }
+
+    #[test]
     fn parses_rss_items() {
         let xml = r#"<?xml version="1.0"?><rss version="2.0"><channel><item><title>Oil rises after refinery disruption</title><link>https://example.com/oil</link><pubDate>Fri, 27 Nov 2026 12:00:00 GMT</pubDate><description>Crude markets react.</description></item></channel></rss>"#;
         let items = parse_feed("Test", xml, 5);
@@ -1294,6 +1559,8 @@ mod tests {
             impacted_sectors: vec!["energy".into()],
             directional_score: 3.0,
             impact_score: 3.0,
+            asset_directions: BTreeMap::new(),
+            undated: false,
         };
         let quote = MarketQuote {
             symbol: "USO".into(),

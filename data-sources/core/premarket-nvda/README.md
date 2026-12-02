@@ -1,4 +1,4 @@
-# NVDA NVIDIA Premarket Momentum
+# NVDA Nvidia Premarket Momentum
 
 WorldWideView Rust data-source package for `earth.premarket-nvda`.
 

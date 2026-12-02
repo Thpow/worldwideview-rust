@@ -791,10 +791,11 @@ pub fn parse_yahoo_premarket_momentum(
             volume: as_f64(Some(volume)).unwrap_or(0.0),
         });
     }
-    if bars.len() < 3 {
+    if bars.is_empty() {
         return vec![];
     }
     bars.sort_by_key(|bar| bar.timestamp);
+    bars.dedup_by_key(|bar| bar.timestamp);
     let mut by_day: std::collections::BTreeMap<chrono::NaiveDate, Vec<IntradayBar>> =
         Default::default();
     for bar in bars {
@@ -806,9 +807,6 @@ pub fn parse_yahoo_premarket_momentum(
     let Some((today_date, today)) = by_day.iter().next_back() else {
         return vec![];
     };
-    if today.len() < 3 {
-        return vec![];
-    }
 
     let last = today.last().unwrap();
     let price = last.close;
@@ -818,9 +816,8 @@ pub fn parse_yahoo_premarket_momentum(
         .next_back()
         .and_then(|(_, closes)| closes.iter().next_back().map(|(_, close)| *close));
     let meta_previous_close = result
-        .pointer("/meta/regularMarketPrice")
+        .pointer("/meta/chartPreviousClose")
         .or_else(|| result.pointer("/meta/previousClose"))
-        .or_else(|| result.pointer("/meta/chartPreviousClose"))
         .and_then(|value| as_f64(Some(value)));
     let previous_close = derived_previous_close
         .or(meta_previous_close)
@@ -838,20 +835,18 @@ pub fn parse_yahoo_premarket_momentum(
         .iter()
         .map(|bar| ((bar.high + bar.low + bar.close) / 3.0) * bar.volume)
         .sum();
-    let vwap = if volume_sum > 0.0 {
-        typical_volume / volume_sum
-    } else {
-        today.iter().map(|bar| bar.close).sum::<f64>() / today.len() as f64
-    };
+    let vwap = (volume_sum > 0.0).then(|| typical_volume / volume_sum);
     let closes: Vec<f64> = today.iter().map(|bar| bar.close).collect();
-    let momentum5 = closes
-        .get(closes.len().saturating_sub(6))
-        .and_then(|reference| percent_change(price, *reference));
-    let momentum20 = closes
-        .get(closes.len().saturating_sub(21))
-        .and_then(|reference| percent_change(price, *reference));
+    // finding 5: a lookback that reaches past the first bar is not the
+    // labeled horizon — report unavailable instead of a shorter return
+    let momentum5 = (closes.len() >= 6)
+        .then(|| closes[closes.len() - 6])
+        .and_then(|reference| percent_change(price, reference));
+    let momentum20 = (closes.len() >= 21)
+        .then(|| closes[closes.len() - 21])
+        .and_then(|reference| percent_change(price, reference));
     let change_pct = percent_change(price, previous_close);
-    let above_vwap = price >= vwap;
+    let above_vwap = vwap.map_or_else(|| price >= session_open, |vwap| price >= vwap);
     let trend = match (change_pct.unwrap_or(0.0), above_vwap) {
         (change, true) if change >= 0.5 => "bullish-premarket-gap",
         (change, false) if change <= -0.5 => "bearish-premarket-gap",
@@ -905,10 +900,15 @@ pub fn parse_yahoo_premarket_momentum(
     properties.insert("premarketHigh".into(), json!(round_price(session_high)));
     properties.insert("premarketLow".into(), json!(round_price(session_low)));
     properties.insert("previousClose".into(), json!(round_price(previous_close)));
-    properties.insert("premarketVwap".into(), json!(round_price(vwap)));
+    properties.insert(
+        "premarketVwap".into(),
+        vwap.map(round_price)
+            .map(Value::from)
+            .unwrap_or(Value::Null),
+    );
     properties.insert(
         "premarketVwapDeviationPct".into(),
-        percent_change(price, vwap)
+        vwap.and_then(|vwap| percent_change(price, vwap))
             .map(round_price)
             .map(Value::from)
             .unwrap_or(Value::Null),
@@ -938,7 +938,7 @@ pub fn parse_yahoo_premarket_momentum(
             "premarket-resistance",
         ),
         key_level("premarket support", Some(session_low), "premarket-support"),
-        key_level("premarket VWAP", Some(vwap), "premarket-pivot"),
+        key_level("premarket VWAP", vwap, "premarket-pivot"),
         key_level("previous close", Some(previous_close), "reference"),
     ]
     .into_iter()

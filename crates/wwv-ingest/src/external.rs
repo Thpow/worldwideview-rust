@@ -1942,7 +1942,11 @@ fn parser_for_manifest(manifest: &PluginManifest) -> Result<BytesParser, String>
 
     if matches!(
         format.as_str(),
-        "yahoo-news" | "yahoo-chart-levels" | "yahoo-intraday-momentum" | "yahoo-options"
+        "yahoo-news"
+            | "yahoo-chart-levels"
+            | "yahoo-intraday-momentum"
+            | "yahoo-premarket-momentum"
+            | "yahoo-options"
     ) {
         let context =
             context_from_metadata(manifest.source_metadata.as_ref()).ok_or_else(|| {

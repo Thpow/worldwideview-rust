@@ -665,6 +665,49 @@ fn parse_date(value: Option<String>) -> Option<DateTime<Utc>> {
         .ok()
 }
 
+/// True when the text describes a risk event as favorably resolved.
+///
+/// Proximity- and clause-based rather than phrase enumeration: a resolution
+/// root counts only when no negation root appears in the same clause within
+/// ~40 characters before or ~20 after it. This structurally covers
+/// paraphrases ("denies motion to dismiss", "the dismissal was denied")
+/// while unrelated negations in other clauses ("refused to comment",
+/// plaintiffs having once "rejected the settlement") do not veto a genuine
+/// resolution — phrase-list approaches regress on every new paraphrase.
+fn text_resolves_risk(text: &str) -> bool {
+    const RESOLUTION_ROOTS: &[&str] = &[
+        "dismiss",
+        "acquit",
+        "exonerat",
+        "cleared of",
+        "charges dropped",
+        "wins dismissal",
+    ];
+    const NEGATION_ROOTS: &[&str] = &["refus", "deni", "deny", "reject", "fails to"];
+    for root in RESOLUTION_ROOTS {
+        let mut start = 0usize;
+        while let Some(pos) = text[start..].find(root) {
+            let abs = start + pos;
+            let before_full = &text[abs.saturating_sub(40)..abs];
+            // Negation governs within a clause, not across punctuation.
+            let before = match before_full.rfind(['.', ';', '!', '?', '\n']) {
+                Some(boundary) => &before_full[boundary + 1..],
+                None => before_full,
+            };
+            let after_end = (abs + root.len() + 20).min(text.len());
+            let after = &text[abs + root.len()..after_end];
+            let negated = NEGATION_ROOTS
+                .iter()
+                .any(|neg| before.contains(neg) || after.contains(neg));
+            if !negated {
+                return true;
+            }
+            start = abs + root.len();
+        }
+    }
+    false
+}
+
 fn classify_news(
     source: &str,
     title: &str,
@@ -702,39 +745,7 @@ fn classify_news(
         "export control",
         "national security",
     ];
-    // Resolution language ("lawsuit dismissed", "charges dropped") means the
-    // risk event ended favorably — presence of a risk keyword alone must not
-    // flip the direction.
-    const RESOLUTION_KEYWORDS: &[&str] = &[
-        "dismiss",
-        "acquit",
-        "exonerat",
-        "cleared of",
-        "charges dropped",
-        "wins dismissal",
-    ];
-    // "Refuses to dismiss" / "denied the motion" are not resolutions — the
-    // risk event continues. Negations veto the resolution exception.
-    // Phrase-level, not bare substrings: "refused to comment" is not a
-    // refusal to dismiss. The negation must govern the resolution act itself.
-    const NEGATION_KEYWORDS: &[&str] = &[
-        "refuses to dismiss",
-        "refused to dismiss",
-        "refusing to dismiss",
-        "denied the motion",
-        "denies the motion",
-        "motion denied",
-        "denied dismissal",
-        "rejects the settlement",
-        "rejected the settlement",
-        "fails to win dismissal",
-    ];
-    let resolution = RESOLUTION_KEYWORDS
-        .iter()
-        .any(|keyword| text.contains(keyword))
-        && !NEGATION_KEYWORDS
-            .iter()
-            .any(|keyword| text.contains(keyword));
+    let resolution = text_resolves_risk(&text);
     let risk_tone = RISK_KEYWORDS.iter().any(|keyword| text.contains(keyword)) && !resolution;
     let mut per_asset: BTreeMap<String, f64> = BTreeMap::new();
     for rule in impact_rules() {
@@ -1410,6 +1421,35 @@ pub fn spawn_ai_intelligence(state: AppState) {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn risk_resolution_proximity_vectors() {
+        // Dismissed lawsuit: resolution, no risk flip
+        assert!(text_resolves_risk(
+            "court dismisses the nvidia fraud lawsuit in a blow to plaintiffs"
+        ));
+        // Ongoing denial: negation governs dismiss within the clause
+        assert!(!text_resolves_risk(
+            "judge denies motion to dismiss nvidia fraud lawsuit"
+        ));
+        assert!(!text_resolves_risk(
+            "judge denies the motion to dismiss the case"
+        ));
+        // Passive voice: negation follows the resolution root
+        assert!(!text_resolves_risk("the dismissal was denied by the judge"));
+        // Unrelated refusal in another clause must not veto the resolution
+        assert!(text_resolves_risk(
+            "court dismisses the lawsuit. nvidia refused to comment on the ruling"
+        ));
+        // Plaintiffs' past settlement rejection must not veto today's dismissal
+        assert!(text_resolves_risk(
+            "judge dismisses nvidia lawsuit; plaintiffs had previously rejected the settlement offer"
+        ));
+        // No resolution language at all
+        assert!(!text_resolves_risk(
+            "nvidia hit by shareholder lawsuit over chip exports"
+        ));
+    }
 
     #[test]
     fn parses_rss_items() {

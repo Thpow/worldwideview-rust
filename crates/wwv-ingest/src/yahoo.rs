@@ -807,6 +807,12 @@ pub fn parse_yahoo_premarket_momentum(
     let Some((today_date, today)) = by_day.iter().next_back() else {
         return vec![];
     };
+    // A multi-day chart can lack today's premarket bars entirely (data lag,
+    // holiday, pre-4am poll): without this guard the entity would report
+    // yesterday's session as if it were live.
+    if *today_date != Utc::now().with_timezone(&New_York).date_naive() {
+        return vec![];
+    }
 
     let last = today.last().unwrap();
     let price = last.close;
@@ -949,7 +955,7 @@ pub fn parse_yahoo_premarket_momentum(
         "alias": "MSA",
         "trend": trend,
         "sessionState": session_state,
-        "priceAbovePremarketVwap": above_vwap,
+        "priceAbovePremarketVwap": vwap.map(|_| above_vwap),
         "premarketChangePct": change_pct,
         "momentum5BarsPct": momentum5,
         "momentum20BarsPct": momentum20,
@@ -1304,7 +1310,14 @@ mod tests {
     }
     #[test]
     fn derives_premarket_gap_vwap_and_levels() {
-        let start = DateTime::parse_from_rfc3339("2026-12-01T09:00:00Z")
+        // timestamps must land in today's premarket window (ET) or the
+        // stale-session guard correctly drops the entity
+        let today_et = Utc::now().with_timezone(&New_York).date_naive();
+        let start = today_et
+            .and_hms_opt(4, 0, 0)
+            .unwrap()
+            .and_local_timezone(New_York)
+            .single()
             .unwrap()
             .timestamp();
         let mut timestamps = Vec::new();
@@ -1313,7 +1326,11 @@ mod tests {
         let mut lows = Vec::new();
         let mut closes = Vec::new();
         let mut volumes = Vec::new();
-        let prior_regular_close = DateTime::parse_from_rfc3339("2026-11-30T20:55:00Z")
+        let prior_regular_close = (today_et - chrono::Duration::days(1))
+            .and_hms_opt(15, 55, 0)
+            .unwrap()
+            .and_local_timezone(New_York)
+            .single()
             .unwrap()
             .timestamp();
         timestamps.push(json!(prior_regular_close));

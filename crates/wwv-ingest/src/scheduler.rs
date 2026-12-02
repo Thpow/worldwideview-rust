@@ -3,7 +3,6 @@ use std::collections::hash_map::DefaultHasher;
 use std::hash::{Hash, Hasher};
 use std::sync::Arc;
 use std::time::Duration;
-use tokio::sync::Semaphore;
 use tokio::task::JoinHandle;
 use tracing::{error, info};
 use wwv_core::{DataBus, EntityStore, LayerEvent, SeederHealth};
@@ -42,7 +41,6 @@ pub fn spawn_source_polling(
     registration: SourceRegistration,
     store: EntityStore,
     bus: DataBus,
-    fetch_permits: Arc<Semaphore>,
 ) -> JoinHandle<()> {
     tokio::spawn(async move {
         let layer_id = registration.source.layer_id().to_owned();
@@ -62,9 +60,11 @@ pub fn spawn_source_polling(
         let mut interval = tokio::time::interval(registration.interval);
         loop {
             interval.tick().await;
-            let permit = fetch_permits.clone().acquire_owned().await;
+            // no scheduler-level permit here: concurrency bounding lives at
+            // the HTTP layer (support::fetch_concurrency_permits) so permits
+            // are held only during transfers, never during host-rate waits —
+            // holding them here starved unrelated hosts behind same-host queues.
             let result = registration.source.fetch_entities().await;
-            drop(permit);
             match result {
                 Ok(entities) => {
                     let count = entities.len();
@@ -113,23 +113,10 @@ impl IngestScheduler {
     }
 
     pub fn start(self, store: EntityStore, bus: DataBus) -> Vec<JoinHandle<()>> {
-        let concurrency = std::env::var("WWV_INGEST_CONCURRENCY")
-            .ok()
-            .and_then(|value| value.parse::<usize>().ok())
-            .filter(|value| *value > 0)
-            .unwrap_or(8);
-        let fetch_permits = Arc::new(Semaphore::new(concurrency));
         self.registrations
             .into_iter()
             .filter(|registration| registration.enabled)
-            .map(|registration| {
-                spawn_source_polling(
-                    registration,
-                    store.clone(),
-                    bus.clone(),
-                    fetch_permits.clone(),
-                )
-            })
+            .map(|registration| spawn_source_polling(registration, store.clone(), bus.clone()))
             .collect()
     }
 }

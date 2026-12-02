@@ -169,7 +169,6 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
             ),
             state.store.clone(),
             state.bus.clone(),
-            std::sync::Arc::new(tokio::sync::Semaphore::new(1)),
         );
         info!(count, "synthetic load-test polling started");
     }

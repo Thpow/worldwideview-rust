@@ -108,6 +108,74 @@ fn yahoo_crumb_cache() -> &'static tokio::sync::Mutex<Option<String>> {
     CACHE.get_or_init(|| tokio::sync::Mutex::new(None))
 }
 
+/// Shared per-host rate limiter: every external fetch flows through here so
+/// dozens of same-host sources (the 2026-12-01 Yahoo 429 blackout) cannot
+/// burst a single upstream. Slots are reserved in-order under the lock, so
+/// concurrent pollers serialize at the configured minimum interval per host.
+fn host_rate_limiter(
+) -> &'static tokio::sync::Mutex<std::collections::BTreeMap<String, tokio::time::Instant>> {
+    static LIMITER: OnceLock<
+        tokio::sync::Mutex<std::collections::BTreeMap<String, tokio::time::Instant>>,
+    > = OnceLock::new();
+    LIMITER.get_or_init(|| tokio::sync::Mutex::new(std::collections::BTreeMap::new()))
+}
+
+fn host_rate_interval() -> std::time::Duration {
+    std::time::Duration::from_millis(
+        std::env::var("WWV_INGEST_HOST_MIN_INTERVAL_MS")
+            .ok()
+            .and_then(|value| value.parse::<u64>().ok())
+            .unwrap_or(500),
+    )
+}
+
+/// Global bound on simultaneous in-flight HTTP requests across all sources.
+/// Lives at the fetch layer (not the scheduler) so permits are only held
+/// during actual transfers — never while a poller waits for its host slot,
+/// which would starve unrelated hosts (review finding).
+/// Acquire a global fetch permit for non-`HttpSource` native feeds
+/// (ISS, USGS) that use their own clients — they count against the same
+/// concurrency cap as every other ingestion transfer.
+pub async fn acquire_fetch_permit() -> Option<tokio::sync::OwnedSemaphorePermit> {
+    fetch_concurrency_permits()
+        .clone()
+        .acquire_owned()
+        .await
+        .ok()
+}
+
+fn fetch_concurrency_permits() -> &'static std::sync::Arc<tokio::sync::Semaphore> {
+    static PERMITS: OnceLock<std::sync::Arc<tokio::sync::Semaphore>> = OnceLock::new();
+    PERMITS.get_or_init(|| {
+        let concurrency = std::env::var("WWV_INGEST_CONCURRENCY")
+            .ok()
+            .and_then(|value| value.parse::<usize>().ok())
+            .filter(|value| *value > 0)
+            .unwrap_or(8);
+        std::sync::Arc::new(tokio::sync::Semaphore::new(concurrency))
+    })
+}
+
+async fn wait_for_host_slot(url: &str) {
+    let Some(host) = url::Url::parse(url)
+        .ok()
+        .and_then(|parsed| parsed.host_str().map(str::to_owned))
+    else {
+        return;
+    };
+    let interval = host_rate_interval();
+    let mut slots = host_rate_limiter().lock().await;
+    let now = tokio::time::Instant::now();
+    let entry = slots.entry(host).or_insert(now);
+    let earliest = (*entry).max(now);
+    *entry = earliest + interval;
+    let wait = earliest.saturating_duration_since(now);
+    drop(slots);
+    if !wait.is_zero() {
+        tokio::time::sleep(wait).await;
+    }
+}
+
 impl HttpSource {
     pub fn new(url: impl Into<String>, manifest: PluginManifest, parser: BytesParser) -> Self {
         Self {
@@ -153,15 +221,53 @@ impl HttpSource {
         }
     }
 
-    async fn fetch_bytes(&self, url: &str) -> Result<Vec<u8>, IngestError> {
+    /// Every request goes through here: the per-host slot comes first, then
+    /// the global concurrency permit is held for the whole transfer — the
+    /// caller keeps the returned permit guard alive until the response body
+    /// is fully consumed, so downloads count against the concurrency cap.
+    ///
+    /// Source-configured headers (which may carry credentials like API keys)
+    /// are attached ONLY when the target host matches the source's own
+    /// configured host — auxiliary fetches to other hosts (warmup endpoints,
+    /// companion APIs) must never receive them.
+    async fn send_rate_limited(
+        &self,
+        url: &str,
+        extra_headers: &[(&str, &str)],
+    ) -> Result<(reqwest::Response, tokio::sync::OwnedSemaphorePermit), IngestError> {
+        wait_for_host_slot(url).await;
         let mut request = self.client.get(url);
-        for (name, value) in &self.headers {
-            request = request.header(name, value);
+        let source_host = reqwest::Url::parse(render_url_template(&self.url).as_ref())
+            .ok()
+            .and_then(|parsed| parsed.host_str().map(str::to_string));
+        let target_host = reqwest::Url::parse(url)
+            .ok()
+            .and_then(|parsed| parsed.host_str().map(str::to_string));
+        if source_host.is_some() && source_host == target_host {
+            for (name, value) in &self.headers {
+                request = request.header(name, value);
+            }
         }
-        Ok(request
+        for (name, value) in extra_headers {
+            request = request.header(*name, *value);
+        }
+        let permit = fetch_concurrency_permits()
+            .clone()
+            .acquire_owned()
+            .await
+            .map_err(|_| {
+                IngestError::Malformed("fetch concurrency semaphore closed".to_string())
+            })?;
+        let response = request
             .send()
             .await
-            .map_err(|error| self.http_error(error))?
+            .map_err(|error| self.http_error(error))?;
+        Ok((response, permit))
+    }
+
+    async fn fetch_bytes(&self, url: &str) -> Result<Vec<u8>, IngestError> {
+        let (response, _permit) = self.send_rate_limited(url, &[]).await?;
+        Ok(response
             .error_for_status()
             .map_err(|error| self.http_error(error))?
             .bytes()
@@ -180,14 +286,7 @@ impl HttpSource {
 
     async fn fetch_bytes_respecting_retry_after(&self, url: &str) -> Result<Vec<u8>, IngestError> {
         for attempt in 0..3 {
-            let mut request = self.client.get(url);
-            for (name, value) in &self.headers {
-                request = request.header(name, value);
-            }
-            let response = request
-                .send()
-                .await
-                .map_err(|error| self.http_error(error))?;
+            let (response, _permit) = self.send_rate_limited(url, &[]).await?;
             if response.status() == reqwest::StatusCode::TOO_MANY_REQUESTS && attempt < 2 {
                 let wait_seconds = response
                     .headers()
@@ -485,21 +584,25 @@ impl HttpSource {
     async fn fetch_isone_csv_bytes(&self) -> Result<Vec<u8>, IngestError> {
         // ISO-NE's report download endpoint returns 403 unless the anonymous
         // load-balancer/session cookies issued by the public reports page are sent.
-        let response = self
-            .client
-            .get("https://www.iso-ne.com/isoexpress/web/reports/pricing")
-            .send()
-            .await?
-            .error_for_status()?;
-        let cookies = response
-            .headers()
-            .get_all(reqwest::header::SET_COOKIE)
-            .iter()
-            .filter_map(|value| value.to_str().ok())
-            .filter_map(|value| value.split(';').next())
-            .filter(|value| !value.trim().is_empty())
-            .collect::<Vec<_>>()
-            .join("; ");
+        // warmup inside a scope: response AND its permit drop before the CSV
+        // fetch acquires a permit of its own — otherwise concurrency=1 deadlocks
+        let cookies = {
+            let (response, _permit) = self
+                .send_rate_limited("https://www.iso-ne.com/isoexpress/web/reports/pricing", &[])
+                .await?;
+            let response = response
+                .error_for_status()
+                .map_err(|error| self.http_error(error))?;
+            response
+                .headers()
+                .get_all(reqwest::header::SET_COOKIE)
+                .iter()
+                .filter_map(|value| value.to_str().ok())
+                .filter_map(|value| value.split(';').next())
+                .filter(|value| !value.trim().is_empty())
+                .collect::<Vec<_>>()
+                .join("; ")
+        };
         let mut request = self.client.get(render_url_template(&self.url).as_ref());
         for (name, value) in &self.headers {
             request = request.header(name, value);
@@ -507,9 +610,17 @@ impl HttpSource {
         if !cookies.is_empty() {
             request = request.header(reqwest::header::COOKIE, cookies);
         }
-        Ok(request
-            .send()
+        // built manually above (cookie injection), but still rate-limited
+        wait_for_host_slot(render_url_template(&self.url).as_ref()).await;
+        let _permit = fetch_concurrency_permits()
+            .clone()
+            .acquire_owned()
             .await
+            .map_err(|_| {
+                IngestError::Malformed("fetch concurrency semaphore closed".to_string())
+            })?;
+        let send_result = request.send().await;
+        Ok(send_result
             .map_err(|error| self.http_error(error))?
             .error_for_status()
             .map_err(|error| self.http_error(error))?
@@ -545,22 +656,16 @@ impl HttpSource {
             // Yahoo sets the required consent cookies even though fc.yahoo.com itself
             // returns a 404 response body, so intentionally do not error-for-status here.
             let _ = self
-                .client
-                .get("https://fc.yahoo.com")
-                .header("user-agent", "Mozilla/5.0")
-                .send()
+                .send_rate_limited("https://fc.yahoo.com", &[("user-agent", "Mozilla/5.0")])
                 .await;
             let mut last_error = None;
             for host in ["query1.finance.yahoo.com", "query2.finance.yahoo.com"] {
                 let url = format!("https://{host}/v1/test/getcrumb");
                 let result = self
-                    .client
-                    .get(&url)
-                    .header("user-agent", "Mozilla/5.0")
-                    .send()
+                    .send_rate_limited(&url, &[("user-agent", "Mozilla/5.0")])
                     .await;
                 match result {
-                    Ok(response) if response.status().is_success() => {
+                    Ok((response, _permit)) if response.status().is_success() => {
                         let crumb = response
                             .text()
                             .await
@@ -572,7 +677,7 @@ impl HttpSource {
                             break;
                         }
                     }
-                    Ok(response) => {
+                    Ok((response, _permit)) => {
                         last_error = Some(format!("{} returned {}", url, response.status()));
                     }
                     Err(error) => last_error = Some(error.to_string()),
@@ -831,13 +936,15 @@ impl EntitySource for HttpSource {
             let global = self
                 .fetch_bytes(render_url_template(&self.url).as_ref())
                 .await?;
-            let fear_greed = shared_http_client()
-                .get("https://api.alternative.me/fng/?limit=10")
-                .send()
-                .await?
-                .error_for_status()?
+            let (fng_response, _permit) = self
+                .send_rate_limited("https://api.alternative.me/fng/?limit=10", &[])
+                .await?;
+            let fear_greed = fng_response
+                .error_for_status()
+                .map_err(|error| self.http_error(error))?
                 .bytes()
-                .await?
+                .await
+                .map_err(|error| self.http_error(error))?
                 .to_vec();
             let global: Value = serde_json::from_slice(&global).map_err(|error| {
                 IngestError::Malformed(format!("invalid CoinGecko global JSON: {error}"))
@@ -1786,6 +1893,46 @@ pub fn parser_error(error: impl std::fmt::Display) -> IngestError {
 
 #[cfg(test)]
 mod tests {
+
+    #[tokio::test]
+    async fn host_rate_limiter_spaces_same_host_requests() {
+        // unique host per test run — the limiter registry is process-wide
+        let host = format!(
+            "rate-limit-test-{}.example.com",
+            std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)
+                .unwrap()
+                .as_nanos()
+        );
+        let url = format!("https://{host}/feed");
+        let started = tokio::time::Instant::now();
+        wait_for_host_slot(&url).await;
+        wait_for_host_slot(&url).await;
+        wait_for_host_slot(&url).await;
+        let elapsed = started.elapsed();
+        // three sequential slots at the default 500ms spacing must take >= 1s
+        assert!(
+            elapsed >= std::time::Duration::from_millis(900),
+            "same-host slots were not serialized: {elapsed:?}"
+        );
+    }
+
+    #[tokio::test]
+    async fn host_rate_limiter_does_not_couple_distinct_hosts() {
+        let nonce = std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .unwrap()
+            .as_nanos();
+        let first = format!("https://host-a-{nonce}.example.com/feed");
+        let second = format!("https://host-b-{nonce}.example.com/feed");
+        let started = tokio::time::Instant::now();
+        wait_for_host_slot(&first).await;
+        wait_for_host_slot(&second).await;
+        assert!(
+            started.elapsed() < std::time::Duration::from_millis(450),
+            "distinct hosts must not wait on each other"
+        );
+    }
     use super::*;
     use serde_json::json;
 

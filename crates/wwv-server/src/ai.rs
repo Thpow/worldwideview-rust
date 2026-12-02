@@ -669,7 +669,14 @@ fn classify_news(
     source: &str,
     title: &str,
     summary: &str,
-) -> (Vec<String>, Vec<String>, Vec<String>, f64, f64, BTreeMap<String, f64>) {
+) -> (
+    Vec<String>,
+    Vec<String>,
+    Vec<String>,
+    f64,
+    f64,
+    BTreeMap<String, f64>,
+) {
     let text = format!("{} {} {}", source, title, summary).to_lowercase();
     let mut topics = BTreeSet::new();
     let mut assets = BTreeSet::new();
@@ -706,10 +713,16 @@ fn classify_news(
         "charges dropped",
         "wins dismissal",
     ];
-    let risk_tone = RISK_KEYWORDS.iter().any(|keyword| text.contains(keyword))
-        && !RESOLUTION_KEYWORDS
+    // "Refuses to dismiss" / "denied the motion" are not resolutions — the
+    // risk event continues. Negations veto the resolution exception.
+    const NEGATION_KEYWORDS: &[&str] = &["refus", "denied", "denies", "rejects", "fails to"];
+    let resolution = RESOLUTION_KEYWORDS
+        .iter()
+        .any(|keyword| text.contains(keyword))
+        && !NEGATION_KEYWORDS
             .iter()
             .any(|keyword| text.contains(keyword));
+    let risk_tone = RISK_KEYWORDS.iter().any(|keyword| text.contains(keyword)) && !resolution;
     let mut per_asset: BTreeMap<String, f64> = BTreeMap::new();
     for rule in impact_rules() {
         if rule.keywords.iter().any(|keyword| text.contains(keyword)) {
@@ -767,15 +780,22 @@ fn parse_feed(source: &str, xml: &str, limit: usize) -> Vec<NewsItem> {
                     .or_else(|| child.text().map(str::to_owned))
             })
             .unwrap_or_default();
-        let parsed_date = parse_date(child_text(
-            &node,
-            &["pubDate", "published", "updated", "date"],
-        ));
+        // Try each date field in turn: an unparseable first field (e.g. a
+        // malformed pubDate) must not hide a valid later one (published).
+        let parsed_date = ["pubDate", "published", "updated", "date"]
+            .iter()
+            .find_map(|name| parse_date(child_text(&node, &[name])));
         let undated = parsed_date.is_none();
         let published_at = parsed_date.unwrap_or_else(Utc::now);
         let id = stable_hash(&format!("{source}|{title}|{link}"));
-        let (topics, impacted_assets, impacted_sectors, directional_score, impact_score, asset_directions) =
-            classify_news(source, &title, &summary);
+        let (
+            topics,
+            impacted_assets,
+            impacted_sectors,
+            directional_score,
+            impact_score,
+            asset_directions,
+        ) = classify_news(source, &title, &summary);
         items.push(NewsItem {
             id,
             source: source.into(),
@@ -839,16 +859,30 @@ async fn fetch_news(client: &reqwest::Client) -> (Vec<NewsItem>, Vec<String>) {
         async move { fetch_feed(&client, source, url).await }
     }))
     .await;
-    let mut items = Vec::new();
+    let mut items: Vec<NewsItem> = Vec::new();
     let mut errors = Vec::new();
-    let mut seen = BTreeSet::new();
+    let mut seen: BTreeMap<String, usize> = BTreeMap::new();
     for result in results {
         match result {
             Ok(feed_items) => {
                 for item in feed_items {
                     let key = format!("{}|{}", item.source, item.title.to_lowercase());
-                    if seen.insert(key) {
-                        items.push(item);
+                    match seen.get(&key) {
+                        None => {
+                            seen.insert(key, items.len());
+                            items.push(item);
+                        }
+                        // A dated copy is strictly more useful than an undated
+                        // one (undated items are excluded from aggregation);
+                        // likewise prefer the newer copy on a genuine republish.
+                        Some(&index) => {
+                            let replace = (items[index].undated && !item.undated)
+                                || (items[index].undated == item.undated
+                                    && item.published_at > items[index].published_at);
+                            if replace {
+                                items[index] = item;
+                            }
+                        }
                     }
                 }
             }

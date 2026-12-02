@@ -1,9 +1,7 @@
 use crate::state::AppState;
 use chrono::{Datelike, Timelike};
 use serde_json::Value;
-use wwv_persistence::{
-    create_alert_event, list_enabled_alert_rules, recent_alert_event_exists,
-};
+use wwv_persistence::{create_alert_event, list_enabled_alert_rules, recent_alert_event_exists};
 
 const DEFAULT_EVAL_SECONDS: u64 = 30;
 const DEDUPE_WINDOW_SECS: i64 = 1800;
@@ -39,7 +37,10 @@ fn compare_op(op: &str, actual: &Value, expected: &Value) -> bool {
     }
 }
 
-fn lookup_field<'a>(properties: &'a serde_json::Map<String, Value>, field: &str) -> Option<&'a Value> {
+fn lookup_field<'a>(
+    properties: &'a serde_json::Map<String, Value>,
+    field: &str,
+) -> Option<&'a Value> {
     if let Some(value) = properties.get(field) {
         return Some(value);
     }
@@ -57,7 +58,10 @@ fn within_active_window(condition: &Value) -> bool {
     let Some(window) = condition.get("activeWindowEt") else {
         return true;
     };
-    let (Some(start), Some(end)) = (window.get("startMin").and_then(Value::as_i64), window.get("endMin").and_then(Value::as_i64)) else {
+    let (Some(start), Some(end)) = (
+        window.get("startMin").and_then(Value::as_i64),
+        window.get("endMin").and_then(Value::as_i64),
+    ) else {
         return true;
     };
     let now_et = chrono::Utc::now().with_timezone(&chrono_tz::America::New_York);
@@ -178,7 +182,11 @@ mod tests {
     fn equality_and_contains() {
         assert!(compare_op("eq", &json!("above"), &json!("above")));
         assert!(compare_op("neq", &json!("above"), &json!("below")));
-        assert!(compare_op("contains", &json!("rejected at wall"), &json!("wall")));
+        assert!(compare_op(
+            "contains",
+            &json!("rejected at wall"),
+            &json!("wall")
+        ));
         assert!(!compare_op("contains", &json!(5), &json!("wall")));
         assert!(compare_op("exists", &json!(0), &Value::Null));
         assert!(!compare_op("exists", &Value::Null, &Value::Null));

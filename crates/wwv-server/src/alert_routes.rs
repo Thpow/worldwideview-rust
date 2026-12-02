@@ -8,8 +8,8 @@ use axum::Router;
 use serde_json::{json, Value};
 use wwv_persistence::{
     alert_rule_exists, create_alert_event, create_alert_rule, delete_alert_rule,
-    installed_plugin_exists, list_alert_events_for_user, list_alert_rules, recent_alert_event_exists,
-    update_alert_rule,
+    installed_plugin_exists, list_alert_events_for_user, list_alert_rules,
+    recent_alert_event_exists, update_alert_rule,
 };
 
 fn error(status: StatusCode, code: &str, message: &str) -> (StatusCode, Json<Value>) {

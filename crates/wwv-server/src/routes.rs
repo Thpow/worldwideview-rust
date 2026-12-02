@@ -1127,7 +1127,6 @@ async fn activate_data_source(
         registration.with_enabled(true),
         state.store.clone(),
         state.bus.clone(),
-        std::sync::Arc::new(tokio::sync::Semaphore::new(1)),
     );
     Ok(Json(json!({"status":"activating","pluginId":source_id})))
 }

@@ -684,18 +684,64 @@ fn text_resolves_risk(text: &str) -> bool {
         "wins dismissal",
     ];
     const NEGATION_ROOTS: &[&str] = &["refus", "deni", "deny", "reject", "fails to"];
+    // Abbreviations whose periods are not clause boundaries.
+    const ABBREVIATIONS: &[&str] = &[
+        "inc", "corp", "ltd", "llc", "plc", "co", "u.s", "u.k", "no", "vs", "mr", "dr", "st",
+    ];
+
+    fn floor_boundary(text: &str, mut idx: usize) -> usize {
+        while idx > 0 && !text.is_char_boundary(idx) {
+            idx -= 1;
+        }
+        idx
+    }
+    fn ceil_boundary(text: &str, mut idx: usize) -> usize {
+        while idx < text.len() && !text.is_char_boundary(idx) {
+            idx += 1;
+        }
+        idx
+    }
+    // Last clause-boundary punctuation in `window`, skipping abbreviation periods.
+    fn clause_boundary(window: &str) -> Option<usize> {
+        let mut search = window.len();
+        while let Some(pos) = window[..search].rfind(['.', ';', '!', '?', '\n']) {
+            if window.as_bytes()[pos] == b'.' {
+                let word_start = window[..pos]
+                    .rfind(|c: char| !c.is_alphanumeric())
+                    .map(|i| i + 1)
+                    .unwrap_or(0);
+                let word = &window[word_start..pos];
+                if ABBREVIATIONS.contains(&word) {
+                    search = pos;
+                    continue;
+                }
+            }
+            return Some(pos);
+        }
+        None
+    }
+
     for root in RESOLUTION_ROOTS {
         let mut start = 0usize;
         while let Some(pos) = text[start..].find(root) {
             let abs = start + pos;
-            let before_full = &text[abs.saturating_sub(40)..abs];
-            // Negation governs within a clause, not across punctuation.
-            let before = match before_full.rfind(['.', ';', '!', '?', '\n']) {
+            let before_start = floor_boundary(text, abs.saturating_sub(40));
+            let before_full = &text[before_start..abs];
+            let before = match clause_boundary(before_full) {
                 Some(boundary) => &before_full[boundary + 1..],
                 None => before_full,
             };
-            let after_end = (abs + root.len() + 20).min(text.len());
-            let after = &text[abs + root.len()..after_end];
+            let after_start = abs + root.len();
+            let after_end = ceil_boundary(text, (after_start + 20).min(text.len()));
+            let after_full = &text[after_start..after_end];
+            // Symmetric clause scope: a denial in the NEXT clause does not
+            // negate this clause's resolution.
+            let after = match after_full.find(['.', ';', '!', '?']) {
+                Some(boundary) if !before_is_abbreviation(after_full, boundary) => {
+                    &after_full[..boundary]
+                }
+                _ => after_full,
+            };
             let negated = NEGATION_ROOTS
                 .iter()
                 .any(|neg| before.contains(neg) || after.contains(neg));
@@ -706,6 +752,17 @@ fn text_resolves_risk(text: &str) -> bool {
         }
     }
     false
+}
+
+fn before_is_abbreviation(text: &str, dot_pos: usize) -> bool {
+    const ABBREVIATIONS: &[&str] = &[
+        "inc", "corp", "ltd", "llc", "plc", "co", "u.s", "u.k", "no", "vs", "mr", "dr", "st",
+    ];
+    let word_start = text[..dot_pos]
+        .rfind(|c: char| !c.is_alphanumeric())
+        .map(|i| i + 1)
+        .unwrap_or(0);
+    ABBREVIATIONS.contains(&&text[word_start..dot_pos])
 }
 
 fn classify_news(
@@ -1448,6 +1505,19 @@ mod tests {
         // No resolution language at all
         assert!(!text_resolves_risk(
             "nvidia hit by shareholder lawsuit over chip exports"
+        ));
+        // Multi-byte UTF-8 near window edges must not panic
+        assert!(text_resolves_risk(
+            "court dismisses the lawsuit — nvidiâ's €urpean äffärs rally 🚀🚀🚀🚀🚀"
+        ));
+        let _ = text_resolves_risk("🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀 dismisses 🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀");
+        // Abbreviation periods are not clause boundaries
+        assert!(!text_resolves_risk(
+            "nvidia inc. denies motion to dismiss fraud lawsuit"
+        ));
+        // Denial in the NEXT clause does not negate this clause's resolution
+        assert!(text_resolves_risk(
+            "court dismisses the case. judge denies separate motion for sanctions"
         ));
     }
 

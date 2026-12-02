@@ -112,7 +112,8 @@ fn yahoo_crumb_cache() -> &'static tokio::sync::Mutex<Option<String>> {
 /// dozens of same-host sources (the 2026-12-01 Yahoo 429 blackout) cannot
 /// burst a single upstream. Slots are reserved in-order under the lock, so
 /// concurrent pollers serialize at the configured minimum interval per host.
-fn host_rate_limiter() -> &'static tokio::sync::Mutex<std::collections::BTreeMap<String, tokio::time::Instant>> {
+fn host_rate_limiter(
+) -> &'static tokio::sync::Mutex<std::collections::BTreeMap<String, tokio::time::Instant>> {
     static LIMITER: OnceLock<
         tokio::sync::Mutex<std::collections::BTreeMap<String, tokio::time::Instant>>,
     > = OnceLock::new();

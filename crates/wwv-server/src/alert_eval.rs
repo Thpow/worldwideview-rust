@@ -4,7 +4,7 @@ use serde_json::Value;
 use wwv_persistence::{create_alert_event, list_enabled_alert_rules, recent_alert_event_exists};
 
 const DEFAULT_EVAL_SECONDS: u64 = 30;
-const DEDUPE_WINDOW_SECS: i64 = 1800;
+pub const DEDUPE_WINDOW_SECS: i64 = 1800;
 const MAX_EVENTS_PER_CYCLE: usize = 50;
 
 fn as_f64(value: &Value) -> Option<f64> {
@@ -26,8 +26,8 @@ fn compare_op(op: &str, actual: &Value, expected: &Value) -> bool {
                 _ => a <= e,
             }
         }
-        "eq" => actual == expected || actual.as_str() == expected.as_str(),
-        "neq" => !(actual == expected || actual.as_str() == expected.as_str()),
+        "eq" => actual == expected,
+        "neq" => actual != expected,
         "contains" => match (actual.as_str(), expected.as_str()) {
             (Some(a), Some(e)) => a.contains(e),
             _ => false,
@@ -54,7 +54,7 @@ fn lookup_field<'a>(
     Some(current)
 }
 
-fn within_active_window(condition: &Value) -> bool {
+pub fn within_active_window(condition: &Value) -> bool {
     let Some(window) = condition.get("activeWindowEt") else {
         return true;
     };

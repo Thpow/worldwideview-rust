@@ -98,7 +98,7 @@ use crate::xml_feeds::{
 };
 use crate::yahoo::{
     context_from_metadata, parse_yahoo_chart_levels, parse_yahoo_intraday_momentum,
-    parse_yahoo_news, parse_yahoo_options_chain,
+    parse_yahoo_news, parse_yahoo_options_chain, parse_yahoo_premarket_momentum,
 };
 use crate::{EntitySource, IngestError};
 use serde_json::Value;
@@ -1956,6 +1956,9 @@ fn parser_for_manifest(manifest: &PluginManifest) -> Result<BytesParser, String>
                 "yahoo-chart-levels" => parse_yahoo_chart_levels(&payload, &plugin_id, &context),
                 "yahoo-intraday-momentum" => {
                     parse_yahoo_intraday_momentum(&payload, &plugin_id, &context)
+                }
+                "yahoo-premarket-momentum" => {
+                    parse_yahoo_premarket_momentum(&payload, &plugin_id, &context)
                 }
                 "yahoo-options" => parse_yahoo_options_chain(&payload, &plugin_id, &context),
                 _ => vec![],

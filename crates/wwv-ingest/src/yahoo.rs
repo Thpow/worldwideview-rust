@@ -934,7 +934,16 @@ pub fn parse_yahoo_premarket_momentum(
             .unwrap_or(Value::Null),
     );
     properties.insert("premarketBars".into(), json!(today.len()));
-    properties.insert("premarketVolume".into(), json!(volume_sum));
+    // zero means Yahoo reported no volume for any bar (premarket bars carry
+    // null volume) — report unavailable rather than a measured-looking zero
+    properties.insert(
+        "premarketVolume".into(),
+        if volume_sum > 0.0 {
+            json!(volume_sum)
+        } else {
+            Value::Null
+        },
+    );
     properties.insert("sessionState".into(), json!(session_state));
     properties.insert("dataAgeMinutes".into(), json!(data_age_minutes));
     let key_levels: Vec<Value> = [

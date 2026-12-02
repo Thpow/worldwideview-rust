@@ -584,21 +584,25 @@ impl HttpSource {
     async fn fetch_isone_csv_bytes(&self) -> Result<Vec<u8>, IngestError> {
         // ISO-NE's report download endpoint returns 403 unless the anonymous
         // load-balancer/session cookies issued by the public reports page are sent.
-        let (response, _permit) = self
-            .send_rate_limited("https://www.iso-ne.com/isoexpress/web/reports/pricing", &[])
-            .await?;
-        let response = response
-            .error_for_status()
-            .map_err(|error| self.http_error(error))?;
-        let cookies = response
-            .headers()
-            .get_all(reqwest::header::SET_COOKIE)
-            .iter()
-            .filter_map(|value| value.to_str().ok())
-            .filter_map(|value| value.split(';').next())
-            .filter(|value| !value.trim().is_empty())
-            .collect::<Vec<_>>()
-            .join("; ");
+        // warmup inside a scope: response AND its permit drop before the CSV
+        // fetch acquires a permit of its own — otherwise concurrency=1 deadlocks
+        let cookies = {
+            let (response, _permit) = self
+                .send_rate_limited("https://www.iso-ne.com/isoexpress/web/reports/pricing", &[])
+                .await?;
+            let response = response
+                .error_for_status()
+                .map_err(|error| self.http_error(error))?;
+            response
+                .headers()
+                .get_all(reqwest::header::SET_COOKIE)
+                .iter()
+                .filter_map(|value| value.to_str().ok())
+                .filter_map(|value| value.split(';').next())
+                .filter(|value| !value.trim().is_empty())
+                .collect::<Vec<_>>()
+                .join("; ")
+        };
         let mut request = self.client.get(render_url_template(&self.url).as_ref());
         for (name, value) in &self.headers {
             request = request.header(name, value);

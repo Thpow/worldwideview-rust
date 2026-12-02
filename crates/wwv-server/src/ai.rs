@@ -705,16 +705,9 @@ fn text_resolves_risk(text: &str) -> bool {
     fn clause_boundary(window: &str) -> Option<usize> {
         let mut search = window.len();
         while let Some(pos) = window[..search].rfind(['.', ';', '!', '?', '\n']) {
-            if window.as_bytes()[pos] == b'.' {
-                let word_start = window[..pos]
-                    .rfind(|c: char| !c.is_alphanumeric())
-                    .map(|i| i + 1)
-                    .unwrap_or(0);
-                let word = &window[word_start..pos];
-                if ABBREVIATIONS.contains(&word) {
-                    search = pos;
-                    continue;
-                }
+            if window.as_bytes()[pos] == b'.' && ABBREVIATIONS.contains(&word_before(window, pos)) {
+                search = pos;
+                continue;
             }
             return Some(pos);
         }
@@ -754,15 +747,35 @@ fn text_resolves_risk(text: &str) -> bool {
     false
 }
 
+/// The alphanumeric word immediately before `pos`, or "" when the preceding
+/// character is non-alphanumeric. Char-boundary safe: byte offsets only ever
+/// advance by full characters, so multi-byte input (curly quotes, accents,
+/// emoji) cannot panic the slicing.
+fn word_before(text: &str, pos: usize) -> &str {
+    let mut word_start = 0;
+    let mut in_word = false;
+    for (i, c) in text[..pos].char_indices() {
+        if c.is_alphanumeric() {
+            if !in_word {
+                word_start = i;
+                in_word = true;
+            }
+        } else {
+            in_word = false;
+        }
+    }
+    if in_word {
+        &text[word_start..pos]
+    } else {
+        ""
+    }
+}
+
 fn before_is_abbreviation(text: &str, dot_pos: usize) -> bool {
     const ABBREVIATIONS: &[&str] = &[
         "inc", "corp", "ltd", "llc", "plc", "co", "u.s", "u.k", "no", "vs", "mr", "dr", "st",
     ];
-    let word_start = text[..dot_pos]
-        .rfind(|c: char| !c.is_alphanumeric())
-        .map(|i| i + 1)
-        .unwrap_or(0);
-    ABBREVIATIONS.contains(&&text[word_start..dot_pos])
+    ABBREVIATIONS.contains(&word_before(text, dot_pos))
 }
 
 fn classify_news(
@@ -1515,6 +1528,8 @@ mod tests {
         assert!(!text_resolves_risk(
             "nvidia inc. denies motion to dismiss fraud lawsuit"
         ));
+        // Multi-byte punctuation adjacent to dots must not panic word extraction
+        let _ = text_resolves_risk("court rules on “dismissal”. nvidia inc. denies everything");
         // Denial in the NEXT clause does not negate this clause's resolution
         assert!(text_resolves_risk(
             "court dismisses the case. judge denies separate motion for sanctions"

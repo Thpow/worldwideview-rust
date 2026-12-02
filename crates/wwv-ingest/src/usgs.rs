@@ -143,6 +143,7 @@ impl EntitySource for UsgsEarthquakeSource {
     }
 
     async fn fetch_entities(&self) -> Result<Vec<GeoEntity>, IngestError> {
+        let _permit = crate::support::acquire_fetch_permit().await;
         let payload = self
             .client
             .get(&self.url)

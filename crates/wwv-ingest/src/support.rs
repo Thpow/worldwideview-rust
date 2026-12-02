@@ -133,15 +133,26 @@ fn host_rate_interval() -> std::time::Duration {
 /// Lives at the fetch layer (not the scheduler) so permits are only held
 /// during actual transfers — never while a poller waits for its host slot,
 /// which would starve unrelated hosts (review finding).
-fn fetch_concurrency_permits() -> &'static tokio::sync::Semaphore {
-    static PERMITS: OnceLock<tokio::sync::Semaphore> = OnceLock::new();
+/// Acquire a global fetch permit for non-`HttpSource` native feeds
+/// (ISS, USGS) that use their own clients — they count against the same
+/// concurrency cap as every other ingestion transfer.
+pub async fn acquire_fetch_permit() -> Option<tokio::sync::OwnedSemaphorePermit> {
+    fetch_concurrency_permits()
+        .clone()
+        .acquire_owned()
+        .await
+        .ok()
+}
+
+fn fetch_concurrency_permits() -> &'static std::sync::Arc<tokio::sync::Semaphore> {
+    static PERMITS: OnceLock<std::sync::Arc<tokio::sync::Semaphore>> = OnceLock::new();
     PERMITS.get_or_init(|| {
         let concurrency = std::env::var("WWV_INGEST_CONCURRENCY")
             .ok()
             .and_then(|value| value.parse::<usize>().ok())
             .filter(|value| *value > 0)
             .unwrap_or(8);
-        tokio::sync::Semaphore::new(concurrency)
+        std::sync::Arc::new(tokio::sync::Semaphore::new(concurrency))
     })
 }
 
@@ -211,30 +222,52 @@ impl HttpSource {
     }
 
     /// Every request goes through here: the per-host slot comes first, then
-    /// the global concurrency permit is held only for the transfer itself.
+    /// the global concurrency permit is held for the whole transfer — the
+    /// caller keeps the returned permit guard alive until the response body
+    /// is fully consumed, so downloads count against the concurrency cap.
+    ///
+    /// Source-configured headers (which may carry credentials like API keys)
+    /// are attached ONLY when the target host matches the source's own
+    /// configured host — auxiliary fetches to other hosts (warmup endpoints,
+    /// companion APIs) must never receive them.
     async fn send_rate_limited(
         &self,
         url: &str,
         extra_headers: &[(&str, &str)],
-    ) -> Result<reqwest::Response, IngestError> {
+    ) -> Result<(reqwest::Response, tokio::sync::OwnedSemaphorePermit), IngestError> {
         wait_for_host_slot(url).await;
         let mut request = self.client.get(url);
-        for (name, value) in &self.headers {
-            request = request.header(name, value);
+        let source_host = reqwest::Url::parse(render_url_template(&self.url).as_ref())
+            .ok()
+            .and_then(|parsed| parsed.host_str().map(str::to_string));
+        let target_host = reqwest::Url::parse(url)
+            .ok()
+            .and_then(|parsed| parsed.host_str().map(str::to_string));
+        if source_host.is_some() && source_host == target_host {
+            for (name, value) in &self.headers {
+                request = request.header(name, value);
+            }
         }
         for (name, value) in extra_headers {
             request = request.header(*name, *value);
         }
-        let permit = fetch_concurrency_permits().acquire().await;
-        let result = request.send().await;
-        drop(permit);
-        result.map_err(|error| self.http_error(error))
+        let permit = fetch_concurrency_permits()
+            .clone()
+            .acquire_owned()
+            .await
+            .map_err(|_| {
+                IngestError::Malformed("fetch concurrency semaphore closed".to_string())
+            })?;
+        let response = request
+            .send()
+            .await
+            .map_err(|error| self.http_error(error))?;
+        Ok((response, permit))
     }
 
     async fn fetch_bytes(&self, url: &str) -> Result<Vec<u8>, IngestError> {
-        Ok(self
-            .send_rate_limited(url, &[])
-            .await?
+        let (response, _permit) = self.send_rate_limited(url, &[]).await?;
+        Ok(response
             .error_for_status()
             .map_err(|error| self.http_error(error))?
             .bytes()
@@ -253,7 +286,7 @@ impl HttpSource {
 
     async fn fetch_bytes_respecting_retry_after(&self, url: &str) -> Result<Vec<u8>, IngestError> {
         for attempt in 0..3 {
-            let response = self.send_rate_limited(url, &[]).await?;
+            let (response, _permit) = self.send_rate_limited(url, &[]).await?;
             if response.status() == reqwest::StatusCode::TOO_MANY_REQUESTS && attempt < 2 {
                 let wait_seconds = response
                     .headers()
@@ -551,9 +584,10 @@ impl HttpSource {
     async fn fetch_isone_csv_bytes(&self) -> Result<Vec<u8>, IngestError> {
         // ISO-NE's report download endpoint returns 403 unless the anonymous
         // load-balancer/session cookies issued by the public reports page are sent.
-        let response = self
+        let (response, _permit) = self
             .send_rate_limited("https://www.iso-ne.com/isoexpress/web/reports/pricing", &[])
-            .await?
+            .await?;
+        let response = response
             .error_for_status()
             .map_err(|error| self.http_error(error))?;
         let cookies = response
@@ -574,9 +608,14 @@ impl HttpSource {
         }
         // built manually above (cookie injection), but still rate-limited
         wait_for_host_slot(render_url_template(&self.url).as_ref()).await;
-        let permit = fetch_concurrency_permits().acquire().await;
+        let _permit = fetch_concurrency_permits()
+            .clone()
+            .acquire_owned()
+            .await
+            .map_err(|_| {
+                IngestError::Malformed("fetch concurrency semaphore closed".to_string())
+            })?;
         let send_result = request.send().await;
-        drop(permit);
         Ok(send_result
             .map_err(|error| self.http_error(error))?
             .error_for_status()
@@ -622,7 +661,7 @@ impl HttpSource {
                     .send_rate_limited(&url, &[("user-agent", "Mozilla/5.0")])
                     .await;
                 match result {
-                    Ok(response) if response.status().is_success() => {
+                    Ok((response, _permit)) if response.status().is_success() => {
                         let crumb = response
                             .text()
                             .await
@@ -634,7 +673,7 @@ impl HttpSource {
                             break;
                         }
                     }
-                    Ok(response) => {
+                    Ok((response, _permit)) => {
                         last_error = Some(format!("{} returned {}", url, response.status()));
                     }
                     Err(error) => last_error = Some(error.to_string()),
@@ -893,9 +932,10 @@ impl EntitySource for HttpSource {
             let global = self
                 .fetch_bytes(render_url_template(&self.url).as_ref())
                 .await?;
-            let fear_greed = self
+            let (fng_response, _permit) = self
                 .send_rate_limited("https://api.alternative.me/fng/?limit=10", &[])
-                .await?
+                .await?;
+            let fear_greed = fng_response
                 .error_for_status()
                 .map_err(|error| self.http_error(error))?
                 .bytes()

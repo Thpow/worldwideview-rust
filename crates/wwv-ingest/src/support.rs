@@ -129,6 +129,22 @@ fn host_rate_interval() -> std::time::Duration {
     )
 }
 
+/// Global bound on simultaneous in-flight HTTP requests across all sources.
+/// Lives at the fetch layer (not the scheduler) so permits are only held
+/// during actual transfers — never while a poller waits for its host slot,
+/// which would starve unrelated hosts (review finding).
+fn fetch_concurrency_permits() -> &'static tokio::sync::Semaphore {
+    static PERMITS: OnceLock<tokio::sync::Semaphore> = OnceLock::new();
+    PERMITS.get_or_init(|| {
+        let concurrency = std::env::var("WWV_INGEST_CONCURRENCY")
+            .ok()
+            .and_then(|value| value.parse::<usize>().ok())
+            .filter(|value| *value > 0)
+            .unwrap_or(8);
+        tokio::sync::Semaphore::new(concurrency)
+    })
+}
+
 async fn wait_for_host_slot(url: &str) {
     let Some(host) = url::Url::parse(url)
         .ok()
@@ -194,16 +210,31 @@ impl HttpSource {
         }
     }
 
-    async fn fetch_bytes(&self, url: &str) -> Result<Vec<u8>, IngestError> {
+    /// Every request goes through here: the per-host slot comes first, then
+    /// the global concurrency permit is held only for the transfer itself.
+    async fn send_rate_limited(
+        &self,
+        url: &str,
+        extra_headers: &[(&str, &str)],
+    ) -> Result<reqwest::Response, IngestError> {
         wait_for_host_slot(url).await;
         let mut request = self.client.get(url);
         for (name, value) in &self.headers {
             request = request.header(name, value);
         }
-        Ok(request
-            .send()
-            .await
-            .map_err(|error| self.http_error(error))?
+        for (name, value) in extra_headers {
+            request = request.header(*name, *value);
+        }
+        let permit = fetch_concurrency_permits().acquire().await;
+        let result = request.send().await;
+        drop(permit);
+        result.map_err(|error| self.http_error(error))
+    }
+
+    async fn fetch_bytes(&self, url: &str) -> Result<Vec<u8>, IngestError> {
+        Ok(self
+            .send_rate_limited(url, &[])
+            .await?
             .error_for_status()
             .map_err(|error| self.http_error(error))?
             .bytes()
@@ -222,15 +253,7 @@ impl HttpSource {
 
     async fn fetch_bytes_respecting_retry_after(&self, url: &str) -> Result<Vec<u8>, IngestError> {
         for attempt in 0..3 {
-            wait_for_host_slot(url).await;
-            let mut request = self.client.get(url);
-            for (name, value) in &self.headers {
-                request = request.header(name, value);
-            }
-            let response = request
-                .send()
-                .await
-                .map_err(|error| self.http_error(error))?;
+            let response = self.send_rate_limited(url, &[]).await?;
             if response.status() == reqwest::StatusCode::TOO_MANY_REQUESTS && attempt < 2 {
                 let wait_seconds = response
                     .headers()
@@ -529,11 +552,10 @@ impl HttpSource {
         // ISO-NE's report download endpoint returns 403 unless the anonymous
         // load-balancer/session cookies issued by the public reports page are sent.
         let response = self
-            .client
-            .get("https://www.iso-ne.com/isoexpress/web/reports/pricing")
-            .send()
+            .send_rate_limited("https://www.iso-ne.com/isoexpress/web/reports/pricing", &[])
             .await?
-            .error_for_status()?;
+            .error_for_status()
+            .map_err(|error| self.http_error(error))?;
         let cookies = response
             .headers()
             .get_all(reqwest::header::SET_COOKIE)
@@ -550,9 +572,12 @@ impl HttpSource {
         if !cookies.is_empty() {
             request = request.header(reqwest::header::COOKIE, cookies);
         }
-        Ok(request
-            .send()
-            .await
+        // built manually above (cookie injection), but still rate-limited
+        wait_for_host_slot(render_url_template(&self.url).as_ref()).await;
+        let permit = fetch_concurrency_permits().acquire().await;
+        let send_result = request.send().await;
+        drop(permit);
+        Ok(send_result
             .map_err(|error| self.http_error(error))?
             .error_for_status()
             .map_err(|error| self.http_error(error))?
@@ -588,19 +613,13 @@ impl HttpSource {
             // Yahoo sets the required consent cookies even though fc.yahoo.com itself
             // returns a 404 response body, so intentionally do not error-for-status here.
             let _ = self
-                .client
-                .get("https://fc.yahoo.com")
-                .header("user-agent", "Mozilla/5.0")
-                .send()
+                .send_rate_limited("https://fc.yahoo.com", &[("user-agent", "Mozilla/5.0")])
                 .await;
             let mut last_error = None;
             for host in ["query1.finance.yahoo.com", "query2.finance.yahoo.com"] {
                 let url = format!("https://{host}/v1/test/getcrumb");
                 let result = self
-                    .client
-                    .get(&url)
-                    .header("user-agent", "Mozilla/5.0")
-                    .send()
+                    .send_rate_limited(&url, &[("user-agent", "Mozilla/5.0")])
                     .await;
                 match result {
                     Ok(response) if response.status().is_success() => {
@@ -874,13 +893,14 @@ impl EntitySource for HttpSource {
             let global = self
                 .fetch_bytes(render_url_template(&self.url).as_ref())
                 .await?;
-            let fear_greed = shared_http_client()
-                .get("https://api.alternative.me/fng/?limit=10")
-                .send()
+            let fear_greed = self
+                .send_rate_limited("https://api.alternative.me/fng/?limit=10", &[])
                 .await?
-                .error_for_status()?
+                .error_for_status()
+                .map_err(|error| self.http_error(error))?
                 .bytes()
-                .await?
+                .await
+                .map_err(|error| self.http_error(error))?
                 .to_vec();
             let global: Value = serde_json::from_slice(&global).map_err(|error| {
                 IngestError::Malformed(format!("invalid CoinGecko global JSON: {error}"))

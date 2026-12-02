@@ -344,11 +344,36 @@ pub async fn recent_alert_event_exists(
     pool: &PgPool,
     rule_id: &str,
     entity_id: Option<&str>,
+    window_secs: i64,
 ) -> Result<bool, sqlx::Error> {
     let row: (bool,) = sqlx::query_as(
-        r#"SELECT EXISTS(SELECT 1 FROM alert_events WHERE "ruleId"=$1 AND "entityId" IS NOT DISTINCT FROM $2 AND "matchedAt" >= now() - interval '60 seconds')"#,
-    ).bind(rule_id).bind(entity_id).fetch_one(pool).await?;
+        r#"SELECT EXISTS(SELECT 1 FROM alert_events WHERE "ruleId"=$1 AND "entityId" IS NOT DISTINCT FROM $2 AND "matchedAt" >= now() - ($3::text || ' seconds')::interval)"#,
+    ).bind(rule_id).bind(entity_id).bind(window_secs).fetch_one(pool).await?;
     Ok(row.0)
+}
+
+pub async fn list_enabled_alert_rules(pool: &PgPool) -> Result<Vec<AlertRule>, sqlx::Error> {
+    sqlx::query_as::<_, AlertRule>(&format!(
+        "SELECT {ALERT_RULE_COLS} FROM alert_rules WHERE enabled=true"
+    ))
+    .fetch_all(pool)
+    .await
+}
+
+pub async fn list_alert_events_for_user(
+    pool: &PgPool,
+    user_id: &str,
+    limit: i64,
+) -> Result<Vec<AlertEvent>, sqlx::Error> {
+    sqlx::query_as::<_, AlertEvent>(
+        r#"SELECT e.id,e."ruleId",e."pluginId",e."entityId",e.summary,e."matchedAt"
+        FROM alert_events e JOIN alert_rules r ON r.id=e."ruleId"
+        WHERE r."userId"=$1 ORDER BY e."matchedAt" DESC LIMIT $2"#,
+    )
+    .bind(user_id)
+    .bind(limit.clamp(1, 500))
+    .fetch_all(pool)
+    .await
 }
 
 pub async fn create_alert_event(

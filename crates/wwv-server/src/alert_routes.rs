@@ -3,12 +3,13 @@ use crate::state::AppState;
 use axum::extract::{Path, State};
 use axum::http::{HeaderMap, StatusCode};
 use axum::response::Json;
-use axum::routing::{get, patch, post};
+use axum::routing::{get, patch};
 use axum::Router;
 use serde_json::{json, Value};
 use wwv_persistence::{
     alert_rule_exists, create_alert_event, create_alert_rule, delete_alert_rule,
-    installed_plugin_exists, list_alert_rules, recent_alert_event_exists, update_alert_rule,
+    installed_plugin_exists, list_alert_events_for_user, list_alert_rules, recent_alert_event_exists,
+    update_alert_rule,
 };
 
 fn error(status: StatusCode, code: &str, message: &str) -> (StatusCode, Json<Value>) {
@@ -42,7 +43,7 @@ fn valid_plugin_id(id: &str) -> bool {
     !id.is_empty()
         && id
             .bytes()
-            .all(|b| b.is_ascii_alphanumeric() || b == b'_' || b == b'-')
+            .all(|b| b.is_ascii_alphanumeric() || b == b'_' || b == b'-' || b == b'.')
 }
 
 fn validate_rule_name(value: &Value) -> Option<String> {
@@ -343,7 +344,7 @@ async fn create_event(
     {
         return Err(error(StatusCode::NOT_FOUND, "not_found", ""));
     }
-    if recent_alert_event_exists(pool, rule_id, entity_id)
+    if recent_alert_event_exists(pool, rule_id, entity_id, 60)
         .await
         .map_err(|_| {
             plain_error(
@@ -365,9 +366,25 @@ async fn create_event(
     Ok((StatusCode::CREATED, Json(json!({"event":event}))))
 }
 
+async fn list_events(
+    State(state): State<AppState>,
+    headers: HeaderMap,
+) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
+    let user_id = user(&state, &headers).await?;
+    let events = list_alert_events_for_user(db(&state)?.pool(), &user_id, 200)
+        .await
+        .map_err(|_| {
+            plain_error(
+                StatusCode::INTERNAL_SERVER_ERROR,
+                "Failed to fetch alert events",
+            )
+        })?;
+    Ok(Json(json!({"events": events})))
+}
+
 pub fn alert_router() -> Router<AppState> {
     Router::new()
         .route("/api/alerts", get(list_rules).post(create_rule))
         .route("/api/alerts/{id}", patch(patch_rule).delete(remove_rule))
-        .route("/api/alerts/events", post(create_event))
+        .route("/api/alerts/events", get(list_events).post(create_event))
 }

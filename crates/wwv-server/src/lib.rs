@@ -3,6 +3,7 @@
 pub mod agent_routes;
 pub mod ai;
 pub mod ai_routes;
+pub mod alert_eval;
 pub mod alert_routes;
 pub mod auth_routes;
 pub mod camera_proxy_routes;

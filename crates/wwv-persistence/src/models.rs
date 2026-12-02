@@ -352,6 +352,20 @@ pub async fn recent_alert_event_exists(
     Ok(row.0)
 }
 
+pub async fn get_alert_rule_condition(
+    pool: &PgPool,
+    user_id: &str,
+    id: &str,
+) -> Result<Option<serde_json::Value>, sqlx::Error> {
+    let row: Option<(serde_json::Value,)> =
+        sqlx::query_as(r#"SELECT condition FROM alert_rules WHERE id=$1 AND "userId"=$2"#)
+            .bind(id)
+            .bind(user_id)
+            .fetch_optional(pool)
+            .await?;
+    Ok(row.map(|r| r.0))
+}
+
 pub async fn list_enabled_alert_rules(pool: &PgPool) -> Result<Vec<AlertRule>, sqlx::Error> {
     sqlx::query_as::<_, AlertRule>(&format!(
         "SELECT {ALERT_RULE_COLS} FROM alert_rules WHERE enabled=true"

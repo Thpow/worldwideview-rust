@@ -8,8 +8,8 @@ use axum::Router;
 use serde_json::{json, Value};
 use wwv_persistence::{
     alert_rule_exists, create_alert_event, create_alert_rule, delete_alert_rule,
-    installed_plugin_exists, list_alert_events_for_user, list_alert_rules,
-    recent_alert_event_exists, update_alert_rule,
+    get_alert_rule_condition, installed_plugin_exists, list_alert_events_for_user,
+    list_alert_rules, recent_alert_event_exists, update_alert_rule,
 };
 
 fn error(status: StatusCode, code: &str, message: &str) -> (StatusCode, Json<Value>) {
@@ -344,7 +344,7 @@ async fn create_event(
     {
         return Err(error(StatusCode::NOT_FOUND, "not_found", ""));
     }
-    if recent_alert_event_exists(pool, rule_id, entity_id, 60)
+    let condition = get_alert_rule_condition(pool, &user_id, rule_id)
         .await
         .map_err(|_| {
             plain_error(
@@ -352,7 +352,26 @@ async fn create_event(
                 "Failed to persist alert event",
             )
         })?
-    {
+        .unwrap_or(json!({}));
+    if !crate::alert_eval::within_active_window(&condition) {
+        return Ok((
+            StatusCode::OK,
+            Json(json!({"deduped":true,"reason":"outside_active_window"})),
+        ));
+    }
+    if recent_alert_event_exists(
+        pool,
+        rule_id,
+        entity_id,
+        crate::alert_eval::DEDUPE_WINDOW_SECS,
+    )
+    .await
+    .map_err(|_| {
+        plain_error(
+            StatusCode::INTERNAL_SERVER_ERROR,
+            "Failed to persist alert event",
+        )
+    })? {
         return Ok((StatusCode::OK, Json(json!({"deduped":true}))));
     }
     let event = create_alert_event(pool, rule_id, plugin_id, entity_id, summary)

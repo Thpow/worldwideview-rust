@@ -108,6 +108,46 @@ fn yahoo_crumb_cache() -> &'static tokio::sync::Mutex<Option<String>> {
     CACHE.get_or_init(|| tokio::sync::Mutex::new(None))
 }
 
+/// Shared per-host rate limiter: every external fetch flows through here so
+/// dozens of same-host sources (the 2026-12-01 Yahoo 429 blackout) cannot
+/// burst a single upstream. Slots are reserved in-order under the lock, so
+/// concurrent pollers serialize at the configured minimum interval per host.
+fn host_rate_limiter() -> &'static tokio::sync::Mutex<std::collections::BTreeMap<String, tokio::time::Instant>> {
+    static LIMITER: OnceLock<
+        tokio::sync::Mutex<std::collections::BTreeMap<String, tokio::time::Instant>>,
+    > = OnceLock::new();
+    LIMITER.get_or_init(|| tokio::sync::Mutex::new(std::collections::BTreeMap::new()))
+}
+
+fn host_rate_interval() -> std::time::Duration {
+    std::time::Duration::from_millis(
+        std::env::var("WWV_INGEST_HOST_MIN_INTERVAL_MS")
+            .ok()
+            .and_then(|value| value.parse::<u64>().ok())
+            .unwrap_or(500),
+    )
+}
+
+async fn wait_for_host_slot(url: &str) {
+    let Some(host) = url::Url::parse(url)
+        .ok()
+        .and_then(|parsed| parsed.host_str().map(str::to_owned))
+    else {
+        return;
+    };
+    let interval = host_rate_interval();
+    let mut slots = host_rate_limiter().lock().await;
+    let now = tokio::time::Instant::now();
+    let entry = slots.entry(host).or_insert(now);
+    let earliest = (*entry).max(now);
+    *entry = earliest + interval;
+    let wait = earliest.saturating_duration_since(now);
+    drop(slots);
+    if !wait.is_zero() {
+        tokio::time::sleep(wait).await;
+    }
+}
+
 impl HttpSource {
     pub fn new(url: impl Into<String>, manifest: PluginManifest, parser: BytesParser) -> Self {
         Self {
@@ -154,6 +194,7 @@ impl HttpSource {
     }
 
     async fn fetch_bytes(&self, url: &str) -> Result<Vec<u8>, IngestError> {
+        wait_for_host_slot(url).await;
         let mut request = self.client.get(url);
         for (name, value) in &self.headers {
             request = request.header(name, value);
@@ -180,6 +221,7 @@ impl HttpSource {
 
     async fn fetch_bytes_respecting_retry_after(&self, url: &str) -> Result<Vec<u8>, IngestError> {
         for attempt in 0..3 {
+            wait_for_host_slot(url).await;
             let mut request = self.client.get(url);
             for (name, value) in &self.headers {
                 request = request.header(name, value);
@@ -1786,6 +1828,46 @@ pub fn parser_error(error: impl std::fmt::Display) -> IngestError {
 
 #[cfg(test)]
 mod tests {
+
+    #[tokio::test]
+    async fn host_rate_limiter_spaces_same_host_requests() {
+        // unique host per test run — the limiter registry is process-wide
+        let host = format!(
+            "rate-limit-test-{}.example.com",
+            std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)
+                .unwrap()
+                .as_nanos()
+        );
+        let url = format!("https://{host}/feed");
+        let started = tokio::time::Instant::now();
+        wait_for_host_slot(&url).await;
+        wait_for_host_slot(&url).await;
+        wait_for_host_slot(&url).await;
+        let elapsed = started.elapsed();
+        // three sequential slots at the default 500ms spacing must take >= 1s
+        assert!(
+            elapsed >= std::time::Duration::from_millis(900),
+            "same-host slots were not serialized: {elapsed:?}"
+        );
+    }
+
+    #[tokio::test]
+    async fn host_rate_limiter_does_not_couple_distinct_hosts() {
+        let nonce = std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .unwrap()
+            .as_nanos();
+        let first = format!("https://host-a-{nonce}.example.com/feed");
+        let second = format!("https://host-b-{nonce}.example.com/feed");
+        let started = tokio::time::Instant::now();
+        wait_for_host_slot(&first).await;
+        wait_for_host_slot(&second).await;
+        assert!(
+            started.elapsed() < std::time::Duration::from_millis(450),
+            "distinct hosts must not wait on each other"
+        );
+    }
     use super::*;
     use serde_json::json;
 

@@ -296,6 +296,10 @@ struct ImpactRule {
     sectors: &'static [&'static str],
     direction: i8,
     weight: f64,
+    /// Equity-momentum themes where scandal/regulatory-risk headlines invert
+    /// the asset impact. Supply-side commodities stay false: sanctions/bans
+    /// on a producer REMOVE supply and are price-bullish, not bearish.
+    sentiment_flip: bool,
 }
 
 fn impact_rules() -> Vec<ImpactRule> {
@@ -314,6 +318,7 @@ fn impact_rules() -> Vec<ImpactRule> {
             sectors: &["energy"],
             direction: 1,
             weight: 3.0,
+            sentiment_flip: false,
         },
         ImpactRule {
             topic: "geopolitical-conflict",
@@ -330,6 +335,7 @@ fn impact_rules() -> Vec<ImpactRule> {
             sectors: &["defense", "precious-metals", "broad-market"],
             direction: 0,
             weight: 3.0,
+            sentiment_flip: false,
         },
         ImpactRule {
             topic: "shipping-disruption",
@@ -346,6 +352,7 @@ fn impact_rules() -> Vec<ImpactRule> {
             sectors: &["industrials", "airlines", "energy"],
             direction: 0,
             weight: 2.2,
+            sentiment_flip: false,
         },
         ImpactRule {
             topic: "fed-rates",
@@ -364,6 +371,7 @@ fn impact_rules() -> Vec<ImpactRule> {
             sectors: &["rates", "broad-market", "currency", "credit"],
             direction: 0,
             weight: 2.7,
+            sentiment_flip: false,
         },
         ImpactRule {
             topic: "ai-semiconductors",
@@ -380,6 +388,7 @@ fn impact_rules() -> Vec<ImpactRule> {
             sectors: &["semiconductors", "technology"],
             direction: 1,
             weight: 2.4,
+            sentiment_flip: true,
         },
         ImpactRule {
             topic: "china-trade",
@@ -394,6 +403,7 @@ fn impact_rules() -> Vec<ImpactRule> {
             sectors: &["semiconductors", "industrials", "technology"],
             direction: 0,
             weight: 2.3,
+            sentiment_flip: false,
         },
         ImpactRule {
             topic: "bank-credit",
@@ -407,6 +417,7 @@ fn impact_rules() -> Vec<ImpactRule> {
             sectors: &["financials", "credit", "broad-market"],
             direction: -1,
             weight: 2.5,
+            sentiment_flip: false,
         },
         ImpactRule {
             topic: "natural-disaster",
@@ -422,6 +433,7 @@ fn impact_rules() -> Vec<ImpactRule> {
             sectors: &["energy", "industrials", "broad-market"],
             direction: 0,
             weight: 2.0,
+            sentiment_flip: false,
         },
         ImpactRule {
             topic: "food-agriculture",
@@ -437,6 +449,7 @@ fn impact_rules() -> Vec<ImpactRule> {
             sectors: &["agriculture"],
             direction: 1,
             weight: 2.0,
+            sentiment_flip: false,
         },
         ImpactRule {
             topic: "health-pharma",
@@ -452,6 +465,7 @@ fn impact_rules() -> Vec<ImpactRule> {
             sectors: &["healthcare", "broad-market"],
             direction: 0,
             weight: 2.0,
+            sentiment_flip: false,
         },
         ImpactRule {
             topic: "ai-power-demand",
@@ -467,6 +481,7 @@ fn impact_rules() -> Vec<ImpactRule> {
             sectors: &["uranium", "utilities"],
             direction: 1,
             weight: 2.4,
+            sentiment_flip: true,
         },
         ImpactRule {
             topic: "semiconductor-cycle",
@@ -482,6 +497,7 @@ fn impact_rules() -> Vec<ImpactRule> {
             sectors: &["semiconductors", "technology"],
             direction: 0,
             weight: 2.6,
+            sentiment_flip: false,
         },
         ImpactRule {
             topic: "banking-stress",
@@ -497,6 +513,7 @@ fn impact_rules() -> Vec<ImpactRule> {
             sectors: &["regional-banks", "financials", "credit-ig"],
             direction: 0,
             weight: 2.8,
+            sentiment_flip: false,
         },
         ImpactRule {
             topic: "real-estate-rates",
@@ -511,6 +528,7 @@ fn impact_rules() -> Vec<ImpactRule> {
             sectors: &["real-estate", "regional-banks", "materials"],
             direction: 0,
             weight: 2.0,
+            sentiment_flip: false,
         },
         ImpactRule {
             topic: "consumer-spending",
@@ -526,6 +544,7 @@ fn impact_rules() -> Vec<ImpactRule> {
             sectors: &["consumer-discretionary", "consumer-staples", "broad-market"],
             direction: 0,
             weight: 2.0,
+            sentiment_flip: false,
         },
         ImpactRule {
             topic: "metals-supply-shock",
@@ -543,6 +562,7 @@ fn impact_rules() -> Vec<ImpactRule> {
             sectors: &["copper", "materials"],
             direction: 1,
             weight: 2.2,
+            sentiment_flip: false,
         },
         ImpactRule {
             topic: "inflation-hedging",
@@ -557,6 +577,7 @@ fn impact_rules() -> Vec<ImpactRule> {
             sectors: &["inflation-protected", "precious-metals"],
             direction: 0,
             weight: 2.3,
+            sentiment_flip: false,
         },
         ImpactRule {
             topic: "cybersecurity",
@@ -571,6 +592,7 @@ fn impact_rules() -> Vec<ImpactRule> {
             sectors: &["technology", "broad-market"],
             direction: 0,
             weight: 1.8,
+            sentiment_flip: false,
         },
     ]
 }
@@ -642,6 +664,26 @@ fn classify_news(
     let mut sectors = BTreeSet::new();
     let mut directional = 0.0;
     let mut impact = 0.0;
+    const RISK_KEYWORDS: &[&str] = &[
+        "willful blindness",
+        "scandal",
+        "lawsuit",
+        "probe",
+        "investigation",
+        "compel",
+        "testify",
+        "fraud",
+        "indict",
+        "recall",
+        "downgrade",
+        "plunge",
+        "tumble",
+        "layoff",
+        "sec charges",
+        "export control",
+        "national security",
+    ];
+    let risk_tone = RISK_KEYWORDS.iter().any(|keyword| text.contains(keyword));
     for rule in impact_rules() {
         if rule.keywords.iter().any(|keyword| text.contains(keyword)) {
             topics.insert(rule.topic.to_owned());
@@ -651,7 +693,12 @@ fn classify_news(
             for sector in rule.sectors {
                 sectors.insert((*sector).to_owned());
             }
-            directional += f64::from(rule.direction) * rule.weight;
+            let direction = if risk_tone && rule.sentiment_flip {
+                -rule.direction
+            } else {
+                rule.direction
+            };
+            directional += f64::from(direction) * rule.weight;
             impact += rule.weight;
         }
     }
@@ -1028,6 +1075,12 @@ fn build_signals(
     let mut aggregates: BTreeMap<String, AssetAggregate> = BTreeMap::new();
     for item in news {
         let age_hours = (Utc::now() - item.published_at).num_hours().max(0) as f64;
+        // Archived/republished wire items older than 72h carry a flat 0.4
+        // recency weight forever without this cutoff, permanently polluting
+        // aggregates with stale narratives.
+        if age_hours > 72.0 {
+            continue;
+        }
         let recency = if age_hours <= 2.0 {
             1.0
         } else if age_hours <= 8.0 {

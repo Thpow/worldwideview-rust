@@ -862,6 +862,9 @@ pub fn parse_yahoo_premarket_momentum(
         .and_then(|reference| percent_change(price, reference));
     let change_pct = percent_change(price, previous_close);
     let above_reference = price >= reference_price;
+    // the typical-price comparison is always against the typical mean itself —
+    // never the blended reference, or it contradicts premarketTypicalDeviationPct
+    let above_typical = price >= typical_price_mean;
     let trend = match (change_pct.unwrap_or(0.0), above_reference) {
         (change, true) if change >= 0.5 => "bullish-premarket-gap",
         (change, false) if change <= -0.5 => "bearish-premarket-gap",
@@ -976,7 +979,7 @@ pub fn parse_yahoo_premarket_momentum(
         "trend": trend,
         "sessionState": session_state,
         "priceAbovePremarketVwap": vwap.map(|_| above_reference),
-        "priceAboveTypicalPrice": above_reference,
+        "priceAboveTypicalPrice": above_typical,
         "premarketChangePct": change_pct,
         "momentum5BarsPct": momentum5,
         "momentum20BarsPct": momentum20,

@@ -715,7 +715,20 @@ fn classify_news(
     ];
     // "Refuses to dismiss" / "denied the motion" are not resolutions — the
     // risk event continues. Negations veto the resolution exception.
-    const NEGATION_KEYWORDS: &[&str] = &["refus", "denied", "denies", "rejects", "fails to"];
+    // Phrase-level, not bare substrings: "refused to comment" is not a
+    // refusal to dismiss. The negation must govern the resolution act itself.
+    const NEGATION_KEYWORDS: &[&str] = &[
+        "refuses to dismiss",
+        "refused to dismiss",
+        "refusing to dismiss",
+        "denied the motion",
+        "denies the motion",
+        "motion denied",
+        "denied dismissal",
+        "rejects the settlement",
+        "rejected the settlement",
+        "fails to win dismissal",
+    ];
     let resolution = RESOLUTION_KEYWORDS
         .iter()
         .any(|keyword| text.contains(keyword))

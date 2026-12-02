@@ -842,6 +842,15 @@ pub fn parse_yahoo_premarket_momentum(
         .map(|bar| ((bar.high + bar.low + bar.close) / 3.0) * bar.volume)
         .sum();
     let vwap = (volume_sum > 0.0).then(|| typical_volume / volume_sum);
+    // Yahoo does not report volume for pre/post-market bars, so a true VWAP
+    // is structurally unavailable premarket. The mean of typical prices is
+    // the honest stand-alone mean-reversion reference — never labeled VWAP.
+    let typical_price_mean = today
+        .iter()
+        .map(|bar| (bar.high + bar.low + bar.close) / 3.0)
+        .sum::<f64>()
+        / today.len() as f64;
+    let reference_price = vwap.unwrap_or(typical_price_mean);
     let closes: Vec<f64> = today.iter().map(|bar| bar.close).collect();
     // finding 5: a lookback that reaches past the first bar is not the
     // labeled horizon — report unavailable instead of a shorter return
@@ -852,8 +861,11 @@ pub fn parse_yahoo_premarket_momentum(
         .then(|| closes[closes.len() - 21])
         .and_then(|reference| percent_change(price, reference));
     let change_pct = percent_change(price, previous_close);
-    let above_vwap = vwap.map_or_else(|| price >= session_open, |vwap| price >= vwap);
-    let trend = match (change_pct.unwrap_or(0.0), above_vwap) {
+    let above_reference = price >= reference_price;
+    // the typical-price comparison is always against the typical mean itself —
+    // never the blended reference, or it contradicts premarketTypicalDeviationPct
+    let above_typical = price >= typical_price_mean;
+    let trend = match (change_pct.unwrap_or(0.0), above_reference) {
         (change, true) if change >= 0.5 => "bullish-premarket-gap",
         (change, false) if change <= -0.5 => "bearish-premarket-gap",
         (change, true) if change > 0.0 => "bullish-premarket",
@@ -913,6 +925,17 @@ pub fn parse_yahoo_premarket_momentum(
             .unwrap_or(Value::Null),
     );
     properties.insert(
+        "premarketTypicalPrice".into(),
+        json!(round_price(typical_price_mean)),
+    );
+    properties.insert(
+        "premarketTypicalDeviationPct".into(),
+        percent_change(price, typical_price_mean)
+            .map(round_price)
+            .map(Value::from)
+            .unwrap_or(Value::Null),
+    );
+    properties.insert(
         "premarketVwapDeviationPct".into(),
         vwap.and_then(|vwap| percent_change(price, vwap))
             .map(round_price)
@@ -964,7 +987,8 @@ pub fn parse_yahoo_premarket_momentum(
         "alias": "MSA",
         "trend": trend,
         "sessionState": session_state,
-        "priceAbovePremarketVwap": vwap.map(|_| above_vwap),
+        "priceAbovePremarketVwap": vwap.map(|_| above_reference),
+        "priceAboveTypicalPrice": above_typical,
         "premarketChangePct": change_pct,
         "momentum5BarsPct": momentum5,
         "momentum20BarsPct": momentum20,
@@ -1373,5 +1397,15 @@ mod tests {
             .unwrap()
             .iter()
             .any(|level| level["name"] == "premarket VWAP"));
+        // premarket bars carry no volume, so VWAP is unavailable and the
+        // typical-price mean is the honest reference — it must always exist
+        assert!(properties["premarketTypicalPrice"].as_f64().unwrap() > 0.0);
+        assert!(properties["premarketTypicalDeviationPct"]
+            .as_f64()
+            .is_some());
+        assert_eq!(
+            properties["marketStructureAnalysis"]["priceAboveTypicalPrice"],
+            json!(true)
+        );
     }
 }

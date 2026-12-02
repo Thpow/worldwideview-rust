@@ -57,6 +57,18 @@ pub struct NewsItem {
     pub impacted_sectors: Vec<String>,
     pub directional_score: f64,
     pub impact_score: f64,
+    /// Per-asset directional contribution, keyed by asset symbol. Roundup
+    /// items can cover topics with opposing directions (oil supply shock +
+    /// chip investigation); a single scalar nets them and then applies that
+    /// net-zero to every impacted asset. Falls back to directional_score
+    /// when absent.
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub asset_directions: BTreeMap<String, f64>,
+    /// True when the feed item carried no usable date — parse_feed stamps
+    /// such items with the poll time, which would keep them fresh forever
+    /// on every repoll. Aggregation skips them.
+    #[serde(default)]
+    pub undated: bool,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -657,7 +669,7 @@ fn classify_news(
     source: &str,
     title: &str,
     summary: &str,
-) -> (Vec<String>, Vec<String>, Vec<String>, f64, f64) {
+) -> (Vec<String>, Vec<String>, Vec<String>, f64, f64, BTreeMap<String, f64>) {
     let text = format!("{} {} {}", source, title, summary).to_lowercase();
     let mut topics = BTreeSet::new();
     let mut assets = BTreeSet::new();
@@ -683,7 +695,22 @@ fn classify_news(
         "export control",
         "national security",
     ];
-    let risk_tone = RISK_KEYWORDS.iter().any(|keyword| text.contains(keyword));
+    // Resolution language ("lawsuit dismissed", "charges dropped") means the
+    // risk event ended favorably — presence of a risk keyword alone must not
+    // flip the direction.
+    const RESOLUTION_KEYWORDS: &[&str] = &[
+        "dismiss",
+        "acquit",
+        "exonerat",
+        "cleared of",
+        "charges dropped",
+        "wins dismissal",
+    ];
+    let risk_tone = RISK_KEYWORDS.iter().any(|keyword| text.contains(keyword))
+        && !RESOLUTION_KEYWORDS
+            .iter()
+            .any(|keyword| text.contains(keyword));
+    let mut per_asset: BTreeMap<String, f64> = BTreeMap::new();
     for rule in impact_rules() {
         if rule.keywords.iter().any(|keyword| text.contains(keyword)) {
             topics.insert(rule.topic.to_owned());
@@ -698,7 +725,11 @@ fn classify_news(
             } else {
                 rule.direction
             };
-            directional += f64::from(direction) * rule.weight;
+            let contribution = f64::from(direction) * rule.weight;
+            directional += contribution;
+            for asset in rule.assets {
+                *per_asset.entry((*asset).to_owned()).or_insert(0.0) += contribution;
+            }
             impact += rule.weight;
         }
     }
@@ -708,6 +739,7 @@ fn classify_news(
         sectors.into_iter().collect(),
         directional,
         impact,
+        per_asset,
     )
 }
 
@@ -735,13 +767,14 @@ fn parse_feed(source: &str, xml: &str, limit: usize) -> Vec<NewsItem> {
                     .or_else(|| child.text().map(str::to_owned))
             })
             .unwrap_or_default();
-        let published_at = parse_date(child_text(
+        let parsed_date = parse_date(child_text(
             &node,
             &["pubDate", "published", "updated", "date"],
-        ))
-        .unwrap_or_else(Utc::now);
+        ));
+        let undated = parsed_date.is_none();
+        let published_at = parsed_date.unwrap_or_else(Utc::now);
         let id = stable_hash(&format!("{source}|{title}|{link}"));
-        let (topics, impacted_assets, impacted_sectors, directional_score, impact_score) =
+        let (topics, impacted_assets, impacted_sectors, directional_score, impact_score, asset_directions) =
             classify_news(source, &title, &summary);
         items.push(NewsItem {
             id,
@@ -755,6 +788,8 @@ fn parse_feed(source: &str, xml: &str, limit: usize) -> Vec<NewsItem> {
             impacted_sectors,
             directional_score,
             impact_score,
+            asset_directions,
+            undated,
         });
         if items.len() >= limit {
             break;
@@ -1078,7 +1113,7 @@ fn build_signals(
         // Archived/republished wire items older than 72h carry a flat 0.4
         // recency weight forever without this cutoff, permanently polluting
         // aggregates with stale narratives.
-        if age_hours > 72.0 {
+        if age_hours > 72.0 || item.undated {
             continue;
         }
         let recency = if age_hours <= 2.0 {
@@ -1092,7 +1127,12 @@ fn build_signals(
         };
         for asset in &item.impacted_assets {
             let aggregate = aggregates.entry(asset.clone()).or_default();
-            aggregate.signed_score += item.directional_score * recency;
+            let direction = item
+                .asset_directions
+                .get(asset)
+                .copied()
+                .unwrap_or(item.directional_score);
+            aggregate.signed_score += direction * recency;
             aggregate.volatility_score += item.impact_score.max(1.0) * recency;
             aggregate.evidence.push(item.clone());
             aggregate.topics.extend(item.topics.iter().cloned());
@@ -1347,6 +1387,8 @@ mod tests {
             impacted_sectors: vec!["energy".into()],
             directional_score: 3.0,
             impact_score: 3.0,
+            asset_directions: BTreeMap::new(),
+            undated: false,
         };
         let quote = MarketQuote {
             symbol: "USO".into(),

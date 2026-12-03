@@ -1,6 +1,6 @@
 use crate::support::valid_coordinates;
 use crate::yahoo::{entity_with_context, shared_correlation_properties, SourceContext};
-use chrono::{NaiveDate, TimeZone, Utc};
+use chrono::{Datelike, NaiveDate, TimeZone, Utc};
 use serde_json::{json, Value};
 use wwv_core::GeoEntity;
 
@@ -69,25 +69,35 @@ pub fn parse_bls_series(
         return vec![];
     }
     let (date, value, preliminary) = rows.last().copied().unwrap();
-    let prior = rows.get(rows.len() - 2).map(|row| row.1);
+    // Calendar-month arithmetic, not row offsets: BLS omits some months
+    // (e.g. missing values in the source series), and positional indexing
+    // then mislabels e.g. a 13-month gain as the annual change.
+    let months_back = |n: i32| -> Option<NaiveDate> {
+        let zero_based = date.year() * 12 + (date.month() as i32 - 1) - n;
+        NaiveDate::from_ymd_opt(
+            zero_based.div_euclid(12),
+            zero_based.rem_euclid(12) as u32 + 1,
+            1,
+        )
+    };
+    let value_at = |target: Option<NaiveDate>| {
+        target.and_then(|t| rows.iter().find(|row| row.0 == t).map(|row| row.1))
+    };
+    let prior = value_at(months_back(1));
+    let prior_3 = value_at(months_back(3));
+    let prior_12 = value_at(months_back(12));
     let change_1 = prior.map(|prior| value - prior);
-    let change_3 = rows
-        .get(rows.len().saturating_sub(4))
-        .map(|row| value - row.1);
+    let change_3 = prior_3.map(|prior| value - prior);
     let pct_change_1 = prior
         .filter(|prior| *prior != 0.0)
         .map(|prior| (value - prior) / prior * 100.0);
-    let pct_change_3 = rows
-        .get(rows.len().saturating_sub(4))
-        .filter(|row| row.1 != 0.0)
-        .map(|row| (value - row.1) / row.1 * 100.0);
-    let change_12 = rows
-        .get(rows.len().saturating_sub(13))
-        .map(|row| value - row.1);
-    let pct_change_12 = rows
-        .get(rows.len().saturating_sub(13))
-        .filter(|row| row.1 != 0.0)
-        .map(|row| (value - row.1) / row.1 * 100.0);
+    let pct_change_3 = prior_3
+        .filter(|prior| *prior != 0.0)
+        .map(|prior| (value - prior) / prior * 100.0);
+    let change_12 = prior_12.map(|prior| value - prior);
+    let pct_change_12 = prior_12
+        .filter(|prior| *prior != 0.0)
+        .map(|prior| (value - prior) / prior * 100.0);
     let trend = match change_3 {
         Some(change) if change > 0.0 => "rising-three-month",
         Some(change) if change < 0.0 => "falling-three-month",
@@ -206,5 +216,30 @@ mod tests {
         assert_eq!(entities.len(), 1);
         assert_eq!(entities[0].properties["change1Observation"], json!(165.0));
         assert_eq!(entities[0].properties["preliminary"], json!(true));
+    }
+
+    #[test]
+    fn missing_months_use_calendar_arithmetic() {
+        // 14 rows with October 2025 absent: positional indexing would treat
+        // September 2025 (13 rows back) as the year-ago value; calendar
+        // arithmetic must instead report no annual change at all.
+        let mut rows = vec![json!({"year":"2026","period":"M10","value":"310.0","footnotes":[{}]})];
+        for month in (1..=9).rev() {
+            rows.push(json!({"year":"2026","period":format!("M{:02}", month),"value":"300.0","footnotes":[{}]}));
+        }
+        // October 2025 deliberately missing
+        for month in (1..=9).rev() {
+            rows.push(json!({"year":"2025","period":format!("M{:02}", month),"value":"290.0","footnotes":[{}]}));
+        }
+        let payload = json!({"status":"REQUEST_SUCCEEDED","Results":{"series":[{"seriesID":"CUSR0000SA0","data":rows}]}});
+        let entities = parse_bls_series(&payload, "earth.bls-cpi-all-items", &context());
+        assert_eq!(entities.len(), 1);
+        assert_eq!(
+            entities[0].properties["change12Observations"],
+            Value::Null,
+            "year-ago month absent — annual change must be null, not a mislabeled 13-month gain"
+        );
+        // month-over-month still works: September 2026 is present
+        assert_eq!(entities[0].properties["change1Observation"], json!(10.0));
     }
 }

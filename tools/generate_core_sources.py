@@ -2104,7 +2104,7 @@ def bls_series_source(id_, name, series, description, keywords, related_layers, 
     source = manifest(
         id_, name, description,
         'economic', f'https://api.bls.gov/publicAPI/v1/timeseries/data/{series}',
-        'bls-series', 21600000, color, 1,
+        'bls-series', 43200000, color, 1,
         homepage='https://www.bls.gov/developers/api_signature_v1.htm',
     )
     return contextualize(

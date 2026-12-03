@@ -101,7 +101,8 @@ pub fn parse_bls_series(
     let trend = match change_3 {
         Some(change) if change > 0.0 => "rising-three-month",
         Some(change) if change < 0.0 => "falling-three-month",
-        _ => "flat-three-month",
+        Some(_) => "flat-three-month",
+        None => "unknown-three-month",
     };
     let timestamp = Utc.from_utc_datetime(&date.and_hms_opt(12, 0, 0).unwrap());
     let mut entity = entity_with_context(
@@ -241,5 +242,25 @@ mod tests {
         );
         // month-over-month still works: September 2026 is present
         assert_eq!(entities[0].properties["change1Observation"], json!(10.0));
+    }
+
+    #[test]
+    fn missing_three_month_baseline_reports_unknown_trend() {
+        // months present: M10, M09, M08 plus a stale Dec-2025 row; the
+        // three-month baseline (July 2026) is absent, so the trend must
+        // not claim flat — it is unknown.
+        let payload = json!({"status":"REQUEST_SUCCEEDED","Results":{"series":[{"seriesID":"CUSR0000SA0","data":[
+            {"year":"2026","period":"M10","value":"310.0","footnotes":[{}]},
+            {"year":"2026","period":"M09","value":"300.0","footnotes":[{}]},
+            {"year":"2026","period":"M08","value":"295.0","footnotes":[{}]},
+            {"year":"2025","period":"M12","value":"280.0","footnotes":[{}]}
+        ]}]}});
+        let entities = parse_bls_series(&payload, "earth.bls-cpi-all-items", &context());
+        assert_eq!(entities.len(), 1);
+        assert_eq!(
+            entities[0].properties["marketStructureAnalysis"]["trend"],
+            json!("unknown-three-month"),
+            "no three-month baseline — trend must be unknown, not false-flat"
+        );
     }
 }

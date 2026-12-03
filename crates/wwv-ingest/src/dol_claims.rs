@@ -147,7 +147,11 @@ pub fn parse_dol_weekly_claims(
     let continued_year_change_pct = pct_change(continued, year_continued);
     let initial_change_pct = pct_change(initial, previous_initial);
     let continued_change_pct = pct_change(continued, previous_continued);
-    let insured_rate = (covered > 0.0).then_some(continued / covered * 100.0);
+    // DOL's published insured unemployment rate uses the 13-week average of
+    // continued weeks claimed, not the single week — verified against the csv:
+    // AK 16996/205263*100 = 8.28 exactly matches the published state rate,
+    // while the weekly figure would give 10.34. National must match the states.
+    let insured_rate = (covered > 0.0).then_some(average_continued / covered * 100.0);
 
     let mut state_changes = latest
         .iter()

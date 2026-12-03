@@ -261,7 +261,17 @@ pub fn parse_dol_weekly_claims(
     properties.insert("statesWithInitialClaimsIncrease".into(), json!(increases));
     properties.insert(
         "topStateInitialClaimsIncreases".into(),
-        json!(state_changes.iter().take(8).cloned().collect::<Vec<_>>()),
+        json!(state_changes
+            .iter()
+            .filter(|row| {
+                row.get("initialClaimsChangePct")
+                    .and_then(Value::as_f64)
+                    .unwrap_or(0.0)
+                    > 0.0
+            })
+            .take(8)
+            .cloned()
+            .collect::<Vec<_>>()),
     );
     properties.insert("dataSemantics".into(), json!("DOL ETA-539 state-reported non-seasonally-adjusted administrative claims. This is not the seasonally adjusted national initial-claims headline and may be revised by states."));
     properties.insert("timestampMeaning".into(), json!("Timestamp is the Saturday report-period ending date at 00:00 UTC. Initial claims are for the report week itself; continued weeks and insured unemployment reflect the week ending seven days earlier (the ETA-539 reflected week)."));

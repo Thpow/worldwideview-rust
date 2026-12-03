@@ -2100,6 +2100,28 @@ OPTIONS_SPECS = [
     ("earth.options-fuelcell", "FCEL FuelCell Energy Options Positioning", "FCEL", "single-stock", "Danbury fuel-cell center", 41.394, -73.454, ["FCEL", "FuelCell Energy", "hydrogen", "renewable-energy", "volatility"], ["earth.keylevels-fuelcell", "earth.options-energy-xle"], "#a3e635"),
 ]
 
+NEWS_AND_TRADING_SOURCES.append(contextualize(
+    manifest(
+        'earth.eia-weekly-petroleum-status', 'EIA Weekly Petroleum Status',
+        'Official EIA weekly US commercial crude, SPR, gasoline, distillate, production, imports, exports, refinery-input inventory and supply balance with MSA and energy correlations.',
+        'economic', 'https://ir.eia.gov/wpsr/table1.csv', 'eia-weekly-petroleum', 1800000,
+        '#f97316', 1, homepage='https://www.eia.gov/petroleum/supply/weekly/',
+    ),
+    'Cushing Oklahoma oil-storage hub', 35.985, -96.767,
+    'energy', 'commodities', ['EIA', 'oil', 'inventory', 'energy', 'inflation'],
+    ['earth.intraday-xle', 'earth.intraday-uso', 'earth.doe-energy-news'],
+))
+NEWS_AND_TRADING_SOURCES.append(contextualize(
+    manifest(
+        'earth.eia-weekly-gas-storage', 'EIA Weekly Gas Storage Summary',
+        'Official EIA weekly Lower-48 working natural-gas storage, regional withdrawals/injections, year and five-year comparisons, MSA, and heating-demand correlations.',
+        'economic', 'https://ir.eia.gov/ngs/wngsr.csv', 'eia-weekly-gas-storage', 1800000,
+        '#38bdf8', 1, homepage='https://ir.eia.gov/ngs/ngs.html',
+    ),
+    'Henry Hub Louisiana natural-gas benchmark', 30.037, -92.891,
+    'energy', 'commodities', ['EIA', 'natural-gas', 'inventory', 'energy', 'weather'],
+    ['earth.intraday-ung', 'earth.doe-energy-news'],
+))
 NEWS_AND_TRADING_SOURCES.extend(YAHOO_NEWS_SOURCES)
 NEWS_AND_TRADING_SOURCES.extend(
     chart_levels_source(*spec) for spec in CHART_LEVEL_SPECS

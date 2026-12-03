@@ -15,6 +15,7 @@ use crate::crypto_sentiment::parse_crypto_sentiment_positioning;
 use crate::dwell::parse_dwell_series;
 use crate::ecb_sdw::parse_ecb_sdw_series;
 use crate::edgeornot::{parse_edge_crypto_liquidations, parse_edge_funding_arbitrage};
+use crate::eia_weekly::{parse_eia_weekly_gas_storage, parse_eia_weekly_petroleum};
 use crate::elexon::{
     parse_elexon_generation_mix, parse_elexon_market_index, parse_elexon_system_prices,
 };
@@ -1380,6 +1381,32 @@ fn parser_for_manifest(manifest: &PluginManifest) -> Result<BytesParser, String>
             let payload: Value = serde_json::from_slice(bytes)
                 .map_err(|error| IngestError::Malformed(error.to_string()))?;
             Ok(parse_nasdaq_calendar(&payload, &plugin_id, &context, limit))
+        }));
+    }
+
+    if format == "eia-weekly-petroleum" {
+        let context =
+            context_from_metadata(manifest.source_metadata.as_ref()).ok_or_else(|| {
+                "eia-weekly-petroleum sources require x-wwv-source anchorLatitude and anchorLongitude"
+                    .to_owned()
+            })?;
+        return Ok(Arc::new(move |bytes| {
+            Ok(parse_eia_weekly_petroleum(
+                bytes, &plugin_id, &context, limit,
+            ))
+        }));
+    }
+
+    if format == "eia-weekly-gas-storage" {
+        let context =
+            context_from_metadata(manifest.source_metadata.as_ref()).ok_or_else(|| {
+                "eia-weekly-gas-storage sources require x-wwv-source anchorLatitude and anchorLongitude"
+                    .to_owned()
+            })?;
+        return Ok(Arc::new(move |bytes| {
+            Ok(parse_eia_weekly_gas_storage(
+                bytes, &plugin_id, &context, limit,
+            ))
         }));
     }
 

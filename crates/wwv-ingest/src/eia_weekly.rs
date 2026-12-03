@@ -71,13 +71,17 @@ pub fn parse_eia_weekly_petroleum(
     let header = &header;
     let latest_label = header.get(1).cloned().unwrap_or_default();
     let timestamp = mmddyy_date(&latest_label).unwrap_or_else(Utc::now);
-    let inventory = |label: &str| -> Option<(f64, f64, f64, f64)> {
+    let inventory = |label: &str| -> Option<(f64, f64, f64, f64, f64)> {
         let row = find_row(&rows, label, None)?;
         let latest = parse_number(row.get(1)?)?;
         let previous = parse_number(row.get(2)?)?;
         let week_change = parse_number(row.get(3)?)?;
         let year_ago = parse_number(row.get(5)?)?;
-        Some((latest, previous, week_change, year_ago))
+        // EIA publishes the annual difference itself in column 6; computing it
+        // from rounded stock levels loses precision (422.194-427.503 = -5.309
+        // vs the published -5.310).
+        let year_change = parse_number(row.get(6)?)?;
+        Some((latest, previous, week_change, year_ago, year_change))
     };
     let supply = |label: &str| -> Option<(f64, f64, f64)> {
         let row = find_row(&rows, "Crude Oil Supply", Some(label))?;
@@ -119,7 +123,7 @@ pub fn parse_eia_weekly_petroleum(
     );
     properties.insert(
         "commercialCrudeYearChangeMillionBarrels".into(),
-        json!(round(commercial.0 - commercial.3)),
+        json!(round(commercial.4)),
     );
     properties.insert("sprMillionBarrels".into(), json!(spr.map(|x| round(x.0))));
     properties.insert(
@@ -188,15 +192,6 @@ pub fn parse_eia_weekly_petroleum(
             "inventory",
             "refining",
             "shipping"
-        ]),
-    );
-    properties.insert(
-        "relatedLayers".into(),
-        json!([
-            "earth.intraday-xle",
-            "earth.intraday-uso",
-            "earth.google-news-energy-oil-gas",
-            "earth.noaa-hormuz-oil-flow"
         ]),
     );
     entity.properties = properties;
@@ -291,6 +286,7 @@ pub fn parse_eia_weekly_gas_storage(
         "southCentralNonsaltWeekChangeBcf".into(),
         json!(nonsalt.and_then(|row| parse_number(row.get(7).map(String::as_str).unwrap_or("")))),
     );
+    properties.insert("impliedFlowBcf".into(), json!(implied_flow));
     properties.insert("dataSemantics".into(), json!("Working gas in underground storage, Lower 48, in billion cubic feet. Negative weekly change means withdrawal; positive means injection."));
     properties.insert("keyLevels".into(), json!([
         {"type":"inventory","label":"Lower-48 working gas","value":latest,"unit":"Bcf"},
@@ -300,7 +296,7 @@ pub fn parse_eia_weekly_gas_storage(
     properties.insert("marketStructureAnalysis".into(), json!({
         "alias":"MSA",
         "scope":"official EIA weekly Lower-48 natural-gas storage",
-        "inventoryState":if net_change.is_some_and(|value| value < 0.0) {"withdrawal-season-draw"} else {"injection-season-build"},
+        "inventoryState":if implied_flow.or(net_change).is_some_and(|value| value < 0.0) {"withdrawal-season-draw"} else {"injection-season-build"},
         "weekChangeBcf":net_change,
         "interpretation":"Larger withdrawals than seasonal norms support natural-gas scarcity and price risk; small withdrawals or injections weaken cold-demand and scarcity theses."
     }));
@@ -312,14 +308,6 @@ pub fn parse_eia_weekly_gas_storage(
             "inventory",
             "weather",
             "heating-demand"
-        ]),
-    );
-    properties.insert(
-        "relatedLayers".into(),
-        json!([
-            "earth.intraday-ung",
-            "earth.google-news-energy-oil-gas",
-            "earth.noaa-climate-weather"
         ]),
     );
     entity.properties = properties;

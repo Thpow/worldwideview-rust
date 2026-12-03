@@ -76,7 +76,9 @@ pub fn parse_dol_weekly_claims(
             insured_rate: row
                 .get(20)
                 .and_then(|value| value.trim().parse::<f64>().ok()),
-            status: row.get(22).unwrap_or("").trim().to_owned(),
+            // ETA-539 column c22 (file index 23) is the state extended-benefit
+            // status code; index 22 is c21, a numeric rate comparison.
+            status: row.get(23).unwrap_or("").trim().to_owned(),
         });
     }
     let dates = rows
@@ -114,7 +116,7 @@ pub fn parse_dol_weekly_claims(
         .sum::<f64>();
     let year_continued = year_ago_rows
         .iter()
-        .map(|row| row.average_continued_weeks)
+        .map(|row| row.continued_weeks)
         .sum::<f64>();
     let previous_by_state = previous_date
         .as_ref()
@@ -139,13 +141,13 @@ pub fn parse_dol_weekly_claims(
         .sum::<f64>();
     let previous_continued = previous_by_state
         .values()
-        .map(|row| row.average_continued_weeks)
+        .map(|row| row.continued_weeks)
         .sum::<f64>();
     let initial_year_change_pct = pct_change(initial, year_initial);
-    let continued_year_change_pct = pct_change(average_continued, year_continued);
+    let continued_year_change_pct = pct_change(continued, year_continued);
     let initial_change_pct = pct_change(initial, previous_initial);
-    let continued_change_pct = pct_change(average_continued, previous_continued);
-    let insured_rate = (covered > 0.0).then_some(average_continued / covered * 100.0);
+    let continued_change_pct = pct_change(continued, previous_continued);
+    let insured_rate = (covered > 0.0).then_some(continued / covered * 100.0);
 
     let mut state_changes = latest
         .iter()
@@ -258,7 +260,7 @@ pub fn parse_dol_weekly_claims(
         json!(state_changes.iter().take(8).cloned().collect::<Vec<_>>()),
     );
     properties.insert("dataSemantics".into(), json!("DOL ETA-539 state-reported non-seasonally-adjusted administrative claims. This is not the seasonally adjusted national initial-claims headline and may be revised by states."));
-    properties.insert("timestampMeaning".into(), json!("Timestamp is the Saturday report period ending date at 00:00 UTC; the reflected initial-claims week ends seven days earlier."));
+    properties.insert("timestampMeaning".into(), json!("Timestamp is the Saturday report-period ending date at 00:00 UTC. Initial claims are for the report week itself; continued weeks and insured unemployment reflect the week ending seven days earlier (the ETA-539 reflected week)."));
     properties.insert("marketStructureAnalysis".into(), json!({
         "alias": "MSA",
         "method": "Latest state-reported UI claims versus prior report week; rising initial claims and broad state increases indicate labor softening.",

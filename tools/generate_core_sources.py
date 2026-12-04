@@ -1464,6 +1464,27 @@ NEWS_AND_TRADING_SOURCES = [
         [],
     ),
     google_news_source(
+        "earth.google-news-payroll-fed-rate", "Payroll Fed Rate Headlines",
+        "Payrolls, jobs report, Federal Reserve rate path, and December decision headlines correlated with rate-market and duration layers.",
+        "economic", "payrolls jobs report Federal Reserve rate hike December", "Washington monetary-policy center", 38.897, -77.036,
+        "macro-labor", "rates", ["payrolls", "jobs-report", "Federal-Reserve", "rate-hike"],
+        ["earth.kalshi-fed-rate-markets", "earth.keylevels-treasury-tlt"],
+    ),
+    google_news_source(
+        "earth.google-news-treasury-yields-debt", "Treasury Yields Debt Headlines",
+        "Treasury yields, bond auctions, government debt, and Fed rate headlines correlated with duration layers.",
+        "economic", "Treasury yields bond auction government debt Fed rate hike", "Washington monetary-policy center", 38.897, -77.036,
+        "rates", "fixed-income", ["Treasury", "yields", "bond-auction", "government-debt"],
+        ["earth.keylevels-treasury-tlt"],
+    ),
+    google_news_source(
+        "earth.google-news-ai-semiconductor-demand", "AI Semiconductor Demand Headlines",
+        "AI semiconductor demand, Nvidia, memory capex, and data-center chip headlines correlated with the semiconductor complex.",
+        "economic", "AI semiconductor demand Nvidia memory capex data center chips", "New York financial center", 40.706, -74.011,
+        "semiconductors", "technology", ["AI", "semiconductor", "Nvidia", "memory", "capex"],
+        ["earth.keylevels-micron", "earth.keylevels-broadcom"],
+    ),
+    google_news_source(
         "earth.google-news-world-markets", "Google News World Markets Headlines",
         "Global world/market news headlines geocoded when cities or countries are explicitly mentioned, with transparent fallback anchoring and correlation metadata.",
         "intelligence", "world news markets economy", "New York financial center", 40.706, -74.011,

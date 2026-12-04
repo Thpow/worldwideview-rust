@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://news.google.com/rss/search?q=Hormuz+tanker+attacks+crude+exports+shipping&hl=en-US&gl=US&ceid=US:en"
+  },
+  "description": "Hormuz tanker attacks, crude exports, shuttle fleet, maritime insurance, and shipping-security headlines.",
+  "format": "declarative",
+  "id": "earth.google-news-hormuz-tanker-attacks",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Hormuz Tanker Attack Headlines",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Strait of Hormuz",
+    "anchorLatitude": 26.566,
+    "anchorLongitude": 56.25,
+    "assetClass": "energy-commodity",
+    "correlationKeywords": [
+      "Hormuz",
+      "tanker",
+      "attacks",
+      "crude",
+      "exports",
+      "shipping"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://news.google.com/",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.hormuz-24h-flow-summary",
+      "earth.hormuz-crude-oil-tankers"
+    ],
+    "theme": "energy-security",
+    "updateStrategy": "poll"
+  }
+}

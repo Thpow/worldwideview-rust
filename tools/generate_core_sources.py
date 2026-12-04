@@ -1422,6 +1422,48 @@ NEWS_AND_TRADING_SOURCES = [
         license_name="GDELT open data",
     ),
     google_news_source(
+        "earth.google-news-openai-compute-revenue", "OpenAI Compute Revenue Headlines",
+        "OpenAI compute revenue, cloud commitments, Oracle, CoreWeave, Microsoft, and AI data-center financing headlines for the AI-infrastructure credit theme.",
+        "economic", "OpenAI revenue compute Oracle CoreWeave Microsoft data centers", "New York financial center", 40.706, -74.011,
+        "ai-infrastructure", "technology", ["OpenAI", "revenue", "compute", "Oracle", "CoreWeave", "Microsoft"],
+        ["earth.keylevels-oracle", "earth.options-oracle"],
+    ),
+    google_news_source(
+        "earth.google-news-ai-infrastructure-financing", "AI Infrastructure Financing Headlines",
+        "AI infrastructure financing, data-center debt, vendor financing, credit stress, and compute-commitment headlines.",
+        "economic", "AI infrastructure financing data center debt Oracle CoreWeave OpenAI", "New York financial center", 40.706, -74.011,
+        "ai-infrastructure", "credit", ["AI", "infrastructure", "financing", "data-center", "debt"],
+        ["earth.options-oracle"],
+    ),
+    google_news_source(
+        "earth.google-news-data-center-power-demand", "Data Center Power Demand Headlines",
+        "Data-center electricity demand, grid interconnection, power purchase, and utility capacity headlines correlated with grid and power layers.",
+        "economic", "data center power demand electricity grid utilities", "New York financial center", 40.706, -74.011,
+        "energy", "utilities", ["data-center", "power", "demand", "electricity", "grid"],
+        ["earth.ercot-supply-demand-balance", "earth.wri-power-plants"],
+    ),
+    google_news_source(
+        "earth.google-news-hormuz-tanker-attacks", "Hormuz Tanker Attack Headlines",
+        "Hormuz tanker attacks, crude exports, shuttle fleet, maritime insurance, and shipping-security headlines.",
+        "intelligence", "Hormuz tanker attacks crude exports shipping", "Strait of Hormuz", 26.566, 56.25,
+        "energy-security", "energy-commodity", ["Hormuz", "tanker", "attacks", "crude", "exports", "shipping"],
+        ["earth.hormuz-24h-flow-summary", "earth.hormuz-crude-oil-tankers"],
+    ),
+    google_news_source(
+        "earth.google-news-quantum-crypto-bitcoin", "Quantum Cryptography Bitcoin Headlines",
+        "Bitcoin, post-quantum cryptography, NSA, CISA, encryption migration, and digital-asset security headlines.",
+        "intelligence", "Bitcoin quantum cryptography NSA CISA post-quantum", "Washington security policy center", 38.897, -77.036,
+        "crypto-security", "crypto", ["Bitcoin", "quantum", "cryptography", "NSA", "CISA", "post-quantum"],
+        ["earth.cftc-bitcoin-positioning"],
+    ),
+    google_news_source(
+        "earth.google-news-regional-bank-credit", "Regional Bank Credit Headlines",
+        "Regional-bank deposit costs, commercial real estate credit, and Fed rate sensitivity headlines.",
+        "economic", "regional banks deposit costs commercial real estate Fed", "New York financial center", 40.706, -74.011,
+        "banking-credit", "financials", ["regional-banks", "deposit-costs", "commercial-real-estate", "Fed"],
+        [],
+    ),
+    google_news_source(
         "earth.google-news-world-markets", "Google News World Markets Headlines",
         "Global world/market news headlines geocoded when cities or countries are explicitly mentioned, with transparent fallback anchoring and correlation metadata.",
         "intelligence", "world news markets economy", "New York financial center", 40.706, -74.011,
@@ -4285,6 +4327,50 @@ def sec_company_facts_source(id_, name, description, cik, ticker, company_name,
     source["x-wwv-source"]["license"] = "SEC EDGAR public companyfacts API; US government/public filing data"
     return source
 
+NEWS_AND_TRADING_SOURCES.append(sec_company_filings_source(
+    'earth.sec-crwv-filings', 'SEC CoreWeave Filings', 1769628, 'CRWV', 'CoreWeave',
+    'New York financial center', 40.706, -74.011, 'ai-infrastructure',
+    ['CoreWeave', 'AI-infrastructure', 'filings'], [],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_filings_source(
+    'earth.sec-so-filings', 'SEC Southern Company Filings', 92122, 'SO', 'Southern Company',
+    'Atlanta utility center', 33.749, -84.388, 'utilities',
+    ['Southern-Company', 'utilities', 'power-demand', 'filings'], [],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_filings_source(
+    'earth.sec-vst-filings', 'SEC Vistra Filings', 1692819, 'VST', 'Vistra',
+    'Texas power center', 32.776, -96.797, 'utilities',
+    ['Vistra', 'utilities', 'power-demand', 'filings'], [],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_filings_source(
+    'earth.sec-ceg-filings', 'SEC Constellation Energy Filings', 1868275, 'CEG', 'Constellation Energy',
+    'Baltimore utility center', 39.29, -76.612, 'utilities',
+    ['Constellation-Energy', 'utilities', 'nuclear', 'power-demand', 'filings'], [],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-crwv-fundamentals', 'CoreWeave SEC Fundamentals',
+    'CoreWeave SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow — the AI-infrastructure credit theme.', '0001769628', 'CRWV', 'CoreWeave',
+    'New York financial center', 40.706, -74.011,
+    ['CRWV', 'CoreWeave', 'AI-infrastructure', 'fundamentals'], [],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-so-fundamentals', 'Southern Company SEC Fundamentals',
+    'Southern Company SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow — data-center power-demand beneficiary.', '0000092122', 'SO', 'Southern Company',
+    'Atlanta utility center', 33.749, -84.388,
+    ['SO', 'Southern-Company', 'utilities', 'power-demand', 'fundamentals'], [],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-vst-fundamentals', 'Vistra SEC Fundamentals',
+    'Vistra SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow — data-center power-demand beneficiary.', '0001692819', 'VST', 'Vistra',
+    'Texas power center', 32.776, -96.797,
+    ['VST', 'Vistra', 'utilities', 'power-demand', 'fundamentals'], [],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-ceg-fundamentals', 'Constellation Energy SEC Fundamentals',
+    'Constellation Energy SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow — nuclear power-demand beneficiary.', '0001868275', 'CEG', 'Constellation Energy',
+    'Baltimore utility center', 39.29, -76.612,
+    ['CEG', 'Constellation-Energy', 'nuclear', 'power-demand', 'fundamentals'], [],
+))
 NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
     'earth.sec-apple-fundamentals', 'Apple SEC Fundamentals',
     'Apple SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.', '0000320193', 'AAPL', 'Apple',

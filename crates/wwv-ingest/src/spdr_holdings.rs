@@ -140,8 +140,27 @@ fn holding_rows(
     }) else {
         return (fund_name, fund_ticker, as_of, Vec::new());
     };
+    // Some funds (MDY) split the header across two rows: the first carries
+    // Name/Ticker/Identifier, the second carries Weight/Sector/Shares Held.
+    // Detect that second line so it is not parsed as a holding, and capture
+    // the Sector column letter whichever row it appears in.
+    let mut sector_col: Option<String> = None;
+    for (_, row) in rows.iter().skip(header_index).take(2) {
+        for (col, value) in row {
+            if value == "Sector" {
+                sector_col = Some(col.clone());
+            }
+        }
+    }
+    let skip_second_header = rows
+        .iter()
+        .skip(header_index + 1)
+        .next()
+        .map(|(_, row)| row.get("A").map(String::as_str) == Some("Weight"))
+        .unwrap_or(false);
+    let data_skip = header_index + 1 + usize::from(skip_second_header);
     let mut holdings = Vec::new();
-    for (_, row) in rows.iter().skip(header_index + 1) {
+    for (_, row) in rows.iter().skip(data_skip) {
         let name = row.get("A").cloned().unwrap_or_default();
         let ticker = row.get("B").cloned().unwrap_or_default();
         if name.trim().is_empty() && ticker.trim().is_empty() {
@@ -151,7 +170,15 @@ fn holding_rows(
             continue;
         }
         let weight = number(row.get("E")).unwrap_or_default();
-        holdings.push((holdings.len() + 1, row.clone()));
+        let mut row = row.clone();
+        if let Some(col) = &sector_col {
+            if let Some(sector) = row.get(col).cloned() {
+                if !sector.trim().is_empty() {
+                    row.insert("__sector".to_owned(), sector);
+                }
+            }
+        }
+        holdings.push((holdings.len() + 1, row));
         if weight <= 0.0 {
             continue;
         }
@@ -243,6 +270,9 @@ pub fn parse_spdr_etf_holdings(
             properties.insert("sharesHeld".into(), json!(shares));
         }
         properties.insert("localCurrency".into(), json!(currency));
+        if let Some(sector) = row.get("__sector") {
+            properties.insert("sector".into(), json!(sector));
+        }
         properties.insert("holdingRank".into(), json!(rank));
         properties.insert("asOfDate".into(), json!(as_of));
         properties.insert(

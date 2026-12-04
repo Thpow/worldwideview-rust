@@ -4339,6 +4339,9 @@ NEWS_AND_TRADING_SOURCES.append(spdr_holdings_source(
 NEWS_AND_TRADING_SOURCES.append(spdr_holdings_source(
     'earth.spdr-xly-holdings', 'SPDR XLY Holdings', 'XLY', 'Consumer Discretionary Select Sector SPDR', 'discretionary', ['earth.keylevels-discretionary-xly', 'earth.options-discretionary-xly'],
 ))
+# XTH and XWEB are deliberately absent: their canonical SSGA workbook URLs
+# serve archived snapshots (XTH as-of 2020-06, XWEB as-of 2024-01) that would
+# silently poll stale holdings. Re-add only if State Street restores fresh files.
 NEWS_AND_TRADING_SOURCES.append(spdr_holdings_source(
     'earth.spdr-spy-holdings', 'SPDR SPY Holdings', 'SPY', 'SPDR S&P 500', 'broad-market', [],
 ))
@@ -4367,9 +4370,6 @@ NEWS_AND_TRADING_SOURCES.append(spdr_holdings_source(
     'earth.spdr-xph-holdings', 'SPDR XPH Holdings', 'XPH', 'SPDR S&P Pharmaceuticals', 'pharma', [],
 ))
 NEWS_AND_TRADING_SOURCES.append(spdr_holdings_source(
-    'earth.spdr-xth-holdings', 'SPDR XTH Holdings', 'XTH', 'SPDR S&P Technology Hardware', 'technology', [],
-))
-NEWS_AND_TRADING_SOURCES.append(spdr_holdings_source(
     'earth.spdr-xsw-holdings', 'SPDR XSW Holdings', 'XSW', 'SPDR S&P Software & Services', 'technology', [],
 ))
 NEWS_AND_TRADING_SOURCES.append(spdr_holdings_source(
@@ -4395,9 +4395,6 @@ NEWS_AND_TRADING_SOURCES.append(spdr_holdings_source(
 ))
 NEWS_AND_TRADING_SOURCES.append(spdr_holdings_source(
     'earth.spdr-xtl-holdings', 'SPDR XTL Holdings', 'XTL', 'SPDR S&P Telecom', 'telecom', [],
-))
-NEWS_AND_TRADING_SOURCES.append(spdr_holdings_source(
-    'earth.spdr-xweb-holdings', 'SPDR XWEB Holdings', 'XWEB', 'SPDR S&P Internet', 'internet', [],
 ))
 NEWS_AND_TRADING_SOURCES.append(spdr_holdings_source(
     'earth.spdr-xsd-holdings', 'SPDR XSD Holdings', 'XSD', 'SPDR S&P Semiconductor', 'semiconductors', [],

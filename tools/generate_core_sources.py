@@ -3879,9 +3879,12 @@ NEWS_AND_TRADING_SOURCES.append(polymarket_source(
 ))
 
 def kalshi_source(id_, name, description, series_ticker, anchor_label, latitude, longitude,
-                  keywords, related_layers, color="#14b8a6"):
+                  keywords, related_layers, color="#14b8a6", event_ticker=None):
     url = ("https://api.elections.kalshi.com/trade-api/v2/markets?status=open&limit=100"
            f"&series_ticker={series_ticker}")
+    if event_ticker:
+        url = ("https://api.elections.kalshi.com/trade-api/v2/markets?status=open&limit=100"
+               f"&event_ticker={event_ticker}")
     source = rss_news_source(
         id_, name, description, url, "prediction-markets", anchor_label, latitude, longitude,
         "prediction-markets", "macro-political-risk", keywords, related_layers, color=color,
@@ -3897,6 +3900,16 @@ NEWS_AND_TRADING_SOURCES.append(kalshi_source(
     'Live CFTC-regulated probabilities, spreads, turnover, open interest, key probability levels, and MSA for federal funds rate outcomes.', 'KXFED',
     'Washington monetary-policy center', 38.897, -77.036,
     ['Federal-Reserve', 'interest-rates', 'monetary-policy', 'prediction-markets'], ['earth.fed-monetary-policy', 'earth.keylevels-treasury-tlt'],
+))
+# The broad KXFED series page is dominated by far-dated meetings and misses
+# the immediate FOMC; the event-ticker package pins the nearest decision.
+# Refresh the ticker after each meeting passes (2026-12-16 for 26DEC).
+NEWS_AND_TRADING_SOURCES.append(kalshi_source(
+    'earth.kalshi-dec2026-fed-rate-markets', 'Kalshi December 2026 Fed Rate Markets',
+    'Live regulated probabilities for the December 2026 FOMC rate decision, with yes/no pricing, liquidity, open interest, key probability levels, and payroll-reaction context.', 'KXFED',
+    'Washington monetary-policy center', 38.897, -77.036,
+    ['Federal-Reserve', 'interest-rates', 'FOMC', 'payrolls', 'prediction-markets'], ['earth.kalshi-fed-rate-markets', 'earth.fed-monetary-policy', 'earth.keylevels-treasury-tlt'],
+    event_ticker='KXFED-26DEC',
 ))
 NEWS_AND_TRADING_SOURCES.append(kalshi_source(
     'earth.kalshi-us-gdp-markets', 'Kalshi US GDP Prediction Markets',

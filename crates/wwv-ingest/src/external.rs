@@ -8,7 +8,6 @@ use crate::caiso::{
 use crate::cboe::parse_cboe_daily_options_statistics;
 use crate::cboe_volatility::parse_cboe_volatility;
 use crate::cftc::{parse_cftc_cot, parse_cftc_socrata};
-use crate::spdr_holdings::parse_spdr_etf_holdings;
 use crate::clinicaltrials::parse_clinicaltrials;
 use crate::coinbase::parse_coinbase_spot_liquidity;
 use crate::coingecko::parse_coingecko_derivatives_positioning;
@@ -83,6 +82,7 @@ use crate::sec_company::parse_sec_company_facts;
 use crate::sec_edgar::{parse_sec_company_filings, parse_sec_current_filings_atom};
 use crate::sec_ftd::parse_sec_fails_to_deliver;
 use crate::space_weather::parse_space_weather;
+use crate::spdr_holdings::parse_spdr_etf_holdings;
 use crate::spp::parse_spp_realtime_prices;
 use crate::support::{
     parse_auto_csv, parse_csv_records, parse_json_bytes, BytesParser, CsvRecordMapping, HttpSource,
@@ -273,9 +273,16 @@ fn parser_for_manifest(manifest: &PluginManifest) -> Result<BytesParser, String>
                     .to_owned()
             })?;
         return Ok(Arc::new(move |bytes| {
-            Ok(parse_spdr_etf_holdings(
-                bytes, &plugin_id, &context, limit,
-            ))
+            let entities = parse_spdr_etf_holdings(bytes, &plugin_id, &context, limit);
+            if entities.is_empty() {
+                // An ETF always has holdings: empty means the workbook was
+                // unreadable or its layout changed. Erroring keeps the last
+                // valid snapshot instead of erasing it.
+                return Err(IngestError::Malformed(
+                    "spdr holdings workbook parsed to zero entities".to_owned(),
+                ));
+            }
+            Ok(entities)
         }));
     }
     if format == "cftc-cot-disaggregated"

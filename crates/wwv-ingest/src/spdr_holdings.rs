@@ -60,10 +60,7 @@ fn worksheet_rows(bytes: &[u8]) -> Vec<(u32, BTreeMap<String, String>)> {
             .and_then(|value| value.parse::<u32>().ok())
             .unwrap_or_default();
         let mut values = BTreeMap::new();
-        for cell in row
-            .children()
-            .filter(|node| node.tag_name().name() == "c")
-        {
+        for cell in row.children().filter(|node| node.tag_name().name() == "c") {
             let Some(reference) = cell.attribute("r") else {
                 continue;
             };
@@ -110,7 +107,14 @@ fn number(value: Option<&String>) -> Option<f64> {
     value?.trim().parse::<f64>().ok()
 }
 
-fn holding_rows(bytes: &[u8]) -> (String, String, String, Vec<(usize, BTreeMap<String, String>)>) {
+fn holding_rows(
+    bytes: &[u8],
+) -> (
+    String,
+    String,
+    String,
+    Vec<(usize, BTreeMap<String, String>)>,
+) {
     let rows = worksheet_rows(bytes);
     let mut fund_name = String::new();
     let mut fund_ticker = String::new();
@@ -195,7 +199,11 @@ pub fn parse_spdr_etf_holdings(
     for (rank, row) in holdings.iter().take(limit) {
         let name = row.get("A").cloned().unwrap_or_default();
         let raw_ticker = row.get("B").cloned().unwrap_or_default();
-        let holding_ticker = if raw_ticker == "-" { String::new() } else { raw_ticker };
+        let holding_ticker = if raw_ticker == "-" {
+            String::new()
+        } else {
+            raw_ticker
+        };
         let identifier = row.get("C").cloned().unwrap_or_default();
         let weight = number(row.get("E")).unwrap_or_default();
         let shares = number(row.get("G"));
@@ -211,10 +219,12 @@ pub fn parse_spdr_etf_holdings(
             id_ticker,
             as_of.replace('-', "")
         );
+        // The label always carries the company name — search filters match
+        // on labels, and tickered holdings were invisible to name searches.
         let label = if holding_ticker.is_empty() {
             format!("{fund_ticker} holding {name} — {weight:.2}%")
         } else {
-            format!("{fund_ticker} holding {holding_ticker} — {weight:.2}%")
+            format!("{fund_ticker} holding {name} ({holding_ticker}) — {weight:.2}%")
         };
         let mut entity = entity_with_context(id, plugin_id, context, timestamp, label);
         let mut properties = shared_correlation_properties(context);
@@ -225,15 +235,24 @@ pub fn parse_spdr_etf_holdings(
             properties.insert("holdingTicker".into(), json!(holding_ticker));
         }
         properties.insert("identifier".into(), json!(identifier));
-        properties.insert("weightPct".into(), json!((weight * 1000.0).round() / 1000.0));
+        properties.insert(
+            "weightPct".into(),
+            json!((weight * 100000.0).round() / 100000.0),
+        );
         if let Some(shares) = shares {
             properties.insert("sharesHeld".into(), json!(shares));
         }
         properties.insert("localCurrency".into(), json!(currency));
         properties.insert("holdingRank".into(), json!(rank));
         properties.insert("asOfDate".into(), json!(as_of));
-        properties.insert("fundTopTenWeightPct".into(), json!((top_ten_weight * 100.0).round() / 100.0));
-        properties.insert("fundLargestWeightPct".into(), json!((largest_weight * 1000.0).round() / 1000.0));
+        properties.insert(
+            "fundTopTenWeightPct".into(),
+            json!((top_ten_weight * 100.0).round() / 100.0),
+        );
+        properties.insert(
+            "fundLargestWeightPct".into(),
+            json!((largest_weight * 1000.0).round() / 1000.0),
+        );
         properties.insert("dataSemantics".into(), json!(
             "Official State Street/SPDR daily fund holdings spreadsheet. Weight is percent of fund assets; rank is spreadsheet order after the holdings header. Cash, collateral, and derivative rows are retained when reported. Use holdings to measure ETF instrument purity and factor overlap before treating an ETF as a thematic proxy."
         ));
@@ -277,7 +296,9 @@ mod tests {
             let options = zip::write::SimpleFileOptions::default();
             writer.start_file("xl/sharedStrings.xml", options).unwrap();
             writer.write_all(shared.as_bytes()).unwrap();
-            writer.start_file("xl/worksheets/sheet1.xml", options).unwrap();
+            writer
+                .start_file("xl/worksheets/sheet1.xml", options)
+                .unwrap();
             writer.write_all(sheet.as_bytes()).unwrap();
             writer.finish().unwrap();
         }
@@ -289,19 +310,31 @@ mod tests {
         let entities = parse_spdr_etf_holdings(&fixture(), "earth.test", &context(), 10);
         assert_eq!(entities.len(), 2);
         assert_eq!(
-            entities[0].properties.get("fundTicker").and_then(|v| v.as_str()),
+            entities[0]
+                .properties
+                .get("fundTicker")
+                .and_then(|v| v.as_str()),
             Some("XLU")
         );
         assert_eq!(
-            entities[0].properties.get("holdingTicker").and_then(|v| v.as_str()),
+            entities[0]
+                .properties
+                .get("holdingTicker")
+                .and_then(|v| v.as_str()),
             Some("NEE")
         );
         assert_eq!(
-            entities[0].properties.get("weightPct").and_then(|v| v.as_f64()),
+            entities[0]
+                .properties
+                .get("weightPct")
+                .and_then(|v| v.as_f64()),
             Some(13.16)
         );
         assert_eq!(
-            entities[0].properties.get("holdingRank").and_then(|v| v.as_u64()),
+            entities[0]
+                .properties
+                .get("holdingRank")
+                .and_then(|v| v.as_u64()),
             Some(1)
         );
     }

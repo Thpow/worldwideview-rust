@@ -4339,6 +4339,69 @@ NEWS_AND_TRADING_SOURCES.append(spdr_holdings_source(
 NEWS_AND_TRADING_SOURCES.append(spdr_holdings_source(
     'earth.spdr-xly-holdings', 'SPDR XLY Holdings', 'XLY', 'Consumer Discretionary Select Sector SPDR', 'discretionary', ['earth.keylevels-discretionary-xly', 'earth.options-discretionary-xly'],
 ))
+NEWS_AND_TRADING_SOURCES.append(spdr_holdings_source(
+    'earth.spdr-spy-holdings', 'SPDR SPY Holdings', 'SPY', 'SPDR S&P 500', 'broad-market', [],
+))
+NEWS_AND_TRADING_SOURCES.append(spdr_holdings_source(
+    'earth.spdr-dia-holdings', 'SPDR DIA Holdings', 'DIA', 'SPDR Dow Jones Industrial Average', 'broad-market', [],
+))
+NEWS_AND_TRADING_SOURCES.append(spdr_holdings_source(
+    'earth.spdr-mdy-holdings', 'SPDR MDY Holdings', 'MDY', 'SPDR S&P MidCap 400', 'mid-cap', [],
+))
+NEWS_AND_TRADING_SOURCES.append(spdr_holdings_source(
+    'earth.spdr-xop-holdings', 'SPDR XOP Holdings', 'XOP', 'SPDR S&P Oil & Gas Exploration', 'energy', [],
+))
+NEWS_AND_TRADING_SOURCES.append(spdr_holdings_source(
+    'earth.spdr-xme-holdings', 'SPDR XME Holdings', 'XME', 'SPDR S&P Metals & Mining', 'materials', [],
+))
+NEWS_AND_TRADING_SOURCES.append(spdr_holdings_source(
+    'earth.spdr-xrt-holdings', 'SPDR XRT Holdings', 'XRT', 'SPDR S&P Retail', 'retail', [],
+))
+NEWS_AND_TRADING_SOURCES.append(spdr_holdings_source(
+    'earth.spdr-xhb-holdings', 'SPDR XHB Holdings', 'XHB', 'SPDR S&P Homebuilders', 'homebuilders', [],
+))
+NEWS_AND_TRADING_SOURCES.append(spdr_holdings_source(
+    'earth.spdr-xar-holdings', 'SPDR XAR Holdings', 'XAR', 'SPDR S&P Aerospace & Defense', 'aerospace-defense', [],
+))
+NEWS_AND_TRADING_SOURCES.append(spdr_holdings_source(
+    'earth.spdr-xph-holdings', 'SPDR XPH Holdings', 'XPH', 'SPDR S&P Pharmaceuticals', 'pharma', [],
+))
+NEWS_AND_TRADING_SOURCES.append(spdr_holdings_source(
+    'earth.spdr-xth-holdings', 'SPDR XTH Holdings', 'XTH', 'SPDR S&P Technology Hardware', 'technology', [],
+))
+NEWS_AND_TRADING_SOURCES.append(spdr_holdings_source(
+    'earth.spdr-xsw-holdings', 'SPDR XSW Holdings', 'XSW', 'SPDR S&P Software & Services', 'technology', [],
+))
+NEWS_AND_TRADING_SOURCES.append(spdr_holdings_source(
+    'earth.spdr-xtn-holdings', 'SPDR XTN Holdings', 'XTN', 'SPDR S&P Transportation', 'transportation', [],
+))
+NEWS_AND_TRADING_SOURCES.append(spdr_holdings_source(
+    'earth.spdr-xes-holdings', 'SPDR XES Holdings', 'XES', 'SPDR S&P Oil & Gas Equipment & Services', 'energy-services', [],
+))
+NEWS_AND_TRADING_SOURCES.append(spdr_holdings_source(
+    'earth.spdr-xhe-holdings', 'SPDR XHE Holdings', 'XHE', 'SPDR S&P Health Care Equipment', 'healthcare', [],
+))
+NEWS_AND_TRADING_SOURCES.append(spdr_holdings_source(
+    'earth.spdr-xhs-holdings', 'SPDR XHS Holdings', 'XHS', 'SPDR S&P Health Care Services', 'healthcare', [],
+))
+NEWS_AND_TRADING_SOURCES.append(spdr_holdings_source(
+    'earth.spdr-kbe-holdings', 'SPDR KBE Holdings', 'KBE', 'SPDR S&P Bank', 'banks', [],
+))
+NEWS_AND_TRADING_SOURCES.append(spdr_holdings_source(
+    'earth.spdr-kie-holdings', 'SPDR KIE Holdings', 'KIE', 'SPDR S&P Insurance', 'insurance', [],
+))
+NEWS_AND_TRADING_SOURCES.append(spdr_holdings_source(
+    'earth.spdr-kce-holdings', 'SPDR KCE Holdings', 'KCE', 'SPDR S&P Capital Markets', 'capital-markets', [],
+))
+NEWS_AND_TRADING_SOURCES.append(spdr_holdings_source(
+    'earth.spdr-xtl-holdings', 'SPDR XTL Holdings', 'XTL', 'SPDR S&P Telecom', 'telecom', [],
+))
+NEWS_AND_TRADING_SOURCES.append(spdr_holdings_source(
+    'earth.spdr-xweb-holdings', 'SPDR XWEB Holdings', 'XWEB', 'SPDR S&P Internet', 'internet', [],
+))
+NEWS_AND_TRADING_SOURCES.append(spdr_holdings_source(
+    'earth.spdr-xsd-holdings', 'SPDR XSD Holdings', 'XSD', 'SPDR S&P Semiconductor', 'semiconductors', [],
+))
 NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
     'earth.sec-apple-fundamentals', 'Apple SEC Fundamentals',
     'Apple SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.', '0000320193', 'AAPL', 'Apple',

@@ -2487,5 +2487,295 @@
    "theme": "intraday-market-momentum",
    "updateStrategy": "poll"
   }
+ },
+ {
+  "capabilities": [
+   "data:own",
+   "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+   "format": "yahoo-intraday-momentum",
+   "method": "GET",
+   "pollInterval": 300000,
+   "url": "https://query1.finance.yahoo.com/v8/finance/chart/AMAT?range=6d&interval=5m"
+  },
+  "description": "Intraday tactical momentum for Applied Materials: first-30-minute opening range, VWAP, same-time relative volume versus five days, 5/20-bar momentum, intraday moving averages, session high/low, and regular-hours data freshness derived from Yahoo Finance 5-minute bars.",
+  "format": "declarative",
+  "id": "earth.intraday-amat",
+  "mcpCapabilities": [
+   "point-layer",
+   "economic",
+   "news",
+   "trading-correlation"
+  ],
+  "name": "AMAT Applied Materials Intraday Momentum",
+  "rendering": {
+   "clusterDistance": 48,
+   "clusterEnabled": true,
+   "color": "#22d3ee",
+   "entityType": "billboard",
+   "icon": "/icons/semantic/economic.png",
+   "iconColor": "#ffffff",
+   "iconScale": 0.72,
+   "maxEntities": 1
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+   "anchorLabel": "New York financial center",
+   "anchorLatitude": 40.706,
+   "anchorLongitude": -74.011,
+   "assetClass": "semiconductor",
+   "correlationKeywords": [
+    "AMAT",
+    "intraday",
+    "vwap",
+    "opening-range",
+    "relative-volume",
+    "momentum"
+   ],
+   "generatedBy": "tools/generate_intraday_momentum_sources.py",
+   "homepage": "https://finance.yahoo.com/quote/AMAT",
+   "license": "public Yahoo Finance chart API response",
+   "packageVersion": 1,
+   "relatedLayers": [],
+   "theme": "intraday-market-momentum",
+   "updateStrategy": "poll"
+  }
+ },
+ {
+  "capabilities": [
+   "data:own",
+   "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+   "format": "yahoo-intraday-momentum",
+   "method": "GET",
+   "pollInterval": 300000,
+   "url": "https://query1.finance.yahoo.com/v8/finance/chart/KLAC?range=6d&interval=5m"
+  },
+  "description": "Intraday tactical momentum for KLA Corporation: first-30-minute opening range, VWAP, same-time relative volume versus five days, 5/20-bar momentum, intraday moving averages, session high/low, and regular-hours data freshness derived from Yahoo Finance 5-minute bars.",
+  "format": "declarative",
+  "id": "earth.intraday-klac",
+  "mcpCapabilities": [
+   "point-layer",
+   "economic",
+   "news",
+   "trading-correlation"
+  ],
+  "name": "KLAC KLA Corporation Intraday Momentum",
+  "rendering": {
+   "clusterDistance": 48,
+   "clusterEnabled": true,
+   "color": "#22d3ee",
+   "entityType": "billboard",
+   "icon": "/icons/semantic/economic.png",
+   "iconColor": "#ffffff",
+   "iconScale": 0.72,
+   "maxEntities": 1
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+   "anchorLabel": "New York financial center",
+   "anchorLatitude": 40.706,
+   "anchorLongitude": -74.011,
+   "assetClass": "semiconductor",
+   "correlationKeywords": [
+    "KLAC",
+    "intraday",
+    "vwap",
+    "opening-range",
+    "relative-volume",
+    "momentum"
+   ],
+   "generatedBy": "tools/generate_intraday_momentum_sources.py",
+   "homepage": "https://finance.yahoo.com/quote/KLAC",
+   "license": "public Yahoo Finance chart API response",
+   "packageVersion": 1,
+   "relatedLayers": [
+    "earth.keylevels-kla",
+    "earth.options-kla"
+   ],
+   "theme": "intraday-market-momentum",
+   "updateStrategy": "poll"
+  }
+ },
+ {
+  "capabilities": [
+   "data:own",
+   "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+   "format": "yahoo-intraday-momentum",
+   "method": "GET",
+   "pollInterval": 300000,
+   "url": "https://query1.finance.yahoo.com/v8/finance/chart/INTC?range=6d&interval=5m"
+  },
+  "description": "Intraday tactical momentum for Intel: first-30-minute opening range, VWAP, same-time relative volume versus five days, 5/20-bar momentum, intraday moving averages, session high/low, and regular-hours data freshness derived from Yahoo Finance 5-minute bars.",
+  "format": "declarative",
+  "id": "earth.intraday-intc",
+  "mcpCapabilities": [
+   "point-layer",
+   "economic",
+   "news",
+   "trading-correlation"
+  ],
+  "name": "INTC Intel Intraday Momentum",
+  "rendering": {
+   "clusterDistance": 48,
+   "clusterEnabled": true,
+   "color": "#22d3ee",
+   "entityType": "billboard",
+   "icon": "/icons/semantic/economic.png",
+   "iconColor": "#ffffff",
+   "iconScale": 0.72,
+   "maxEntities": 1
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+   "anchorLabel": "New York financial center",
+   "anchorLatitude": 40.706,
+   "anchorLongitude": -74.011,
+   "assetClass": "semiconductor",
+   "correlationKeywords": [
+    "INTC",
+    "intraday",
+    "vwap",
+    "opening-range",
+    "relative-volume",
+    "momentum"
+   ],
+   "generatedBy": "tools/generate_intraday_momentum_sources.py",
+   "homepage": "https://finance.yahoo.com/quote/INTC",
+   "license": "public Yahoo Finance chart API response",
+   "packageVersion": 1,
+   "relatedLayers": [],
+   "theme": "intraday-market-momentum",
+   "updateStrategy": "poll"
+  }
+ },
+ {
+  "capabilities": [
+   "data:own",
+   "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+   "format": "yahoo-intraday-momentum",
+   "method": "GET",
+   "pollInterval": 300000,
+   "url": "https://query1.finance.yahoo.com/v8/finance/chart/TSM?range=6d&interval=5m"
+  },
+  "description": "Intraday tactical momentum for Taiwan Semiconductor: first-30-minute opening range, VWAP, same-time relative volume versus five days, 5/20-bar momentum, intraday moving averages, session high/low, and regular-hours data freshness derived from Yahoo Finance 5-minute bars.",
+  "format": "declarative",
+  "id": "earth.intraday-tsm",
+  "mcpCapabilities": [
+   "point-layer",
+   "economic",
+   "news",
+   "trading-correlation"
+  ],
+  "name": "TSM Taiwan Semiconductor Intraday Momentum",
+  "rendering": {
+   "clusterDistance": 48,
+   "clusterEnabled": true,
+   "color": "#22d3ee",
+   "entityType": "billboard",
+   "icon": "/icons/semantic/economic.png",
+   "iconColor": "#ffffff",
+   "iconScale": 0.72,
+   "maxEntities": 1
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+   "anchorLabel": "New York financial center",
+   "anchorLatitude": 40.706,
+   "anchorLongitude": -74.011,
+   "assetClass": "semiconductor",
+   "correlationKeywords": [
+    "TSM",
+    "intraday",
+    "vwap",
+    "opening-range",
+    "relative-volume",
+    "momentum"
+   ],
+   "generatedBy": "tools/generate_intraday_momentum_sources.py",
+   "homepage": "https://finance.yahoo.com/quote/TSM",
+   "license": "public Yahoo Finance chart API response",
+   "packageVersion": 1,
+   "relatedLayers": [],
+   "theme": "intraday-market-momentum",
+   "updateStrategy": "poll"
+  }
+ },
+ {
+  "capabilities": [
+   "data:own",
+   "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+   "format": "yahoo-intraday-momentum",
+   "method": "GET",
+   "pollInterval": 300000,
+   "url": "https://query1.finance.yahoo.com/v8/finance/chart/SOXX?range=6d&interval=5m"
+  },
+  "description": "Intraday tactical momentum for Semiconductor ETF: first-30-minute opening range, VWAP, same-time relative volume versus five days, 5/20-bar momentum, intraday moving averages, session high/low, and regular-hours data freshness derived from Yahoo Finance 5-minute bars.",
+  "format": "declarative",
+  "id": "earth.intraday-soxx",
+  "mcpCapabilities": [
+   "point-layer",
+   "economic",
+   "news",
+   "trading-correlation"
+  ],
+  "name": "SOXX Semiconductor ETF Intraday Momentum",
+  "rendering": {
+   "clusterDistance": 48,
+   "clusterEnabled": true,
+   "color": "#22d3ee",
+   "entityType": "billboard",
+   "icon": "/icons/semantic/economic.png",
+   "iconColor": "#ffffff",
+   "iconScale": 0.72,
+   "maxEntities": 1
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+   "anchorLabel": "New York financial center",
+   "anchorLatitude": 40.706,
+   "anchorLongitude": -74.011,
+   "assetClass": "semiconductor",
+   "correlationKeywords": [
+    "SOXX",
+    "intraday",
+    "vwap",
+    "opening-range",
+    "relative-volume",
+    "momentum"
+   ],
+   "generatedBy": "tools/generate_intraday_momentum_sources.py",
+   "homepage": "https://finance.yahoo.com/quote/SOXX",
+   "license": "public Yahoo Finance chart API response",
+   "packageVersion": 1,
+   "relatedLayers": [
+    "earth.keylevels-etf-soxx"
+   ],
+   "theme": "intraday-market-momentum",
+   "updateStrategy": "poll"
+  }
  }
 ]

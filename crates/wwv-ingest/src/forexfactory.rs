@@ -60,8 +60,10 @@ fn economic_number(value: Option<&String>) -> Option<f64> {
     Some(base * multiplier)
 }
 
-/// Calendar times are New York time as published by the feed. "All Day",
-/// "Tentative", and empty times anchor to the date at midnight UTC.
+/// Calendar times are UTC as published by the feed — verified against the
+/// unemployment-claims release: the feed lists 1:30pm for the 8:30am ET
+/// (13:30 UTC) print. "All Day", "Tentative", and empty times anchor to the
+/// date at midnight UTC.
 fn event_timestamp(date: &str, time: Option<&String>) -> chrono::DateTime<Utc> {
     let parsed_date = NaiveDate::parse_from_str(date, "%m-%d-%Y").ok();
     let Some(day) = parsed_date else {
@@ -74,10 +76,7 @@ fn event_timestamp(date: &str, time: Option<&String>) -> chrono::DateTime<Utc> {
     match clock {
         // Feed times are US Eastern; EST is UTC-5. Daylight-time drift of one
         // hour is accepted rather than pulling in a timezone database.
-        Some(clock) => {
-            let naive = day.and_time(clock) + chrono::Duration::hours(5);
-            Utc.from_utc_datetime(&naive)
-        }
+        Some(clock) => Utc.from_utc_datetime(&day.and_time(clock)),
         None => Utc.from_utc_datetime(&day.and_hms_opt(0, 0, 0).unwrap_or_default()),
     }
 }
@@ -138,7 +137,7 @@ pub fn parse_forexfactory_calendar(
         };
 
         let id = slug(&format!(
-            "{title}-{date}-{}",
+            "{country}-{title}-{date}-{}",
             time.clone().unwrap_or_default()
         ));
         let label = format!("{title} — {country} {date}");
@@ -150,7 +149,7 @@ pub fn parse_forexfactory_calendar(
         properties.insert("country".into(), json!(country));
         properties.insert("eventDate".into(), json!(date));
         if let Some(value) = &time {
-            properties.insert("eventTimeEastern".into(), json!(value));
+            properties.insert("eventTimeUtc".into(), json!(value));
         }
         properties.insert("impact".into(), json!(impact.to_ascii_lowercase()));
         properties.insert(
@@ -184,10 +183,10 @@ pub fn parse_forexfactory_calendar(
             );
         }
         properties.insert("dataSemantics".into(), json!(
-            "Weekly macroeconomic calendar from the faireconomy/ForexFactory public XML. Times are US Eastern as published. Forecast/actual/previous are normalized to numbers with K/M/B/T scaling; revision-prone series may update after first publication."
+            "Weekly macroeconomic calendar from the faireconomy/ForexFactory public XML. Times are UTC as published. This feed is schedule-only: it never supplies actual values even after release (verified against the live feed), so surprise fields populate only if a future variant supplies them — join official sources (BLS/DOL/EIA layers) for released values. Forecast/previous are normalized with K/M/B/T scaling."
         ));
         properties.insert("timestampMeaning".into(), json!(
-            "Timestamp is the scheduled event time in US Eastern converted to UTC with a fixed UTC-5 offset (no daylight-time adjustment); all-day and tentative events anchor to midnight UTC of the event date."
+            "Timestamp is the scheduled event time exactly as published in the feed, which is UTC; all-day and tentative events anchor to midnight UTC of the event date."
         ));
         properties.insert("marketStructureAnalysis".into(), json!({
             "alias": "MSA",
@@ -297,10 +296,18 @@ mod tests {
     }
 
     #[test]
-    fn scheduled_time_converts_eastern_to_utc() {
+    fn scheduled_time_is_utc_as_published() {
         let entities = parse_forexfactory_calendar(SAMPLE.as_bytes(), "earth.test", &context(), 10);
-        // 8:30am ET = 13:30 UTC under the fixed UTC-5 offset
-        assert_eq!(entities[0].timestamp.hour(), 13);
+        // Feed times are UTC (verified against the jobless-claims release):
+        // the time passes through without conversion.
+        assert_eq!(entities[0].timestamp.hour(), 8);
         assert_eq!(entities[0].timestamp.minute(), 30);
+    }
+
+    #[test]
+    fn same_time_releases_in_different_countries_get_distinct_ids() {
+        let xml = SAMPLE.replace("<country>All</country>", "<country>USD</country>");
+        let entities = parse_forexfactory_calendar(xml.as_bytes(), "earth.test", &context(), 10);
+        assert_ne!(entities[0].id, entities[1].id);
     }
 }

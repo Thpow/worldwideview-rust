@@ -172,16 +172,52 @@ fn comparable_duration_rows(rows: Vec<Value>) -> Vec<Value> {
             Some(existing) => {
                 let new_days = duration_days(&row).unwrap_or(i64::MAX);
                 let old_days = duration_days(existing).unwrap_or(i64::MAX);
-                new_days < old_days
-                    || (new_days == old_days
-                        && text(row.get("filed")) > text(existing.get("filed")))
+                if (new_days - old_days).abs() <= 20 {
+                    // Same period restated or refiled with a one-day calendar
+                    // shift: the later filing wins, never the obsolete value.
+                    text(row.get("filed")) > text(existing.get("filed"))
+                } else {
+                    // Genuinely different periods sharing an end date (YTD
+                    // versus standalone quarter): the most granular wins.
+                    new_days < old_days
+                }
             }
         };
         if replace {
             by_end.insert(end, row);
         }
     }
-    let mut rows: Vec<Value> = by_end.into_values().collect();
+    // Same fiscal period refiled across years can also arrive with end dates
+    // shifted by a day or two. Collapse approximate duplicates — starts within
+    // ten days AND ends within ten days — keeping the latest-filed row so a
+    // restatement always supersedes the obsolete value.
+    let mut collapsed: Vec<Value> = Vec::new();
+    for row in by_end.into_values() {
+        let row_days = duration_days(&row);
+        let duplicate = collapsed.iter().position(|existing: &Value| {
+            let close = |key: &str| match (text(row.get(key)), text(existing.get(key))) {
+                (Some(a), Some(b)) => {
+                    let parse = |v: &str| NaiveDate::parse_from_str(v, "%Y-%m-%d").ok();
+                    match (parse(&a), parse(&b)) {
+                        (Some(a), Some(b)) => (a - b).num_days().abs() <= 10,
+                        _ => a == b,
+                    }
+                }
+                (None, None) => true,
+                _ => false,
+            };
+            close("start") && close("end")
+        });
+        match duplicate {
+            Some(index) => {
+                if text(row.get("filed")) > text(collapsed[index].get("filed")) {
+                    collapsed[index] = row;
+                }
+            }
+            None => collapsed.push(row),
+        }
+    }
+    let mut rows: Vec<Value> = collapsed;
     let latest_days = rows
         .iter()
         .filter_map(|row| text(row.get("end")).map(|end| (end, row)))
@@ -398,6 +434,30 @@ pub fn parse_sec_company_facts(
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn restated_same_period_supersedes_regardless_of_one_day_shift() {
+        // SAP pattern: the same fiscal year restated in a later filing with a
+        // one-day duration shift — the later-filed (restated) value must win.
+        let rows = vec![
+            json!({"start":"2017-01-01","end":"2017-12-31","val":4056000000.0,"filed":"2018-02-22"}),
+            json!({"start":"2017-01-01","end":"2017-12-30","val":4046000000.0,"filed":"2019-02-21"}),
+        ];
+        let comparable = super::comparable_duration_rows(rows);
+        let december = comparable
+            .iter()
+            .filter(|row| {
+                row.get("end")
+                    .and_then(Value::as_str)
+                    .is_some_and(|e| e.starts_with("2017-12"))
+            })
+            .collect::<Vec<_>>();
+        assert_eq!(december.len(), 1);
+        assert_eq!(
+            crate::support::as_f64(december[0].get("val")),
+            Some(4046000000.0)
+        );
+    }
+
     #[test]
     fn ytd_rows_never_masquerade_as_quarters() {
         // Live Constellation pattern: end 2026-06-30 carries both the 181-day

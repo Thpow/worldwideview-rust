@@ -1478,6 +1478,13 @@ NEWS_AND_TRADING_SOURCES = [
         ["earth.keylevels-treasury-tlt"],
     ),
     google_news_source(
+        "earth.google-news-nvidia-regulatory-filing", "Nvidia Regulatory Filing Headlines",
+        "Nvidia SEC filing, 10-Q delay, export-control, Senate scrutiny, Jensen Huang, and China chip-diversion headlines correlated with semiconductor and AI-infrastructure risk layers.",
+        "economic", "Nvidia 10-Q SEC filing export controls Jensen Huang Senate China", "New York financial center", 40.706, -74.011,
+        "semiconductors", "technology", ["Nvidia", "10-Q", "SEC-filing", "export-controls", "Senate", "China-chips", "Jensen-Huang"],
+        ["earth.sec-nvda-filings", "earth.keylevels-nvidia", "earth.options-nvidia"],
+    ),
+    google_news_source(
         "earth.google-news-ai-semiconductor-demand", "AI Semiconductor Demand Headlines",
         "AI semiconductor demand, Nvidia, memory capex, and data-center chip headlines correlated with the semiconductor complex.",
         "economic", "AI semiconductor demand Nvidia memory capex data center chips", "New York financial center", 40.706, -74.011,

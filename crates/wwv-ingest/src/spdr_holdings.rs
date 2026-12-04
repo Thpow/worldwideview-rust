@@ -173,7 +173,9 @@ fn holding_rows(
         let mut row = row.clone();
         if let Some(col) = &sector_col {
             if let Some(sector) = row.get(col).cloned() {
-                if !sector.trim().is_empty() {
+                // "-" is State Street's missing-value placeholder, not a
+                // sector — publishing it groups unknowns under a fake category.
+                if !sector.trim().is_empty() && sector.trim() != "-" {
                     row.insert("__sector".to_owned(), sector);
                 }
             }

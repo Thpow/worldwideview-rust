@@ -8,6 +8,7 @@ use crate::caiso::{
 use crate::cboe::parse_cboe_daily_options_statistics;
 use crate::cboe_volatility::parse_cboe_volatility;
 use crate::cftc::{parse_cftc_cot, parse_cftc_socrata};
+use crate::spdr_holdings::parse_spdr_etf_holdings;
 use crate::clinicaltrials::parse_clinicaltrials;
 use crate::coinbase::parse_coinbase_spot_liquidity;
 use crate::coingecko::parse_coingecko_derivatives_positioning;
@@ -265,6 +266,18 @@ fn parser_for_manifest(manifest: &PluginManifest) -> Result<BytesParser, String>
         }));
     }
 
+    if format == "spdr-etf-holdings" {
+        let context =
+            context_from_metadata(manifest.source_metadata.as_ref()).ok_or_else(|| {
+                "spdr-etf-holdings sources require x-wwv-source anchorLatitude and anchorLongitude"
+                    .to_owned()
+            })?;
+        return Ok(Arc::new(move |bytes| {
+            Ok(parse_spdr_etf_holdings(
+                bytes, &plugin_id, &context, limit,
+            ))
+        }));
+    }
     if format == "cftc-cot-disaggregated"
         || format == "cftc-cot-financial"
         || format == "cftc-cot-socrata"

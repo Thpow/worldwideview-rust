@@ -21,6 +21,7 @@ mod ercot;
 pub mod external;
 mod faa;
 mod federal_register;
+mod spdr_holdings;
 mod finra;
 pub mod fred;
 pub mod gateio;

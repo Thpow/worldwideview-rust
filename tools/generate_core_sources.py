@@ -4285,6 +4285,60 @@ def sec_company_facts_source(id_, name, description, cik, ticker, company_name,
     source["x-wwv-source"]["license"] = "SEC EDGAR public companyfacts API; US government/public filing data"
     return source
 
+def spdr_holdings_source(id_, name, ticker, fund, sector, related_layers):
+    source = rss_news_source(
+        id_, name,
+        f"Official State Street/SPDR daily holdings for {fund} ({ticker}): full constituent weights, concentration metrics, top-ten share, and sector-composition structure parsed directly from the published XLSX.",
+        f"https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-{ticker.lower()}.xlsx",
+        "etf-holdings", "New York financial center", 40.706, -74.011,
+        "fund-holdings", sector, [ticker, "holdings", "concentration", "sector-composition"],
+        related_layers,
+    )
+    source["dataSource"]["format"] = "spdr-etf-holdings"
+    source["dataSource"]["pollInterval"] = 21600000
+    source["rendering"]["maxEntities"] = 600
+    source["x-wwv-source"]["license"] = "State Street SPDR published fund holdings XLSX; public fund data"
+    return source
+
+NEWS_AND_TRADING_SOURCES.append(spdr_holdings_source(
+    'earth.spdr-xlu-holdings', 'SPDR XLU Holdings', 'XLU', 'Utilities Select Sector SPDR', 'utilities', ['earth.keylevels-utilities-xlu', 'earth.options-utilities-xlu'],
+))
+NEWS_AND_TRADING_SOURCES.append(spdr_holdings_source(
+    'earth.spdr-xle-holdings', 'SPDR XLE Holdings', 'XLE', 'Energy Select Sector SPDR', 'energy', ['earth.keylevels-energy-xle', 'earth.options-energy-xle'],
+))
+NEWS_AND_TRADING_SOURCES.append(spdr_holdings_source(
+    'earth.spdr-xlf-holdings', 'SPDR XLF Holdings', 'XLF', 'Financial Select Sector SPDR', 'financials', [],
+))
+NEWS_AND_TRADING_SOURCES.append(spdr_holdings_source(
+    'earth.spdr-xlk-holdings', 'SPDR XLK Holdings', 'XLK', 'Technology Select Sector SPDR', 'technology', [],
+))
+NEWS_AND_TRADING_SOURCES.append(spdr_holdings_source(
+    'earth.spdr-xbi-holdings', 'SPDR XBI Holdings', 'XBI', 'SPDR S&P Biotech', 'biotech', [],
+))
+NEWS_AND_TRADING_SOURCES.append(spdr_holdings_source(
+    'earth.spdr-kre-holdings', 'SPDR KRE Holdings', 'KRE', 'SPDR S&P Regional Banking', 'regional-banks', [],
+))
+NEWS_AND_TRADING_SOURCES.append(spdr_holdings_source(
+    'earth.spdr-xlb-holdings', 'SPDR XLB Holdings', 'XLB', 'Materials Select Sector SPDR', 'materials', ['earth.keylevels-materials-xlb', 'earth.options-materials-xlb'],
+))
+NEWS_AND_TRADING_SOURCES.append(spdr_holdings_source(
+    'earth.spdr-xlc-holdings', 'SPDR XLC Holdings', 'XLC', 'Communication Services Select Sector SPDR', 'communication', ['earth.keylevels-communication-xlc', 'earth.options-communication-xlc'],
+))
+NEWS_AND_TRADING_SOURCES.append(spdr_holdings_source(
+    'earth.spdr-xli-holdings', 'SPDR XLI Holdings', 'XLI', 'Industrials Select Sector SPDR', 'industrials', ['earth.keylevels-industrials-xli', 'earth.options-industrials-xli'],
+))
+NEWS_AND_TRADING_SOURCES.append(spdr_holdings_source(
+    'earth.spdr-xlp-holdings', 'SPDR XLP Holdings', 'XLP', 'Consumer Staples Select Sector SPDR', 'staples', ['earth.keylevels-staples-xlp', 'earth.options-staples-xlp'],
+))
+NEWS_AND_TRADING_SOURCES.append(spdr_holdings_source(
+    'earth.spdr-xlre-holdings', 'SPDR XLRE Holdings', 'XLRE', 'Real Estate Select Sector SPDR', 'real-estate', ['earth.keylevels-realestate-xlre', 'earth.options-realestate-xlre'],
+))
+NEWS_AND_TRADING_SOURCES.append(spdr_holdings_source(
+    'earth.spdr-xlv-holdings', 'SPDR XLV Holdings', 'XLV', 'Health Care Select Sector SPDR', 'healthcare', ['earth.keylevels-healthcare-xlv', 'earth.options-healthcare-xlv'],
+))
+NEWS_AND_TRADING_SOURCES.append(spdr_holdings_source(
+    'earth.spdr-xly-holdings', 'SPDR XLY Holdings', 'XLY', 'Consumer Discretionary Select Sector SPDR', 'discretionary', ['earth.keylevels-discretionary-xly', 'earth.options-discretionary-xly'],
+))
 NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
     'earth.sec-apple-fundamentals', 'Apple SEC Fundamentals',
     'Apple SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.', '0000320193', 'AAPL', 'Apple',

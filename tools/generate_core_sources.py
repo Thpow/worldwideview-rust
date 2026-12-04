@@ -3898,6 +3898,24 @@ NEWS_AND_TRADING_SOURCES.append(kalshi_source(
     'Washington monetary-policy center', 38.897, -77.036,
     ['Federal-Reserve', 'interest-rates', 'monetary-policy', 'prediction-markets'], ['earth.fed-monetary-policy', 'earth.keylevels-treasury-tlt'],
 ))
+def forexfactory_calendar_source():
+    source = rss_news_source(
+        'earth.forexfactory-weekly-calendar', 'ForexFactory Weekly Macro Calendar',
+        'Weekly macroeconomic calendar with normalized forecast/actual/previous surprises, impact classification, and scheduled catalyst timing — a payroll/catalyst fallback when BLS or Nasdaq sources are unavailable.',
+        'https://nfs.faireconomy.media/ff_calendar_thisweek.xml', 'macro-calendar',
+        'New York financial center', 40.706, -74.011,
+        'economic', 'macro-economic-calendar',
+        ['macro', 'calendar', 'payrolls', 'CPI', 'FOMC', 'catalysts'],
+        ['earth.nasdaq-economic-events-today', 'earth.kalshi-fed-rate-markets'],
+    )
+    source['dataSource']['format'] = 'forexfactory-calendar'
+    source['dataSource']['pollInterval'] = 900000  # respectful 15-minute cadence
+    source['rendering']['maxEntities'] = 150
+    source['x-wwv-source']['license'] = 'faireconomy public calendar XML; event content rights remain with ForexFactory'
+    return source
+
+NEWS_AND_TRADING_SOURCES.append(forexfactory_calendar_source())
+
 NEWS_AND_TRADING_SOURCES.append(kalshi_source(
     'earth.kalshi-us-gdp-markets', 'Kalshi US GDP Prediction Markets',
     'Live regulated GDP growth prediction markets with probability bands, liquidity/open-interest context, and macro correlations.', 'KXGDP',

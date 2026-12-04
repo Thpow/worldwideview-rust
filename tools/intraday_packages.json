@@ -2781,5 +2781,242 @@
    "theme": "intraday-market-momentum",
    "updateStrategy": "poll"
   }
+ },
+ {
+  "capabilities": [
+   "data:own",
+   "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+   "format": "yahoo-intraday-momentum",
+   "method": "GET",
+   "pollInterval": 300000,
+   "url": "https://query1.finance.yahoo.com/v8/finance/chart/ORCL?range=6d&interval=5m"
+  },
+  "description": "Intraday tactical momentum for Oracle: first-30-minute opening range, VWAP, same-time relative volume versus five days, 5/20-bar momentum, intraday moving averages, session high/low, and regular-hours data freshness derived from Yahoo Finance 5-minute bars.",
+  "format": "declarative",
+  "id": "earth.intraday-orcl",
+  "mcpCapabilities": [
+   "point-layer",
+   "economic",
+   "news",
+   "trading-correlation"
+  ],
+  "name": "ORCL Oracle Intraday Momentum",
+  "rendering": {
+   "clusterDistance": 48,
+   "clusterEnabled": true,
+   "color": "#22d3ee",
+   "entityType": "billboard",
+   "icon": "/icons/semantic/economic.png",
+   "iconColor": "#ffffff",
+   "iconScale": 0.72,
+   "maxEntities": 1
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+   "anchorLabel": "New York financial center",
+   "anchorLatitude": 40.706,
+   "anchorLongitude": -74.011,
+   "assetClass": "ai-infrastructure",
+   "correlationKeywords": [
+    "ORCL",
+    "intraday",
+    "vwap",
+    "opening-range",
+    "relative-volume",
+    "momentum"
+   ],
+   "generatedBy": "tools/generate_intraday_momentum_sources.py",
+   "homepage": "https://finance.yahoo.com/quote/ORCL",
+   "license": "public Yahoo Finance chart API response",
+   "packageVersion": 1,
+   "relatedLayers": [
+    "earth.keylevels-oracle",
+    "earth.options-oracle"
+   ],
+   "theme": "intraday-market-momentum",
+   "updateStrategy": "poll"
+  }
+ },
+ {
+  "capabilities": [
+   "data:own",
+   "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+   "format": "yahoo-intraday-momentum",
+   "method": "GET",
+   "pollInterval": 300000,
+   "url": "https://query1.finance.yahoo.com/v8/finance/chart/MSFT?range=6d&interval=5m"
+  },
+  "description": "Intraday tactical momentum for Microsoft: first-30-minute opening range, VWAP, same-time relative volume versus five days, 5/20-bar momentum, intraday moving averages, session high/low, and regular-hours data freshness derived from Yahoo Finance 5-minute bars.",
+  "format": "declarative",
+  "id": "earth.intraday-msft",
+  "mcpCapabilities": [
+   "point-layer",
+   "economic",
+   "news",
+   "trading-correlation"
+  ],
+  "name": "MSFT Microsoft Intraday Momentum",
+  "rendering": {
+   "clusterDistance": 48,
+   "clusterEnabled": true,
+   "color": "#22d3ee",
+   "entityType": "billboard",
+   "icon": "/icons/semantic/economic.png",
+   "iconColor": "#ffffff",
+   "iconScale": 0.72,
+   "maxEntities": 1
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+   "anchorLabel": "New York financial center",
+   "anchorLatitude": 40.706,
+   "anchorLongitude": -74.011,
+   "assetClass": "ai-infrastructure",
+   "correlationKeywords": [
+    "MSFT",
+    "intraday",
+    "vwap",
+    "opening-range",
+    "relative-volume",
+    "momentum"
+   ],
+   "generatedBy": "tools/generate_intraday_momentum_sources.py",
+   "homepage": "https://finance.yahoo.com/quote/MSFT",
+   "license": "public Yahoo Finance chart API response",
+   "packageVersion": 1,
+   "relatedLayers": [
+    "earth.keylevels-microsoft",
+    "earth.options-microsoft"
+   ],
+   "theme": "intraday-market-momentum",
+   "updateStrategy": "poll"
+  }
+ },
+ {
+  "capabilities": [
+   "data:own",
+   "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+   "format": "yahoo-intraday-momentum",
+   "method": "GET",
+   "pollInterval": 300000,
+   "url": "https://query1.finance.yahoo.com/v8/finance/chart/AMZN?range=6d&interval=5m"
+  },
+  "description": "Intraday tactical momentum for Amazon: first-30-minute opening range, VWAP, same-time relative volume versus five days, 5/20-bar momentum, intraday moving averages, session high/low, and regular-hours data freshness derived from Yahoo Finance 5-minute bars.",
+  "format": "declarative",
+  "id": "earth.intraday-amzn",
+  "mcpCapabilities": [
+   "point-layer",
+   "economic",
+   "news",
+   "trading-correlation"
+  ],
+  "name": "AMZN Amazon Intraday Momentum",
+  "rendering": {
+   "clusterDistance": 48,
+   "clusterEnabled": true,
+   "color": "#22d3ee",
+   "entityType": "billboard",
+   "icon": "/icons/semantic/economic.png",
+   "iconColor": "#ffffff",
+   "iconScale": 0.72,
+   "maxEntities": 1
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+   "anchorLabel": "New York financial center",
+   "anchorLatitude": 40.706,
+   "anchorLongitude": -74.011,
+   "assetClass": "ai-infrastructure",
+   "correlationKeywords": [
+    "AMZN",
+    "intraday",
+    "vwap",
+    "opening-range",
+    "relative-volume",
+    "momentum"
+   ],
+   "generatedBy": "tools/generate_intraday_momentum_sources.py",
+   "homepage": "https://finance.yahoo.com/quote/AMZN",
+   "license": "public Yahoo Finance chart API response",
+   "packageVersion": 1,
+   "relatedLayers": [
+    "earth.keylevels-amazon",
+    "earth.options-amazon"
+   ],
+   "theme": "intraday-market-momentum",
+   "updateStrategy": "poll"
+  }
+ },
+ {
+  "capabilities": [
+   "data:own",
+   "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+   "format": "yahoo-intraday-momentum",
+   "method": "GET",
+   "pollInterval": 300000,
+   "url": "https://query1.finance.yahoo.com/v8/finance/chart/CRWV?range=6d&interval=5m"
+  },
+  "description": "Intraday tactical momentum for CoreWeave: first-30-minute opening range, VWAP, same-time relative volume versus five days, 5/20-bar momentum, intraday moving averages, session high/low, and regular-hours data freshness derived from Yahoo Finance 5-minute bars.",
+  "format": "declarative",
+  "id": "earth.intraday-crwv",
+  "mcpCapabilities": [
+   "point-layer",
+   "economic",
+   "news",
+   "trading-correlation"
+  ],
+  "name": "CRWV CoreWeave Intraday Momentum",
+  "rendering": {
+   "clusterDistance": 48,
+   "clusterEnabled": true,
+   "color": "#22d3ee",
+   "entityType": "billboard",
+   "icon": "/icons/semantic/economic.png",
+   "iconColor": "#ffffff",
+   "iconScale": 0.72,
+   "maxEntities": 1
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+   "anchorLabel": "New York financial center",
+   "anchorLatitude": 40.706,
+   "anchorLongitude": -74.011,
+   "assetClass": "ai-infrastructure",
+   "correlationKeywords": [
+    "CRWV",
+    "intraday",
+    "vwap",
+    "opening-range",
+    "relative-volume",
+    "momentum"
+   ],
+   "generatedBy": "tools/generate_intraday_momentum_sources.py",
+   "homepage": "https://finance.yahoo.com/quote/CRWV",
+   "license": "public Yahoo Finance chart API response",
+   "packageVersion": 1,
+   "relatedLayers": [],
+   "theme": "intraday-market-momentum",
+   "updateStrategy": "poll"
+  }
  }
 ]

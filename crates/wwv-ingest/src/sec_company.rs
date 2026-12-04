@@ -53,6 +53,8 @@ fn metric_groups() -> Vec<(&'static str, Vec<&'static str>)> {
             vec![
                 "LongTermDebt",
                 "LongTermDebtNoncurrent",
+                "LongTermDebtAndCapitalLeaseObligations",
+                "LongTermDebtAndCapitalLeaseObligationsNoncurrent",
                 "NoncurrentBorrowings",
                 "Borrowings",
             ],
@@ -151,16 +153,27 @@ fn duration_days(row: &Value) -> Option<i64> {
     Some((end - start).num_days())
 }
 
+/// Flow metrics (cash flow, income) arrive as cumulative durations: quarters
+/// (~90 days), half-years, nine-months, and annual rows interleaved. Mixing
+/// durations compares incomparable periods, but hardcoding the quarterly
+/// class strands the series at Q1 for issuers whose later reports are
+/// year-to-date. Compare the duration class of the LATEST row instead:
+/// whatever period shape the issuer most recently reported defines the
+/// comparable set, keeping the series both current and apples-to-apples.
 fn comparable_duration_rows(rows: Vec<Value>) -> Vec<Value> {
-    let has_quarterly = rows
-        .iter()
-        .filter_map(duration_days)
-        .any(|days| (70..=110).contains(&days));
-    if !has_quarterly {
+    let Some(latest_end) = rows.iter().filter_map(|row| text(row.get("end"))).max() else {
         return rows;
-    }
+    };
+    let Some(latest_days) = rows
+        .iter()
+        .filter(|row| text(row.get("end")).as_deref() == Some(latest_end.as_str()))
+        .filter_map(duration_days)
+        .next()
+    else {
+        return rows;
+    };
     rows.into_iter()
-        .filter(|row| duration_days(row).is_some_and(|days| (70..=110).contains(&days)))
+        .filter(|row| duration_days(row).is_some_and(|days| (days - latest_days).abs() <= 20))
         .collect()
 }
 
@@ -199,10 +212,16 @@ pub fn parse_sec_company_facts(
     company_name: &str,
     limit: usize,
 ) -> Vec<GeoEntity> {
+    // SEC returns the CIK as a string for some issuers and a number for
+    // others (verified: CoreWeave string, Southern Company number).
     let cik = payload
         .get("cik")
-        .and_then(Value::as_u64)
-        .map(|value| value.to_string())
+        .and_then(|value| {
+            value
+                .as_u64()
+                .map(|number| number.to_string())
+                .or_else(|| value.as_str().map(str::to_owned))
+        })
         .unwrap_or_else(|| "unknown".into());
     let mut entities = Vec::new();
     for (metric_label, aliases) in metric_groups() {

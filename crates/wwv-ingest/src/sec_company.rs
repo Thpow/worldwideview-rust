@@ -153,28 +153,44 @@ fn duration_days(row: &Value) -> Option<i64> {
     Some((end - start).num_days())
 }
 
-/// Flow metrics (cash flow, income) arrive as cumulative durations: quarters
-/// (~90 days), half-years, nine-months, and annual rows interleaved. Mixing
-/// durations compares incomparable periods, but hardcoding the quarterly
-/// class strands the series at Q1 for issuers whose later reports are
-/// year-to-date. Compare the duration class of the LATEST row instead:
-/// whatever period shape the issuer most recently reported defines the
-/// comparable set, keeping the series both current and apples-to-apples.
+/// Flow metrics (cash flow, income) arrive as cumulative durations — the same
+/// end date often carries both a year-to-date row and a standalone-quarter
+/// row (verified live: Constellation end 2026-06-30 has both the 181-day YTD
+/// 18.6B and the 91-day Q2 7.5B). Two rules keep the series honest:
+/// 1. Within each end date prefer the SHORTEST duration — the most granular
+///    measurement, so YTD figures never masquerade as quarterly ones.
+/// 2. Across end dates compare only the duration class of the latest end's
+///    chosen row, so series never mix quarters with cumulative totals.
 fn comparable_duration_rows(rows: Vec<Value>) -> Vec<Value> {
-    let Some(latest_end) = rows.iter().filter_map(|row| text(row.get("end"))).max() else {
-        return rows;
-    };
-    let Some(latest_days) = rows
+    let mut by_end = BTreeMap::<String, Value>::new();
+    for row in rows {
+        let Some(end) = text(row.get("end")) else {
+            continue;
+        };
+        let replace = match by_end.get(&end) {
+            None => true,
+            Some(existing) => {
+                let new_days = duration_days(&row).unwrap_or(i64::MAX);
+                let old_days = duration_days(existing).unwrap_or(i64::MAX);
+                new_days < old_days
+                    || (new_days == old_days
+                        && text(row.get("filed")) > text(existing.get("filed")))
+            }
+        };
+        if replace {
+            by_end.insert(end, row);
+        }
+    }
+    let mut rows: Vec<Value> = by_end.into_values().collect();
+    let latest_days = rows
         .iter()
-        .filter(|row| text(row.get("end")).as_deref() == Some(latest_end.as_str()))
-        .filter_map(duration_days)
-        .next()
-    else {
-        return rows;
-    };
-    rows.into_iter()
-        .filter(|row| duration_days(row).is_some_and(|days| (days - latest_days).abs() <= 20))
-        .collect()
+        .filter_map(|row| text(row.get("end")).map(|end| (end, row)))
+        .max_by(|(left, _), (right, _)| left.cmp(right))
+        .and_then(|(_, row)| duration_days(row));
+    if let Some(latest_days) = latest_days {
+        rows.retain(|row| duration_days(row).is_none_or(|days| (days - latest_days).abs() <= 20));
+    }
+    rows
 }
 
 fn dedupe_rows(rows: Vec<Value>) -> Vec<Value> {
@@ -382,6 +398,26 @@ pub fn parse_sec_company_facts(
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn ytd_rows_never_masquerade_as_quarters() {
+        // Live Constellation pattern: end 2026-06-30 carries both the 181-day
+        // YTD row and the 91-day standalone Q2 row; the series must use Q2.
+        let rows = vec![
+            json!({"start":"2026-01-01","end":"2026-06-30","val":18626000000.0,"filed":"2026-08-06"}),
+            json!({"start":"2026-04-01","end":"2026-06-30","val":7504000000.0,"filed":"2026-08-06"}),
+            json!({"start":"2026-01-01","end":"2026-03-31","val":11122000000.0,"filed":"2026-05-11"}),
+        ];
+        let comparable = super::comparable_duration_rows(rows);
+        // Q1 (itself a ~90-day row) and standalone Q2 both survive; the
+        // 181-day YTD row for the same end date is gone.
+        assert_eq!(comparable.len(), 2);
+        let june = comparable
+            .iter()
+            .find(|row| row.get("end").and_then(Value::as_str) == Some("2026-06-30"))
+            .expect("june row present");
+        assert_eq!(crate::support::as_f64(june.get("val")), Some(7504000000.0));
+    }
+
     use super::*;
     use crate::yahoo::SourceContext;
 

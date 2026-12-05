@@ -727,6 +727,8 @@ fn render_url_template(url: &str) -> Cow<'_, str> {
         && !url.contains("{now-unix-ms-minus48h}")
         && !url.contains("{yyyy-mm-dd}")
         && !url.contains("{yyyy-mm-dd-plus1d}")
+        && !url.contains("{yyyy-mm-dd-plus2d}")
+        && !url.contains("{yyyy-mm-dd-plus7d}")
     {
         return Cow::Borrowed(url);
     }
@@ -750,6 +752,22 @@ fn render_url_template(url: &str) -> Cow<'_, str> {
         rendered = rendered.replace(
             "{yyyy-mm-dd-plus1d}",
             &(Utc::now().with_timezone(&New_York).date_naive() + chrono::Duration::days(1))
+                .format("%Y-%m-%d")
+                .to_string(),
+        );
+    }
+    if rendered.contains("{yyyy-mm-dd-plus2d}") {
+        rendered = rendered.replace(
+            "{yyyy-mm-dd-plus2d}",
+            &(Utc::now().with_timezone(&New_York).date_naive() + chrono::Duration::days(2))
+                .format("%Y-%m-%d")
+                .to_string(),
+        );
+    }
+    if rendered.contains("{yyyy-mm-dd-plus7d}") {
+        rendered = rendered.replace(
+            "{yyyy-mm-dd-plus7d}",
+            &(Utc::now().with_timezone(&New_York).date_naive() + chrono::Duration::days(7))
                 .format("%Y-%m-%d")
                 .to_string(),
         );

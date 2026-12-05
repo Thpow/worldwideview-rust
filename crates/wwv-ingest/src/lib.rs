@@ -66,6 +66,7 @@ mod space_weather;
 mod spp;
 pub mod support;
 pub mod synthetic;
+mod tradingview_calendar;
 pub mod treasury;
 mod treasury_fiscal;
 pub mod usgs;

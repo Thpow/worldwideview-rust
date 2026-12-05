@@ -150,6 +150,14 @@ pub async fn note_host_outcome(url: &str, rate_limited: bool) {
     });
     if rate_limited {
         entry.backoff = (entry.backoff * 2.0).min(64.0);
+        // Push the watermark forward as well: reservations are serialized
+        // copies taken at reservation time, so without this the queue keeps
+        // firing at the old rate even after the multiplier rises.
+        let penalty = host_rate_interval().mul_f64(entry.backoff);
+        let pushed = now + penalty;
+        if entry.next < pushed {
+            entry.next = pushed;
+        }
     } else if entry.backoff > 1.0 {
         entry.backoff = (entry.backoff / 2.0).max(1.0);
     }
@@ -300,6 +308,14 @@ impl HttpSource {
             .send()
             .await
             .map_err(|error| self.http_error(error))?;
+        // Every terminal response is host-health evidence — including paths
+        // that bypass fetch_bytes (crumb warmups, companion API calls). Each
+        // 429 is real quota pressure regardless of any outer retry logic.
+        note_host_outcome(
+            url,
+            response.status() == reqwest::StatusCode::TOO_MANY_REQUESTS,
+        )
+        .await;
         Ok((response, permit))
     }
 

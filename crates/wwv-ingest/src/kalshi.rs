@@ -60,7 +60,10 @@ pub fn parse_kalshi_markets(
                 _ => last_price.map(round_probability),
             };
             let spread = match (yes_bid, yes_ask) {
-                (Some(bid), Some(ask)) => Some(ask - bid),
+                // Round to 4dp before comparison: decimal subtraction leaves
+                // f64 residue (0.42 - 0.32 = 0.10000000000000003) that would
+                // fall off exact liquidity-band cutoffs.
+                (Some(bid), Some(ask)) => Some((ask - bid) * 10_000.0).map(|s| s.round() / 10_000.0),
                 _ => None,
             };
             let series = ticker.split('-').next().unwrap_or("").to_owned();

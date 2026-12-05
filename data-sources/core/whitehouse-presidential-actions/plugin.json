@@ -1,0 +1,59 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://www.whitehouse.gov/presidential-actions/feed/"
+  },
+  "description": "Official presidential actions \u2014 executive orders, memoranda, proclamations \u2014 covering tariffs, energy, defense, technology, and regulatory policy with direct multi-asset market impact.",
+  "format": "declarative",
+  "id": "earth.whitehouse-presidential-actions",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "White House Presidential Actions",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "The White House Washington DC",
+    "anchorLatitude": 38.8977,
+    "anchorLongitude": -77.0365,
+    "assetClass": "macro-political-risk",
+    "correlationKeywords": [
+      "executive-order",
+      "presidential-action",
+      "tariffs",
+      "regulation"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.whitehouse.gov/presidential-actions",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.whitehouse-briefings-statements",
+      "earth.whitehouse-news",
+      "earth.ustr-trade-releases"
+    ],
+    "theme": "white-house-policy",
+    "updateStrategy": "poll"
+  }
+}

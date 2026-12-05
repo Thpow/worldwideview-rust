@@ -7131,7 +7131,7 @@ def main():
     # (bit three times on 2026-12-04 alone; CI catches it but only after push).
     import subprocess as _sp
     result = _sp.run(
-        ["python3", "tools/enrich_source_presentation.py"],
+        ["python3", str(Path(__file__).resolve().parent / "enrich_source_presentation.py")],
         capture_output=True, text=True,
     )
     if result.returncode == 0:

@@ -1,4 +1,4 @@
-# FXB Invesco CurrencyShares British Pound ETF Options Positioning
+# FXB Invesco Currency Shares British Pound ETF Options Positioning
 
 WorldWideView Rust data-source package for `earth.options-pound-fxb`.
 

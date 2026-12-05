@@ -1,4 +1,4 @@
-# NOAA NDBC WEST WASHINGTON - 300NM West of Aberdeen, WA Marine Conditions
+# NOAA NDBC WEST Washington - 300NM West of Aberdeen, WA Marine Conditions
 
 WorldWideView Rust data-source package for `earth.ndbc-46005-marine`.
 

@@ -1,4 +1,4 @@
-# ClinicalTrials Oncology Phase 3 Catalysts
+# Clinical Trials Oncology Phase 3 Catalysts
 
 WorldWideView Rust data-source package for `earth.clinicaltrials-oncology-phase3`.
 

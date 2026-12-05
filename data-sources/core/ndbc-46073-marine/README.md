@@ -1,4 +1,4 @@
-# NOAA NDBC SOUTHEAST BERING SEA - 205 NM WNW of Dutch Harbor, AK Marine Conditions
+# NOAA NDBC Southeast Bering SEA - 205 NM WNW of Dutch Harbor, AK Marine Conditions
 
 WorldWideView Rust data-source package for `earth.ndbc-46073-marine`.
 

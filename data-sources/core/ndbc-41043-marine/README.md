@@ -1,4 +1,4 @@
-# NOAA NDBC NE PUERTO RICO - 170 NM NNE of San Juan, PR Marine Conditions
+# NOAA NDBC NE Puerto RICO - 170 NM NNE of San Juan, PR Marine Conditions
 
 WorldWideView Rust data-source package for `earth.ndbc-41043-marine`.
 

@@ -1,4 +1,4 @@
-# NOAA NDBC CAPE EDGECUMBE - 25NM SSW of Cape Edgecumbe, AK Marine Conditions
+# NOAA NDBC CAPE Edgecumbe - 25NM SSW of Cape Edgecumbe, AK Marine Conditions
 
 WorldWideView Rust data-source package for `earth.ndbc-46084-marine`.
 

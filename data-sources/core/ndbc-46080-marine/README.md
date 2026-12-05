@@ -1,4 +1,4 @@
-# NOAA NDBC PORTLOCK BANK - 76 NM ENE of Kodiak, AK Marine Conditions
+# NOAA NDBC Portlock BANK - 76 NM ENE of Kodiak, AK Marine Conditions
 
 WorldWideView Rust data-source package for `earth.ndbc-46080-marine`.
 

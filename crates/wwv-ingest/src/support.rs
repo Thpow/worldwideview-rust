@@ -311,21 +311,11 @@ impl HttpSource {
         // Every terminal response is host-health evidence — including paths
         // that bypass fetch_bytes (crumb warmups, companion API calls). Each
         // 429 is real quota pressure regardless of any outer retry logic.
-        note_host_outcome(
-            url,
-            response.status() == reqwest::StatusCode::TOO_MANY_REQUESTS,
-        )
-        .await;
         Ok((response, permit))
     }
 
     async fn fetch_bytes(&self, url: &str) -> Result<Vec<u8>, IngestError> {
         let (response, _permit) = self.send_rate_limited(url, &[]).await?;
-        note_host_outcome(
-            url,
-            response.status() == reqwest::StatusCode::TOO_MANY_REQUESTS,
-        )
-        .await;
         Ok(response
             .error_for_status()
             .map_err(|error| self.http_error(error))?

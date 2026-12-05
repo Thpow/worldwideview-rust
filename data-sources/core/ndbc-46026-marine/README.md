@@ -1,4 +1,4 @@
-# NOAA NDBC SAN FRANCISCO - 18NM West of San Francisco, CA Marine Conditions
+# NOAA NDBC SAN Francisco - 18NM West of San Francisco, CA Marine Conditions
 
 WorldWideView Rust data-source package for `earth.ndbc-46026-marine`.
 

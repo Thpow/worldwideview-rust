@@ -1,4 +1,4 @@
-# FRED Natural Resources Construction and Maintenance Occupations Total Compensation Employment Cost Index
+# FRED Natural Resources Construction and Maintenance Occupations Total Compensation Employment
 
 WorldWideView Rust data-source package for `earth.fred-cis2010000400000i`.
 

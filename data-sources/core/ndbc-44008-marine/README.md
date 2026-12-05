@@ -1,4 +1,4 @@
-# NOAA NDBC NANTUCKET 54 NM Southeast of Nantucket Marine Conditions
+# NOAA NDBC Nantucket 54 NM Southeast of Nantucket Marine Conditions
 
 WorldWideView Rust data-source package for `earth.ndbc-44008-marine`.
 

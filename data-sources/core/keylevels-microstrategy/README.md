@@ -1,4 +1,4 @@
-# MSTR MicroStrategy Key Levels
+# MSTR Micro Strategy Key Levels
 
 WorldWideView Rust data-source package for `earth.keylevels-microstrategy`.
 

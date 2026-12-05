@@ -1,4 +1,4 @@
-# NOAA NDBC CAPE ELIZABETH - 45 NM Northwest of Aberdeen, WA Marine Conditions
+# NOAA NDBC CAPE Elizabeth - 45 NM Northwest of Aberdeen, WA Marine Conditions
 
 WorldWideView Rust data-source package for `earth.ndbc-46041-marine`.
 

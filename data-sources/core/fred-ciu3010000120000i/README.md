@@ -1,4 +1,4 @@
-# FRED State and Local Government Professional and Related Occupations Total Compensation Employment Cost Index
+# FRED State and Local Government Professional and Related Occupations Total Compensation
 
 WorldWideView Rust data-source package for `earth.fred-ciu3010000120000i`.
 

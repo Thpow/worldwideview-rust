@@ -1,4 +1,4 @@
-# ClinicalTrials Rare Disease Phase 2 Pipeline
+# Clinical Trials Rare Disease Phase 2 Pipeline
 
 WorldWideView Rust data-source package for `earth.clinicaltrials-rare-disease-phase2`.
 

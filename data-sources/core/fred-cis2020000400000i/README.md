@@ -1,4 +1,4 @@
-# FRED Natural Resources Construction and Maintenance Occupations Wages and Salaries Employment Cost Index
+# FRED Natural Resources Construction and Maintenance Occupations Wages and Salaries Employment
 
 WorldWideView Rust data-source package for `earth.fred-cis2020000400000i`.
 

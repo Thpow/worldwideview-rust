@@ -1,4 +1,4 @@
-# ClinicalTrials Neurology Phase 3 Catalysts
+# Clinical Trials Neurology Phase 3 Catalysts
 
 WorldWideView Rust data-source package for `earth.clinicaltrials-neurology-phase3`.
 

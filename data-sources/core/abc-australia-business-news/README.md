@@ -1,4 +1,4 @@
-# ABC Australia Business News
+# ABC Australia Business News (economic)
 
 WorldWideView Rust data-source package for `earth.abc-australia-business-news`.
 

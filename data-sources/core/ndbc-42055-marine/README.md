@@ -1,4 +1,4 @@
-# NOAA NDBC BAY OF CAMPECHE - 214 NM NE of Veracruz, MX Marine Conditions
+# NOAA NDBC BAY OF Campeche - 214 NM NE of Veracruz, MX Marine Conditions
 
 WorldWideView Rust data-source package for `earth.ndbc-42055-marine`.
 

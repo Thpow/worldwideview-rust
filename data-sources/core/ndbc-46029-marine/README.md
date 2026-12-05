@@ -1,4 +1,4 @@
-# NOAA NDBC COLUMBIA RIVER BAR - 20 NM West of Columbia River Mouth Marine Conditions
+# NOAA NDBC Columbia RIVER BAR - 20 NM West of Columbia River Mouth Marine Conditions
 
 WorldWideView Rust data-source package for `earth.ndbc-46029-marine`.
 

@@ -1,4 +1,4 @@
-# SiliconANGLE Enterprise Technology News
+# Silicon ANGLE Enterprise Technology News
 
 WorldWideView Rust data-source package for `earth.siliconangle-enterprise-tech`.
 

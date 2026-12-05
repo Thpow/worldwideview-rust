@@ -1,4 +1,4 @@
-# NOAA NDBC BOSTON 16 NM East of Boston, MA Marine Conditions
+# NOAA NDBC Boston 16 NM East of Boston, MA Marine Conditions
 
 WorldWideView Rust data-source package for `earth.ndbc-44013-marine`.
 

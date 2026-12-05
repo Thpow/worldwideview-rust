@@ -1,4 +1,4 @@
-# NOAA NDBC EAST SANTA BARBARA - 12NM Southwest of Santa Barbara, CA Marine Conditions
+# NOAA NDBC EAST SANTA Barbara - 12NM Southwest of Santa Barbara, CA Marine Conditions
 
 WorldWideView Rust data-source package for `earth.ndbc-46053-marine`.
 

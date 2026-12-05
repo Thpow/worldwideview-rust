@@ -1,4 +1,4 @@
-# FRED Production Transportation and Material Moving Occupations Total Compensation Employment Cost Index
+# FRED Production Transportation and Material Moving Occupations Total Compensation Employment
 
 WorldWideView Rust data-source package for `earth.fred-cis2010000500000i`.
 

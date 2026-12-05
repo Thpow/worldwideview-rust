@@ -1,4 +1,4 @@
-# ClinicalTrials Oncology Phase 2 Pipeline
+# Clinical Trials Oncology Phase 2 Pipeline
 
 WorldWideView Rust data-source package for `earth.clinicaltrials-oncology-phase2`.
 

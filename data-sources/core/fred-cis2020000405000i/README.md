@@ -1,4 +1,4 @@
-# FRED Construction Extraction Farming Fishing and Forestry Occupations Wages and Salaries
+# FRED Construction Extraction Farming Fishing and Forestry Occupations Wages and Salaries Employment Cost Index
 
 WorldWideView Rust data-source package for `earth.fred-cis2020000405000i`.
 

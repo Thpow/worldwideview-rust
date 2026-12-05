@@ -1,4 +1,4 @@
-# NOAA NDBC Albatross BANK - 104NM South of Kodiak Is., AK Marine Conditions
+# NOAA NDBC ALBATROSS BANK - 104NM South of Kodiak Is., AK Marine Conditions
 
 WorldWideView Rust data-source package for `earth.ndbc-46078-marine`.
 

@@ -1,4 +1,4 @@
-# NOAA NDBC Shumagin Islands - 85NM South of Sand Point, AK Marine Conditions
+# NOAA NDBC SHUMAGIN ISLANDS - 85NM South of Sand Point, AK Marine Conditions
 
 WorldWideView Rust data-source package for `earth.ndbc-46075-marine`.
 

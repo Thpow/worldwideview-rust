@@ -1,4 +1,4 @@
-# NOAA NDBC Nantucket SOUND Marine Conditions
+# NOAA NDBC NANTUCKET SOUND Marine Conditions
 
 WorldWideView Rust data-source package for `earth.ndbc-44020-marine`.
 

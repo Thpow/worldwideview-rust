@@ -1,4 +1,4 @@
-# Mining.com Energy Minerals News
+# MINING.com Energy Minerals News
 
 WorldWideView Rust data-source package for `earth.miningcom-energy-news`.
 

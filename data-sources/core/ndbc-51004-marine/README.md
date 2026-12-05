@@ -1,4 +1,4 @@
-# NOAA NDBC Southeast Hawaii - 205 NM Southeast of Hilo, HI Marine Conditions
+# NOAA NDBC SOUTHEAST HAWAII - 205 NM Southeast of Hilo, HI Marine Conditions
 
 WorldWideView Rust data-source package for `earth.ndbc-51004-marine`.
 

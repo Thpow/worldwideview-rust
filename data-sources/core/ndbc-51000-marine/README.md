@@ -1,4 +1,4 @@
-# NOAA NDBC Northern Hawaii ONE - 245NM NE of Honolulu HI Marine Conditions
+# NOAA NDBC NORTHERN HAWAII ONE - 245NM NE of Honolulu HI Marine Conditions
 
 WorldWideView Rust data-source package for `earth.ndbc-51000-marine`.
 

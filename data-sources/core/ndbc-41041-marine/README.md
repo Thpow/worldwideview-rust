@@ -1,4 +1,4 @@
-# NOAA NDBC NORTH Equatorial TWO - 890 NM East of Martinique Marine Conditions
+# NOAA NDBC NORTH EQUATORIAL TWO - 890 NM East of Martinique Marine Conditions
 
 WorldWideView Rust data-source package for `earth.ndbc-41041-marine`.
 

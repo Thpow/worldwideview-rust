@@ -1,4 +1,4 @@
-# NOAA NDBC WEST SANTA Barbara 38 NM West of Santa Barbara, CA Marine Conditions
+# NOAA NDBC WEST SANTA BARBARA 38 NM West of Santa Barbara, CA Marine Conditions
 
 WorldWideView Rust data-source package for `earth.ndbc-46054-marine`.
 

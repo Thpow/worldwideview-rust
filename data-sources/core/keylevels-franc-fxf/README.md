@@ -1,4 +1,4 @@
-# FXF Invesco Currency Shares Swiss Franc ETF Key Levels
+# FXF Invesco CurrencyShares Swiss Franc ETF Key Levels
 
 WorldWideView Rust data-source package for `earth.keylevels-franc-fxf`.
 

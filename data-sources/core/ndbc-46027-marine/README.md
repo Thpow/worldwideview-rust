@@ -1,4 +1,4 @@
-# NOAA NDBC ST Georges - 8 NM Northwest of Crescent City, CA Marine Conditions
+# NOAA NDBC ST GEORGES - 8 NM Northwest of Crescent City, CA Marine Conditions
 
 WorldWideView Rust data-source package for `earth.ndbc-46027-marine`.
 

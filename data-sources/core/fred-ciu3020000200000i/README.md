@@ -1,4 +1,4 @@
-# FRED State and Local Government Sales and Office Occupations Wages and Salaries Employment Cost
+# FRED State and Local Government Sales and Office Occupations Wages and Salaries Employment Cost Index
 
 WorldWideView Rust data-source package for `earth.fred-ciu3020000200000i`.
 

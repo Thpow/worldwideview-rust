@@ -1,4 +1,4 @@
-# NOAA NDBC Western Hawaii - 205 NM SW of Honolulu, HI Marine Conditions
+# NOAA NDBC WESTERN HAWAII - 205 NM SW of Honolulu, HI Marine Conditions
 
 WorldWideView Rust data-source package for `earth.ndbc-51003-marine`.
 

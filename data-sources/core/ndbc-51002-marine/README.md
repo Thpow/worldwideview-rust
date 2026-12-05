@@ -1,4 +1,4 @@
-# NOAA NDBC Southwest Hawaii - 215NM SSW of Hilo, HI Marine Conditions
+# NOAA NDBC SOUTHWEST HAWAII - 215NM SSW of Hilo, HI Marine Conditions
 
 WorldWideView Rust data-source package for `earth.ndbc-51002-marine`.
 

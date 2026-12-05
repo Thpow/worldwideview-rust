@@ -1,4 +1,4 @@
-# NOAA NDBC SOUTH Bermuda - 300 NM SSE of Bermuda Marine Conditions
+# NOAA NDBC SOUTH BERMUDA - 300 NM SSE of Bermuda Marine Conditions
 
 WorldWideView Rust data-source package for `earth.ndbc-41049-marine`.
 

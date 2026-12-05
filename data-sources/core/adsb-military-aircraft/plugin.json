@@ -7,7 +7,7 @@
   "dataSource": {
     "format": "json",
     "method": "GET",
-    "pollInterval": 20000,
+    "pollInterval": 7200000,
     "url": "https://api.adsb.lol/v2/mil"
   },
   "description": "Military and government aircraft currently visible through the public ADSB.lol aggregator.",
@@ -19,13 +19,10 @@
   ],
   "name": "ADS-B Military Aircraft",
   "rendering": {
-    "clusterDistance": 54,
+    "clusterDistance": 48,
     "clusterEnabled": true,
-    "color": "#38bdf8",
-    "entityType": "billboard",
-    "icon": "/icons/semantic/aviation.png",
-    "iconColor": "#ffffff",
-    "iconScale": 0.56,
+    "color": "#f43f5e",
+    "entityType": "point",
     "maxEntities": 3000
   },
   "trust": "built-in",

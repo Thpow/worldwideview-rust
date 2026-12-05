@@ -1,4 +1,4 @@
-# NOAA NDBC Shelikof Strait, AK Marine Conditions
+# NOAA NDBC SHELIKOF STRAIT, AK Marine Conditions
 
 WorldWideView Rust data-source package for `earth.ndbc-46077-marine`.
 

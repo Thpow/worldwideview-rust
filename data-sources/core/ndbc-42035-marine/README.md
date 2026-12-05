@@ -1,4 +1,4 @@
-# NOAA NDBC Galveston,TX - 22 NM East of Galveston, TX Marine Conditions
+# NOAA NDBC GALVESTON,TX - 22 NM East of Galveston, TX Marine Conditions
 
 WorldWideView Rust data-source package for `earth.ndbc-42035-marine`.
 

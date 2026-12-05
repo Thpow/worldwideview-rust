@@ -1,4 +1,4 @@
-# Nvidia SEC Fundamentals
+# NVIDIA SEC Fundamentals
 
 WorldWideView Rust data-source package for `earth.sec-nvidia-fundamentals`.
 

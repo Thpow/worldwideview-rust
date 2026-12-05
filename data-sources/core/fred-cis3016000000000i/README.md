@@ -1,4 +1,4 @@
-# FRED State and Local Government Education and Health Services Total Compensation Employment
+# FRED State and Local Government Education and Health Services Total Compensation Employment Cost Index
 
 WorldWideView Rust data-source package for `earth.fred-cis3016000000000i`.
 

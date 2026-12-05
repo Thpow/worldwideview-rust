@@ -1,4 +1,4 @@
-# NOAA NDBC Delaware BAY 26 NM Southeast of Cape May, NJ Marine Conditions
+# NOAA NDBC DELAWARE BAY 26 NM Southeast of Cape May, NJ Marine Conditions
 
 WorldWideView Rust data-source package for `earth.ndbc-44009-marine`.
 

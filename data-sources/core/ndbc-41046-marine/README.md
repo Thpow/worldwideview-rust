@@ -1,4 +1,4 @@
-# NOAA NDBC EAST Bahamas - 335 NM East of San Salvador Is, Bahamas Marine Conditions
+# NOAA NDBC EAST BAHAMAS - 335 NM East of San Salvador Is, Bahamas Marine Conditions
 
 WorldWideView Rust data-source package for `earth.ndbc-41046-marine`.
 

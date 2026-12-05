@@ -1,4 +1,4 @@
-# NOAA NDBC NE ST Martin - 330 NM NE St Martin Is Marine Conditions
+# NOAA NDBC NE ST MARTIN - 330 NM NE St Martin Is Marine Conditions
 
 WorldWideView Rust data-source package for `earth.ndbc-41044-marine`.
 

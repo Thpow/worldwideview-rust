@@ -362,8 +362,12 @@ impl HttpSource {
 
     async fn fetch_bytes_respecting_retry_after(&self, url: &str) -> Result<Vec<u8>, IngestError> {
         for attempt in 0..3 {
-            let (response, _permit) = self.send_rate_limited(url, &[]).await?;
+            let (response, permit) = self.send_rate_limited(url, &[]).await?;
             if response.status() == reqwest::StatusCode::TOO_MANY_REQUESTS && attempt < 2 {
+                // The permit must not be held across the retry-after sleep:
+                // one rate-limited feed would otherwise occupy a global
+                // concurrency slot for minutes, starving unrelated hosts.
+                drop(permit);
                 let wait_seconds = response
                     .headers()
                     .get("retry-after")

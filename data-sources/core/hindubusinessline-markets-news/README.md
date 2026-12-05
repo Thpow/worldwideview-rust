@@ -1,4 +1,4 @@
-# Hindu BusinessLine Markets News
+# Hindu Business Line Markets News
 
 WorldWideView Rust data-source package for `earth.hindubusinessline-markets-news`.
 

@@ -1,4 +1,4 @@
-# CleanTechnica Energy Transition News
+# Clean Technica Energy Transition News
 
 WorldWideView Rust data-source package for `earth.cleantechnica-energy-transition-news`.
 

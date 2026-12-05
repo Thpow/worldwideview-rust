@@ -1,4 +1,4 @@
-# NOAA NDBC SOUTH KODIAK - 310NM SSW of Kodiak, AK Marine Conditions
+# NOAA NDBC SOUTH Kodiak - 310NM SSW of Kodiak, AK Marine Conditions
 
 WorldWideView Rust data-source package for `earth.ndbc-46066-marine`.
 

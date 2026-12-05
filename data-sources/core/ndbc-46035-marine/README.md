@@ -1,4 +1,4 @@
-# NOAA NDBC CENTRAL BERING SEA - 310 NM North of Adak, AK Marine Conditions
+# NOAA NDBC Central Bering SEA - 310 NM North of Adak, AK Marine Conditions
 
 WorldWideView Rust data-source package for `earth.ndbc-46035-marine`.
 

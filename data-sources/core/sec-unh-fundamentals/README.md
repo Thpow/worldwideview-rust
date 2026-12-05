@@ -1,4 +1,4 @@
-# UnitedHealth Group SEC Fundamentals
+# United Health Group SEC Fundamentals
 
 WorldWideView Rust data-source package for `earth.sec-unh-fundamentals`.
 

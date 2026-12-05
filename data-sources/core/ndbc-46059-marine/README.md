@@ -1,4 +1,4 @@
-# NOAA NDBC WEST CALIFORNIA - 357NM West of San Francisco, CA Marine Conditions
+# NOAA NDBC WEST California - 357NM West of San Francisco, CA Marine Conditions
 
 WorldWideView Rust data-source package for `earth.ndbc-46059-marine`.
 

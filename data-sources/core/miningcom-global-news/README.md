@@ -1,4 +1,4 @@
-# MINING.com Global Mining News
+# Mining.com Global Mining News
 
 WorldWideView Rust data-source package for `earth.miningcom-global-news`.
 

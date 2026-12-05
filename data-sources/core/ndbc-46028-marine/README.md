@@ -1,4 +1,4 @@
-# NOAA NDBC CAPE SAN MARTIN - 55NM West NW of Morro Bay, CA Marine Conditions
+# NOAA NDBC CAPE SAN Martin - 55NM West NW of Morro Bay, CA Marine Conditions
 
 WorldWideView Rust data-source package for `earth.ndbc-46028-marine`.
 

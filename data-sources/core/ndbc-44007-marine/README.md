@@ -1,4 +1,4 @@
-# NOAA NDBC PORTLAND - 12 NM Southeast of Portland, ME Marine Conditions
+# NOAA NDBC Portland - 12 NM Southeast of Portland, ME Marine Conditions
 
 WorldWideView Rust data-source package for `earth.ndbc-44007-marine`.
 

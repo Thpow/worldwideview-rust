@@ -1,4 +1,4 @@
-# NOAA NDBC SAN CLEMENTE BASIN - 27NM SE Of San Clemente Is, CA Marine Conditions
+# NOAA NDBC SAN Clemente BASIN - 27NM SE Of San Clemente Is, CA Marine Conditions
 
 WorldWideView Rust data-source package for `earth.ndbc-46086-marine`.
 

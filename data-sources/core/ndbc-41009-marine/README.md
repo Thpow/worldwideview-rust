@@ -1,4 +1,4 @@
-# NOAA NDBC CANAVERAL 20 NM East of Cape Canaveral, FL Marine Conditions
+# NOAA NDBC Canaveral 20 NM East of Cape Canaveral, FL Marine Conditions
 
 WorldWideView Rust data-source package for `earth.ndbc-41009-marine`.
 

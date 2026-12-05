@@ -1,4 +1,4 @@
-# FRED Production Transportation and Material Moving Occupations Wages and Salaries Employment Cost Index
+# FRED Production Transportation and Material Moving Occupations Wages and Salaries Employment
 
 WorldWideView Rust data-source package for `earth.fred-cis2020000500000i`.
 

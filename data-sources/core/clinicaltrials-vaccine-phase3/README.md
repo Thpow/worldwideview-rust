@@ -1,4 +1,4 @@
-# ClinicalTrials Vaccine Phase 3 Catalysts
+# Clinical Trials Vaccine Phase 3 Catalysts
 
 WorldWideView Rust data-source package for `earth.clinicaltrials-vaccine-phase3`.
 

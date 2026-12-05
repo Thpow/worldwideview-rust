@@ -1,4 +1,4 @@
-# NOAA NDBC PENSACOLA - 115NM SSE of Pensacola, FL Marine Conditions
+# NOAA NDBC Pensacola - 115NM SSE of Pensacola, FL Marine Conditions
 
 WorldWideView Rust data-source package for `earth.ndbc-42039-marine`.
 

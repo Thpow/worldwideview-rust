@@ -1,4 +1,4 @@
-# FXF Invesco CurrencyShares Swiss Franc ETF Options Positioning
+# FXF Invesco Currency Shares Swiss Franc ETF Options Positioning
 
 WorldWideView Rust data-source package for `earth.options-franc-fxf`.
 

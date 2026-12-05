@@ -1,4 +1,4 @@
-# FlightGlobal Aviation News
+# Flight Global Aviation News
 
 WorldWideView Rust data-source package for `earth.flightglobal-aviation-news`.
 

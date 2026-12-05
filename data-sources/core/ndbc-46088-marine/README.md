@@ -1,4 +1,4 @@
-# NOAA NDBC NEW DUNGENESS - 17 NM NE of Port Angeles, WA Marine Conditions
+# NOAA NDBC NEW Dungeness - 17 NM NE of Port Angeles, WA Marine Conditions
 
 WorldWideView Rust data-source package for `earth.ndbc-46088-marine`.
 

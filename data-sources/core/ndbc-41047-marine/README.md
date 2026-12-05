@@ -1,4 +1,4 @@
-# NOAA NDBC NE BAHAMAS - 350 NM ENE of Nassau, Bahamas Marine Conditions
+# NOAA NDBC NE Bahamas - 350 NM ENE of Nassau, Bahamas Marine Conditions
 
 WorldWideView Rust data-source package for `earth.ndbc-41047-marine`.
 

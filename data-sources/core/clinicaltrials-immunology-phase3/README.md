@@ -1,4 +1,4 @@
-# ClinicalTrials Immunology Phase 3 Catalysts
+# Clinical Trials Immunology Phase 3 Catalysts
 
 WorldWideView Rust data-source package for `earth.clinicaltrials-immunology-phase3`.
 

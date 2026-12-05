@@ -1,4 +1,4 @@
-# NOAA NDBC EDISTO - 41 NM Southeast of Charleston, SC Marine Conditions
+# NOAA NDBC Edisto - 41 NM Southeast of Charleston, SC Marine Conditions
 
 WorldWideView Rust data-source package for `earth.ndbc-41004-marine`.
 

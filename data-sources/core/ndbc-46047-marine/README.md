@@ -1,4 +1,4 @@
-# NOAA NDBC TANNER BANK - 121 NM West of San Diego, CA Marine Conditions
+# NOAA NDBC Tanner BANK - 121 NM West of San Diego, CA Marine Conditions
 
 WorldWideView Rust data-source package for `earth.ndbc-46047-marine`.
 

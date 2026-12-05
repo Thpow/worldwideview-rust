@@ -1,4 +1,4 @@
-# NOAA NDBC WESTERN ALEUTIANS - 14NM SOUTH OF AMCHITKA IS, AK Marine Conditions
+# NOAA NDBC Western Aleutians - 14NM SOUTH OF Amchitka IS, AK Marine Conditions
 
 WorldWideView Rust data-source package for `earth.ndbc-46071-marine`.
 

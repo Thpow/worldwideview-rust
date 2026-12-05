@@ -1,4 +1,4 @@
-# UNH UnitedHealth Options Positioning
+# UNH United Health Options Positioning
 
 WorldWideView Rust data-source package for `earth.options-unitedhealth`.
 

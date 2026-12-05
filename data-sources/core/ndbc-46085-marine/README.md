@@ -1,4 +1,4 @@
-# NOAA NDBC CENTRAL GULF OF ALASKA - 265NM West of Cape Ommaney, AK Marine Conditions
+# NOAA NDBC Central GULF OF Alaska - 265NM West of Cape Ommaney, AK Marine Conditions
 
 WorldWideView Rust data-source package for `earth.ndbc-46085-marine`.
 

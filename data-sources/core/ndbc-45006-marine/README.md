@@ -1,4 +1,4 @@
-# NOAA NDBC WEST SUPERIOR - 30 NM Northeast of Outer Island, WI Marine Conditions
+# NOAA NDBC WEST Superior - 30 NM Northeast of Outer Island, WI Marine Conditions
 
 WorldWideView Rust data-source package for `earth.ndbc-45006-marine`.
 

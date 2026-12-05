@@ -1,4 +1,4 @@
-# NOAA NDBC ORANGE BEACH - 44 NM SE of Mobile, AL Marine Conditions
+# NOAA NDBC Orange BEACH - 44 NM SE of Mobile, AL Marine Conditions
 
 WorldWideView Rust data-source package for `earth.ndbc-42012-marine`.
 

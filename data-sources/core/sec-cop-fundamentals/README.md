@@ -1,4 +1,4 @@
-# ConocoPhillips SEC Fundamentals
+# Conoco Phillips SEC Fundamentals
 
 WorldWideView Rust data-source package for `earth.sec-cop-fundamentals`.
 

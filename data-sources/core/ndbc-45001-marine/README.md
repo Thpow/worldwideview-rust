@@ -1,4 +1,4 @@
-# NOAA NDBC MID SUPERIOR - 60 NM North Northeast of Hancock, MI Marine Conditions
+# NOAA NDBC MID Superior - 60 NM North Northeast of Hancock, MI Marine Conditions
 
 WorldWideView Rust data-source package for `earth.ndbc-45001-marine`.
 

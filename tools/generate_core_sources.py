@@ -7067,24 +7067,6 @@ for _pkg in load_intraday_packages():
 
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
-    for source in SOURCES:
-        slug = slugify(source["id"].split(".", 1)[1])
-        directory = OUT / slug
-        directory.mkdir(parents=True, exist_ok=True)
-        (directory / "plugin.json").write_text(json.dumps(source, indent=2, sort_keys=True) + "\n")
-        readme = (
-            f"# {source['name']}\n\n"
-            f"WorldWideView Rust data-source package for `{source['id']}`.\n\n"
-            f"{source['description']}\n\n"
-            f"- Upstream: {source['x-wwv-source']['homepage']}\n"
-            f"- Runtime contract: `plugin.json`\n"
-            f"- Format adapter: `{source['dataSource']['format']}`\n"
-            f"- Poll interval: {source['dataSource']['pollInterval']} ms\n\n"
-            "This directory is deliberately repo-ready. To use it as a standalone private repository, copy or split this directory into a repository, clone that repository under a WorldWideView Rust `data-sources/` directory (or another directory listed in `WWV_DATA_SOURCE_DIRS`), and restart `wwv-server`. The Rust ingestion runtime validates the manifest, applies the format adapter, polls the upstream source, normalizes entities into the upstream `GeoEntity` contract, indexes them, and streams them to the globe.\n\n"
-            "No credentials are committed here. Keyed sources declare required environment variables in `plugin.json`.\n"
-        )
-        (directory / "README.md").write_text(readme)
-
     # Correlation-graph integrity validation (#34): dangling relatedLayers
     # references are hard failures — the graph must never point at layers
     # that do not exist (the tsmc/semiconductor-soxx naming regression
@@ -7108,6 +7090,24 @@ def main():
         )
     print(f"correlation graph: {len(SOURCES)} packages, {len(orphans)} orphan (no relatedLayers)")
 
+    for source in SOURCES:
+        slug = slugify(source["id"].split(".", 1)[1])
+        directory = OUT / slug
+        directory.mkdir(parents=True, exist_ok=True)
+        (directory / "plugin.json").write_text(json.dumps(source, indent=2, sort_keys=True) + "\n")
+        readme = (
+            f"# {source['name']}\n\n"
+            f"WorldWideView Rust data-source package for `{source['id']}`.\n\n"
+            f"{source['description']}\n\n"
+            f"- Upstream: {source['x-wwv-source']['homepage']}\n"
+            f"- Runtime contract: `plugin.json`\n"
+            f"- Format adapter: `{source['dataSource']['format']}`\n"
+            f"- Poll interval: {source['dataSource']['pollInterval']} ms\n\n"
+            "This directory is deliberately repo-ready. To use it as a standalone private repository, copy or split this directory into a repository, clone that repository under a WorldWideView Rust `data-sources/` directory (or another directory listed in `WWV_DATA_SOURCE_DIRS`), and restart `wwv-server`. The Rust ingestion runtime validates the manifest, applies the format adapter, polls the upstream source, normalizes entities into the upstream `GeoEntity` contract, indexes them, and streams them to the globe.\n\n"
+            "No credentials are committed here. Keyed sources declare required environment variables in `plugin.json`.\n"
+        )
+        (directory / "README.md").write_text(readme)
+
     index = {
         "schema": "wwv-data-source-index/v1",
         "count": len(SOURCES),
@@ -7123,6 +7123,22 @@ def main():
         ],
     }
     (OUT / "index.json").write_text(json.dumps(index, indent=2, sort_keys=True) + "\n")
+
+    # Generation strips presentation enrichment by design — the generator
+    # owns structure, enrich_source_presentation owns rendering. Running the
+    # enrichment inline kills the recurring hazard where a bare regeneration
+    # is committed and every manifest silently reverts to entityType=point
+    # (bit three times on 2026-12-04 alone; CI catches it but only after push).
+    import subprocess as _sp
+    result = _sp.run(
+        ["python3", "tools/enrich_source_presentation.py"],
+        capture_output=True, text=True,
+    )
+    if result.returncode == 0:
+        print("enrichment applied inline:", (result.stdout.strip().splitlines() or ["done"])[-1])
+    else:
+        print("WARNING: inline enrichment failed — run tools/enrich_source_presentation.py manually")
+
     print(f"wrote {len(SOURCES)} core data-source packages")
 
 

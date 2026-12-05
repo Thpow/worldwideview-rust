@@ -311,6 +311,12 @@ impl HttpSource {
         // Every terminal response is host-health evidence — including paths
         // that bypass fetch_bytes (crumb warmups, companion API calls). Each
         // 429 is real quota pressure regardless of any outer retry logic.
+        // This is the single recording site: callers must not re-record.
+        note_host_outcome(
+            url,
+            response.status() == reqwest::StatusCode::TOO_MANY_REQUESTS,
+        )
+        .await;
         Ok((response, permit))
     }
 
@@ -347,11 +353,6 @@ impl HttpSource {
                 tokio::time::sleep(std::time::Duration::from_secs(wait_seconds)).await;
                 continue;
             }
-            note_host_outcome(
-                url,
-                response.status() == reqwest::StatusCode::TOO_MANY_REQUESTS,
-            )
-            .await;
             return Ok(response
                 .error_for_status()
                 .map_err(|error| self.http_error(error))?

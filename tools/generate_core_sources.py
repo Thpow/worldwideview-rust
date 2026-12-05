@@ -6613,7 +6613,6 @@ NDBC_REALTIME_STATIONS = [
     ('45006', 47.335, -89.793, 'WEST SUPERIOR - 30 NM Northeast of Outer Island, WI'),
     ('45012', 43.621, -77.401, 'East Lake Ontario - 20 NM North Northeast of Rochester, NY'),
     ('45013', 43.098, -87.85, 'Atwater Park Milwaukee Wisconsin'),
-    ('45014', 44.794, -87.758, 'South Green Bay Wisconsin'),
     ('46012', 37.356, -122.881, 'HALF MOON BAY - 24 NM South Southwest of San Francisco, CA'),
     ('46013', 38.235, -123.317, 'BODEGA BAY - 48 NM Northwest of San Francisco, CA'),
     ('46014', 39.225, -123.98, 'POINT ARENA - 19 NM North of Point Arena, CA'),

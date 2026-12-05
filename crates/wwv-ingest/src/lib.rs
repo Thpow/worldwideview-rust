@@ -112,6 +112,35 @@ impl IngestError {
     }
 }
 
+impl IngestError {
+    /// Machine-readable error classification for seeder-health surfaces —
+    /// error text alone made 429s indistinguishable from malformed payloads
+    /// in the 2026-12-04 ingestion audit.
+    pub fn kind(&self) -> &'static str {
+        match self {
+            IngestError::Http(error) => classify_http(error.status(), error.is_timeout()),
+            IngestError::HttpRedacted { status, .. } => classify_http(*status, false),
+            IngestError::Malformed(_) => "malformed-payload",
+        }
+    }
+}
+
+fn classify_http(status: Option<reqwest::StatusCode>, timeout: bool) -> &'static str {
+    if timeout {
+        return "timeout";
+    }
+    match status.map(|value| value.as_u16()) {
+        Some(429) => "rate-limited",
+        Some(403) => "forbidden",
+        Some(404) => "not-found",
+        Some(400) => "bad-request",
+        Some(401) => "unauthorized",
+        Some(code) if code >= 500 => "upstream-server-error",
+        Some(_) => "http-error",
+        None => "transport-error",
+    }
+}
+
 #[async_trait]
 pub trait EntitySource: Send + Sync {
     fn manifest(&self) -> &PluginManifest;

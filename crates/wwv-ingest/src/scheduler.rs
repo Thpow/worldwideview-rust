@@ -70,6 +70,7 @@ pub fn spawn_source_polling(
                     let count = entities.len();
                     health.last_run = Some(chrono::Utc::now().timestamp_millis());
                     health.last_error = None;
+                    health.error_kind = None;
                     health.stale = false;
                     bus.publish(LayerEvent::seeder_health(layer_id.clone(), health.clone()));
                     store.replace_layer(&layer_id, entities.clone());
@@ -79,6 +80,7 @@ pub fn spawn_source_polling(
                 Err(err) => {
                     health.failure_count = health.failure_count.saturating_add(1);
                     health.last_error = Some(err.to_string());
+                    health.error_kind = Some(err.kind().to_owned());
                     health.stale = health.last_run.is_none_or(|last_run| {
                         chrono::Utc::now().timestamp_millis() - last_run
                             > expected_max_age_ms as i64

@@ -131,11 +131,22 @@ fn host_rate_limiter() -> &'static tokio::sync::Mutex<std::collections::BTreeMap
     LIMITER.get_or_init(|| tokio::sync::Mutex::new(std::collections::BTreeMap::new()))
 }
 
+/// Terminal outcome classes for host adaptation.
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub enum HostOutcome {
+    /// 2xx/3xx — the only outcome allowed to decay backoff.
+    Success,
+    /// 429 — quota pressure; raises backoff.
+    RateLimited,
+    /// Any other failure (401/403/5xx/transport): backoff holds. A host
+    /// that is still erroring is not evidence of recovery.
+    Failure,
+}
+
 /// Record a terminal outcome for a host and adapt its minimum interval.
-/// `rate_limited` is true when the final response was a 429 (after any
-/// per-request retry-after handling). Backoff doubles per consecutive
-/// rate-limited outcome up to 64x; success halves it back toward 1x.
-pub async fn note_host_outcome(url: &str, rate_limited: bool) {
+/// Backoff doubles per consecutive rate-limited outcome up to 64x; only
+/// genuine success halves it back toward 1x.
+pub async fn note_host_outcome(url: &str, outcome: HostOutcome) {
     let Some(host) = url::Url::parse(url)
         .ok()
         .and_then(|parsed| parsed.host_str().map(str::to_owned))
@@ -148,18 +159,24 @@ pub async fn note_host_outcome(url: &str, rate_limited: bool) {
         next: now,
         backoff: 1.0,
     });
-    if rate_limited {
-        entry.backoff = (entry.backoff * 2.0).min(64.0);
-        // Push the watermark forward as well: reservations are serialized
-        // copies taken at reservation time, so without this the queue keeps
-        // firing at the old rate even after the multiplier rises.
-        let penalty = host_rate_interval().mul_f64(entry.backoff);
-        let pushed = now + penalty;
-        if entry.next < pushed {
-            entry.next = pushed;
+    match outcome {
+        HostOutcome::RateLimited => {
+            entry.backoff = (entry.backoff * 2.0).min(64.0);
+            // Push the watermark forward as well: reservations are serialized
+            // copies taken at reservation time, so without this the queue keeps
+            // firing at the old rate even after the multiplier rises.
+            let penalty = host_rate_interval().mul_f64(entry.backoff);
+            let pushed = now + penalty;
+            if entry.next < pushed {
+                entry.next = pushed;
+            }
         }
-    } else if entry.backoff > 1.0 {
-        entry.backoff = (entry.backoff / 2.0).max(1.0);
+        HostOutcome::Success => {
+            if entry.backoff > 1.0 {
+                entry.backoff = (entry.backoff / 2.0).max(1.0);
+            }
+        }
+        HostOutcome::Failure => {}
     }
 }
 
@@ -312,11 +329,15 @@ impl HttpSource {
         // that bypass fetch_bytes (crumb warmups, companion API calls). Each
         // 429 is real quota pressure regardless of any outer retry logic.
         // This is the single recording site: callers must not re-record.
-        note_host_outcome(
-            url,
-            response.status() == reqwest::StatusCode::TOO_MANY_REQUESTS,
-        )
-        .await;
+        let status = response.status();
+        let outcome = if status == reqwest::StatusCode::TOO_MANY_REQUESTS {
+            HostOutcome::RateLimited
+        } else if status.is_success() || status.is_redirection() {
+            HostOutcome::Success
+        } else {
+            HostOutcome::Failure
+        };
+        note_host_outcome(url, outcome).await;
         Ok((response, permit))
     }
 

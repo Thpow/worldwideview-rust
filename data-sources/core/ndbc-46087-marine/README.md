@@ -1,4 +1,4 @@
-# NOAA NDBC Neah Bay - 6 NM North of Cape Flattery, WA (Traffic Separation Lighted Buoy) Marine
+# NOAA NDBC Neah Bay - 6 NM North of Cape Flattery, WA (Traffic Separation Lighted Buoy) Marine Conditions
 
 WorldWideView Rust data-source package for `earth.ndbc-46087-marine`.
 

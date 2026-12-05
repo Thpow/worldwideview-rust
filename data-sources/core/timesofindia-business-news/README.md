@@ -1,4 +1,4 @@
-# Times of India Business News (economic)
+# Times of India Business News
 
 WorldWideView Rust data-source package for `earth.timesofindia-business-news`.
 

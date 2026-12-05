@@ -1,4 +1,4 @@
-# Clinical Trials Infectious Disease Phase 3 Catalysts
+# ClinicalTrials Infectious Disease Phase 3 Catalysts
 
 WorldWideView Rust data-source package for `earth.clinicaltrials-infectious-phase3`.
 

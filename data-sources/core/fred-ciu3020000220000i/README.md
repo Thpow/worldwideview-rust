@@ -1,4 +1,4 @@
-# FRED State and Local Government Office and Administrative Support Occupations Wages and
+# FRED State and Local Government Office and Administrative Support Occupations Wages and Salaries Employment Cost Index
 
 WorldWideView Rust data-source package for `earth.fred-ciu3020000220000i`.
 

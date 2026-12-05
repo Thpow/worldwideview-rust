@@ -1,4 +1,4 @@
-# Mining.com Battery Metals News
+# MINING.com Battery Metals News
 
 WorldWideView Rust data-source package for `earth.miningcom-battery-metals-news`.
 

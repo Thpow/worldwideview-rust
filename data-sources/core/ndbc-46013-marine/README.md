@@ -1,4 +1,4 @@
-# NOAA NDBC Bodega BAY - 48 NM Northwest of San Francisco, CA Marine Conditions
+# NOAA NDBC BODEGA BAY - 48 NM Northwest of San Francisco, CA Marine Conditions
 
 WorldWideView Rust data-source package for `earth.ndbc-46013-marine`.
 

@@ -1,4 +1,4 @@
-# NOAA NDBC CAPE Cleare - 17 NM South of Montague Is, AK Marine Conditions
+# NOAA NDBC CAPE CLEARE - 17 NM South of Montague Is, AK Marine Conditions
 
 WorldWideView Rust data-source package for `earth.ndbc-46076-marine`.
 

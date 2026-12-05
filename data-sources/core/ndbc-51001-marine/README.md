@@ -1,4 +1,4 @@
-# NOAA NDBC Northwestern Hawaii ONE - 188 NM NW of Kauai Island, HI Marine Conditions
+# NOAA NDBC NORTHWESTERN HAWAII ONE - 188 NM NW of Kauai Island, HI Marine Conditions
 
 WorldWideView Rust data-source package for `earth.ndbc-51001-marine`.
 

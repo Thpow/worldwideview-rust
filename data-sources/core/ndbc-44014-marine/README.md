@@ -1,4 +1,4 @@
-# NOAA NDBC Virginia BEACH 64 NM East of Virginia Beach, VA Marine Conditions
+# NOAA NDBC VIRGINIA BEACH 64 NM East of Virginia Beach, VA Marine Conditions
 
 WorldWideView Rust data-source package for `earth.ndbc-44014-marine`.
 

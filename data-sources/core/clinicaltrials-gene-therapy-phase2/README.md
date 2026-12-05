@@ -1,4 +1,4 @@
-# Clinical Trials Gene Therapy Phase 2 Pipeline
+# ClinicalTrials Gene Therapy Phase 2 Pipeline
 
 WorldWideView Rust data-source package for `earth.clinicaltrials-gene-therapy-phase2`.
 

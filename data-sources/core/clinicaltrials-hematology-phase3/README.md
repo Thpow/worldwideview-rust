@@ -1,4 +1,4 @@
-# Clinical Trials Hematology Phase 3 Catalysts
+# ClinicalTrials Hematology Phase 3 Catalysts
 
 WorldWideView Rust data-source package for `earth.clinicaltrials-hematology-phase3`.
 

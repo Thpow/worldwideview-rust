@@ -1,4 +1,4 @@
-# NOAA NDBC Central Aleutians 230 NM SW Dutch Harbor Marine Conditions
+# NOAA NDBC CENTRAL ALEUTIANS 230 NM SW Dutch Harbor Marine Conditions
 
 WorldWideView Rust data-source package for `earth.ndbc-46072-marine`.
 

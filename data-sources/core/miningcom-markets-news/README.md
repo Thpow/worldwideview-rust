@@ -1,4 +1,4 @@
-# Mining.com Metals Markets News
+# MINING.com Metals Markets News
 
 WorldWideView Rust data-source package for `earth.miningcom-markets-news`.
 

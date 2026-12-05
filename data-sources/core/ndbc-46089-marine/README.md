@@ -1,4 +1,4 @@
-# NOAA NDBC Tillamook, OR - 85 NM WNW of Tillamook, OR Marine Conditions
+# NOAA NDBC TILLAMOOK, OR - 85 NM WNW of Tillamook, OR Marine Conditions
 
 WorldWideView Rust data-source package for `earth.ndbc-46089-marine`.
 

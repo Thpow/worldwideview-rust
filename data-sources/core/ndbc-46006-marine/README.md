@@ -1,4 +1,4 @@
-# NOAA NDBC Southeast PAPA - 600NM West of Eureka, CA Marine Conditions
+# NOAA NDBC SOUTHEAST PAPA - 600NM West of Eureka, CA Marine Conditions
 
 WorldWideView Rust data-source package for `earth.ndbc-46006-marine`.
 

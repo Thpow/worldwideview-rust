@@ -7085,6 +7085,29 @@ def main():
         )
         (directory / "README.md").write_text(readme)
 
+    # Correlation-graph integrity validation (#34): dangling relatedLayers
+    # references are hard failures — the graph must never point at layers
+    # that do not exist (the tsmc/semiconductor-soxx naming regression
+    # class). Orphan packages (zero graph connections) are reported so
+    # isolated islands are a deliberate choice, not an accident.
+    all_ids = {source["id"] for source in SOURCES}
+    dangling = []
+    orphans = []
+    for source in SOURCES:
+        related = (source.get("x-wwv-source") or {}).get("relatedLayers") or []
+        missing = [target for target in related if target not in all_ids]
+        if missing:
+            dangling.append((source["id"], missing))
+        if not related:
+            orphans.append(source["id"])
+    if dangling:
+        for source_id, missing in dangling:
+            print(f"ERROR: {source_id} references missing layers: {missing}")
+        raise SystemExit(
+            f"generation aborted: {len(dangling)} packages have dangling relatedLayers references"
+        )
+    print(f"correlation graph: {len(SOURCES)} packages, {len(orphans)} orphan (no relatedLayers)")
+
     index = {
         "schema": "wwv-data-source-index/v1",
         "count": len(SOURCES),

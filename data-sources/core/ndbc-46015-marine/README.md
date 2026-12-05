@@ -1,4 +1,4 @@
-# NOAA NDBC PORT Orford - 15 NM West of Port Orford, OR Marine Conditions
+# NOAA NDBC PORT ORFORD - 15 NM West of Port Orford, OR Marine Conditions
 
 WorldWideView Rust data-source package for `earth.ndbc-46015-marine`.
 

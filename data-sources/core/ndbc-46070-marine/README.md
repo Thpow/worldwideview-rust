@@ -1,4 +1,4 @@
-# NOAA NDBC Southwest Bering SEA - 142NM NNE OF ATTU IS, AK Marine Conditions
+# NOAA NDBC SOUTHWEST BERING SEA - 142NM NNE OF ATTU IS, AK Marine Conditions
 
 WorldWideView Rust data-source package for `earth.ndbc-46070-marine`.
 

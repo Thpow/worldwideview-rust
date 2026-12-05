@@ -1,4 +1,4 @@
-# UNH United Health Key Levels
+# UNH UnitedHealth Key Levels
 
 WorldWideView Rust data-source package for `earth.keylevels-unitedhealth`.
 

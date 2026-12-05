@@ -1,4 +1,4 @@
-# NOAA NDBC Western GULF OF Alaska - 175NM SE of Kodiak, AK Marine Conditions
+# NOAA NDBC WESTERN GULF OF ALASKA - 175NM SE of Kodiak, AK Marine Conditions
 
 WorldWideView Rust data-source package for `earth.ndbc-46001-marine`.
 

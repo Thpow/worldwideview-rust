@@ -1,4 +1,4 @@
-# NOAA NDBC Monterey - 27NM WNW of Monterey, CA Marine Conditions
+# NOAA NDBC MONTEREY - 27NM WNW of Monterey, CA Marine Conditions
 
 WorldWideView Rust data-source package for `earth.ndbc-46042-marine`.
 

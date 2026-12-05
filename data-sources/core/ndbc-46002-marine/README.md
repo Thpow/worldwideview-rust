@@ -1,4 +1,4 @@
-# NOAA NDBC WEST Oregon - 275NM West of Coos Bay, OR Marine Conditions
+# NOAA NDBC WEST OREGON - 275NM West of Coos Bay, OR Marine Conditions
 
 WorldWideView Rust data-source package for `earth.ndbc-46002-marine`.
 

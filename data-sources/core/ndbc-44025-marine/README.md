@@ -1,4 +1,4 @@
-# NOAA NDBC LONG Island - 30 NM South of Islip, NY Marine Conditions
+# NOAA NDBC LONG ISLAND - 30 NM South of Islip, NY Marine Conditions
 
 WorldWideView Rust data-source package for `earth.ndbc-44025-marine`.
 

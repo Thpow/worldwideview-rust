@@ -1,4 +1,4 @@
-# NOAA NDBC Fairweather Ground - 105 NM West of Juneau, AK Marine Conditions
+# NOAA NDBC FAIRWEATHER GROUND - 105 NM West of Juneau, AK Marine Conditions
 
 WorldWideView Rust data-source package for `earth.ndbc-46083-marine`.
 

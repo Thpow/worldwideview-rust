@@ -1,4 +1,4 @@
-# NOAA NDBC EAST Superior - 70 NM Northeast of Marquette, MI Marine Conditions
+# NOAA NDBC EAST SUPERIOR - 70 NM Northeast of Marquette, MI Marine Conditions
 
 WorldWideView Rust data-source package for `earth.ndbc-45004-marine`.
 

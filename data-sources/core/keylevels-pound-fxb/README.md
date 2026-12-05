@@ -1,4 +1,4 @@
-# FXB Invesco Currency Shares British Pound ETF Key Levels
+# FXB Invesco CurrencyShares British Pound ETF Key Levels
 
 WorldWideView Rust data-source package for `earth.keylevels-pound-fxb`.
 

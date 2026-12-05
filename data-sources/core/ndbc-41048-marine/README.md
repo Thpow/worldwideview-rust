@@ -1,4 +1,4 @@
-# NOAA NDBC WEST Bermuda - 240 NM West of Bermuda Marine Conditions
+# NOAA NDBC WEST BERMUDA - 240 NM West of Bermuda Marine Conditions
 
 WorldWideView Rust data-source package for `earth.ndbc-41048-marine`.
 

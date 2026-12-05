@@ -1,4 +1,4 @@
-# Freeport-Mc Mo Ran SEC Fundamentals
+# Freeport-McMoRan SEC Fundamentals
 
 WorldWideView Rust data-source package for `earth.sec-fcx-fundamentals`.
 

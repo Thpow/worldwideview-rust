@@ -1,4 +1,4 @@
-# NOAA NDBC Stonewall BANK - 20NM West of Newport, OR Marine Conditions
+# NOAA NDBC STONEWALL BANK - 20NM West of Newport, OR Marine Conditions
 
 WorldWideView Rust data-source package for `earth.ndbc-46050-marine`.
 

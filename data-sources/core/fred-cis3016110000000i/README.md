@@ -1,4 +1,4 @@
-# FRED State and Local Government Elementary and Secondary Schools Total Compensation Employment
+# FRED State and Local Government Elementary and Secondary Schools Total Compensation Employment Cost Index
 
 WorldWideView Rust data-source package for `earth.fred-cis3016110000000i`.
 

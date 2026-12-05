@@ -1,4 +1,4 @@
-# FRED State and Local Government Health Care and Social Assistance Wages and Salaries Employment
+# FRED State and Local Government Health Care and Social Assistance Wages and Salaries Employment Cost Index
 
 WorldWideView Rust data-source package for `earth.fred-cis3026200000000i`.
 

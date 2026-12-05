@@ -1,4 +1,4 @@
-# NOAA NDBC Georges BANK 170 NM East of Hyannis, MA Marine Conditions
+# NOAA NDBC GEORGES BANK 170 NM East of Hyannis, MA Marine Conditions
 
 WorldWideView Rust data-source package for `earth.ndbc-44011-marine`.
 

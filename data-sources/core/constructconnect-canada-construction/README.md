@@ -1,4 +1,4 @@
-# Construct Connect Canada Construction News
+# ConstructConnect Canada Construction News
 
 WorldWideView Rust data-source package for `earth.constructconnect-canada-construction`.
 

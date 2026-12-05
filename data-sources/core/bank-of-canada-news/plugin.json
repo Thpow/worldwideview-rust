@@ -8,9 +8,9 @@
     "format": "news-rss",
     "method": "GET",
     "pollInterval": 900000,
-    "url": "https://www.bankofcanada.ca/feed/?utility=news&post_type%5B0%5D=post&post_type%5B1%5D=page"
+    "url": "https://news.google.com/rss/search?q=%22Bank+of+Canada%22+OR+site%3Abankofcanada.ca&hl=en-US&gl=US&ceid=US:en"
   },
-  "description": "Bank of Canada policy announcements, speeches, research, and market notices with transparent location inference.",
+  "description": "Bank of Canada policy announcements, speeches, research, and market notices via Google News indexing of bankofcanada.ca and financial-press coverage \u2014 the direct BoC RSS feeds 403 all non-Googlebot automated access, so coverage is sourced through the index rather than by spoofing.",
   "format": "declarative",
   "id": "earth.bank-of-canada-news",
   "mcpCapabilities": [
@@ -19,7 +19,7 @@
     "news",
     "trading-correlation"
   ],
-  "name": "Bank of Canada Official News",
+  "name": "Bank of Canada News Coverage",
   "rendering": {
     "clusterDistance": 48,
     "clusterEnabled": true,
@@ -45,7 +45,7 @@
       "inflation"
     ],
     "generatedBy": "tools/generate_core_sources.py",
-    "homepage": "https://www.bankofcanada.ca",
+    "homepage": "https://news.google.com/",
     "license": "public RSS feed; article rights remain with publishers",
     "packageVersion": 1,
     "relatedLayers": [

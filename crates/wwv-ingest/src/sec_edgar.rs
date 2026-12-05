@@ -131,7 +131,9 @@ pub fn parse_sec_company_filings(
                 "10-Q" => "quarterly-results",
                 "10-K" => "annual-results",
                 "4" => "insider-transaction",
-                "SC 13D" | "SC 13G" | "SCHEDULE 13D" | "SCHEDULE 13G" => "ownership-disclosure",
+                _ if form.starts_with("SC 13") || form.starts_with("SCHEDULE 13") => {
+                    "ownership-disclosure"
+                }
                 _ if form.starts_with("NT ") => "late-filing-notification",
                 _ => "corporate-disclosure",
             }));

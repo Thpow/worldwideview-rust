@@ -85,6 +85,7 @@ pub fn parse_tradingview_economic_calendar(
             (Some(actual), Some(forecast)) if actual > forecast => "above-forecast",
             (Some(actual), Some(forecast)) if actual < forecast => "below-forecast",
             (Some(_), Some(_)) => "in-line-with-forecast",
+            (Some(_), None) => "released-without-forecast-baseline",
             _ => "no-actual-yet",
         };
         let importance = as_f64(row.get("importance")).unwrap_or_default();

@@ -1,0 +1,55 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://news.google.com/rss/search?q=regional+banks+deposit+costs+commercial+real+estate+Fed&hl=en-US&gl=US&ceid=US:en"
+  },
+  "description": "Regional-bank deposit costs, commercial real estate credit, and Fed rate sensitivity headlines.",
+  "format": "declarative",
+  "id": "earth.google-news-regional-bank-credit",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Regional Bank Credit Headlines",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "New York financial center",
+    "anchorLatitude": 40.706,
+    "anchorLongitude": -74.011,
+    "assetClass": "financials",
+    "correlationKeywords": [
+      "regional-banks",
+      "deposit-costs",
+      "commercial-real-estate",
+      "Fed"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://news.google.com/",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [],
+    "theme": "banking-credit",
+    "updateStrategy": "poll"
+  }
+}

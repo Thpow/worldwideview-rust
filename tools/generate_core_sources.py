@@ -2100,6 +2100,45 @@ OPTIONS_SPECS = [
     ("earth.options-fuelcell", "FCEL FuelCell Energy Options Positioning", "FCEL", "single-stock", "Danbury fuel-cell center", 41.394, -73.454, ["FCEL", "FuelCell Energy", "hydrogen", "renewable-energy", "volatility"], ["earth.keylevels-fuelcell", "earth.options-energy-xle"], "#a3e635"),
 ]
 
+def bls_series_source(id_, name, series, description, keywords, related_layers, color='#f59e0b'):
+    source = manifest(
+        id_, name, description,
+        'economic', f'https://api.bls.gov/publicAPI/v1/timeseries/data/{series}',
+        'bls-series', 43200000, color, 1,
+        homepage='https://www.bls.gov/developers/api_signature_v1.htm',
+    )
+    return contextualize(
+        source, 'Washington DC labor-statistics center', 38.897, -77.036,
+        'labor-market', 'macro-rates', keywords, related_layers,
+    )
+
+NEWS_AND_TRADING_SOURCES.extend([
+    bls_series_source('earth.bls-total-nonfarm-payrolls', 'BLS Total Nonfarm Payrolls', 'CES0000000001',
+        'Official BLS total nonfarm payroll employment level and monthly payroll change in thousands, with preliminary flags, labor-market MSA, and rates correlations.',
+        ['payrolls', 'labor-market', 'employment', 'rates'], ['earth.nasdaq-economic-events-today', 'earth.keylevels-treasury-tlt'], '#f59e0b'),
+    bls_series_source('earth.bls-unemployment-rate', 'BLS Unemployment Rate', 'LNS14000000',
+        'Official BLS U-3 unemployment rate with monthly changes, labor-market MSA, and rates correlations.',
+        ['unemployment-rate', 'labor-market', 'rates'], ['earth.bls-total-nonfarm-payrolls', 'earth.keylevels-treasury-tlt'], '#f97316'),
+    bls_series_source('earth.bls-average-hourly-earnings', 'BLS Average Hourly Earnings', 'CES0500000003',
+        'Official BLS average hourly earnings for total private employment with monthly/yearly wage-inflation changes and rates correlations.',
+        ['wages', 'average-hourly-earnings', 'inflation', 'labor-market'], ['earth.bls-total-nonfarm-payrolls', 'earth.keylevels-treasury-tlt'], '#ef4444'),
+    bls_series_source('earth.bls-labor-force-participation', 'BLS Labor Force Participation', 'LNS11300000',
+        'Official BLS labor-force participation rate with monthly changes, labor-supply context, and rates correlations.',
+        ['labor-force-participation', 'labor-supply', 'labor-market'], ['earth.bls-unemployment-rate', 'earth.keylevels-treasury-tlt'], '#84cc16'),
+    bls_series_source('earth.bls-cpi-all-items', 'BLS CPI All Items', 'CUSR0000SA0',
+        'Official BLS seasonally adjusted CPI all-items index with monthly/yearly inflation changes, macro MSA, and rates correlations.',
+        ['CPI', 'inflation', 'consumer-prices', 'rates'], ['earth.keylevels-treasury-tlt', 'earth.nasdaq-economic-events-today'], '#dc2626'),
+    bls_series_source('earth.bls-core-cpi', 'BLS Core CPI', 'CUSR0000SA0L1E',
+        'Official BLS seasonally adjusted core CPI excluding food and energy with monthly/yearly inflation changes and rates correlations.',
+        ['core-CPI', 'inflation', 'consumer-prices', 'rates'], ['earth.bls-cpi-all-items', 'earth.keylevels-treasury-tlt'], '#b91c1c'),
+    bls_series_source('earth.bls-ppi-final-demand', 'BLS PPI Final Demand', 'WPSFD49207',
+        'Official BLS seasonally adjusted producer-price index for final demand with monthly/yearly pipeline-inflation changes and rates correlations.',
+        ['PPI', 'producer-prices', 'inflation', 'rates'], ['earth.bls-cpi-all-items', 'earth.keylevels-treasury-tlt'], '#f97316'),
+    bls_series_source('earth.bls-jolts-job-openings', 'BLS JOLTS Job Openings', 'JTS000000000000000JOL',
+        'Official BLS JOLTS total nonfarm job openings in thousands with monthly labor-demand changes and rates correlations.',
+        ['JOLTS', 'job-openings', 'labor-demand', 'labor-market'], ['earth.bls-total-nonfarm-payrolls', 'earth.keylevels-treasury-tlt'], '#eab308'),
+])
+
 NEWS_AND_TRADING_SOURCES.extend(YAHOO_NEWS_SOURCES)
 NEWS_AND_TRADING_SOURCES.extend(
     chart_levels_source(*spec) for spec in CHART_LEVEL_SPECS

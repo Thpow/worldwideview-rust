@@ -92,6 +92,7 @@ use crate::support::{
     parse_auto_csv, parse_csv_records, parse_json_bytes, BytesParser, CsvRecordMapping, HttpSource,
     JsonRecordMapping,
 };
+use crate::tradingview_calendar::parse_tradingview_economic_calendar;
 use crate::treasury::{
     parse_treasury_auctions, parse_treasury_tga_liquidity, parse_treasury_yield_curve,
 };
@@ -270,6 +271,20 @@ fn parser_for_manifest(manifest: &PluginManifest) -> Result<BytesParser, String>
         }));
     }
 
+    if format == "tradingview-economic-calendar" {
+        let context =
+            context_from_metadata(manifest.source_metadata.as_ref()).ok_or_else(|| {
+                "tradingview-economic-calendar sources require x-wwv-source anchorLatitude and anchorLongitude"
+                    .to_owned()
+            })?;
+        return Ok(Arc::new(move |bytes| {
+            let payload: Value = serde_json::from_slice(bytes)
+                .map_err(|error| IngestError::Malformed(error.to_string()))?;
+            Ok(parse_tradingview_economic_calendar(
+                &payload, &plugin_id, &context, limit,
+            ))
+        }));
+    }
     if format == "spdr-etf-holdings" {
         let context =
             context_from_metadata(manifest.source_metadata.as_ref()).ok_or_else(|| {

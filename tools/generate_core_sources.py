@@ -2496,6 +2496,8 @@ OFFICIAL_AND_DIRECT_NEWS_SOURCES = [
     rss_news_source("earth.ustr-trade-releases", "USTR Trade Policy Releases", "Office of the US Trade Representative tariffs, trade negotiations, enforcement, supply-chain, and industrial-policy announcements affecting FX, commodities, equities, and global trade.", "https://ustr.gov/rss.xml", "economic", "Office of the US Trade Representative Washington DC", 38.897, -77.038, "trade-policy", "multi-asset", ["USTR","tariffs","trade","supply-chain","industrial-policy"], ["earth.google-news-shipping-supply-chain","earth.google-news-world-markets","earth.treasury-yield-curve"], color="#facc15"),
     rss_news_source("earth.fca-press-releases", "UK FCA Regulatory Releases", "UK Financial Conduct Authority enforcement, market-conduct, crypto, disclosure, and financial-services regulation headlines correlated with UK equities, sterling, crypto, and market integrity.", "https://www.fca.org.uk/news/rss.xml", "economic", "Financial Conduct Authority London", 51.512, -0.099, "financial-regulation", "multi-asset", ["FCA","UK-regulation","markets","crypto","enforcement"], ["earth.esma-official-news","earth.sec-press-releases","earth.keylevels-euro-usd"], color="#3b82f6"),
 
+    rss_news_source("earth.tradingview-us-economic-calendar", "TradingView US Economic Calendar", "United States macroeconomic calendar from TradingView with scheduled UTC timing, consensus, actual, previous, source attribution, raw units, and surprise normalization — fills the actual-value gap that schedule-only feeds leave.", "https://economic-calendar.tradingview.com/events?from={yyyy-mm-dd-minus1d}&to={yyyy-mm-dd-plus7d}&countries=US", "economic", "New York financial center", 40.706, -74.011, "macro-economic-calendar", "macro", ["macro","calendar","payrolls","inflation","central-banks","catalysts"], ["earth.tradingview-global-economic-calendar","earth.nasdaq-economic-events-today","earth.fred-fedfunds"], color="#22d3ee", headers={"accept": "application/json", "origin": "https://www.tradingview.com", "user-agent": "Mozilla/5.0"}),
+    rss_news_source("earth.tradingview-global-economic-calendar", "TradingView Global Economic Calendar", "European, Japanese, Chinese, UK, Canadian, and Australian macroeconomic calendar from TradingView with scheduled UTC timing, consensus, actual, and surprise normalization for ex-US catalyst correlation.", "https://economic-calendar.tradingview.com/events?from={yyyy-mm-dd-minus1d}&to={yyyy-mm-dd-plus7d}&countries=EU,JP,CN,GB,CA,AU", "economic", "New York financial center", 40.706, -74.011, "macro-economic-calendar", "macro", ["macro","calendar","payrolls","inflation","central-banks","catalysts"], ["earth.tradingview-us-economic-calendar","earth.ecb-press","earth.keylevels-euro-usd"], color="#22d3ee", headers={"accept": "application/json", "origin": "https://www.tradingview.com", "user-agent": "Mozilla/5.0"}),
     rss_news_source("earth.bea-economic-releases", "BEA Official Economic Releases", "US Bureau of Economic Analysis GDP, personal income, inflation, trade, corporate-profits, and regional economic releases relevant to rates, dollar, equities, and macro trading.", "https://apps.bea.gov/rss/rss.xml", "economic", "Bureau of Economic Analysis Washington DC", 38.892, -77.023, "macro-economic-data", "multi-asset", ["BEA","GDP","PCE","inflation","trade"], ["earth.nasdaq-economic-events-today","earth.treasury-yield-curve","earth.fred-fedfunds"], color="#facc15"),
     rss_news_source("earth.ema-official-news", "EMA Official News", "European Medicines Agency official regulatory, safety, approval, and public-health announcements affecting European pharmaceutical, biotech, and healthcare markets.", "https://www.ema.europa.eu/en/news.xml", "economic", "European Medicines Agency Amsterdam", 52.337, 4.872, "healthcare-regulation", "healthcare-equities", ["EMA","drug-approval","Europe","pharma","regulation"], ["earth.fda-press-releases","earth.fca-press-releases","earth.esma-official-news"], color="#22c55e"),
     rss_news_source("earth.ema-human-medicines", "EMA Human Medicine Updates", "European Medicines Agency human-medicine approval, referral, safety, and regulatory-update feed for biotech and pharmaceutical trading catalysts.", "https://www.ema.europa.eu/en/human-medicine-new.xml", "economic", "European Medicines Agency Amsterdam", 52.337, 4.872, "drug-approvals", "healthcare-equities", ["EMA","human-medicines","drug-approval","biotech","pharma"], ["earth.ema-official-news","earth.fda-press-releases","earth.fda-medwatch"], color="#22c55e"),
@@ -7406,6 +7408,19 @@ NEWS_AND_TRADING_SOURCES.extend([
     for fips,county_name,state_name,latitude,longitude in COUNTY_HOUSING_INVENTORY_COUNTIES
     for metric,metric_name,theme,asset,color,keywords in METRO_HOUSING_METRICS
 ])
+
+
+# TradingView economic calendars: rss_news_source gives the right shape, but these are
+# JSON calendar feeds with their own parser, category, and 5-minute poll cadence.
+for _tv in ("earth.tradingview-us-economic-calendar", "earth.tradingview-global-economic-calendar"):
+    for _s in NEWS_AND_TRADING_SOURCES:
+        if _s["id"] == _tv:
+            _s["dataSource"]["format"] = "tradingview-economic-calendar"
+            _s["dataSource"]["pollInterval"] = 300000
+            _s["category"] = "macro-calendar"
+            _s["rendering"]["maxEntities"] = 400
+            _s["x-wwv-source"]["license"] = "TradingView public economic-calendar data; verify market-moving actuals against official statistical agencies"
+            _s["x-wwv-source"]["homepage"] = "https://www.tradingview.com/economic-calendar/"
 
 SOURCES.extend(NEWS_AND_TRADING_SOURCES)
 

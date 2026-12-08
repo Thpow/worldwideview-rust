@@ -131,6 +131,11 @@ pub fn parse_sec_company_filings(
                 "10-Q" => "quarterly-results",
                 "10-K" => "annual-results",
                 "4" => "insider-transaction",
+                _ if form.starts_with("SC 13") || form.starts_with("SCHEDULE 13") => {
+                    "ownership-disclosure"
+                }
+                _ if form.starts_with("NT ") => "late-filing-notification",
+                "SC 13D" | "SC 13G" => "ownership-disclosure",
                 "SC 13D" | "SC 13G" | "SC 13D/A" | "SC 13G/A" | "SCHEDULE 13D"
                 | "SCHEDULE 13G" | "SCHEDULE 13D/A" | "SCHEDULE 13G/A" => "ownership-disclosure",
                 _ => "corporate-disclosure",
@@ -247,10 +252,16 @@ fn extract_8k_items(summary: &str) -> Vec<String> {
 }
 
 fn current_event_type(form: &str, items: &[String]) -> &'static str {
+    // NT 10-Q/NT 10-K (12b-25 late-filing notifications) are among the most
+    // material disclosures a company can make — NVDA's 2026-12-04 NT 10-Q
+    // admitted ICFR material weaknesses. Exact string matches below never
+    // fired for them because the form is prefixed "NT ".
     if form == "4" {
         "insider-transaction"
     } else if form.starts_with("SC 13") || form.starts_with("SCHEDULE 13") {
         "ownership-disclosure"
+    } else if form.starts_with("NT ") {
+        "late-filing-notification"
     } else if form == "10-Q" {
         "quarterly-results"
     } else if form == "10-K" {

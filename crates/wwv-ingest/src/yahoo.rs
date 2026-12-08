@@ -540,9 +540,13 @@ pub fn parse_yahoo_intraday_momentum(
         .and_then(|index| closes.get(index))
         .and_then(|reference| percent_change(price, *reference));
 
+    // Same-time relative volume compares equal trading windows: a prior
+    // session shorter than today's elapsed window (early close) cannot
+    // supply same-time volume and would understate the baseline, so it is
+    // excluded rather than truncated.
     let prior_cumulative: Vec<f64> = by_day
         .iter()
-        .filter(|(date, rows)| *date < latest_date && !rows.is_empty())
+        .filter(|(date, rows)| *date < latest_date && rows.len() >= today.len())
         .map(|(_, rows)| {
             rows.iter()
                 .take(today.len())

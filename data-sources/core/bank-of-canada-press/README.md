@@ -1,10 +1,10 @@
-# Bank of Canada Press Releases
+# Bank of Canada Policy and Markets Coverage
 
 WorldWideView Rust data-source package for `earth.bank-of-canada-press`.
 
-Bank of Canada press releases covering monetary policy, balance-sheet operations, financial-system infrastructure, market facilities, governance, and Canadian rates correlation.
+Bank of Canada monetary policy, balance-sheet operations, and financial-system announcements via Google News — replaces the direct press feed that hard-blocks automated access.
 
-- Upstream: https://www.bankofcanada.ca/content_type/press
+- Upstream: https://news.google.com/
 - Runtime contract: `plugin.json`
 - Format adapter: `news-rss`
 - Poll interval: 900000 ms

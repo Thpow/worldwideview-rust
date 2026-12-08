@@ -86,6 +86,7 @@ use crate::sec_company::parse_sec_company_facts;
 use crate::sec_edgar::{parse_sec_company_filings, parse_sec_current_filings_atom};
 use crate::sec_ftd::parse_sec_fails_to_deliver;
 use crate::space_weather::parse_space_weather;
+use crate::spdr_holdings::parse_spdr_etf_holdings;
 use crate::spp::parse_spp_realtime_prices;
 use crate::support::{
     parse_auto_csv, parse_csv_records, parse_json_bytes, BytesParser, CsvRecordMapping, HttpSource,
@@ -269,6 +270,25 @@ fn parser_for_manifest(manifest: &PluginManifest) -> Result<BytesParser, String>
         }));
     }
 
+    if format == "spdr-etf-holdings" {
+        let context =
+            context_from_metadata(manifest.source_metadata.as_ref()).ok_or_else(|| {
+                "spdr-etf-holdings sources require x-wwv-source anchorLatitude and anchorLongitude"
+                    .to_owned()
+            })?;
+        return Ok(Arc::new(move |bytes| {
+            let entities = parse_spdr_etf_holdings(bytes, &plugin_id, &context, limit);
+            if entities.is_empty() {
+                // An ETF always has holdings: empty means the workbook was
+                // unreadable or its layout changed. Erroring keeps the last
+                // valid snapshot instead of erasing it.
+                return Err(IngestError::Malformed(
+                    "spdr holdings workbook parsed to zero entities".to_owned(),
+                ));
+            }
+            Ok(entities)
+        }));
+    }
     if format == "forexfactory-calendar" {
         let context =
             context_from_metadata(manifest.source_metadata.as_ref()).ok_or_else(|| {

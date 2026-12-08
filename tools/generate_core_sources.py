@@ -4462,6 +4462,120 @@ def sec_company_facts_source(id_, name, description, cik, ticker, company_name,
     source["x-wwv-source"]["license"] = "SEC EDGAR public companyfacts API; US government/public filing data"
     return source
 
+def spdr_holdings_source(id_, name, ticker, fund, sector, related_layers):
+    source = rss_news_source(
+        id_, name,
+        f"Official State Street/SPDR daily holdings for {fund} ({ticker}): full constituent weights, concentration metrics, top-ten share, and sector-composition structure parsed directly from the published XLSX.",
+        f"https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-{ticker.lower()}.xlsx",
+        "etf-holdings", "New York financial center", 40.706, -74.011,
+        "fund-holdings", sector, [ticker, "holdings", "concentration", "sector-composition"],
+        related_layers,
+    )
+    source["dataSource"]["format"] = "spdr-etf-holdings"
+    source["dataSource"]["pollInterval"] = 21600000
+    source["rendering"]["maxEntities"] = 600
+    source["x-wwv-source"]["license"] = "State Street SPDR published fund holdings XLSX; public fund data"
+    return source
+
+NEWS_AND_TRADING_SOURCES.append(spdr_holdings_source(
+    'earth.spdr-xlu-holdings', 'SPDR XLU Holdings', 'XLU', 'Utilities Select Sector SPDR', 'utilities', ['earth.keylevels-utilities-xlu', 'earth.options-utilities-xlu'],
+))
+NEWS_AND_TRADING_SOURCES.append(spdr_holdings_source(
+    'earth.spdr-xle-holdings', 'SPDR XLE Holdings', 'XLE', 'Energy Select Sector SPDR', 'energy', ['earth.keylevels-energy-xle', 'earth.options-energy-xle'],
+))
+NEWS_AND_TRADING_SOURCES.append(spdr_holdings_source(
+    'earth.spdr-xlf-holdings', 'SPDR XLF Holdings', 'XLF', 'Financial Select Sector SPDR', 'financials', [],
+))
+NEWS_AND_TRADING_SOURCES.append(spdr_holdings_source(
+    'earth.spdr-xlk-holdings', 'SPDR XLK Holdings', 'XLK', 'Technology Select Sector SPDR', 'technology', [],
+))
+NEWS_AND_TRADING_SOURCES.append(spdr_holdings_source(
+    'earth.spdr-xbi-holdings', 'SPDR XBI Holdings', 'XBI', 'SPDR S&P Biotech', 'biotech', [],
+))
+NEWS_AND_TRADING_SOURCES.append(spdr_holdings_source(
+    'earth.spdr-kre-holdings', 'SPDR KRE Holdings', 'KRE', 'SPDR S&P Regional Banking', 'regional-banks', [],
+))
+NEWS_AND_TRADING_SOURCES.append(spdr_holdings_source(
+    'earth.spdr-xlb-holdings', 'SPDR XLB Holdings', 'XLB', 'Materials Select Sector SPDR', 'materials', ['earth.keylevels-materials-xlb', 'earth.options-materials-xlb'],
+))
+NEWS_AND_TRADING_SOURCES.append(spdr_holdings_source(
+    'earth.spdr-xlc-holdings', 'SPDR XLC Holdings', 'XLC', 'Communication Services Select Sector SPDR', 'communication', ['earth.keylevels-communication-xlc', 'earth.options-communication-xlc'],
+))
+NEWS_AND_TRADING_SOURCES.append(spdr_holdings_source(
+    'earth.spdr-xli-holdings', 'SPDR XLI Holdings', 'XLI', 'Industrials Select Sector SPDR', 'industrials', ['earth.keylevels-industrials-xli', 'earth.options-industrials-xli'],
+))
+NEWS_AND_TRADING_SOURCES.append(spdr_holdings_source(
+    'earth.spdr-xlp-holdings', 'SPDR XLP Holdings', 'XLP', 'Consumer Staples Select Sector SPDR', 'staples', ['earth.keylevels-staples-xlp', 'earth.options-staples-xlp'],
+))
+NEWS_AND_TRADING_SOURCES.append(spdr_holdings_source(
+    'earth.spdr-xlre-holdings', 'SPDR XLRE Holdings', 'XLRE', 'Real Estate Select Sector SPDR', 'real-estate', ['earth.keylevels-realestate-xlre', 'earth.options-realestate-xlre'],
+))
+NEWS_AND_TRADING_SOURCES.append(spdr_holdings_source(
+    'earth.spdr-xlv-holdings', 'SPDR XLV Holdings', 'XLV', 'Health Care Select Sector SPDR', 'healthcare', ['earth.keylevels-healthcare-xlv', 'earth.options-healthcare-xlv'],
+))
+NEWS_AND_TRADING_SOURCES.append(spdr_holdings_source(
+    'earth.spdr-xly-holdings', 'SPDR XLY Holdings', 'XLY', 'Consumer Discretionary Select Sector SPDR', 'discretionary', ['earth.keylevels-discretionary-xly', 'earth.options-discretionary-xly'],
+))
+# XTH and XWEB are deliberately absent: their canonical SSGA workbook URLs
+# serve archived snapshots (XTH as-of 2020-06, XWEB as-of 2024-01) that would
+# silently poll stale holdings. Re-add only if State Street restores fresh files.
+NEWS_AND_TRADING_SOURCES.append(spdr_holdings_source(
+    'earth.spdr-spy-holdings', 'SPDR SPY Holdings', 'SPY', 'SPDR S&P 500', 'broad-market', [],
+))
+NEWS_AND_TRADING_SOURCES.append(spdr_holdings_source(
+    'earth.spdr-dia-holdings', 'SPDR DIA Holdings', 'DIA', 'SPDR Dow Jones Industrial Average', 'broad-market', [],
+))
+NEWS_AND_TRADING_SOURCES.append(spdr_holdings_source(
+    'earth.spdr-mdy-holdings', 'SPDR MDY Holdings', 'MDY', 'SPDR S&P MidCap 400', 'mid-cap', [],
+))
+NEWS_AND_TRADING_SOURCES.append(spdr_holdings_source(
+    'earth.spdr-xop-holdings', 'SPDR XOP Holdings', 'XOP', 'SPDR S&P Oil & Gas Exploration', 'energy', [],
+))
+NEWS_AND_TRADING_SOURCES.append(spdr_holdings_source(
+    'earth.spdr-xme-holdings', 'SPDR XME Holdings', 'XME', 'SPDR S&P Metals & Mining', 'materials', [],
+))
+NEWS_AND_TRADING_SOURCES.append(spdr_holdings_source(
+    'earth.spdr-xrt-holdings', 'SPDR XRT Holdings', 'XRT', 'SPDR S&P Retail', 'retail', [],
+))
+NEWS_AND_TRADING_SOURCES.append(spdr_holdings_source(
+    'earth.spdr-xhb-holdings', 'SPDR XHB Holdings', 'XHB', 'SPDR S&P Homebuilders', 'homebuilders', [],
+))
+NEWS_AND_TRADING_SOURCES.append(spdr_holdings_source(
+    'earth.spdr-xar-holdings', 'SPDR XAR Holdings', 'XAR', 'SPDR S&P Aerospace & Defense', 'aerospace-defense', [],
+))
+NEWS_AND_TRADING_SOURCES.append(spdr_holdings_source(
+    'earth.spdr-xph-holdings', 'SPDR XPH Holdings', 'XPH', 'SPDR S&P Pharmaceuticals', 'pharma', [],
+))
+NEWS_AND_TRADING_SOURCES.append(spdr_holdings_source(
+    'earth.spdr-xsw-holdings', 'SPDR XSW Holdings', 'XSW', 'SPDR S&P Software & Services', 'technology', [],
+))
+NEWS_AND_TRADING_SOURCES.append(spdr_holdings_source(
+    'earth.spdr-xtn-holdings', 'SPDR XTN Holdings', 'XTN', 'SPDR S&P Transportation', 'transportation', [],
+))
+NEWS_AND_TRADING_SOURCES.append(spdr_holdings_source(
+    'earth.spdr-xes-holdings', 'SPDR XES Holdings', 'XES', 'SPDR S&P Oil & Gas Equipment & Services', 'energy-services', [],
+))
+NEWS_AND_TRADING_SOURCES.append(spdr_holdings_source(
+    'earth.spdr-xhe-holdings', 'SPDR XHE Holdings', 'XHE', 'SPDR S&P Health Care Equipment', 'healthcare', [],
+))
+NEWS_AND_TRADING_SOURCES.append(spdr_holdings_source(
+    'earth.spdr-xhs-holdings', 'SPDR XHS Holdings', 'XHS', 'SPDR S&P Health Care Services', 'healthcare', [],
+))
+NEWS_AND_TRADING_SOURCES.append(spdr_holdings_source(
+    'earth.spdr-kbe-holdings', 'SPDR KBE Holdings', 'KBE', 'SPDR S&P Bank', 'banks', [],
+))
+NEWS_AND_TRADING_SOURCES.append(spdr_holdings_source(
+    'earth.spdr-kie-holdings', 'SPDR KIE Holdings', 'KIE', 'SPDR S&P Insurance', 'insurance', [],
+))
+NEWS_AND_TRADING_SOURCES.append(spdr_holdings_source(
+    'earth.spdr-kce-holdings', 'SPDR KCE Holdings', 'KCE', 'SPDR S&P Capital Markets', 'capital-markets', [],
+))
+NEWS_AND_TRADING_SOURCES.append(spdr_holdings_source(
+    'earth.spdr-xtl-holdings', 'SPDR XTL Holdings', 'XTL', 'SPDR S&P Telecom', 'telecom', [],
+))
+NEWS_AND_TRADING_SOURCES.append(spdr_holdings_source(
+    'earth.spdr-xsd-holdings', 'SPDR XSD Holdings', 'XSD', 'SPDR S&P Semiconductor', 'semiconductors', [],
+))
 NEWS_AND_TRADING_SOURCES.append(sec_company_filings_source(
     'earth.sec-crwv-filings', 'SEC CoreWeave Filings', 1769628, 'CRWV', 'CoreWeave',
     'New York financial center', 40.706, -74.011, 'ai-infrastructure',

@@ -67,6 +67,7 @@ mod sec_company;
 mod sec_edgar;
 mod sec_ftd;
 mod space_weather;
+mod spdr_holdings;
 mod spp;
 pub mod support;
 pub mod synthetic;

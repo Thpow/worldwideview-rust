@@ -126,6 +126,13 @@ pub fn parse_cftc_cot(
         properties.insert("newsCategory".into(), json!("futures-positioning"));
         properties.insert("reportType".into(), json!(report_type));
         properties.insert("positioningBasis".into(), json!("futures-only"));
+        // Consumers must not treat micro contracts as the main market: micro
+        // positioning can invert the signal. Flag them explicitly because the
+        // substring market filters intentionally match both.
+        properties.insert(
+            "isMicroContract".into(),
+            json!(market_lower.contains("micro")),
+        );
         properties.insert("marketName".into(), json!(market.clone()));
         properties.insert("reportDate".into(), json!(report_date(&row).to_rfc3339()));
         if let Some(value) = open_interest {
@@ -293,6 +300,13 @@ pub fn parse_cftc_socrata(
         properties.insert("newsCategory".into(), json!("futures-positioning"));
         properties.insert("reportType".into(), json!(report_type));
         properties.insert("positioningBasis".into(), json!(desired_basis));
+        // Consumers must not treat micro contracts as the main market: micro
+        // positioning can invert the signal. Flag them explicitly because the
+        // substring market filters intentionally match both.
+        properties.insert(
+            "isMicroContract".into(),
+            json!(market.to_ascii_lowercase().contains("micro")),
+        );
         properties.insert("marketName".into(), json!(market.clone()));
         properties.insert("reportDate".into(), json!(timestamp.to_rfc3339()));
         if let Some(value) = open_interest {

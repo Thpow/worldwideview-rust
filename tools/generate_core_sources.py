@@ -128,45 +128,45 @@ SOURCES = [
  manifest("earth.noaa-ndbc-buoys", "NOAA NDBC Ocean Buoys", "NOAA National Data Buoy Center active moored buoys, drifting buoys, coastal stations, and DART tsunami stations.", "maritime", "https://www.ndbc.noaa.gov/activestations.xml", "ndbc-xml", 21600000, "#0ea5e9", 2000, homepage="https://www.ndbc.noaa.gov/"),
  manifest("earth.noaa-tide-stations", "NOAA Tide and Water-Level Stations", "NOAA CO-OPS stations with water-level products.", "maritime", "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations.json?type=waterlevels", "json", 86400000, "#38bdf8", 1000, homepage="https://tidesandcurrents.noaa.gov/"),
  manifest("earth.opensky-aircraft", "OpenSky Live Aircraft", "Global ADS-B aircraft state vectors from the OpenSky Network anonymous public API.", "aviation", "https://opensky-network.org/api/states/all", "json-mapped", 30000, "#60a5fa", 8000, mapping=mapping("[0]", "[6]", "[5]", label="[1]", timestamp="[3]", altitude="[7]", heading="[10]", speed="[9]"), array_path="states", homepage="https://opensky-network.org/"),
- manifest("earth.adsb-military-aircraft", "ADS-B Military Aircraft", "Military and government aircraft currently visible through the public ADSB.lol aggregator.", "military", "https://api.adsb.lol/v2/mil", "json", 20000, "#f43f5e", 3000, homepage="https://adsb.lol/"),
- manifest("earth.adsb-ladd-aircraft", "ADS-B LADD Aircraft", "Limited Aircraft Data Display aircraft visible through the public ADSB.lol aggregator.", "aviation", "https://api.adsb.lol/v2/ladd", "json", 30000, "#818cf8", 2000, homepage="https://adsb.lol/"),
+ manifest("earth.adsb-military-aircraft", "ADS-B Military Aircraft", "Military and government aircraft currently visible through the public ADSB.lol aggregator.", "military", "https://api.adsb.lol/v2/mil", "json", 7200000, "#f43f5e", 3000, homepage="https://adsb.lol/"),
+ manifest("earth.adsb-ladd-aircraft", "ADS-B LADD Aircraft", "Limited Aircraft Data Display aircraft visible through the public ADSB.lol aggregator.", "aviation", "https://api.adsb.lol/v2/ladd", "json", 7200000, "#818cf8", 2000, homepage="https://adsb.lol/"),
  manifest("earth.digitraffic-ais-vessels", "Baltic Live Cargo and Vessel AIS", "Live Automatic Identification System vessel positions in Finnish and Baltic waters from Digitraffic, including speed, course, heading, MMSI, and navigation status.", "maritime", "https://meri.digitraffic.fi/api/ais/v1/locations", "geojson", 30000, "#0ea5e9", 1500, homepage="https://www.digitraffic.fi/en/marine-traffic/"),
  manifest("earth.digitraffic-live-trains", "Finland Live Freight and Passenger Trains", "Live train positions across the Finnish rail network from Digitraffic, including train number, speed, timestamp, and GPS accuracy.", "infrastructure", "https://rata.digitraffic.fi/api/v1/train-locations.geojson/latest", "geojson", 30000, "#facc15", 1500, homepage="https://www.digitraffic.fi/en/railway-traffic/"),
- manifest("earth.adsb-memphis-cargo-traffic", "Memphis Air Cargo Hub Traffic", "Live aircraft within 200 nautical miles of the Memphis FedEx superhub from the public ADSB.lol aggregator.", "aviation", "https://api.adsb.lol/v2/point/35.0424/-89.9767/200", "json-mapped", 30000, "#22d3ee", 1000, mapping=mapping("hex", "lat", "lon", label="flight", altitude="alt_geom", heading="track", speed="gs"), array_path="ac", homepage="https://adsb.lol/"),
- manifest("earth.adsb-louisville-cargo-traffic", "Louisville Air Cargo Hub Traffic", "Live aircraft within 200 nautical miles of the Louisville UPS Worldport hub from the public ADSB.lol aggregator.", "aviation", "https://api.adsb.lol/v2/point/38.1742/-85.7360/200", "json-mapped", 30000, "#22d3ee", 1000, mapping=mapping("hex", "lat", "lon", label="flight", altitude="alt_geom", heading="track", speed="gs"), array_path="ac", homepage="https://adsb.lol/"),
- manifest("earth.adsb-anchorage-cargo-traffic", "Anchorage Transpacific Cargo Traffic", "Live aircraft within 200 nautical miles of Anchorage, a major transpacific freight hub, from the public ADSB.lol aggregator.", "aviation", "https://api.adsb.lol/v2/point/61.1743/-149.9962/200", "json-mapped", 30000, "#22d3ee", 1000, mapping=mapping("hex", "lat", "lon", label="flight", altitude="alt_geom", heading="track", speed="gs"), array_path="ac", homepage="https://adsb.lol/"),
- manifest("earth.adsb-frankfurt-cargo-traffic", "Frankfurt Air Cargo Hub Traffic", "Live aircraft within 200 nautical miles of Frankfurt Airport's cargo hub from the public ADSB.lol aggregator.", "aviation", "https://api.adsb.lol/v2/point/50.0379/8.5622/200", "json-mapped", 30000, "#22d3ee", 1000, mapping=mapping("hex", "lat", "lon", label="flight", altitude="alt_geom", heading="track", speed="gs"), array_path="ac", homepage="https://adsb.lol/"),
- manifest("earth.adsb-leipzig-dhl-cargo-traffic", "Leipzig DHL Cargo Hub Traffic", "Live aircraft within 200 nautical miles of the Leipzig/Halle DHL hub from the public ADSB.lol aggregator.", "aviation", "https://api.adsb.lol/v2/point/51.4239/12.2364/200", "json-mapped", 30000, "#22d3ee", 1000, mapping=mapping("hex", "lat", "lon", label="flight", altitude="alt_geom", heading="track", speed="gs"), array_path="ac", homepage="https://adsb.lol/"),
- manifest("earth.adsb-dubai-cargo-traffic", "Dubai Air Cargo Hub Traffic", "Live aircraft within 200 nautical miles of Dubai's air cargo hub from the public ADSB.lol aggregator.", "aviation", "https://api.adsb.lol/v2/point/25.2532/55.3657/200", "json-mapped", 30000, "#22d3ee", 1000, mapping=mapping("hex", "lat", "lon", label="flight", altitude="alt_geom", heading="track", speed="gs"), array_path="ac", homepage="https://adsb.lol/"),
- manifest("earth.adsb-hongkong-cargo-traffic", "Hong Kong Air Cargo Hub Traffic", "Live aircraft within 200 nautical miles of Hong Kong International Airport's cargo hub from the public ADSB.lol aggregator.", "aviation", "https://api.adsb.lol/v2/point/22.3080/113.9185/200", "json-mapped", 30000, "#22d3ee", 1000, mapping=mapping("hex", "lat", "lon", label="flight", altitude="alt_geom", heading="track", speed="gs"), array_path="ac", homepage="https://adsb.lol/"),
- manifest("earth.adsb-singapore-cargo-traffic", "Singapore Air Cargo Hub Traffic", "Live aircraft within 200 nautical miles of Singapore Changi's cargo hub from the public ADSB.lol aggregator.", "aviation", "https://api.adsb.lol/v2/point/1.3644/103.9915/200", "json-mapped", 30000, "#22d3ee", 1000, mapping=mapping("hex", "lat", "lon", label="flight", altitude="alt_geom", heading="track", speed="gs"), array_path="ac", homepage="https://adsb.lol/"),
- manifest("earth.adsb-chicago-ord-cargo-traffic", "Chicago ORD Air Cargo Traffic", "Live aircraft within 200 nautical miles of Chicago O’Hare air cargo and passenger traffic from the public ADSB.lol aggregator.", "aviation", "https://api.adsb.lol/v2/point/41.9742/-87.9073/200", "json-mapped", 30000, "#22d3ee", 1000, mapping=mapping("hex", "lat", "lon", label="flight", altitude="alt_geom", heading="track", speed="gs"), array_path="ac", homepage="https://adsb.lol/"),
- manifest("earth.adsb-losangeles-lax-cargo-traffic", "Los Angeles LAX Air Cargo Traffic", "Live aircraft within 200 nautical miles of Los Angeles International transpacific air cargo traffic from the public ADSB.lol aggregator.", "aviation", "https://api.adsb.lol/v2/point/33.9416/-118.4085/200", "json-mapped", 30000, "#22d3ee", 1000, mapping=mapping("hex", "lat", "lon", label="flight", altitude="alt_geom", heading="track", speed="gs"), array_path="ac", homepage="https://adsb.lol/"),
- manifest("earth.adsb-newyork-jfk-cargo-traffic", "New York JFK Air Cargo Traffic", "Live aircraft within 200 nautical miles of New York JFK transatlantic air cargo traffic from the public ADSB.lol aggregator.", "aviation", "https://api.adsb.lol/v2/point/40.6413/-73.7781/200", "json-mapped", 30000, "#22d3ee", 1000, mapping=mapping("hex", "lat", "lon", label="flight", altitude="alt_geom", heading="track", speed="gs"), array_path="ac", homepage="https://adsb.lol/"),
- manifest("earth.adsb-miami-cargo-traffic", "Miami Air Cargo Traffic", "Live aircraft within 200 nautical miles of Miami Latin America air cargo traffic from the public ADSB.lol aggregator.", "aviation", "https://api.adsb.lol/v2/point/25.7959/-80.287/200", "json-mapped", 30000, "#22d3ee", 1000, mapping=mapping("hex", "lat", "lon", label="flight", altitude="alt_geom", heading="track", speed="gs"), array_path="ac", homepage="https://adsb.lol/"),
- manifest("earth.adsb-atlanta-cargo-traffic", "Atlanta Air Cargo Traffic", "Live aircraft within 200 nautical miles of Atlanta air cargo and logistics traffic from the public ADSB.lol aggregator.", "aviation", "https://api.adsb.lol/v2/point/33.6407/-84.4277/200", "json-mapped", 30000, "#22d3ee", 1000, mapping=mapping("hex", "lat", "lon", label="flight", altitude="alt_geom", heading="track", speed="gs"), array_path="ac", homepage="https://adsb.lol/"),
- manifest("earth.adsb-cincinnati-cargo-traffic", "Cincinnati Air Cargo Traffic", "Live aircraft within 200 nautical miles of Cincinnati/Northern Kentucky DHL and Amazon air cargo traffic from the public ADSB.lol aggregator.", "aviation", "https://api.adsb.lol/v2/point/39.0469/-84.6628/200", "json-mapped", 30000, "#22d3ee", 1000, mapping=mapping("hex", "lat", "lon", label="flight", altitude="alt_geom", heading="track", speed="gs"), array_path="ac", homepage="https://adsb.lol/"),
- manifest("earth.adsb-ontario-ca-cargo-traffic", "Ontario California Air Cargo Traffic", "Live aircraft within 200 nautical miles of Ontario California e-commerce and transpacific air cargo traffic from the public ADSB.lol aggregator.", "aviation", "https://api.adsb.lol/v2/point/34.056/-117.6012/200", "json-mapped", 30000, "#22d3ee", 1000, mapping=mapping("hex", "lat", "lon", label="flight", altitude="alt_geom", heading="track", speed="gs"), array_path="ac", homepage="https://adsb.lol/"),
- manifest("earth.adsb-dallas-dfw-cargo-traffic", "Dallas Fort Worth Air Cargo Traffic", "Live aircraft within 200 nautical miles of Dallas/Fort Worth air cargo and logistics traffic from the public ADSB.lol aggregator.", "aviation", "https://api.adsb.lol/v2/point/32.8998/-97.0403/200", "json-mapped", 30000, "#22d3ee", 1000, mapping=mapping("hex", "lat", "lon", label="flight", altitude="alt_geom", heading="track", speed="gs"), array_path="ac", homepage="https://adsb.lol/"),
- manifest("earth.adsb-amsterdam-cargo-traffic", "Amsterdam Air Cargo Traffic", "Live aircraft within 200 nautical miles of Amsterdam Schiphol European air cargo traffic from the public ADSB.lol aggregator.", "aviation", "https://api.adsb.lol/v2/point/52.3105/4.7683/200", "json-mapped", 30000, "#22d3ee", 1000, mapping=mapping("hex", "lat", "lon", label="flight", altitude="alt_geom", heading="track", speed="gs"), array_path="ac", homepage="https://adsb.lol/"),
- manifest("earth.adsb-paris-cdg-cargo-traffic", "Paris CDG Air Cargo Traffic", "Live aircraft within 200 nautical miles of Paris Charles de Gaulle European air cargo traffic from the public ADSB.lol aggregator.", "aviation", "https://api.adsb.lol/v2/point/49.0097/2.5479/200", "json-mapped", 30000, "#22d3ee", 1000, mapping=mapping("hex", "lat", "lon", label="flight", altitude="alt_geom", heading="track", speed="gs"), array_path="ac", homepage="https://adsb.lol/"),
- manifest("earth.adsb-incheon-cargo-traffic", "Incheon Air Cargo Traffic", "Live aircraft within 200 nautical miles of Incheon Northeast Asia air cargo traffic from the public ADSB.lol aggregator.", "aviation", "https://api.adsb.lol/v2/point/37.4602/126.4407/200", "json-mapped", 30000, "#22d3ee", 1000, mapping=mapping("hex", "lat", "lon", label="flight", altitude="alt_geom", heading="track", speed="gs"), array_path="ac", homepage="https://adsb.lol/"),
- manifest("earth.adsb-shanghai-pudong-cargo-traffic", "Shanghai Pudong Air Cargo Traffic", "Live aircraft within 200 nautical miles of Shanghai Pudong China export air cargo traffic from the public ADSB.lol aggregator.", "aviation", "https://api.adsb.lol/v2/point/31.1443/121.8083/200", "json-mapped", 30000, "#22d3ee", 1000, mapping=mapping("hex", "lat", "lon", label="flight", altitude="alt_geom", heading="track", speed="gs"), array_path="ac", homepage="https://adsb.lol/"),
- manifest("earth.adsb-tokyo-narita-cargo-traffic", "Tokyo Narita Air Cargo Traffic", "Live aircraft within 200 nautical miles of Tokyo Narita transpacific air cargo traffic from the public ADSB.lol aggregator.", "aviation", "https://api.adsb.lol/v2/point/35.772/140.3929/200", "json-mapped", 30000, "#22d3ee", 1000, mapping=mapping("hex", "lat", "lon", label="flight", altitude="alt_geom", heading="track", speed="gs"), array_path="ac", homepage="https://adsb.lol/"),
- manifest("earth.adsb-mexico-city-cargo-traffic", "Mexico City Air Cargo Traffic", "Live aircraft within 200 nautical miles of Mexico City Latin America air cargo traffic from the public ADSB.lol aggregator.", "aviation", "https://api.adsb.lol/v2/point/19.4363/-99.0721/200", "json-mapped", 60000, "#22d3ee", 1000, mapping=mapping("hex", "lat", "lon", label="flight", altitude="alt_geom", heading="track", speed="gs"), array_path="ac", homepage="https://adsb.lol/"),
- manifest("earth.adsb-saopaulo-gru-cargo-traffic", "São Paulo GRU Air Cargo Traffic", "Live aircraft within 200 nautical miles of São Paulo South America air cargo traffic from the public ADSB.lol aggregator.", "aviation", "https://api.adsb.lol/v2/point/-23.4356/-46.4731/200", "json-mapped", 60000, "#22d3ee", 1000, mapping=mapping("hex", "lat", "lon", label="flight", altitude="alt_geom", heading="track", speed="gs"), array_path="ac", homepage="https://adsb.lol/"),
- manifest("earth.adsb-santiago-cargo-traffic", "Santiago Air Cargo Traffic", "Live aircraft within 200 nautical miles of Santiago Chile South America air cargo traffic from the public ADSB.lol aggregator.", "aviation", "https://api.adsb.lol/v2/point/-33.393/-70.785/200", "json-mapped", 60000, "#22d3ee", 1000, mapping=mapping("hex", "lat", "lon", label="flight", altitude="alt_geom", heading="track", speed="gs"), array_path="ac", homepage="https://adsb.lol/"),
- manifest("earth.adsb-johannesburg-cargo-traffic", "Johannesburg Air Cargo Traffic", "Live aircraft within 200 nautical miles of Johannesburg Southern Africa air cargo traffic from the public ADSB.lol aggregator.", "aviation", "https://api.adsb.lol/v2/point/-26.1367/28.2411/200", "json-mapped", 60000, "#22d3ee", 1000, mapping=mapping("hex", "lat", "lon", label="flight", altitude="alt_geom", heading="track", speed="gs"), array_path="ac", homepage="https://adsb.lol/"),
- manifest("earth.adsb-lagos-cargo-traffic", "Lagos Air Cargo Traffic", "Live aircraft within 200 nautical miles of Lagos West Africa air cargo traffic from the public ADSB.lol aggregator.", "aviation", "https://api.adsb.lol/v2/point/6.5774/3.3212/200", "json-mapped", 60000, "#22d3ee", 1000, mapping=mapping("hex", "lat", "lon", label="flight", altitude="alt_geom", heading="track", speed="gs"), array_path="ac", homepage="https://adsb.lol/"),
- manifest("earth.adsb-nairobi-cargo-traffic", "Nairobi Air Cargo Traffic", "Live aircraft within 200 nautical miles of Nairobi East Africa air cargo traffic from the public ADSB.lol aggregator.", "aviation", "https://api.adsb.lol/v2/point/-1.3192/36.9278/200", "json-mapped", 60000, "#22d3ee", 1000, mapping=mapping("hex", "lat", "lon", label="flight", altitude="alt_geom", heading="track", speed="gs"), array_path="ac", homepage="https://adsb.lol/"),
- manifest("earth.adsb-doha-cargo-traffic", "Doha Air Cargo Traffic", "Live aircraft within 200 nautical miles of Doha Gulf and Europe-Asia transfer air cargo traffic from the public ADSB.lol aggregator.", "aviation", "https://api.adsb.lol/v2/point/25.2731/51.6081/200", "json-mapped", 60000, "#22d3ee", 1000, mapping=mapping("hex", "lat", "lon", label="flight", altitude="alt_geom", heading="track", speed="gs"), array_path="ac", homepage="https://adsb.lol/"),
- manifest("earth.adsb-riyadh-cargo-traffic", "Riyadh Air Cargo Traffic", "Live aircraft within 200 nautical miles of Riyadh Gulf air cargo traffic from the public ADSB.lol aggregator.", "aviation", "https://api.adsb.lol/v2/point/24.9576/46.6988/200", "json-mapped", 60000, "#22d3ee", 1000, mapping=mapping("hex", "lat", "lon", label="flight", altitude="alt_geom", heading="track", speed="gs"), array_path="ac", homepage="https://adsb.lol/"),
- manifest("earth.adsb-mumbai-cargo-traffic", "Mumbai Air Cargo Traffic", "Live aircraft within 200 nautical miles of Mumbai India trade and pharmaceutical air cargo traffic from the public ADSB.lol aggregator.", "aviation", "https://api.adsb.lol/v2/point/19.0896/72.8656/200", "json-mapped", 60000, "#22d3ee", 1000, mapping=mapping("hex", "lat", "lon", label="flight", altitude="alt_geom", heading="track", speed="gs"), array_path="ac", homepage="https://adsb.lol/"),
- manifest("earth.adsb-delhi-cargo-traffic", "Delhi Air Cargo Traffic", "Live aircraft within 200 nautical miles of Delhi North India air cargo traffic from the public ADSB.lol aggregator.", "aviation", "https://api.adsb.lol/v2/point/28.5562/77.1/200", "json-mapped", 60000, "#22d3ee", 1000, mapping=mapping("hex", "lat", "lon", label="flight", altitude="alt_geom", heading="track", speed="gs"), array_path="ac", homepage="https://adsb.lol/"),
- manifest("earth.adsb-bangkok-cargo-traffic", "Bangkok Air Cargo Traffic", "Live aircraft within 200 nautical miles of Bangkok Southeast Asia air cargo traffic from the public ADSB.lol aggregator.", "aviation", "https://api.adsb.lol/v2/point/13.69/100.7501/200", "json-mapped", 60000, "#22d3ee", 1000, mapping=mapping("hex", "lat", "lon", label="flight", altitude="alt_geom", heading="track", speed="gs"), array_path="ac", homepage="https://adsb.lol/"),
- manifest("earth.adsb-kualalumpur-cargo-traffic", "Kuala Lumpur Air Cargo Traffic", "Live aircraft within 200 nautical miles of Kuala Lumpur Southeast Asia air cargo traffic from the public ADSB.lol aggregator.", "aviation", "https://api.adsb.lol/v2/point/2.7456/101.7099/200", "json-mapped", 60000, "#22d3ee", 1000, mapping=mapping("hex", "lat", "lon", label="flight", altitude="alt_geom", heading="track", speed="gs"), array_path="ac", homepage="https://adsb.lol/"),
- manifest("earth.adsb-sydney-cargo-traffic", "Sydney Air Cargo Traffic", "Live aircraft within 200 nautical miles of Sydney Oceania air cargo traffic from the public ADSB.lol aggregator.", "aviation", "https://api.adsb.lol/v2/point/-33.9399/151.1753/200", "json-mapped", 60000, "#22d3ee", 1000, mapping=mapping("hex", "lat", "lon", label="flight", altitude="alt_geom", heading="track", speed="gs"), array_path="ac", homepage="https://adsb.lol/"),
- manifest("earth.adsb-auckland-cargo-traffic", "Auckland Air Cargo Traffic", "Live aircraft within 200 nautical miles of Auckland New Zealand and South Pacific air cargo traffic from the public ADSB.lol aggregator.", "aviation", "https://api.adsb.lol/v2/point/-37.0082/174.785/200", "json-mapped", 60000, "#22d3ee", 1000, mapping=mapping("hex", "lat", "lon", label="flight", altitude="alt_geom", heading="track", speed="gs"), array_path="ac", homepage="https://adsb.lol/"),
+ manifest("earth.adsb-memphis-cargo-traffic", "Memphis Air Cargo Hub Traffic", "Live aircraft within 200 nautical miles of the Memphis FedEx superhub from the public ADSB.lol aggregator.", "aviation", "https://api.adsb.lol/v2/point/35.0424/-89.9767/200", "json-mapped", 7200000, "#22d3ee", 1000, mapping=mapping("hex", "lat", "lon", label="flight", altitude="alt_geom", heading="track", speed="gs"), array_path="ac", homepage="https://adsb.lol/"),
+ manifest("earth.adsb-louisville-cargo-traffic", "Louisville Air Cargo Hub Traffic", "Live aircraft within 200 nautical miles of the Louisville UPS Worldport hub from the public ADSB.lol aggregator.", "aviation", "https://api.adsb.lol/v2/point/38.1742/-85.7360/200", "json-mapped", 7200000, "#22d3ee", 1000, mapping=mapping("hex", "lat", "lon", label="flight", altitude="alt_geom", heading="track", speed="gs"), array_path="ac", homepage="https://adsb.lol/"),
+ manifest("earth.adsb-anchorage-cargo-traffic", "Anchorage Transpacific Cargo Traffic", "Live aircraft within 200 nautical miles of Anchorage, a major transpacific freight hub, from the public ADSB.lol aggregator.", "aviation", "https://api.adsb.lol/v2/point/61.1743/-149.9962/200", "json-mapped", 7200000, "#22d3ee", 1000, mapping=mapping("hex", "lat", "lon", label="flight", altitude="alt_geom", heading="track", speed="gs"), array_path="ac", homepage="https://adsb.lol/"),
+ manifest("earth.adsb-frankfurt-cargo-traffic", "Frankfurt Air Cargo Hub Traffic", "Live aircraft within 200 nautical miles of Frankfurt Airport's cargo hub from the public ADSB.lol aggregator.", "aviation", "https://api.adsb.lol/v2/point/50.0379/8.5622/200", "json-mapped", 7200000, "#22d3ee", 1000, mapping=mapping("hex", "lat", "lon", label="flight", altitude="alt_geom", heading="track", speed="gs"), array_path="ac", homepage="https://adsb.lol/"),
+ manifest("earth.adsb-leipzig-dhl-cargo-traffic", "Leipzig DHL Cargo Hub Traffic", "Live aircraft within 200 nautical miles of the Leipzig/Halle DHL hub from the public ADSB.lol aggregator.", "aviation", "https://api.adsb.lol/v2/point/51.4239/12.2364/200", "json-mapped", 7200000, "#22d3ee", 1000, mapping=mapping("hex", "lat", "lon", label="flight", altitude="alt_geom", heading="track", speed="gs"), array_path="ac", homepage="https://adsb.lol/"),
+ manifest("earth.adsb-dubai-cargo-traffic", "Dubai Air Cargo Hub Traffic", "Live aircraft within 200 nautical miles of Dubai's air cargo hub from the public ADSB.lol aggregator.", "aviation", "https://api.adsb.lol/v2/point/25.2532/55.3657/200", "json-mapped", 7200000, "#22d3ee", 1000, mapping=mapping("hex", "lat", "lon", label="flight", altitude="alt_geom", heading="track", speed="gs"), array_path="ac", homepage="https://adsb.lol/"),
+ manifest("earth.adsb-hongkong-cargo-traffic", "Hong Kong Air Cargo Hub Traffic", "Live aircraft within 200 nautical miles of Hong Kong International Airport's cargo hub from the public ADSB.lol aggregator.", "aviation", "https://api.adsb.lol/v2/point/22.3080/113.9185/200", "json-mapped", 7200000, "#22d3ee", 1000, mapping=mapping("hex", "lat", "lon", label="flight", altitude="alt_geom", heading="track", speed="gs"), array_path="ac", homepage="https://adsb.lol/"),
+ manifest("earth.adsb-singapore-cargo-traffic", "Singapore Air Cargo Hub Traffic", "Live aircraft within 200 nautical miles of Singapore Changi's cargo hub from the public ADSB.lol aggregator.", "aviation", "https://api.adsb.lol/v2/point/1.3644/103.9915/200", "json-mapped", 7200000, "#22d3ee", 1000, mapping=mapping("hex", "lat", "lon", label="flight", altitude="alt_geom", heading="track", speed="gs"), array_path="ac", homepage="https://adsb.lol/"),
+ manifest("earth.adsb-chicago-ord-cargo-traffic", "Chicago ORD Air Cargo Traffic", "Live aircraft within 200 nautical miles of Chicago O’Hare air cargo and passenger traffic from the public ADSB.lol aggregator.", "aviation", "https://api.adsb.lol/v2/point/41.9742/-87.9073/200", "json-mapped", 7200000, "#22d3ee", 1000, mapping=mapping("hex", "lat", "lon", label="flight", altitude="alt_geom", heading="track", speed="gs"), array_path="ac", homepage="https://adsb.lol/"),
+ manifest("earth.adsb-losangeles-lax-cargo-traffic", "Los Angeles LAX Air Cargo Traffic", "Live aircraft within 200 nautical miles of Los Angeles International transpacific air cargo traffic from the public ADSB.lol aggregator.", "aviation", "https://api.adsb.lol/v2/point/33.9416/-118.4085/200", "json-mapped", 7200000, "#22d3ee", 1000, mapping=mapping("hex", "lat", "lon", label="flight", altitude="alt_geom", heading="track", speed="gs"), array_path="ac", homepage="https://adsb.lol/"),
+ manifest("earth.adsb-newyork-jfk-cargo-traffic", "New York JFK Air Cargo Traffic", "Live aircraft within 200 nautical miles of New York JFK transatlantic air cargo traffic from the public ADSB.lol aggregator.", "aviation", "https://api.adsb.lol/v2/point/40.6413/-73.7781/200", "json-mapped", 7200000, "#22d3ee", 1000, mapping=mapping("hex", "lat", "lon", label="flight", altitude="alt_geom", heading="track", speed="gs"), array_path="ac", homepage="https://adsb.lol/"),
+ manifest("earth.adsb-miami-cargo-traffic", "Miami Air Cargo Traffic", "Live aircraft within 200 nautical miles of Miami Latin America air cargo traffic from the public ADSB.lol aggregator.", "aviation", "https://api.adsb.lol/v2/point/25.7959/-80.287/200", "json-mapped", 7200000, "#22d3ee", 1000, mapping=mapping("hex", "lat", "lon", label="flight", altitude="alt_geom", heading="track", speed="gs"), array_path="ac", homepage="https://adsb.lol/"),
+ manifest("earth.adsb-atlanta-cargo-traffic", "Atlanta Air Cargo Traffic", "Live aircraft within 200 nautical miles of Atlanta air cargo and logistics traffic from the public ADSB.lol aggregator.", "aviation", "https://api.adsb.lol/v2/point/33.6407/-84.4277/200", "json-mapped", 7200000, "#22d3ee", 1000, mapping=mapping("hex", "lat", "lon", label="flight", altitude="alt_geom", heading="track", speed="gs"), array_path="ac", homepage="https://adsb.lol/"),
+ manifest("earth.adsb-cincinnati-cargo-traffic", "Cincinnati Air Cargo Traffic", "Live aircraft within 200 nautical miles of Cincinnati/Northern Kentucky DHL and Amazon air cargo traffic from the public ADSB.lol aggregator.", "aviation", "https://api.adsb.lol/v2/point/39.0469/-84.6628/200", "json-mapped", 7200000, "#22d3ee", 1000, mapping=mapping("hex", "lat", "lon", label="flight", altitude="alt_geom", heading="track", speed="gs"), array_path="ac", homepage="https://adsb.lol/"),
+ manifest("earth.adsb-ontario-ca-cargo-traffic", "Ontario California Air Cargo Traffic", "Live aircraft within 200 nautical miles of Ontario California e-commerce and transpacific air cargo traffic from the public ADSB.lol aggregator.", "aviation", "https://api.adsb.lol/v2/point/34.056/-117.6012/200", "json-mapped", 7200000, "#22d3ee", 1000, mapping=mapping("hex", "lat", "lon", label="flight", altitude="alt_geom", heading="track", speed="gs"), array_path="ac", homepage="https://adsb.lol/"),
+ manifest("earth.adsb-dallas-dfw-cargo-traffic", "Dallas Fort Worth Air Cargo Traffic", "Live aircraft within 200 nautical miles of Dallas/Fort Worth air cargo and logistics traffic from the public ADSB.lol aggregator.", "aviation", "https://api.adsb.lol/v2/point/32.8998/-97.0403/200", "json-mapped", 7200000, "#22d3ee", 1000, mapping=mapping("hex", "lat", "lon", label="flight", altitude="alt_geom", heading="track", speed="gs"), array_path="ac", homepage="https://adsb.lol/"),
+ manifest("earth.adsb-amsterdam-cargo-traffic", "Amsterdam Air Cargo Traffic", "Live aircraft within 200 nautical miles of Amsterdam Schiphol European air cargo traffic from the public ADSB.lol aggregator.", "aviation", "https://api.adsb.lol/v2/point/52.3105/4.7683/200", "json-mapped", 7200000, "#22d3ee", 1000, mapping=mapping("hex", "lat", "lon", label="flight", altitude="alt_geom", heading="track", speed="gs"), array_path="ac", homepage="https://adsb.lol/"),
+ manifest("earth.adsb-paris-cdg-cargo-traffic", "Paris CDG Air Cargo Traffic", "Live aircraft within 200 nautical miles of Paris Charles de Gaulle European air cargo traffic from the public ADSB.lol aggregator.", "aviation", "https://api.adsb.lol/v2/point/49.0097/2.5479/200", "json-mapped", 7200000, "#22d3ee", 1000, mapping=mapping("hex", "lat", "lon", label="flight", altitude="alt_geom", heading="track", speed="gs"), array_path="ac", homepage="https://adsb.lol/"),
+ manifest("earth.adsb-incheon-cargo-traffic", "Incheon Air Cargo Traffic", "Live aircraft within 200 nautical miles of Incheon Northeast Asia air cargo traffic from the public ADSB.lol aggregator.", "aviation", "https://api.adsb.lol/v2/point/37.4602/126.4407/200", "json-mapped", 7200000, "#22d3ee", 1000, mapping=mapping("hex", "lat", "lon", label="flight", altitude="alt_geom", heading="track", speed="gs"), array_path="ac", homepage="https://adsb.lol/"),
+ manifest("earth.adsb-shanghai-pudong-cargo-traffic", "Shanghai Pudong Air Cargo Traffic", "Live aircraft within 200 nautical miles of Shanghai Pudong China export air cargo traffic from the public ADSB.lol aggregator.", "aviation", "https://api.adsb.lol/v2/point/31.1443/121.8083/200", "json-mapped", 7200000, "#22d3ee", 1000, mapping=mapping("hex", "lat", "lon", label="flight", altitude="alt_geom", heading="track", speed="gs"), array_path="ac", homepage="https://adsb.lol/"),
+ manifest("earth.adsb-tokyo-narita-cargo-traffic", "Tokyo Narita Air Cargo Traffic", "Live aircraft within 200 nautical miles of Tokyo Narita transpacific air cargo traffic from the public ADSB.lol aggregator.", "aviation", "https://api.adsb.lol/v2/point/35.772/140.3929/200", "json-mapped", 7200000, "#22d3ee", 1000, mapping=mapping("hex", "lat", "lon", label="flight", altitude="alt_geom", heading="track", speed="gs"), array_path="ac", homepage="https://adsb.lol/"),
+ manifest("earth.adsb-mexico-city-cargo-traffic", "Mexico City Air Cargo Traffic", "Live aircraft within 200 nautical miles of Mexico City Latin America air cargo traffic from the public ADSB.lol aggregator.", "aviation", "https://api.adsb.lol/v2/point/19.4363/-99.0721/200", "json-mapped", 7200000, "#22d3ee", 1000, mapping=mapping("hex", "lat", "lon", label="flight", altitude="alt_geom", heading="track", speed="gs"), array_path="ac", homepage="https://adsb.lol/"),
+ manifest("earth.adsb-saopaulo-gru-cargo-traffic", "São Paulo GRU Air Cargo Traffic", "Live aircraft within 200 nautical miles of São Paulo South America air cargo traffic from the public ADSB.lol aggregator.", "aviation", "https://api.adsb.lol/v2/point/-23.4356/-46.4731/200", "json-mapped", 7200000, "#22d3ee", 1000, mapping=mapping("hex", "lat", "lon", label="flight", altitude="alt_geom", heading="track", speed="gs"), array_path="ac", homepage="https://adsb.lol/"),
+ manifest("earth.adsb-santiago-cargo-traffic", "Santiago Air Cargo Traffic", "Live aircraft within 200 nautical miles of Santiago Chile South America air cargo traffic from the public ADSB.lol aggregator.", "aviation", "https://api.adsb.lol/v2/point/-33.393/-70.785/200", "json-mapped", 7200000, "#22d3ee", 1000, mapping=mapping("hex", "lat", "lon", label="flight", altitude="alt_geom", heading="track", speed="gs"), array_path="ac", homepage="https://adsb.lol/"),
+ manifest("earth.adsb-johannesburg-cargo-traffic", "Johannesburg Air Cargo Traffic", "Live aircraft within 200 nautical miles of Johannesburg Southern Africa air cargo traffic from the public ADSB.lol aggregator.", "aviation", "https://api.adsb.lol/v2/point/-26.1367/28.2411/200", "json-mapped", 7200000, "#22d3ee", 1000, mapping=mapping("hex", "lat", "lon", label="flight", altitude="alt_geom", heading="track", speed="gs"), array_path="ac", homepage="https://adsb.lol/"),
+ manifest("earth.adsb-lagos-cargo-traffic", "Lagos Air Cargo Traffic", "Live aircraft within 200 nautical miles of Lagos West Africa air cargo traffic from the public ADSB.lol aggregator.", "aviation", "https://api.adsb.lol/v2/point/6.5774/3.3212/200", "json-mapped", 7200000, "#22d3ee", 1000, mapping=mapping("hex", "lat", "lon", label="flight", altitude="alt_geom", heading="track", speed="gs"), array_path="ac", homepage="https://adsb.lol/"),
+ manifest("earth.adsb-nairobi-cargo-traffic", "Nairobi Air Cargo Traffic", "Live aircraft within 200 nautical miles of Nairobi East Africa air cargo traffic from the public ADSB.lol aggregator.", "aviation", "https://api.adsb.lol/v2/point/-1.3192/36.9278/200", "json-mapped", 7200000, "#22d3ee", 1000, mapping=mapping("hex", "lat", "lon", label="flight", altitude="alt_geom", heading="track", speed="gs"), array_path="ac", homepage="https://adsb.lol/"),
+ manifest("earth.adsb-doha-cargo-traffic", "Doha Air Cargo Traffic", "Live aircraft within 200 nautical miles of Doha Gulf and Europe-Asia transfer air cargo traffic from the public ADSB.lol aggregator.", "aviation", "https://api.adsb.lol/v2/point/25.2731/51.6081/200", "json-mapped", 7200000, "#22d3ee", 1000, mapping=mapping("hex", "lat", "lon", label="flight", altitude="alt_geom", heading="track", speed="gs"), array_path="ac", homepage="https://adsb.lol/"),
+ manifest("earth.adsb-riyadh-cargo-traffic", "Riyadh Air Cargo Traffic", "Live aircraft within 200 nautical miles of Riyadh Gulf air cargo traffic from the public ADSB.lol aggregator.", "aviation", "https://api.adsb.lol/v2/point/24.9576/46.6988/200", "json-mapped", 7200000, "#22d3ee", 1000, mapping=mapping("hex", "lat", "lon", label="flight", altitude="alt_geom", heading="track", speed="gs"), array_path="ac", homepage="https://adsb.lol/"),
+ manifest("earth.adsb-mumbai-cargo-traffic", "Mumbai Air Cargo Traffic", "Live aircraft within 200 nautical miles of Mumbai India trade and pharmaceutical air cargo traffic from the public ADSB.lol aggregator.", "aviation", "https://api.adsb.lol/v2/point/19.0896/72.8656/200", "json-mapped", 7200000, "#22d3ee", 1000, mapping=mapping("hex", "lat", "lon", label="flight", altitude="alt_geom", heading="track", speed="gs"), array_path="ac", homepage="https://adsb.lol/"),
+ manifest("earth.adsb-delhi-cargo-traffic", "Delhi Air Cargo Traffic", "Live aircraft within 200 nautical miles of Delhi North India air cargo traffic from the public ADSB.lol aggregator.", "aviation", "https://api.adsb.lol/v2/point/28.5562/77.1/200", "json-mapped", 7200000, "#22d3ee", 1000, mapping=mapping("hex", "lat", "lon", label="flight", altitude="alt_geom", heading="track", speed="gs"), array_path="ac", homepage="https://adsb.lol/"),
+ manifest("earth.adsb-bangkok-cargo-traffic", "Bangkok Air Cargo Traffic", "Live aircraft within 200 nautical miles of Bangkok Southeast Asia air cargo traffic from the public ADSB.lol aggregator.", "aviation", "https://api.adsb.lol/v2/point/13.69/100.7501/200", "json-mapped", 7200000, "#22d3ee", 1000, mapping=mapping("hex", "lat", "lon", label="flight", altitude="alt_geom", heading="track", speed="gs"), array_path="ac", homepage="https://adsb.lol/"),
+ manifest("earth.adsb-kualalumpur-cargo-traffic", "Kuala Lumpur Air Cargo Traffic", "Live aircraft within 200 nautical miles of Kuala Lumpur Southeast Asia air cargo traffic from the public ADSB.lol aggregator.", "aviation", "https://api.adsb.lol/v2/point/2.7456/101.7099/200", "json-mapped", 7200000, "#22d3ee", 1000, mapping=mapping("hex", "lat", "lon", label="flight", altitude="alt_geom", heading="track", speed="gs"), array_path="ac", homepage="https://adsb.lol/"),
+ manifest("earth.adsb-sydney-cargo-traffic", "Sydney Air Cargo Traffic", "Live aircraft within 200 nautical miles of Sydney Oceania air cargo traffic from the public ADSB.lol aggregator.", "aviation", "https://api.adsb.lol/v2/point/-33.9399/151.1753/200", "json-mapped", 7200000, "#22d3ee", 1000, mapping=mapping("hex", "lat", "lon", label="flight", altitude="alt_geom", heading="track", speed="gs"), array_path="ac", homepage="https://adsb.lol/"),
+ manifest("earth.adsb-auckland-cargo-traffic", "Auckland Air Cargo Traffic", "Live aircraft within 200 nautical miles of Auckland New Zealand and South Pacific air cargo traffic from the public ADSB.lol aggregator.", "aviation", "https://api.adsb.lol/v2/point/-37.0082/174.785/200", "json-mapped", 7200000, "#22d3ee", 1000, mapping=mapping("hex", "lat", "lon", label="flight", altitude="alt_geom", heading="track", speed="gs"), array_path="ac", homepage="https://adsb.lol/"),
  manifest("earth.digitraffic-road-traffic-messages", "Finland Live Road Logistics Disruptions", "Live Finnish road-traffic messages, incidents, restrictions, roadworks, and disruptions from Digitraffic; line geometries are represented by their first coordinate for logistics-risk alerting.", "infrastructure", "https://tie.digitraffic.fi/api/traffic-message/v1/messages", "geojson", 120000, "#f97316", 2000, homepage="https://www.digitraffic.fi/en/road-traffic/"),
  manifest("earth.digitraffic-road-weather-stations", "Finland Road Weather Stations", "Finnish road-weather station locations relevant to freight routing and winter logistics disruption monitoring.", "infrastructure", "https://tie.digitraffic.fi/api/weather/v1/stations", "geojson", 300000, "#38bdf8", 2000, homepage="https://www.digitraffic.fi/en/road-traffic/"),
  manifest("earth.digitraffic-navigation-aid-faults", "Baltic Navigation Aid Faults", "Live and recent faults affecting Baltic aids to navigation, including unlit or otherwise degraded maritime navigation infrastructure.", "maritime", "https://meri.digitraffic.fi/api/aton/v1/faults", "geojson", 300000, "#f97316", 1000, homepage="https://www.digitraffic.fi/en/marine-traffic/"),
@@ -1422,6 +1422,76 @@ NEWS_AND_TRADING_SOURCES = [
         license_name="GDELT open data",
     ),
     google_news_source(
+        "earth.google-news-openai-compute-revenue", "OpenAI Compute Revenue Headlines",
+        "OpenAI compute revenue, cloud commitments, Oracle, CoreWeave, Microsoft, and AI data-center financing headlines for the AI-infrastructure credit theme.",
+        "economic", "OpenAI revenue compute Oracle CoreWeave Microsoft data centers", "New York financial center", 40.706, -74.011,
+        "ai-infrastructure", "technology", ["OpenAI", "revenue", "compute", "Oracle", "CoreWeave", "Microsoft"],
+        ["earth.keylevels-oracle", "earth.options-oracle"],
+    ),
+    google_news_source(
+        "earth.google-news-ai-infrastructure-financing", "AI Infrastructure Financing Headlines",
+        "AI infrastructure financing, data-center debt, vendor financing, credit stress, and compute-commitment headlines.",
+        "economic", "AI infrastructure financing data center debt Oracle CoreWeave OpenAI", "New York financial center", 40.706, -74.011,
+        "ai-infrastructure", "credit", ["AI", "infrastructure", "financing", "data-center", "debt"],
+        ["earth.options-oracle"],
+    ),
+    google_news_source(
+        "earth.google-news-data-center-power-demand", "Data Center Power Demand Headlines",
+        "Data-center electricity demand, grid interconnection, power purchase, and utility capacity headlines correlated with grid and power layers.",
+        "economic", "data center power demand electricity grid utilities", "New York financial center", 40.706, -74.011,
+        "energy", "utilities", ["data-center", "power", "demand", "electricity", "grid"],
+        ["earth.ercot-supply-demand-balance", "earth.wri-power-plants"],
+    ),
+    google_news_source(
+        "earth.google-news-hormuz-tanker-attacks", "Hormuz Tanker Attack Headlines",
+        "Hormuz tanker attacks, crude exports, shuttle fleet, maritime insurance, and shipping-security headlines.",
+        "intelligence", "Hormuz tanker attacks crude exports shipping", "Strait of Hormuz", 26.566, 56.25,
+        "energy-security", "energy-commodity", ["Hormuz", "tanker", "attacks", "crude", "exports", "shipping"],
+        ["earth.hormuz-24h-flow-summary", "earth.hormuz-crude-oil-tankers"],
+    ),
+    google_news_source(
+        "earth.google-news-quantum-crypto-bitcoin", "Quantum Cryptography Bitcoin Headlines",
+        "Bitcoin, post-quantum cryptography, NSA, CISA, encryption migration, and digital-asset security headlines.",
+        "intelligence", "Bitcoin quantum cryptography NSA CISA post-quantum", "Washington security policy center", 38.897, -77.036,
+        "crypto-security", "crypto", ["Bitcoin", "quantum", "cryptography", "NSA", "CISA", "post-quantum"],
+        ["earth.cftc-bitcoin-positioning"],
+    ),
+    google_news_source(
+        "earth.google-news-regional-bank-credit", "Regional Bank Credit Headlines",
+        "Regional-bank deposit costs, commercial real estate credit, and Fed rate sensitivity headlines.",
+        "economic", "regional banks deposit costs commercial real estate Fed", "New York financial center", 40.706, -74.011,
+        "banking-credit", "financials", ["regional-banks", "deposit-costs", "commercial-real-estate", "Fed"],
+        [],
+    ),
+    google_news_source(
+        "earth.google-news-payroll-fed-rate", "Payroll Fed Rate Headlines",
+        "Payrolls, jobs report, Federal Reserve rate path, and December decision headlines correlated with rate-market and duration layers.",
+        "economic", "payrolls jobs report Federal Reserve rate hike December", "Washington monetary-policy center", 38.897, -77.036,
+        "macro-labor", "rates", ["payrolls", "jobs-report", "Federal-Reserve", "rate-hike"],
+        ["earth.kalshi-fed-rate-markets", "earth.keylevels-treasury-tlt"],
+    ),
+    google_news_source(
+        "earth.google-news-treasury-yields-debt", "Treasury Yields Debt Headlines",
+        "Treasury yields, bond auctions, government debt, and Fed rate headlines correlated with duration layers.",
+        "economic", "Treasury yields bond auction government debt Fed rate hike", "Washington monetary-policy center", 38.897, -77.036,
+        "rates", "fixed-income", ["Treasury", "yields", "bond-auction", "government-debt"],
+        ["earth.keylevels-treasury-tlt"],
+    ),
+    google_news_source(
+        "earth.google-news-nvidia-regulatory-filing", "Nvidia Regulatory Filing Headlines",
+        "Nvidia SEC filing, 10-Q delay, export-control, Senate scrutiny, Jensen Huang, and China chip-diversion headlines correlated with semiconductor and AI-infrastructure risk layers.",
+        "economic", "Nvidia 10-Q SEC filing export controls Jensen Huang Senate China", "New York financial center", 40.706, -74.011,
+        "semiconductors", "technology", ["Nvidia", "10-Q", "SEC-filing", "export-controls", "Senate", "China-chips", "Jensen-Huang"],
+        ["earth.sec-nvda-filings", "earth.keylevels-nvidia", "earth.options-nvidia"],
+    ),
+    google_news_source(
+        "earth.google-news-ai-semiconductor-demand", "AI Semiconductor Demand Headlines",
+        "AI semiconductor demand, Nvidia, memory capex, and data-center chip headlines correlated with the semiconductor complex.",
+        "economic", "AI semiconductor demand Nvidia memory capex data center chips", "New York financial center", 40.706, -74.011,
+        "semiconductors", "technology", ["AI", "semiconductor", "Nvidia", "memory", "capex"],
+        ["earth.keylevels-micron", "earth.keylevels-broadcom"],
+    ),
+    google_news_source(
         "earth.google-news-world-markets", "Google News World Markets Headlines",
         "Global world/market news headlines geocoded when cities or countries are explicitly mentioned, with transparent fallback anchoring and correlation metadata.",
         "intelligence", "world news markets economy", "New York financial center", 40.706, -74.011,
@@ -1629,6 +1699,12 @@ CHART_LEVEL_SPECS = [
     ("earth.keylevels-semiconductor-smh", "SMH Semiconductor Key Levels", "SMH", "technology-equity", "New York financial center", 40.706, -74.011, ['semiconductors', 'technology', 'key-levels'], ['earth.options-semiconductor-smh', 'earth.options-semiconductor-soxx']),
     ("earth.keylevels-biotech-xbi", "XBI Biotech Key Levels", "XBI", "healthcare-equity", "New York financial center", 40.706, -74.011, ['biotech', 'healthcare', 'key-levels'], ['earth.options-biotech-xbi', 'earth.options-healthcare-xlv']),
     ("earth.keylevels-regional-banks-kre", "KRE Regional Bank Key Levels", "KRE", "financial-equity", "New York financial center", 40.706, -74.011, ['regional-banks', 'credit', 'key-levels'], ['earth.options-regional-banks-kre', 'earth.cftc-sp-financial-positioning']),
+    ("earth.keylevels-cybersecurity-hack", "HACK Key Levels", "HACK", "sector-etf", "New York financial center", 40.706, -74.011, ['ETFMG', 'cybersecurity', 'ETF', 'key-levels'], ["earth.options-cybersecurity-hack"]),
+    ("earth.keylevels-western-digital", "WDC Key Levels", "WDC", "single-stock", "New York financial center", 40.706, -74.011, ['Western', 'memory', 'storage', 'NAND', 'key-levels'], ["earth.options-western-digital"]),
+    ("earth.keylevels-seagate", "STX Key Levels", "STX", "single-stock", "New York financial center", 40.706, -74.011, ['Seagate', 'memory', 'storage', 'HDD', 'key-levels'], ["earth.options-seagate"]),
+    ("earth.keylevels-applied-materials", "AMAT Key Levels", "AMAT", "single-stock", "New York financial center", 40.706, -74.011, ['Applied', 'semiconductors', 'equipment', 'key-levels'], ["earth.options-applied-materials"]),
+    ("earth.keylevels-intel", "INTC Key Levels", "INTC", "single-stock", "New York financial center", 40.706, -74.011, ['Intel', 'semiconductors', 'CPU', 'foundry', 'key-levels'], ["earth.options-intel"]),
+    ("earth.keylevels-coreweave", "CRWV Key Levels", "CRWV", "single-stock", "New York financial center", 40.706, -74.011, ['CoreWeave', 'AI-infrastructure', 'GPU-cloud', 'data-center', 'key-levels'], ["earth.options-coreweave"]),
     ("earth.keylevels-nvidia", "NVDA Key Levels", "NVDA", "single-stock", "New York financial center", 40.706, -74.011, ['NVIDIA', 'semiconductors', 'AI', 'key-levels'], ['earth.options-nvidia', 'earth.keylevels-semiconductor-smh']),
     ("earth.keylevels-apple", "AAPL Key Levels", "AAPL", "single-stock", "New York financial center", 40.706, -74.011, ['Apple', 'technology', 'key-levels'], ['earth.options-apple', 'earth.keylevels-nasdaq']),
     ("earth.keylevels-microsoft", "MSFT Key Levels", "MSFT", "single-stock", "New York financial center", 40.706, -74.011, ['Microsoft', 'technology', 'AI', 'key-levels'], ['earth.options-microsoft', 'earth.keylevels-nasdaq']),
@@ -1915,6 +1991,12 @@ OPTIONS_SPECS = [
     ("earth.options-semiconductor-soxx", "SOXX Semiconductor Options Positioning", "SOXX", "technology-equity", "New York financial center", 40.706, -74.011, ["semiconductors","technology","AI","volatility"], ["earth.options-semiconductor-smh","earth.google-news-semiconductor-technology"]),
     ("earth.options-biotech-xbi", "XBI Biotech Options Positioning", "XBI", "healthcare-equity", "New York financial center", 40.706, -74.011, ["biotech","healthcare","risk-appetite","volatility"], ["earth.options-healthcare-xlv"]),
     ("earth.options-regional-banks-kre", "KRE Regional Bank Options Positioning", "KRE", "financial-equity", "New York financial center", 40.706, -74.011, ["regional-banks","credit","rates","volatility"], ["earth.options-financial-xlf","earth.fred-bamlc0a0cm"]),
+    ("earth.options-cybersecurity-hack", "HACK Options Positioning", "HACK", "sector-etf", "New York financial center", 40.706, -74.011, ["ETFMG", "cybersecurity", "ETF", "volatility"], ["earth.keylevels-cybersecurity-hack"], "#a3e635"),
+    ("earth.options-western-digital", "WDC Options Positioning", "WDC", "single-stock", "New York financial center", 40.706, -74.011, ["Western", "memory", "storage", "NAND", "volatility"], ["earth.keylevels-western-digital"], "#a3e635"),
+    ("earth.options-seagate", "STX Options Positioning", "STX", "single-stock", "New York financial center", 40.706, -74.011, ["Seagate", "memory", "storage", "HDD", "volatility"], ["earth.keylevels-seagate"], "#a3e635"),
+    ("earth.options-applied-materials", "AMAT Options Positioning", "AMAT", "single-stock", "New York financial center", 40.706, -74.011, ["Applied", "semiconductors", "equipment", "volatility"], ["earth.keylevels-applied-materials"], "#a3e635"),
+    ("earth.options-intel", "INTC Options Positioning", "INTC", "single-stock", "New York financial center", 40.706, -74.011, ["Intel", "semiconductors", "CPU", "foundry", "volatility"], ["earth.keylevels-intel"], "#a3e635"),
+    ("earth.options-coreweave", "CRWV Options Positioning", "CRWV", "single-stock", "New York financial center", 40.706, -74.011, ["CoreWeave", "AI-infrastructure", "GPU-cloud", "data-center", "volatility"], ["earth.keylevels-coreweave"], "#a3e635"),
     ("earth.options-nvidia", "NVDA Options Positioning", "NVDA", "single-stock", "Santa Clara technology center", 37.354, -121.955, ["NVIDIA","semiconductors","AI","volatility"], ["earth.options-semiconductor-smh","earth.google-news-semiconductor-technology"], "#a3e635"),
     ("earth.options-apple", "AAPL Options Positioning", "AAPL", "single-stock", "Cupertino technology center", 37.322, -122.032, ["Apple","technology","consumer","volatility"], ["earth.options-technology-xlk","earth.keylevels-nasdaq"], "#a3e635"),
     ("earth.options-microsoft", "MSFT Options Positioning", "MSFT", "single-stock", "Redmond technology center", 47.674, -122.121, ["Microsoft","technology","AI","cloud","volatility"], ["earth.options-technology-xlk","earth.keylevels-nasdaq"], "#a3e635"),
@@ -2099,6 +2181,82 @@ OPTIONS_SPECS = [
     ("earth.options-plug-power", "PLUG Plug Power Options Positioning", "PLUG", "single-stock", "Latham hydrogen center", 42.73, -73.78, ["PLUG", "Plug Power", "hydrogen", "renewable-energy", "volatility"], ["earth.keylevels-plug-power", "earth.options-energy-xle"], "#a3e635"),
     ("earth.options-fuelcell", "FCEL FuelCell Energy Options Positioning", "FCEL", "single-stock", "Danbury fuel-cell center", 41.394, -73.454, ["FCEL", "FuelCell Energy", "hydrogen", "renewable-energy", "volatility"], ["earth.keylevels-fuelcell", "earth.options-energy-xle"], "#a3e635"),
 ]
+
+def dol_weekly_claims_source():
+    return contextualize(
+        manifest(
+            'earth.dol-weekly-ui-claims', 'DOL Weekly UI Claims',
+            'US Department of Labor ETA-539 state-reported weekly unemployment-insurance initial claims, continued weeks claimed, covered employment, insured unemployment rate, state breadth, and labor-market MSA.',
+            'economic', 'https://oui.doleta.gov/unemploy/csv/ar539.csv', 'dol-weekly-claims', 21600000,
+            '#f59e0b', 1, homepage='https://oui.doleta.gov/unemploy/DataDownloads.asp',
+        ),
+        'Washington DC labor-policy center', 38.897, -77.036,
+        'labor-market', 'macro-rates', ['jobless-claims', 'labor-market', 'unemployment', 'rates'],
+        ['earth.nasdaq-economic-events-today', 'earth.keylevels-treasury-tlt'],
+    )
+
+
+NEWS_AND_TRADING_SOURCES.append(dol_weekly_claims_source())
+NEWS_AND_TRADING_SOURCES.append(contextualize(
+    manifest(
+        'earth.eia-weekly-petroleum-status', 'EIA Weekly Petroleum Status',
+        'Official EIA weekly US commercial crude, SPR, gasoline, distillate, production, imports, exports, refinery-input inventory and supply balance with MSA and energy correlations.',
+        'economic', 'https://ir.eia.gov/wpsr/table1.csv', 'eia-weekly-petroleum', 1800000,
+        '#f97316', 1, homepage='https://www.eia.gov/petroleum/supply/weekly/',
+    ),
+    'Cushing Oklahoma oil-storage hub', 35.985, -96.767,
+    'energy', 'commodities', ['EIA', 'oil', 'inventory', 'energy', 'inflation'],
+    ['earth.intraday-xle', 'earth.intraday-uso', 'earth.doe-energy-news'],
+))
+NEWS_AND_TRADING_SOURCES.append(contextualize(
+    manifest(
+        'earth.eia-weekly-gas-storage', 'EIA Weekly Gas Storage Summary',
+        'Official EIA weekly Lower-48 working natural-gas storage, regional withdrawals/injections, year and five-year comparisons, MSA, and heating-demand correlations.',
+        'economic', 'https://ir.eia.gov/ngs/wngsr.csv', 'eia-weekly-gas-storage', 1800000,
+        '#38bdf8', 1, homepage='https://ir.eia.gov/ngs/ngs.html',
+    ),
+    'Henry Hub Louisiana natural-gas benchmark', 30.037, -92.891,
+    'energy', 'commodities', ['EIA', 'natural-gas', 'inventory', 'energy', 'weather'],
+    ['earth.intraday-ung', 'earth.doe-energy-news'],
+))
+def bls_series_source(id_, name, series, description, keywords, related_layers, color='#f59e0b'):
+    source = manifest(
+        id_, name, description,
+        'economic', f'https://api.bls.gov/publicAPI/v1/timeseries/data/{series}',
+        'bls-series', 43200000, color, 1,
+        homepage='https://www.bls.gov/developers/api_signature_v1.htm',
+    )
+    return contextualize(
+        source, 'Washington DC labor-statistics center', 38.897, -77.036,
+        'labor-market', 'macro-rates', keywords, related_layers,
+    )
+
+NEWS_AND_TRADING_SOURCES.extend([
+    bls_series_source('earth.bls-total-nonfarm-payrolls', 'BLS Total Nonfarm Payrolls', 'CES0000000001',
+        'Official BLS total nonfarm payroll employment level and monthly payroll change in thousands, with preliminary flags, labor-market MSA, and rates correlations.',
+        ['payrolls', 'labor-market', 'employment', 'rates'], ['earth.nasdaq-economic-events-today', 'earth.keylevels-treasury-tlt'], '#f59e0b'),
+    bls_series_source('earth.bls-unemployment-rate', 'BLS Unemployment Rate', 'LNS14000000',
+        'Official BLS U-3 unemployment rate with monthly changes, labor-market MSA, and rates correlations.',
+        ['unemployment-rate', 'labor-market', 'rates'], ['earth.bls-total-nonfarm-payrolls', 'earth.keylevels-treasury-tlt'], '#f97316'),
+    bls_series_source('earth.bls-average-hourly-earnings', 'BLS Average Hourly Earnings', 'CES0500000003',
+        'Official BLS average hourly earnings for total private employment with monthly/yearly wage-inflation changes and rates correlations.',
+        ['wages', 'average-hourly-earnings', 'inflation', 'labor-market'], ['earth.bls-total-nonfarm-payrolls', 'earth.keylevels-treasury-tlt'], '#ef4444'),
+    bls_series_source('earth.bls-labor-force-participation', 'BLS Labor Force Participation', 'LNS11300000',
+        'Official BLS labor-force participation rate with monthly changes, labor-supply context, and rates correlations.',
+        ['labor-force-participation', 'labor-supply', 'labor-market'], ['earth.bls-unemployment-rate', 'earth.keylevels-treasury-tlt'], '#84cc16'),
+    bls_series_source('earth.bls-cpi-all-items', 'BLS CPI All Items', 'CUSR0000SA0',
+        'Official BLS seasonally adjusted CPI all-items index with monthly/yearly inflation changes, macro MSA, and rates correlations.',
+        ['CPI', 'inflation', 'consumer-prices', 'rates'], ['earth.keylevels-treasury-tlt', 'earth.nasdaq-economic-events-today'], '#dc2626'),
+    bls_series_source('earth.bls-core-cpi', 'BLS Core CPI', 'CUSR0000SA0L1E',
+        'Official BLS seasonally adjusted core CPI excluding food and energy with monthly/yearly inflation changes and rates correlations.',
+        ['core-CPI', 'inflation', 'consumer-prices', 'rates'], ['earth.bls-cpi-all-items', 'earth.keylevels-treasury-tlt'], '#b91c1c'),
+    bls_series_source('earth.bls-ppi-final-demand', 'BLS PPI Final Demand', 'WPSFD49207',
+        'Official BLS seasonally adjusted producer-price index for final demand with monthly/yearly pipeline-inflation changes and rates correlations.',
+        ['PPI', 'producer-prices', 'inflation', 'rates'], ['earth.bls-cpi-all-items', 'earth.keylevels-treasury-tlt'], '#f97316'),
+    bls_series_source('earth.bls-jolts-job-openings', 'BLS JOLTS Job Openings', 'JTS000000000000000JOL',
+        'Official BLS JOLTS total nonfarm job openings in thousands with monthly labor-demand changes and rates correlations.',
+        ['JOLTS', 'job-openings', 'labor-demand', 'labor-market'], ['earth.bls-total-nonfarm-payrolls', 'earth.keylevels-treasury-tlt'], '#eab308'),
+])
 
 NEWS_AND_TRADING_SOURCES.extend(YAHOO_NEWS_SOURCES)
 NEWS_AND_TRADING_SOURCES.extend(
@@ -2348,7 +2506,7 @@ OFFICIAL_AND_DIRECT_NEWS_SOURCES = [
 
 GLOBAL_MARKET_NEWS_SOURCES = [
     # Official central banks
-    rss_news_source("earth.bank-of-canada-news", "Bank of Canada Official News", "Bank of Canada policy announcements, speeches, research, and market notices with transparent location inference.", "https://www.bankofcanada.ca/feed/?utility=news&post_type%5B0%5D=post&post_type%5B1%5D=page", "economic", "Bank of Canada Ottawa", 45.421, -75.697, "central-banks", "rates", ["Bank-of-Canada", "Canada", "interest-rates", "inflation"], ["earth.google-news-central-banks-rates", "earth.keylevels-us-10y"], color="#facc15"),
+    google_news_source("earth.bank-of-canada-news", "Bank of Canada News Coverage", "Bank of Canada policy announcements, speeches, research, and market notices via Google News indexing of bankofcanada.ca and financial-press coverage — the direct BoC RSS feeds 403 all non-Googlebot automated access, so coverage is sourced through the index rather than by spoofing.", "economic", 'Bank of Canada', "Bank of Canada Ottawa", 45.421, -75.697, "central-banks", "rates", ["Bank-of-Canada", "Canada", "interest-rates", "inflation"], ["earth.google-news-central-banks-rates", "earth.keylevels-us-10y"], color="#facc15"),
     rss_news_source("earth.rba-media-releases", "Reserve Bank of Australia Media Releases", "Reserve Bank of Australia monetary-policy and operational media releases for Asia-Pacific rates and commodity-market correlation.", "https://www.rba.gov.au/rss/rss-cb-media-releases.xml", "economic", "Reserve Bank of Australia Sydney", -33.868, 151.209, "central-banks", "rates", ["RBA", "Australia", "interest-rates", "commodities"], ["earth.google-news-central-banks-rates", "earth.keylevels-copper", "earth.cftc-copper-positioning"], color="#facc15"),
     rss_news_source("earth.rba-speeches", "Reserve Bank of Australia Speeches", "Reserve Bank of Australia speeches and policy context for rates, currency, and commodity-market analysis.", "https://www.rba.gov.au/rss/rss-cb-speeches.xml", "economic", "Reserve Bank of Australia Sydney", -33.868, 151.209, "central-banks", "rates", ["RBA", "Australia", "interest-rates", "AUD"], ["earth.rba-media-releases", "earth.keylevels-us-10y"], color="#facc15"),
     rss_news_source("earth.bank-of-japan-news", "Bank of Japan Official Updates", "Bank of Japan policy materials, speeches, market operations, research, and payment-system updates for yen, Japan equity, and global rates correlation.", "https://www.boj.or.jp/en/rss/whatsnew.xml", "economic", "Bank of Japan Tokyo", 35.686, 139.765, "central-banks", "rates", ["Bank-of-Japan", "yen", "Japan", "interest-rates"], ["earth.keylevels-dollar-yen", "earth.cftc-yen-positioning", "earth.keylevels-japan-ewj"], color="#facc15"),
@@ -2398,7 +2556,7 @@ GLOBAL_MARKET_NEWS_SOURCES = [
     rss_news_source("earth.sec-public-announcements", "SEC Public Announcements", "US Securities and Exchange Commission structured public announcements covering meetings, deadlines, investor alerts, operational notices, and market-regulation updates.", "https://www.sec.gov/structureddata/article/announcement.rss", "economic", "US Securities and Exchange Commission Washington DC", 38.897, -77.029, "regulation", "equities", ["SEC", "regulation", "announcements", "investor-alerts", "market-structure"], ["earth.sec-press-releases", "earth.sec-edgar-latest-filings", "earth.finra-regulatory-notices"], color="#93c5fd", headers={"user-agent": "WorldWideView data integration contact@worldwideview.dev"}),
     rss_news_source("earth.bis-statistical-release-calendar", "BIS Statistical Release Calendar", "Bank for International Settlements statistical release calendar covering exchange rates, credit, banking, debt securities, derivatives, property, and international macro-financial datasets.", "https://data.bis.org/feed.xml", "economic", "Bank for International Settlements Basel", 47.559, 7.588, "central-bank-statistics", "rates", ["BIS", "statistics", "exchange-rates", "credit", "banking", "debt-securities"], ["earth.bis-fsi-publications", "earth.bis-media-releases", "earth.fed-h10-fx-rates"], color="#facc15"),
     rss_news_source("earth.bank-of-japan-japanese-news", "Bank of Japan Japanese Notices", "Bank of Japan Japanese notices covering monetary policy, market operations, statistics, payments, speeches, and financial-system developments.", "https://www.boj.or.jp/rss/whatsnew.xml", "economic", "Bank of Japan Tokyo", 35.686, 139.769, "central-banks", "japan-rates", ["Bank-of-Japan", "monetary-policy", "JGBs", "yen", "market-operations"], ["earth.bank-of-japan-news", "earth.japan-mof-news", "earth.keylevels-dollar-yen"], color="#ef4444"),
-    rss_news_source("earth.bank-of-canada-press", "Bank of Canada Press Releases", "Bank of Canada press releases covering monetary policy, balance-sheet operations, financial-system infrastructure, market facilities, governance, and Canadian rates correlation.", "https://www.bankofcanada.ca/content_type/press/feed/", "economic", "Bank of Canada Ottawa", 45.421, -75.697, "central-banks", "rates", ["Bank-of-Canada", "monetary-policy", "Canadian-rates", "market-operations", "financial-system"], ["earth.bank-of-canada-news", "earth.cftc-canadian-dollar-positioning", "earth.treasury-yield-curve"], color="#facc15"),
+    google_news_source("earth.bank-of-canada-press", "Bank of Canada Policy and Markets Coverage", "Bank of Canada monetary policy, balance-sheet operations, and financial-system announcements via Google News — replaces the direct press feed that hard-blocks automated access.", "economic", 'Bank of Canada interest rate decision', "Bank of Canada Ottawa", 45.421, -75.697, "central-banks", "rates", ["Bank-of-Canada", "monetary-policy", "Canadian-rates", "market-operations", "financial-system"], ["earth.bank-of-canada-news", "earth.cftc-canadian-dollar-positioning", "earth.treasury-yield-curve"], color="#facc15"),
     worldbank_news_source("earth.worldbank-press-releases", "World Bank Press Releases", "World Bank press releases covering development finance, growth, debt, poverty, infrastructure, climate, and country macro risk.", "Press Release", "World Bank Washington DC", 38.897, -77.036, ["World-Bank", "development-finance", "growth", "debt", "poverty", "infrastructure"], ["earth.un-news", "earth.reliefweb-humanitarian-updates", "earth.google-news-central-banks-rates"], color="#38bdf8"),
     worldbank_news_source("earth.worldbank-feature-stories", "World Bank Feature Stories", "World Bank feature stories covering country development, energy, infrastructure, food security, jobs, climate adaptation, and logistic disruption.", "Feature Story", "World Bank Washington DC", 38.897, -77.036, ["World-Bank", "development", "infrastructure", "energy", "food-security", "jobs"], ["earth.worldbank-press-releases", "earth.reliefweb-humanitarian-updates", "earth.gdacs-alerts"], color="#38bdf8"),
     worldbank_news_source("earth.worldbank-publications", "World Bank Publications", "World Bank publications covering country economic updates, development research, trade, poverty, debt, infrastructure, and macro-policy analysis.", "Publication", "World Bank Washington DC", 38.897, -77.036, ["World-Bank", "publications", "economic-updates", "trade", "debt", "macro-policy"], ["earth.worldbank-press-releases", "earth.bis-fsi-publications", "earth.google-news-central-banks-rates"], color="#38bdf8"),
@@ -3397,6 +3555,8 @@ SEC_CURRENT_FILINGS_SOURCES = [
     sec_current_filings_source("earth.sec-current-s1-registrations", "SEC Current S-1 Registration Filings", "S-1", "Near-real-time SEC EDGAR S-1 registration statements for IPO, listing, and capital-markets pipeline correlation.", ["SEC", "S-1", "IPO", "capital-markets"], ["earth.sec-current-8k-events", "earth.options-sp500-spy"], 900000, "#93c5fd"),
     sec_current_filings_source("earth.sec-current-13f-institutional", "SEC Current 13F Institutional Holdings", "13F-HR", "Near-real-time SEC EDGAR 13F-HR institutional investment-manager holdings reports for large-holder positioning, smart-money flow, and equity-ownership correlation.", ["SEC", "13F", "institutional-ownership", "positioning"], ["earth.sec-current-form4-insiders", "earth.options-sp500-spy"], 1800000, "#c084fc"),
     sec_current_filings_source("earth.sec-current-def14a-proxies", "SEC Current DEF 14A Proxy Statements", "DEF 14A", "Near-real-time SEC EDGAR definitive proxy statements for governance, executive-compensation, shareholder-vote, activist, and corporate-event correlation.", ["SEC", "proxy", "governance", "shareholder-votes"], ["earth.sec-current-13d-activist", "earth.sec-current-8k-events"], 900000, "#a78bfa"),
+    sec_current_filings_source("earth.sec-current-nt10q-late-filings", "SEC NT 10-Q Late Filing Notifications", "NT 10-Q", "Near-real-time SEC EDGAR NT 10-Q 12b-25 late-filing notifications — among the most material disclosures a company can make, frequently carrying control-weakness and investigation admissions (NVDA 2026-12-04 reference case).", ["SEC", "NT-10-Q", "12b-25", "late-filing", "material-weakness"], ["earth.sec-current-8k-events", "earth.sec-edgar-latest-filings"], 900000, "#ef4444", accepted_forms=["NT 10-Q", "NT 10-Q/A"]),
+    sec_current_filings_source("earth.sec-current-nt10k-late-filings", "SEC NT 10-K Late Filing Notifications", "NT 10-K", "Near-real-time SEC EDGAR NT 10-K 12b-25 late-filing notifications for annual-report delays carrying control-weakness, restatement, and investigation risk.", ["SEC", "NT-10-K", "12b-25", "late-filing", "material-weakness"], ["earth.sec-current-nt10q-late-filings", "earth.sec-edgar-latest-filings"], 900000, "#ef4444", accepted_forms=["NT 10-K", "NT 10-K/A"]),
     sec_current_filings_source("earth.sec-current-s3-shelf", "SEC Current S-3 Shelf Registrations", "S-3", "Near-real-time SEC EDGAR S-3 shelf-registration filings for equity-offering supply, capital-markets access, dilution, and issuance-pipeline correlation.", ["SEC", "S-3", "shelf-offering", "equity-supply"], ["earth.sec-current-s1-registrations", "earth.sec-current-8k-events"], 900000, "#818cf8", accepted_forms=["S-3", "S-3ASR", "S-3ASR/A"]),
     sec_current_filings_source("earth.sec-current-f1-foreign-ipo", "SEC Current F-1 Foreign IPO Filings", "F-1", "Near-real-time SEC EDGAR F-1 foreign-private-issuer registration statements for cross-border IPO, listing, ADR, and capital-markets pipeline correlation.", ["SEC", "F-1", "foreign-IPO", "ADR", "capital-markets"], ["earth.sec-current-s1-registrations", "earth.google-news-world-markets"], 900000, "#60a5fa"),
     sec_current_filings_source("earth.sec-current-6k-foreign", "SEC Current 6-K Foreign Issuer Reports", "6-K", "Near-real-time SEC EDGAR Form 6-K foreign-private-issuer reports for overseas corporate events, earnings, ADR catalysts, and cross-border market correlation.", ["SEC", "6-K", "foreign-issuers", "ADR", "global-equities"], ["earth.sec-current-8k-events", "earth.google-news-world-markets"], 300000, "#38bdf8"),
@@ -3883,9 +4043,12 @@ NEWS_AND_TRADING_SOURCES.append(polymarket_source(
 ))
 
 def kalshi_source(id_, name, description, series_ticker, anchor_label, latitude, longitude,
-                  keywords, related_layers, color="#14b8a6"):
+                  keywords, related_layers, color="#14b8a6", event_ticker=None):
     url = ("https://api.elections.kalshi.com/trade-api/v2/markets?status=open&limit=100"
            f"&series_ticker={series_ticker}")
+    if event_ticker:
+        url = ("https://api.elections.kalshi.com/trade-api/v2/markets?status=open&limit=100"
+               f"&event_ticker={event_ticker}")
     source = rss_news_source(
         id_, name, description, url, "prediction-markets", anchor_label, latitude, longitude,
         "prediction-markets", "macro-political-risk", keywords, related_layers, color=color,
@@ -3901,6 +4064,34 @@ NEWS_AND_TRADING_SOURCES.append(kalshi_source(
     'Live CFTC-regulated probabilities, spreads, turnover, open interest, key probability levels, and MSA for federal funds rate outcomes.', 'KXFED',
     'Washington monetary-policy center', 38.897, -77.036,
     ['Federal-Reserve', 'interest-rates', 'monetary-policy', 'prediction-markets'], ['earth.fed-monetary-policy', 'earth.keylevels-treasury-tlt'],
+))
+def forexfactory_calendar_source():
+    source = rss_news_source(
+        'earth.forexfactory-weekly-calendar', 'ForexFactory Weekly Macro Calendar',
+        'Weekly macroeconomic calendar with normalized forecast/actual/previous surprises, impact classification, and scheduled catalyst timing — a payroll/catalyst fallback when BLS or Nasdaq sources are unavailable.',
+        'https://nfs.faireconomy.media/ff_calendar_thisweek.xml', 'macro-calendar',
+        'New York financial center', 40.706, -74.011,
+        'economic', 'macro-economic-calendar',
+        ['macro', 'calendar', 'payrolls', 'CPI', 'FOMC', 'catalysts'],
+        ['earth.nasdaq-economic-events-today', 'earth.kalshi-fed-rate-markets'],
+    )
+    source['dataSource']['format'] = 'forexfactory-calendar'
+    source['dataSource']['pollInterval'] = 900000  # respectful 15-minute cadence
+    source['rendering']['maxEntities'] = 150
+    source['x-wwv-source']['license'] = 'faireconomy public calendar XML; event content rights remain with ForexFactory'
+    return source
+
+NEWS_AND_TRADING_SOURCES.append(forexfactory_calendar_source())
+
+# The broad KXFED series page is dominated by far-dated meetings and misses
+# the immediate FOMC; the event-ticker package pins the nearest decision.
+# Refresh the ticker after each meeting passes (2026-12-16 for 26DEC).
+NEWS_AND_TRADING_SOURCES.append(kalshi_source(
+    'earth.kalshi-dec2026-fed-rate-markets', 'Kalshi December 2026 Fed Rate Markets',
+    'Live regulated probabilities for the December 2026 FOMC rate decision, with yes/no pricing, liquidity, open interest, key probability levels, and payroll-reaction context.', 'KXFED',
+    'Washington monetary-policy center', 38.897, -77.036,
+    ['Federal-Reserve', 'interest-rates', 'FOMC', 'payrolls', 'prediction-markets'], ['earth.kalshi-fed-rate-markets', 'earth.fed-monetary-policy', 'earth.keylevels-treasury-tlt'],
+    event_ticker='KXFED-26DEC',
 ))
 NEWS_AND_TRADING_SOURCES.append(kalshi_source(
     'earth.kalshi-us-gdp-markets', 'Kalshi US GDP Prediction Markets',
@@ -4289,6 +4480,164 @@ def sec_company_facts_source(id_, name, description, cik, ticker, company_name,
     source["x-wwv-source"]["license"] = "SEC EDGAR public companyfacts API; US government/public filing data"
     return source
 
+def spdr_holdings_source(id_, name, ticker, fund, sector, related_layers):
+    source = rss_news_source(
+        id_, name,
+        f"Official State Street/SPDR daily holdings for {fund} ({ticker}): full constituent weights, concentration metrics, top-ten share, and sector-composition structure parsed directly from the published XLSX.",
+        f"https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-{ticker.lower()}.xlsx",
+        "etf-holdings", "New York financial center", 40.706, -74.011,
+        "fund-holdings", sector, [ticker, "holdings", "concentration", "sector-composition"],
+        related_layers,
+    )
+    source["dataSource"]["format"] = "spdr-etf-holdings"
+    source["dataSource"]["pollInterval"] = 21600000
+    source["rendering"]["maxEntities"] = 600
+    source["x-wwv-source"]["license"] = "State Street SPDR published fund holdings XLSX; public fund data"
+    return source
+
+NEWS_AND_TRADING_SOURCES.append(spdr_holdings_source(
+    'earth.spdr-xlu-holdings', 'SPDR XLU Holdings', 'XLU', 'Utilities Select Sector SPDR', 'utilities', ['earth.keylevels-utilities-xlu', 'earth.options-utilities-xlu'],
+))
+NEWS_AND_TRADING_SOURCES.append(spdr_holdings_source(
+    'earth.spdr-xle-holdings', 'SPDR XLE Holdings', 'XLE', 'Energy Select Sector SPDR', 'energy', ['earth.keylevels-energy-xle', 'earth.options-energy-xle'],
+))
+NEWS_AND_TRADING_SOURCES.append(spdr_holdings_source(
+    'earth.spdr-xlf-holdings', 'SPDR XLF Holdings', 'XLF', 'Financial Select Sector SPDR', 'financials', [],
+))
+NEWS_AND_TRADING_SOURCES.append(spdr_holdings_source(
+    'earth.spdr-xlk-holdings', 'SPDR XLK Holdings', 'XLK', 'Technology Select Sector SPDR', 'technology', [],
+))
+NEWS_AND_TRADING_SOURCES.append(spdr_holdings_source(
+    'earth.spdr-xbi-holdings', 'SPDR XBI Holdings', 'XBI', 'SPDR S&P Biotech', 'biotech', [],
+))
+NEWS_AND_TRADING_SOURCES.append(spdr_holdings_source(
+    'earth.spdr-kre-holdings', 'SPDR KRE Holdings', 'KRE', 'SPDR S&P Regional Banking', 'regional-banks', [],
+))
+NEWS_AND_TRADING_SOURCES.append(spdr_holdings_source(
+    'earth.spdr-xlb-holdings', 'SPDR XLB Holdings', 'XLB', 'Materials Select Sector SPDR', 'materials', ['earth.keylevels-materials-xlb', 'earth.options-materials-xlb'],
+))
+NEWS_AND_TRADING_SOURCES.append(spdr_holdings_source(
+    'earth.spdr-xlc-holdings', 'SPDR XLC Holdings', 'XLC', 'Communication Services Select Sector SPDR', 'communication', ['earth.keylevels-communication-xlc', 'earth.options-communication-xlc'],
+))
+NEWS_AND_TRADING_SOURCES.append(spdr_holdings_source(
+    'earth.spdr-xli-holdings', 'SPDR XLI Holdings', 'XLI', 'Industrials Select Sector SPDR', 'industrials', ['earth.keylevels-industrials-xli', 'earth.options-industrials-xli'],
+))
+NEWS_AND_TRADING_SOURCES.append(spdr_holdings_source(
+    'earth.spdr-xlp-holdings', 'SPDR XLP Holdings', 'XLP', 'Consumer Staples Select Sector SPDR', 'staples', ['earth.keylevels-staples-xlp', 'earth.options-staples-xlp'],
+))
+NEWS_AND_TRADING_SOURCES.append(spdr_holdings_source(
+    'earth.spdr-xlre-holdings', 'SPDR XLRE Holdings', 'XLRE', 'Real Estate Select Sector SPDR', 'real-estate', ['earth.keylevels-realestate-xlre', 'earth.options-realestate-xlre'],
+))
+NEWS_AND_TRADING_SOURCES.append(spdr_holdings_source(
+    'earth.spdr-xlv-holdings', 'SPDR XLV Holdings', 'XLV', 'Health Care Select Sector SPDR', 'healthcare', ['earth.keylevels-healthcare-xlv', 'earth.options-healthcare-xlv'],
+))
+NEWS_AND_TRADING_SOURCES.append(spdr_holdings_source(
+    'earth.spdr-xly-holdings', 'SPDR XLY Holdings', 'XLY', 'Consumer Discretionary Select Sector SPDR', 'discretionary', ['earth.keylevels-discretionary-xly', 'earth.options-discretionary-xly'],
+))
+# XTH and XWEB are deliberately absent: their canonical SSGA workbook URLs
+# serve archived snapshots (XTH as-of 2020-06, XWEB as-of 2024-01) that would
+# silently poll stale holdings. Re-add only if State Street restores fresh files.
+NEWS_AND_TRADING_SOURCES.append(spdr_holdings_source(
+    'earth.spdr-spy-holdings', 'SPDR SPY Holdings', 'SPY', 'SPDR S&P 500', 'broad-market', [],
+))
+NEWS_AND_TRADING_SOURCES.append(spdr_holdings_source(
+    'earth.spdr-dia-holdings', 'SPDR DIA Holdings', 'DIA', 'SPDR Dow Jones Industrial Average', 'broad-market', [],
+))
+NEWS_AND_TRADING_SOURCES.append(spdr_holdings_source(
+    'earth.spdr-mdy-holdings', 'SPDR MDY Holdings', 'MDY', 'SPDR S&P MidCap 400', 'mid-cap', [],
+))
+NEWS_AND_TRADING_SOURCES.append(spdr_holdings_source(
+    'earth.spdr-xop-holdings', 'SPDR XOP Holdings', 'XOP', 'SPDR S&P Oil & Gas Exploration', 'energy', [],
+))
+NEWS_AND_TRADING_SOURCES.append(spdr_holdings_source(
+    'earth.spdr-xme-holdings', 'SPDR XME Holdings', 'XME', 'SPDR S&P Metals & Mining', 'materials', [],
+))
+NEWS_AND_TRADING_SOURCES.append(spdr_holdings_source(
+    'earth.spdr-xrt-holdings', 'SPDR XRT Holdings', 'XRT', 'SPDR S&P Retail', 'retail', [],
+))
+NEWS_AND_TRADING_SOURCES.append(spdr_holdings_source(
+    'earth.spdr-xhb-holdings', 'SPDR XHB Holdings', 'XHB', 'SPDR S&P Homebuilders', 'homebuilders', [],
+))
+NEWS_AND_TRADING_SOURCES.append(spdr_holdings_source(
+    'earth.spdr-xar-holdings', 'SPDR XAR Holdings', 'XAR', 'SPDR S&P Aerospace & Defense', 'aerospace-defense', [],
+))
+NEWS_AND_TRADING_SOURCES.append(spdr_holdings_source(
+    'earth.spdr-xph-holdings', 'SPDR XPH Holdings', 'XPH', 'SPDR S&P Pharmaceuticals', 'pharma', [],
+))
+NEWS_AND_TRADING_SOURCES.append(spdr_holdings_source(
+    'earth.spdr-xsw-holdings', 'SPDR XSW Holdings', 'XSW', 'SPDR S&P Software & Services', 'technology', [],
+))
+NEWS_AND_TRADING_SOURCES.append(spdr_holdings_source(
+    'earth.spdr-xtn-holdings', 'SPDR XTN Holdings', 'XTN', 'SPDR S&P Transportation', 'transportation', [],
+))
+NEWS_AND_TRADING_SOURCES.append(spdr_holdings_source(
+    'earth.spdr-xes-holdings', 'SPDR XES Holdings', 'XES', 'SPDR S&P Oil & Gas Equipment & Services', 'energy-services', [],
+))
+NEWS_AND_TRADING_SOURCES.append(spdr_holdings_source(
+    'earth.spdr-xhe-holdings', 'SPDR XHE Holdings', 'XHE', 'SPDR S&P Health Care Equipment', 'healthcare', [],
+))
+NEWS_AND_TRADING_SOURCES.append(spdr_holdings_source(
+    'earth.spdr-xhs-holdings', 'SPDR XHS Holdings', 'XHS', 'SPDR S&P Health Care Services', 'healthcare', [],
+))
+NEWS_AND_TRADING_SOURCES.append(spdr_holdings_source(
+    'earth.spdr-kbe-holdings', 'SPDR KBE Holdings', 'KBE', 'SPDR S&P Bank', 'banks', [],
+))
+NEWS_AND_TRADING_SOURCES.append(spdr_holdings_source(
+    'earth.spdr-kie-holdings', 'SPDR KIE Holdings', 'KIE', 'SPDR S&P Insurance', 'insurance', [],
+))
+NEWS_AND_TRADING_SOURCES.append(spdr_holdings_source(
+    'earth.spdr-kce-holdings', 'SPDR KCE Holdings', 'KCE', 'SPDR S&P Capital Markets', 'capital-markets', [],
+))
+NEWS_AND_TRADING_SOURCES.append(spdr_holdings_source(
+    'earth.spdr-xtl-holdings', 'SPDR XTL Holdings', 'XTL', 'SPDR S&P Telecom', 'telecom', [],
+))
+NEWS_AND_TRADING_SOURCES.append(spdr_holdings_source(
+    'earth.spdr-xsd-holdings', 'SPDR XSD Holdings', 'XSD', 'SPDR S&P Semiconductor', 'semiconductors', [],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_filings_source(
+    'earth.sec-crwv-filings', 'SEC CoreWeave Filings', 1769628, 'CRWV', 'CoreWeave',
+    'New York financial center', 40.706, -74.011, 'ai-infrastructure',
+    ['CoreWeave', 'AI-infrastructure', 'filings'], [],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_filings_source(
+    'earth.sec-so-filings', 'SEC Southern Company Filings', 92122, 'SO', 'Southern Company',
+    'Atlanta utility center', 33.749, -84.388, 'utilities',
+    ['Southern-Company', 'utilities', 'power-demand', 'filings'], [],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_filings_source(
+    'earth.sec-vst-filings', 'SEC Vistra Filings', 1692819, 'VST', 'Vistra',
+    'Texas power center', 32.776, -96.797, 'utilities',
+    ['Vistra', 'utilities', 'power-demand', 'filings'], [],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_filings_source(
+    'earth.sec-ceg-filings', 'SEC Constellation Energy Filings', 1868275, 'CEG', 'Constellation Energy',
+    'Baltimore utility center', 39.29, -76.612, 'utilities',
+    ['Constellation-Energy', 'utilities', 'nuclear', 'power-demand', 'filings'], [],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-crwv-fundamentals', 'CoreWeave SEC Fundamentals',
+    'CoreWeave SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow — the AI-infrastructure credit theme.', '0001769628', 'CRWV', 'CoreWeave',
+    'New York financial center', 40.706, -74.011,
+    ['CRWV', 'CoreWeave', 'AI-infrastructure', 'fundamentals'], [],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-so-fundamentals', 'Southern Company SEC Fundamentals',
+    'Southern Company SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow — data-center power-demand beneficiary.', '0000092122', 'SO', 'Southern Company',
+    'Atlanta utility center', 33.749, -84.388,
+    ['SO', 'Southern-Company', 'utilities', 'power-demand', 'fundamentals'], [],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-vst-fundamentals', 'Vistra SEC Fundamentals',
+    'Vistra SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow — data-center power-demand beneficiary.', '0001692819', 'VST', 'Vistra',
+    'Texas power center', 32.776, -96.797,
+    ['VST', 'Vistra', 'utilities', 'power-demand', 'fundamentals'], [],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-ceg-fundamentals', 'Constellation Energy SEC Fundamentals',
+    'Constellation Energy SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow — nuclear power-demand beneficiary.', '0001868275', 'CEG', 'Constellation Energy',
+    'Baltimore utility center', 39.29, -76.612,
+    ['CEG', 'Constellation-Energy', 'nuclear', 'power-demand', 'fundamentals'], [],
+))
 NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
     'earth.sec-apple-fundamentals', 'Apple SEC Fundamentals',
     'Apple SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.', '0000320193', 'AAPL', 'Apple',
@@ -6615,7 +6964,6 @@ NDBC_REALTIME_STATIONS = [
     ('45006', 47.335, -89.793, 'WEST SUPERIOR - 30 NM Northeast of Outer Island, WI'),
     ('45012', 43.621, -77.401, 'East Lake Ontario - 20 NM North Northeast of Rochester, NY'),
     ('45013', 43.098, -87.85, 'Atwater Park Milwaukee Wisconsin'),
-    ('45014', 44.794, -87.758, 'South Green Bay Wisconsin'),
     ('46012', 37.356, -122.881, 'HALF MOON BAY - 24 NM South Southwest of San Francisco, CA'),
     ('46013', 38.235, -123.317, 'BODEGA BAY - 48 NM Northwest of San Francisco, CA'),
     ('46014', 39.225, -123.98, 'POINT ARENA - 19 NM North of Point Arena, CA'),
@@ -7070,6 +7418,29 @@ for _pkg in load_intraday_packages():
 
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
+    # Correlation-graph integrity validation (#34): dangling relatedLayers
+    # references are hard failures — the graph must never point at layers
+    # that do not exist (the tsmc/semiconductor-soxx naming regression
+    # class). Orphan packages (zero graph connections) are reported so
+    # isolated islands are a deliberate choice, not an accident.
+    all_ids = {source["id"] for source in SOURCES}
+    dangling = []
+    orphans = []
+    for source in SOURCES:
+        related = (source.get("x-wwv-source") or {}).get("relatedLayers") or []
+        missing = [target for target in related if target not in all_ids]
+        if missing:
+            dangling.append((source["id"], missing))
+        if not related:
+            orphans.append(source["id"])
+    if dangling:
+        for source_id, missing in dangling:
+            print(f"ERROR: {source_id} references missing layers: {missing}")
+        raise SystemExit(
+            f"generation aborted: {len(dangling)} packages have dangling relatedLayers references"
+        )
+    print(f"correlation graph: {len(SOURCES)} packages, {len(orphans)} orphan (no relatedLayers)")
+
     for source in SOURCES:
         slug = slugify(source["id"].split(".", 1)[1])
         directory = OUT / slug
@@ -7103,6 +7474,22 @@ def main():
         ],
     }
     (OUT / "index.json").write_text(json.dumps(index, indent=2, sort_keys=True) + "\n")
+
+    # Generation strips presentation enrichment by design — the generator
+    # owns structure, enrich_source_presentation owns rendering. Running the
+    # enrichment inline kills the recurring hazard where a bare regeneration
+    # is committed and every manifest silently reverts to entityType=point
+    # (bit three times on 2026-12-04 alone; CI catches it but only after push).
+    import subprocess as _sp
+    result = _sp.run(
+        ["python3", str(Path(__file__).resolve().parent / "enrich_source_presentation.py")],
+        capture_output=True, text=True,
+    )
+    if result.returncode == 0:
+        print("enrichment applied inline:", (result.stdout.strip().splitlines() or ["done"])[-1])
+    else:
+        print("WARNING: inline enrichment failed — run tools/enrich_source_presentation.py manually")
+
     print(f"wrote {len(SOURCES)} core data-source packages")
 
 

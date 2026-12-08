@@ -2170,6 +2170,21 @@ OPTIONS_SPECS = [
     ("earth.options-fuelcell", "FCEL FuelCell Energy Options Positioning", "FCEL", "single-stock", "Danbury fuel-cell center", 41.394, -73.454, ["FCEL", "FuelCell Energy", "hydrogen", "renewable-energy", "volatility"], ["earth.keylevels-fuelcell", "earth.options-energy-xle"], "#a3e635"),
 ]
 
+def dol_weekly_claims_source():
+    return contextualize(
+        manifest(
+            'earth.dol-weekly-ui-claims', 'DOL Weekly UI Claims',
+            'US Department of Labor ETA-539 state-reported weekly unemployment-insurance initial claims, continued weeks claimed, covered employment, insured unemployment rate, state breadth, and labor-market MSA.',
+            'economic', 'https://oui.doleta.gov/unemploy/csv/ar539.csv', 'dol-weekly-claims', 21600000,
+            '#f59e0b', 1, homepage='https://oui.doleta.gov/unemploy/DataDownloads.asp',
+        ),
+        'Washington DC labor-policy center', 38.897, -77.036,
+        'labor-market', 'macro-rates', ['jobless-claims', 'labor-market', 'unemployment', 'rates'],
+        ['earth.nasdaq-economic-events-today', 'earth.keylevels-treasury-tlt'],
+    )
+
+
+NEWS_AND_TRADING_SOURCES.append(dol_weekly_claims_source())
 NEWS_AND_TRADING_SOURCES.append(contextualize(
     manifest(
         'earth.eia-weekly-petroleum-status', 'EIA Weekly Petroleum Status',

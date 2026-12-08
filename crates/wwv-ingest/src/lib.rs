@@ -13,6 +13,7 @@ mod clinicaltrials;
 mod coinbase;
 mod coingecko;
 mod crypto_sentiment;
+mod dol_claims;
 mod dwell;
 mod ecb_sdw;
 mod edgeornot;

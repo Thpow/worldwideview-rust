@@ -25,6 +25,7 @@ pub mod external;
 mod faa;
 mod federal_register;
 mod finra;
+mod forexfactory;
 pub mod fred;
 pub mod gateio;
 mod gdelt;

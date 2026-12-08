@@ -29,6 +29,7 @@ use crate::ercot::{
 use crate::faa::parse_faa_airport_events;
 use crate::federal_register::parse_federal_register;
 use crate::finra::parse_finra_short_volume;
+use crate::forexfactory::parse_forexfactory_calendar;
 use crate::fred::parse_fred_series;
 use crate::gateio::parse_gateio_futures_positioning;
 use crate::gdelt::parse_gdelt_events;
@@ -268,6 +269,18 @@ fn parser_for_manifest(manifest: &PluginManifest) -> Result<BytesParser, String>
         }));
     }
 
+    if format == "forexfactory-calendar" {
+        let context =
+            context_from_metadata(manifest.source_metadata.as_ref()).ok_or_else(|| {
+                "forexfactory-calendar sources require x-wwv-source anchorLatitude and anchorLongitude"
+                    .to_owned()
+            })?;
+        return Ok(Arc::new(move |bytes| {
+            Ok(parse_forexfactory_calendar(
+                bytes, &plugin_id, &context, limit,
+            ))
+        }));
+    }
     if format == "cftc-cot-disaggregated"
         || format == "cftc-cot-financial"
         || format == "cftc-cot-socrata"

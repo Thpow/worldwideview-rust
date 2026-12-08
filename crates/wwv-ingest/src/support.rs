@@ -112,12 +112,72 @@ fn yahoo_crumb_cache() -> &'static tokio::sync::Mutex<Option<String>> {
 /// dozens of same-host sources (the 2026-12-01 Yahoo 429 blackout) cannot
 /// burst a single upstream. Slots are reserved in-order under the lock, so
 /// concurrent pollers serialize at the configured minimum interval per host.
-fn host_rate_limiter(
-) -> &'static tokio::sync::Mutex<std::collections::BTreeMap<String, tokio::time::Instant>> {
-    static LIMITER: OnceLock<
-        tokio::sync::Mutex<std::collections::BTreeMap<String, tokio::time::Instant>>,
-    > = OnceLock::new();
+/// Per-host slot state: the next free instant plus an adaptive backoff
+/// multiplier. Fixed minimum spacing cannot protect per-IP quota hosts —
+/// dozens of same-host sources (the 36 ADSB feeds in the 2026-12-04 cloud
+/// audit) serialize politely yet still exceed the upstream's per-minute
+/// quota every synchronized poll cycle. A 429 therefore raises the host's
+/// interval multiplicatively; sustained success decays it back.
+#[derive(Clone, Copy)]
+struct HostSlot {
+    next: tokio::time::Instant,
+    backoff: f64,
+}
+
+fn host_rate_limiter() -> &'static tokio::sync::Mutex<std::collections::BTreeMap<String, HostSlot>>
+{
+    static LIMITER: OnceLock<tokio::sync::Mutex<std::collections::BTreeMap<String, HostSlot>>> =
+        OnceLock::new();
     LIMITER.get_or_init(|| tokio::sync::Mutex::new(std::collections::BTreeMap::new()))
+}
+
+/// Terminal outcome classes for host adaptation.
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub enum HostOutcome {
+    /// 2xx/3xx — the only outcome allowed to decay backoff.
+    Success,
+    /// 429 — quota pressure; raises backoff.
+    RateLimited,
+    /// Any other failure (401/403/5xx/transport): backoff holds. A host
+    /// that is still erroring is not evidence of recovery.
+    Failure,
+}
+
+/// Record a terminal outcome for a host and adapt its minimum interval.
+/// Backoff doubles per consecutive rate-limited outcome up to 64x; only
+/// genuine success halves it back toward 1x.
+pub async fn note_host_outcome(url: &str, outcome: HostOutcome) {
+    let Some(host) = url::Url::parse(url)
+        .ok()
+        .and_then(|parsed| parsed.host_str().map(str::to_owned))
+    else {
+        return;
+    };
+    let mut slots = host_rate_limiter().lock().await;
+    let now = tokio::time::Instant::now();
+    let entry = slots.entry(host).or_insert(HostSlot {
+        next: now,
+        backoff: 1.0,
+    });
+    match outcome {
+        HostOutcome::RateLimited => {
+            entry.backoff = (entry.backoff * 2.0).min(64.0);
+            // Push the watermark forward as well: reservations are serialized
+            // copies taken at reservation time, so without this the queue keeps
+            // firing at the old rate even after the multiplier rises.
+            let penalty = host_rate_interval().mul_f64(entry.backoff);
+            let pushed = now + penalty;
+            if entry.next < pushed {
+                entry.next = pushed;
+            }
+        }
+        HostOutcome::Success => {
+            if entry.backoff > 1.0 {
+                entry.backoff = (entry.backoff / 2.0).max(1.0);
+            }
+        }
+        HostOutcome::Failure => {}
+    }
 }
 
 fn host_rate_interval() -> std::time::Duration {
@@ -163,12 +223,15 @@ async fn wait_for_host_slot(url: &str) {
     else {
         return;
     };
-    let interval = host_rate_interval();
     let mut slots = host_rate_limiter().lock().await;
     let now = tokio::time::Instant::now();
-    let entry = slots.entry(host).or_insert(now);
-    let earliest = (*entry).max(now);
-    *entry = earliest + interval;
+    let entry = slots.entry(host).or_insert(HostSlot {
+        next: now,
+        backoff: 1.0,
+    });
+    let interval = host_rate_interval().mul_f64(entry.backoff);
+    let earliest = entry.next.max(now);
+    entry.next = earliest + interval;
     let wait = earliest.saturating_duration_since(now);
     drop(slots);
     if !wait.is_zero() {
@@ -262,6 +325,19 @@ impl HttpSource {
             .send()
             .await
             .map_err(|error| self.http_error(error))?;
+        // Every terminal response is host-health evidence — including paths
+        // that bypass fetch_bytes (crumb warmups, companion API calls). Each
+        // 429 is real quota pressure regardless of any outer retry logic.
+        // This is the single recording site: callers must not re-record.
+        let status = response.status();
+        let outcome = if status == reqwest::StatusCode::TOO_MANY_REQUESTS {
+            HostOutcome::RateLimited
+        } else if status.is_success() || status.is_redirection() {
+            HostOutcome::Success
+        } else {
+            HostOutcome::Failure
+        };
+        note_host_outcome(url, outcome).await;
         Ok((response, permit))
     }
 
@@ -286,8 +362,12 @@ impl HttpSource {
 
     async fn fetch_bytes_respecting_retry_after(&self, url: &str) -> Result<Vec<u8>, IngestError> {
         for attempt in 0..3 {
-            let (response, _permit) = self.send_rate_limited(url, &[]).await?;
+            let (response, permit) = self.send_rate_limited(url, &[]).await?;
             if response.status() == reqwest::StatusCode::TOO_MANY_REQUESTS && attempt < 2 {
+                // The permit must not be held across the retry-after sleep:
+                // one rate-limited feed would otherwise occupy a global
+                // concurrency slot for minutes, starving unrelated hosts.
+                drop(permit);
                 let wait_seconds = response
                     .headers()
                     .get("retry-after")

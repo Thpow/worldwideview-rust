@@ -6,6 +6,10 @@ pub struct SeederHealth {
     pub plugin_id: String,
     pub last_run: Option<i64>,
     pub last_error: Option<String>,
+    /// Machine-readable class of `last_error` (rate-limited, forbidden,
+    /// not-found, timeout, malformed-payload, ...) so health surfaces can
+    /// aggregate by cause instead of parsing free text.
+    pub error_kind: Option<String>,
     pub failure_count: u64,
     pub interval_ms: Option<u64>,
     pub cron: Option<String>,
@@ -19,6 +23,7 @@ impl SeederHealth {
             plugin_id: plugin_id.into(),
             last_run: None,
             last_error: None,
+            error_kind: None,
             failure_count: 0,
             interval_ms: None,
             cron: None,

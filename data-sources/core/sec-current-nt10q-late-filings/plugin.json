@@ -1,0 +1,67 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "sec-current-filings-atom",
+    "headers": {
+      "accept": "application/atom+xml,application/xml,text/xml,*/*",
+      "user-agent": "WorldWideView data integration contact@worldwideview.dev"
+    },
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcurrent&type=NT+10-Q&dateb=&owner=include&count=40&output=atom"
+  },
+  "description": "Near-real-time SEC EDGAR NT 10-Q 12b-25 late-filing notifications \u2014 among the most material disclosures a company can make, frequently carrying control-weakness and investigation admissions (NVDA 2026-12-04 reference case).",
+  "format": "declarative",
+  "id": "earth.sec-current-nt10q-late-filings",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "SEC NT 10-Q Late Filing Notifications",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 40
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "SEC Washington DC",
+    "anchorLatitude": 38.897,
+    "anchorLongitude": -77.036,
+    "assetClass": "multi-asset",
+    "correlationKeywords": [
+      "SEC",
+      "NT-10-Q",
+      "12b-25",
+      "late-filing",
+      "material-weakness"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.sec.gov/edgar/search/",
+    "license": "US SEC EDGAR public filing data",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.sec-current-8k-events",
+      "earth.sec-edgar-latest-filings"
+    ],
+    "secFormTypes": [
+      "NT 10-Q",
+      "NT 10-Q/A"
+    ],
+    "theme": "corporate-filings",
+    "updateStrategy": "poll"
+  }
+}

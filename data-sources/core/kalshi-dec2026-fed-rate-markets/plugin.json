@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "prediction-markets",
+  "dataSource": {
+    "format": "kalshi-markets",
+    "method": "GET",
+    "pollInterval": 300000,
+    "url": "https://api.elections.kalshi.com/trade-api/v2/markets?status=open&limit=100&event_ticker=KXFED-26DEC"
+  },
+  "description": "Live regulated probabilities for the December 2026 FOMC rate decision, with yes/no pricing, liquidity, open interest, key probability levels, and payroll-reaction context.",
+  "format": "declarative",
+  "id": "earth.kalshi-dec2026-fed-rate-markets",
+  "mcpCapabilities": [
+    "point-layer",
+    "prediction-markets",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Kalshi December 2026 Fed Rate Markets",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Washington monetary-policy center",
+    "anchorLatitude": 38.897,
+    "anchorLongitude": -77.036,
+    "assetClass": "macro-political-risk",
+    "correlationKeywords": [
+      "Federal-Reserve",
+      "interest-rates",
+      "FOMC",
+      "payrolls",
+      "prediction-markets"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://api.elections.kalshi.com/trade-api",
+    "license": "Kalshi public market-data API; market content rights remain with Kalshi",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.kalshi-fed-rate-markets",
+      "earth.fed-monetary-policy",
+      "earth.keylevels-treasury-tlt"
+    ],
+    "theme": "prediction-markets",
+    "updateStrategy": "poll"
+  }
+}

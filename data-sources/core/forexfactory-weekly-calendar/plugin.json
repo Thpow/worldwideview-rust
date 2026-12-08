@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "macro-calendar",
+  "dataSource": {
+    "format": "forexfactory-calendar",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://nfs.faireconomy.media/ff_calendar_thisweek.xml"
+  },
+  "description": "Weekly macroeconomic calendar with normalized forecast/actual/previous surprises, impact classification, and scheduled catalyst timing \u2014 a payroll/catalyst fallback when BLS or Nasdaq sources are unavailable.",
+  "format": "declarative",
+  "id": "earth.forexfactory-weekly-calendar",
+  "mcpCapabilities": [
+    "point-layer",
+    "macro-calendar",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Forex Factory Weekly Macro Calendar",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 150
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "New York financial center",
+    "anchorLatitude": 40.706,
+    "anchorLongitude": -74.011,
+    "assetClass": "macro-economic-calendar",
+    "correlationKeywords": [
+      "macro",
+      "calendar",
+      "payrolls",
+      "CPI",
+      "FOMC",
+      "catalysts"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https:/",
+    "license": "faireconomy public calendar XML; event content rights remain with ForexFactory",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.nasdaq-economic-events-today",
+      "earth.kalshi-fed-rate-markets"
+    ],
+    "theme": "economic",
+    "updateStrategy": "poll"
+  }
+}

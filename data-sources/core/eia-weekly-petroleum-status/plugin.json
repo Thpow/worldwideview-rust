@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "eia-weekly-petroleum",
+    "method": "GET",
+    "pollInterval": 1800000,
+    "url": "https://ir.eia.gov/wpsr/table1.csv"
+  },
+  "description": "Official EIA weekly US commercial crude, SPR, gasoline, distillate, production, imports, exports, refinery-input inventory and supply balance with MSA and energy correlations.",
+  "format": "declarative",
+  "id": "earth.eia-weekly-petroleum-status",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "EIA Weekly Petroleum Status",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 1
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Cushing Oklahoma oil-storage hub",
+    "anchorLatitude": 35.985,
+    "anchorLongitude": -96.767,
+    "assetClass": "commodities",
+    "correlationKeywords": [
+      "EIA",
+      "oil",
+      "inventory",
+      "energy",
+      "inflation"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.eia.gov/petroleum/supply/weekly/",
+    "license": "public/open data",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.intraday-xle",
+      "earth.intraday-uso",
+      "earth.doe-energy-news"
+    ],
+    "theme": "energy",
+    "updateStrategy": "poll"
+  }
+}

@@ -4,6 +4,7 @@ mod aemo;
 mod bitfinex;
 mod bitget;
 mod bitstamp;
+mod bls;
 mod caiso;
 pub mod cboe;
 mod cboe_volatility;
@@ -12,9 +13,11 @@ mod clinicaltrials;
 mod coinbase;
 mod coingecko;
 mod crypto_sentiment;
+mod dol_claims;
 mod dwell;
 mod ecb_sdw;
 mod edgeornot;
+mod eia_weekly;
 mod elexon;
 mod energy;
 mod ercot;
@@ -22,6 +25,7 @@ pub mod external;
 mod faa;
 mod federal_register;
 mod finra;
+mod forexfactory;
 pub mod fred;
 pub mod gateio;
 mod gdelt;
@@ -63,6 +67,7 @@ mod sec_company;
 mod sec_edgar;
 mod sec_ftd;
 mod space_weather;
+mod spdr_holdings;
 mod spp;
 pub mod support;
 pub mod synthetic;
@@ -109,6 +114,35 @@ impl IngestError {
             IngestError::HttpRedacted { status, .. } => *status,
             _ => None,
         }
+    }
+}
+
+impl IngestError {
+    /// Machine-readable error classification for seeder-health surfaces —
+    /// error text alone made 429s indistinguishable from malformed payloads
+    /// in the 2026-12-04 ingestion audit.
+    pub fn kind(&self) -> &'static str {
+        match self {
+            IngestError::Http(error) => classify_http(error.status(), error.is_timeout()),
+            IngestError::HttpRedacted { status, .. } => classify_http(*status, false),
+            IngestError::Malformed(_) => "malformed-payload",
+        }
+    }
+}
+
+fn classify_http(status: Option<reqwest::StatusCode>, timeout: bool) -> &'static str {
+    if timeout {
+        return "timeout";
+    }
+    match status.map(|value| value.as_u16()) {
+        Some(429) => "rate-limited",
+        Some(403) => "forbidden",
+        Some(404) => "not-found",
+        Some(400) => "bad-request",
+        Some(401) => "unauthorized",
+        Some(code) if code >= 500 => "upstream-server-error",
+        Some(_) => "http-error",
+        None => "transport-error",
     }
 }
 

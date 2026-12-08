@@ -1,0 +1,62 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://news.google.com/rss/search?q=Nvidia+10-Q+SEC+filing+export+controls+Jensen+Huang+Senate+China&hl=en-US&gl=US&ceid=US:en"
+  },
+  "description": "Nvidia SEC filing, 10-Q delay, export-control, Senate scrutiny, Jensen Huang, and China chip-diversion headlines correlated with semiconductor and AI-infrastructure risk layers.",
+  "format": "declarative",
+  "id": "earth.google-news-nvidia-regulatory-filing",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Nvidia Regulatory Filing Headlines",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "New York financial center",
+    "anchorLatitude": 40.706,
+    "anchorLongitude": -74.011,
+    "assetClass": "technology",
+    "correlationKeywords": [
+      "Nvidia",
+      "10-Q",
+      "SEC-filing",
+      "export-controls",
+      "Senate",
+      "China-chips",
+      "Jensen-Huang"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://news.google.com/",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.sec-nvda-filings",
+      "earth.keylevels-nvidia",
+      "earth.options-nvidia"
+    ],
+    "theme": "semiconductors",
+    "updateStrategy": "poll"
+  }
+}

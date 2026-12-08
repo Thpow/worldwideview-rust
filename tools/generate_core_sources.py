@@ -1422,6 +1422,76 @@ NEWS_AND_TRADING_SOURCES = [
         license_name="GDELT open data",
     ),
     google_news_source(
+        "earth.google-news-openai-compute-revenue", "OpenAI Compute Revenue Headlines",
+        "OpenAI compute revenue, cloud commitments, Oracle, CoreWeave, Microsoft, and AI data-center financing headlines for the AI-infrastructure credit theme.",
+        "economic", "OpenAI revenue compute Oracle CoreWeave Microsoft data centers", "New York financial center", 40.706, -74.011,
+        "ai-infrastructure", "technology", ["OpenAI", "revenue", "compute", "Oracle", "CoreWeave", "Microsoft"],
+        ["earth.keylevels-oracle", "earth.options-oracle"],
+    ),
+    google_news_source(
+        "earth.google-news-ai-infrastructure-financing", "AI Infrastructure Financing Headlines",
+        "AI infrastructure financing, data-center debt, vendor financing, credit stress, and compute-commitment headlines.",
+        "economic", "AI infrastructure financing data center debt Oracle CoreWeave OpenAI", "New York financial center", 40.706, -74.011,
+        "ai-infrastructure", "credit", ["AI", "infrastructure", "financing", "data-center", "debt"],
+        ["earth.options-oracle"],
+    ),
+    google_news_source(
+        "earth.google-news-data-center-power-demand", "Data Center Power Demand Headlines",
+        "Data-center electricity demand, grid interconnection, power purchase, and utility capacity headlines correlated with grid and power layers.",
+        "economic", "data center power demand electricity grid utilities", "New York financial center", 40.706, -74.011,
+        "energy", "utilities", ["data-center", "power", "demand", "electricity", "grid"],
+        ["earth.ercot-supply-demand-balance", "earth.wri-power-plants"],
+    ),
+    google_news_source(
+        "earth.google-news-hormuz-tanker-attacks", "Hormuz Tanker Attack Headlines",
+        "Hormuz tanker attacks, crude exports, shuttle fleet, maritime insurance, and shipping-security headlines.",
+        "intelligence", "Hormuz tanker attacks crude exports shipping", "Strait of Hormuz", 26.566, 56.25,
+        "energy-security", "energy-commodity", ["Hormuz", "tanker", "attacks", "crude", "exports", "shipping"],
+        ["earth.hormuz-24h-flow-summary", "earth.hormuz-crude-oil-tankers"],
+    ),
+    google_news_source(
+        "earth.google-news-quantum-crypto-bitcoin", "Quantum Cryptography Bitcoin Headlines",
+        "Bitcoin, post-quantum cryptography, NSA, CISA, encryption migration, and digital-asset security headlines.",
+        "intelligence", "Bitcoin quantum cryptography NSA CISA post-quantum", "Washington security policy center", 38.897, -77.036,
+        "crypto-security", "crypto", ["Bitcoin", "quantum", "cryptography", "NSA", "CISA", "post-quantum"],
+        ["earth.cftc-bitcoin-positioning"],
+    ),
+    google_news_source(
+        "earth.google-news-regional-bank-credit", "Regional Bank Credit Headlines",
+        "Regional-bank deposit costs, commercial real estate credit, and Fed rate sensitivity headlines.",
+        "economic", "regional banks deposit costs commercial real estate Fed", "New York financial center", 40.706, -74.011,
+        "banking-credit", "financials", ["regional-banks", "deposit-costs", "commercial-real-estate", "Fed"],
+        [],
+    ),
+    google_news_source(
+        "earth.google-news-payroll-fed-rate", "Payroll Fed Rate Headlines",
+        "Payrolls, jobs report, Federal Reserve rate path, and December decision headlines correlated with rate-market and duration layers.",
+        "economic", "payrolls jobs report Federal Reserve rate hike December", "Washington monetary-policy center", 38.897, -77.036,
+        "macro-labor", "rates", ["payrolls", "jobs-report", "Federal-Reserve", "rate-hike"],
+        ["earth.kalshi-fed-rate-markets", "earth.keylevels-treasury-tlt"],
+    ),
+    google_news_source(
+        "earth.google-news-treasury-yields-debt", "Treasury Yields Debt Headlines",
+        "Treasury yields, bond auctions, government debt, and Fed rate headlines correlated with duration layers.",
+        "economic", "Treasury yields bond auction government debt Fed rate hike", "Washington monetary-policy center", 38.897, -77.036,
+        "rates", "fixed-income", ["Treasury", "yields", "bond-auction", "government-debt"],
+        ["earth.keylevels-treasury-tlt"],
+    ),
+    google_news_source(
+        "earth.google-news-nvidia-regulatory-filing", "Nvidia Regulatory Filing Headlines",
+        "Nvidia SEC filing, 10-Q delay, export-control, Senate scrutiny, Jensen Huang, and China chip-diversion headlines correlated with semiconductor and AI-infrastructure risk layers.",
+        "economic", "Nvidia 10-Q SEC filing export controls Jensen Huang Senate China", "New York financial center", 40.706, -74.011,
+        "semiconductors", "technology", ["Nvidia", "10-Q", "SEC-filing", "export-controls", "Senate", "China-chips", "Jensen-Huang"],
+        ["earth.sec-nvda-filings", "earth.keylevels-nvidia", "earth.options-nvidia"],
+    ),
+    google_news_source(
+        "earth.google-news-ai-semiconductor-demand", "AI Semiconductor Demand Headlines",
+        "AI semiconductor demand, Nvidia, memory capex, and data-center chip headlines correlated with the semiconductor complex.",
+        "economic", "AI semiconductor demand Nvidia memory capex data center chips", "New York financial center", 40.706, -74.011,
+        "semiconductors", "technology", ["AI", "semiconductor", "Nvidia", "memory", "capex"],
+        ["earth.keylevels-micron", "earth.keylevels-broadcom"],
+    ),
+    google_news_source(
         "earth.google-news-world-markets", "Google News World Markets Headlines",
         "Global world/market news headlines geocoded when cities or countries are explicitly mentioned, with transparent fallback anchoring and correlation metadata.",
         "intelligence", "world news markets economy", "New York financial center", 40.706, -74.011,
@@ -2100,6 +2170,82 @@ OPTIONS_SPECS = [
     ("earth.options-fuelcell", "FCEL FuelCell Energy Options Positioning", "FCEL", "single-stock", "Danbury fuel-cell center", 41.394, -73.454, ["FCEL", "FuelCell Energy", "hydrogen", "renewable-energy", "volatility"], ["earth.keylevels-fuelcell", "earth.options-energy-xle"], "#a3e635"),
 ]
 
+def dol_weekly_claims_source():
+    return contextualize(
+        manifest(
+            'earth.dol-weekly-ui-claims', 'DOL Weekly UI Claims',
+            'US Department of Labor ETA-539 state-reported weekly unemployment-insurance initial claims, continued weeks claimed, covered employment, insured unemployment rate, state breadth, and labor-market MSA.',
+            'economic', 'https://oui.doleta.gov/unemploy/csv/ar539.csv', 'dol-weekly-claims', 21600000,
+            '#f59e0b', 1, homepage='https://oui.doleta.gov/unemploy/DataDownloads.asp',
+        ),
+        'Washington DC labor-policy center', 38.897, -77.036,
+        'labor-market', 'macro-rates', ['jobless-claims', 'labor-market', 'unemployment', 'rates'],
+        ['earth.nasdaq-economic-events-today', 'earth.keylevels-treasury-tlt'],
+    )
+
+
+NEWS_AND_TRADING_SOURCES.append(dol_weekly_claims_source())
+NEWS_AND_TRADING_SOURCES.append(contextualize(
+    manifest(
+        'earth.eia-weekly-petroleum-status', 'EIA Weekly Petroleum Status',
+        'Official EIA weekly US commercial crude, SPR, gasoline, distillate, production, imports, exports, refinery-input inventory and supply balance with MSA and energy correlations.',
+        'economic', 'https://ir.eia.gov/wpsr/table1.csv', 'eia-weekly-petroleum', 1800000,
+        '#f97316', 1, homepage='https://www.eia.gov/petroleum/supply/weekly/',
+    ),
+    'Cushing Oklahoma oil-storage hub', 35.985, -96.767,
+    'energy', 'commodities', ['EIA', 'oil', 'inventory', 'energy', 'inflation'],
+    ['earth.intraday-xle', 'earth.intraday-uso', 'earth.doe-energy-news'],
+))
+NEWS_AND_TRADING_SOURCES.append(contextualize(
+    manifest(
+        'earth.eia-weekly-gas-storage', 'EIA Weekly Gas Storage Summary',
+        'Official EIA weekly Lower-48 working natural-gas storage, regional withdrawals/injections, year and five-year comparisons, MSA, and heating-demand correlations.',
+        'economic', 'https://ir.eia.gov/ngs/wngsr.csv', 'eia-weekly-gas-storage', 1800000,
+        '#38bdf8', 1, homepage='https://ir.eia.gov/ngs/ngs.html',
+    ),
+    'Henry Hub Louisiana natural-gas benchmark', 30.037, -92.891,
+    'energy', 'commodities', ['EIA', 'natural-gas', 'inventory', 'energy', 'weather'],
+    ['earth.intraday-ung', 'earth.doe-energy-news'],
+))
+def bls_series_source(id_, name, series, description, keywords, related_layers, color='#f59e0b'):
+    source = manifest(
+        id_, name, description,
+        'economic', f'https://api.bls.gov/publicAPI/v1/timeseries/data/{series}',
+        'bls-series', 43200000, color, 1,
+        homepage='https://www.bls.gov/developers/api_signature_v1.htm',
+    )
+    return contextualize(
+        source, 'Washington DC labor-statistics center', 38.897, -77.036,
+        'labor-market', 'macro-rates', keywords, related_layers,
+    )
+
+NEWS_AND_TRADING_SOURCES.extend([
+    bls_series_source('earth.bls-total-nonfarm-payrolls', 'BLS Total Nonfarm Payrolls', 'CES0000000001',
+        'Official BLS total nonfarm payroll employment level and monthly payroll change in thousands, with preliminary flags, labor-market MSA, and rates correlations.',
+        ['payrolls', 'labor-market', 'employment', 'rates'], ['earth.nasdaq-economic-events-today', 'earth.keylevels-treasury-tlt'], '#f59e0b'),
+    bls_series_source('earth.bls-unemployment-rate', 'BLS Unemployment Rate', 'LNS14000000',
+        'Official BLS U-3 unemployment rate with monthly changes, labor-market MSA, and rates correlations.',
+        ['unemployment-rate', 'labor-market', 'rates'], ['earth.bls-total-nonfarm-payrolls', 'earth.keylevels-treasury-tlt'], '#f97316'),
+    bls_series_source('earth.bls-average-hourly-earnings', 'BLS Average Hourly Earnings', 'CES0500000003',
+        'Official BLS average hourly earnings for total private employment with monthly/yearly wage-inflation changes and rates correlations.',
+        ['wages', 'average-hourly-earnings', 'inflation', 'labor-market'], ['earth.bls-total-nonfarm-payrolls', 'earth.keylevels-treasury-tlt'], '#ef4444'),
+    bls_series_source('earth.bls-labor-force-participation', 'BLS Labor Force Participation', 'LNS11300000',
+        'Official BLS labor-force participation rate with monthly changes, labor-supply context, and rates correlations.',
+        ['labor-force-participation', 'labor-supply', 'labor-market'], ['earth.bls-unemployment-rate', 'earth.keylevels-treasury-tlt'], '#84cc16'),
+    bls_series_source('earth.bls-cpi-all-items', 'BLS CPI All Items', 'CUSR0000SA0',
+        'Official BLS seasonally adjusted CPI all-items index with monthly/yearly inflation changes, macro MSA, and rates correlations.',
+        ['CPI', 'inflation', 'consumer-prices', 'rates'], ['earth.keylevels-treasury-tlt', 'earth.nasdaq-economic-events-today'], '#dc2626'),
+    bls_series_source('earth.bls-core-cpi', 'BLS Core CPI', 'CUSR0000SA0L1E',
+        'Official BLS seasonally adjusted core CPI excluding food and energy with monthly/yearly inflation changes and rates correlations.',
+        ['core-CPI', 'inflation', 'consumer-prices', 'rates'], ['earth.bls-cpi-all-items', 'earth.keylevels-treasury-tlt'], '#b91c1c'),
+    bls_series_source('earth.bls-ppi-final-demand', 'BLS PPI Final Demand', 'WPSFD49207',
+        'Official BLS seasonally adjusted producer-price index for final demand with monthly/yearly pipeline-inflation changes and rates correlations.',
+        ['PPI', 'producer-prices', 'inflation', 'rates'], ['earth.bls-cpi-all-items', 'earth.keylevels-treasury-tlt'], '#f97316'),
+    bls_series_source('earth.bls-jolts-job-openings', 'BLS JOLTS Job Openings', 'JTS000000000000000JOL',
+        'Official BLS JOLTS total nonfarm job openings in thousands with monthly labor-demand changes and rates correlations.',
+        ['JOLTS', 'job-openings', 'labor-demand', 'labor-market'], ['earth.bls-total-nonfarm-payrolls', 'earth.keylevels-treasury-tlt'], '#eab308'),
+])
+
 NEWS_AND_TRADING_SOURCES.extend(YAHOO_NEWS_SOURCES)
 NEWS_AND_TRADING_SOURCES.extend(
     chart_levels_source(*spec) for spec in CHART_LEVEL_SPECS
@@ -2344,7 +2490,7 @@ OFFICIAL_AND_DIRECT_NEWS_SOURCES = [
 
 GLOBAL_MARKET_NEWS_SOURCES = [
     # Official central banks
-    rss_news_source("earth.bank-of-canada-news", "Bank of Canada Official News", "Bank of Canada policy announcements, speeches, research, and market notices with transparent location inference.", "https://www.bankofcanada.ca/feed/?utility=news&post_type%5B0%5D=post&post_type%5B1%5D=page", "economic", "Bank of Canada Ottawa", 45.421, -75.697, "central-banks", "rates", ["Bank-of-Canada", "Canada", "interest-rates", "inflation"], ["earth.google-news-central-banks-rates", "earth.keylevels-us-10y"], color="#facc15"),
+    google_news_source("earth.bank-of-canada-news", "Bank of Canada News Coverage", "Bank of Canada policy announcements, speeches, research, and market notices via Google News indexing of bankofcanada.ca and financial-press coverage — the direct BoC RSS feeds 403 all non-Googlebot automated access, so coverage is sourced through the index rather than by spoofing.", "economic", 'Bank of Canada', "Bank of Canada Ottawa", 45.421, -75.697, "central-banks", "rates", ["Bank-of-Canada", "Canada", "interest-rates", "inflation"], ["earth.google-news-central-banks-rates", "earth.keylevels-us-10y"], color="#facc15"),
     rss_news_source("earth.rba-media-releases", "Reserve Bank of Australia Media Releases", "Reserve Bank of Australia monetary-policy and operational media releases for Asia-Pacific rates and commodity-market correlation.", "https://www.rba.gov.au/rss/rss-cb-media-releases.xml", "economic", "Reserve Bank of Australia Sydney", -33.868, 151.209, "central-banks", "rates", ["RBA", "Australia", "interest-rates", "commodities"], ["earth.google-news-central-banks-rates", "earth.keylevels-copper", "earth.cftc-copper-positioning"], color="#facc15"),
     rss_news_source("earth.rba-speeches", "Reserve Bank of Australia Speeches", "Reserve Bank of Australia speeches and policy context for rates, currency, and commodity-market analysis.", "https://www.rba.gov.au/rss/rss-cb-speeches.xml", "economic", "Reserve Bank of Australia Sydney", -33.868, 151.209, "central-banks", "rates", ["RBA", "Australia", "interest-rates", "AUD"], ["earth.rba-media-releases", "earth.keylevels-us-10y"], color="#facc15"),
     rss_news_source("earth.bank-of-japan-news", "Bank of Japan Official Updates", "Bank of Japan policy materials, speeches, market operations, research, and payment-system updates for yen, Japan equity, and global rates correlation.", "https://www.boj.or.jp/en/rss/whatsnew.xml", "economic", "Bank of Japan Tokyo", 35.686, 139.765, "central-banks", "rates", ["Bank-of-Japan", "yen", "Japan", "interest-rates"], ["earth.keylevels-dollar-yen", "earth.cftc-yen-positioning", "earth.keylevels-japan-ewj"], color="#facc15"),
@@ -2394,7 +2540,7 @@ GLOBAL_MARKET_NEWS_SOURCES = [
     rss_news_source("earth.sec-public-announcements", "SEC Public Announcements", "US Securities and Exchange Commission structured public announcements covering meetings, deadlines, investor alerts, operational notices, and market-regulation updates.", "https://www.sec.gov/structureddata/article/announcement.rss", "economic", "US Securities and Exchange Commission Washington DC", 38.897, -77.029, "regulation", "equities", ["SEC", "regulation", "announcements", "investor-alerts", "market-structure"], ["earth.sec-press-releases", "earth.sec-edgar-latest-filings", "earth.finra-regulatory-notices"], color="#93c5fd", headers={"user-agent": "WorldWideView data integration contact@worldwideview.dev"}),
     rss_news_source("earth.bis-statistical-release-calendar", "BIS Statistical Release Calendar", "Bank for International Settlements statistical release calendar covering exchange rates, credit, banking, debt securities, derivatives, property, and international macro-financial datasets.", "https://data.bis.org/feed.xml", "economic", "Bank for International Settlements Basel", 47.559, 7.588, "central-bank-statistics", "rates", ["BIS", "statistics", "exchange-rates", "credit", "banking", "debt-securities"], ["earth.bis-fsi-publications", "earth.bis-media-releases", "earth.fed-h10-fx-rates"], color="#facc15"),
     rss_news_source("earth.bank-of-japan-japanese-news", "Bank of Japan Japanese Notices", "Bank of Japan Japanese notices covering monetary policy, market operations, statistics, payments, speeches, and financial-system developments.", "https://www.boj.or.jp/rss/whatsnew.xml", "economic", "Bank of Japan Tokyo", 35.686, 139.769, "central-banks", "japan-rates", ["Bank-of-Japan", "monetary-policy", "JGBs", "yen", "market-operations"], ["earth.bank-of-japan-news", "earth.japan-mof-news", "earth.keylevels-dollar-yen"], color="#ef4444"),
-    rss_news_source("earth.bank-of-canada-press", "Bank of Canada Press Releases", "Bank of Canada press releases covering monetary policy, balance-sheet operations, financial-system infrastructure, market facilities, governance, and Canadian rates correlation.", "https://www.bankofcanada.ca/content_type/press/feed/", "economic", "Bank of Canada Ottawa", 45.421, -75.697, "central-banks", "rates", ["Bank-of-Canada", "monetary-policy", "Canadian-rates", "market-operations", "financial-system"], ["earth.bank-of-canada-news", "earth.cftc-canadian-dollar-positioning", "earth.treasury-yield-curve"], color="#facc15"),
+    google_news_source("earth.bank-of-canada-press", "Bank of Canada Policy and Markets Coverage", "Bank of Canada monetary policy, balance-sheet operations, and financial-system announcements via Google News — replaces the direct press feed that hard-blocks automated access.", "economic", 'Bank of Canada interest rate decision', "Bank of Canada Ottawa", 45.421, -75.697, "central-banks", "rates", ["Bank-of-Canada", "monetary-policy", "Canadian-rates", "market-operations", "financial-system"], ["earth.bank-of-canada-news", "earth.cftc-canadian-dollar-positioning", "earth.treasury-yield-curve"], color="#facc15"),
     worldbank_news_source("earth.worldbank-press-releases", "World Bank Press Releases", "World Bank press releases covering development finance, growth, debt, poverty, infrastructure, climate, and country macro risk.", "Press Release", "World Bank Washington DC", 38.897, -77.036, ["World-Bank", "development-finance", "growth", "debt", "poverty", "infrastructure"], ["earth.un-news", "earth.reliefweb-humanitarian-updates", "earth.google-news-central-banks-rates"], color="#38bdf8"),
     worldbank_news_source("earth.worldbank-feature-stories", "World Bank Feature Stories", "World Bank feature stories covering country development, energy, infrastructure, food security, jobs, climate adaptation, and logistic disruption.", "Feature Story", "World Bank Washington DC", 38.897, -77.036, ["World-Bank", "development", "infrastructure", "energy", "food-security", "jobs"], ["earth.worldbank-press-releases", "earth.reliefweb-humanitarian-updates", "earth.gdacs-alerts"], color="#38bdf8"),
     worldbank_news_source("earth.worldbank-publications", "World Bank Publications", "World Bank publications covering country economic updates, development research, trade, poverty, debt, infrastructure, and macro-policy analysis.", "Publication", "World Bank Washington DC", 38.897, -77.036, ["World-Bank", "publications", "economic-updates", "trade", "debt", "macro-policy"], ["earth.worldbank-press-releases", "earth.bis-fsi-publications", "earth.google-news-central-banks-rates"], color="#38bdf8"),
@@ -3879,9 +4025,12 @@ NEWS_AND_TRADING_SOURCES.append(polymarket_source(
 ))
 
 def kalshi_source(id_, name, description, series_ticker, anchor_label, latitude, longitude,
-                  keywords, related_layers, color="#14b8a6"):
+                  keywords, related_layers, color="#14b8a6", event_ticker=None):
     url = ("https://api.elections.kalshi.com/trade-api/v2/markets?status=open&limit=100"
            f"&series_ticker={series_ticker}")
+    if event_ticker:
+        url = ("https://api.elections.kalshi.com/trade-api/v2/markets?status=open&limit=100"
+               f"&event_ticker={event_ticker}")
     source = rss_news_source(
         id_, name, description, url, "prediction-markets", anchor_label, latitude, longitude,
         "prediction-markets", "macro-political-risk", keywords, related_layers, color=color,
@@ -3916,6 +4065,16 @@ def forexfactory_calendar_source():
 
 NEWS_AND_TRADING_SOURCES.append(forexfactory_calendar_source())
 
+# The broad KXFED series page is dominated by far-dated meetings and misses
+# the immediate FOMC; the event-ticker package pins the nearest decision.
+# Refresh the ticker after each meeting passes (2026-12-16 for 26DEC).
+NEWS_AND_TRADING_SOURCES.append(kalshi_source(
+    'earth.kalshi-dec2026-fed-rate-markets', 'Kalshi December 2026 Fed Rate Markets',
+    'Live regulated probabilities for the December 2026 FOMC rate decision, with yes/no pricing, liquidity, open interest, key probability levels, and payroll-reaction context.', 'KXFED',
+    'Washington monetary-policy center', 38.897, -77.036,
+    ['Federal-Reserve', 'interest-rates', 'FOMC', 'payrolls', 'prediction-markets'], ['earth.kalshi-fed-rate-markets', 'earth.fed-monetary-policy', 'earth.keylevels-treasury-tlt'],
+    event_ticker='KXFED-26DEC',
+))
 NEWS_AND_TRADING_SOURCES.append(kalshi_source(
     'earth.kalshi-us-gdp-markets', 'Kalshi US GDP Prediction Markets',
     'Live regulated GDP growth prediction markets with probability bands, liquidity/open-interest context, and macro correlations.', 'KXGDP',
@@ -4303,6 +4462,50 @@ def sec_company_facts_source(id_, name, description, cik, ticker, company_name,
     source["x-wwv-source"]["license"] = "SEC EDGAR public companyfacts API; US government/public filing data"
     return source
 
+NEWS_AND_TRADING_SOURCES.append(sec_company_filings_source(
+    'earth.sec-crwv-filings', 'SEC CoreWeave Filings', 1769628, 'CRWV', 'CoreWeave',
+    'New York financial center', 40.706, -74.011, 'ai-infrastructure',
+    ['CoreWeave', 'AI-infrastructure', 'filings'], [],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_filings_source(
+    'earth.sec-so-filings', 'SEC Southern Company Filings', 92122, 'SO', 'Southern Company',
+    'Atlanta utility center', 33.749, -84.388, 'utilities',
+    ['Southern-Company', 'utilities', 'power-demand', 'filings'], [],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_filings_source(
+    'earth.sec-vst-filings', 'SEC Vistra Filings', 1692819, 'VST', 'Vistra',
+    'Texas power center', 32.776, -96.797, 'utilities',
+    ['Vistra', 'utilities', 'power-demand', 'filings'], [],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_filings_source(
+    'earth.sec-ceg-filings', 'SEC Constellation Energy Filings', 1868275, 'CEG', 'Constellation Energy',
+    'Baltimore utility center', 39.29, -76.612, 'utilities',
+    ['Constellation-Energy', 'utilities', 'nuclear', 'power-demand', 'filings'], [],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-crwv-fundamentals', 'CoreWeave SEC Fundamentals',
+    'CoreWeave SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow — the AI-infrastructure credit theme.', '0001769628', 'CRWV', 'CoreWeave',
+    'New York financial center', 40.706, -74.011,
+    ['CRWV', 'CoreWeave', 'AI-infrastructure', 'fundamentals'], [],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-so-fundamentals', 'Southern Company SEC Fundamentals',
+    'Southern Company SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow — data-center power-demand beneficiary.', '0000092122', 'SO', 'Southern Company',
+    'Atlanta utility center', 33.749, -84.388,
+    ['SO', 'Southern-Company', 'utilities', 'power-demand', 'fundamentals'], [],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-vst-fundamentals', 'Vistra SEC Fundamentals',
+    'Vistra SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow — data-center power-demand beneficiary.', '0001692819', 'VST', 'Vistra',
+    'Texas power center', 32.776, -96.797,
+    ['VST', 'Vistra', 'utilities', 'power-demand', 'fundamentals'], [],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-ceg-fundamentals', 'Constellation Energy SEC Fundamentals',
+    'Constellation Energy SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow — nuclear power-demand beneficiary.', '0001868275', 'CEG', 'Constellation Energy',
+    'Baltimore utility center', 39.29, -76.612,
+    ['CEG', 'Constellation-Energy', 'nuclear', 'power-demand', 'fundamentals'], [],
+))
 NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
     'earth.sec-apple-fundamentals', 'Apple SEC Fundamentals',
     'Apple SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.', '0000320193', 'AAPL', 'Apple',

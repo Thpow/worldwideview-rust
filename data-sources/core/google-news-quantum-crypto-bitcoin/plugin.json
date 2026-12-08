@@ -1,0 +1,59 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://news.google.com/rss/search?q=Bitcoin+quantum+cryptography+NSA+CISA+post-quantum&hl=en-US&gl=US&ceid=US:en"
+  },
+  "description": "Bitcoin, post-quantum cryptography, NSA, CISA, encryption migration, and digital-asset security headlines.",
+  "format": "declarative",
+  "id": "earth.google-news-quantum-crypto-bitcoin",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Quantum Cryptography Bitcoin Headlines",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Washington security policy center",
+    "anchorLatitude": 38.897,
+    "anchorLongitude": -77.036,
+    "assetClass": "crypto",
+    "correlationKeywords": [
+      "Bitcoin",
+      "quantum",
+      "cryptography",
+      "NSA",
+      "CISA",
+      "post-quantum"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://news.google.com/",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.cftc-bitcoin-positioning"
+    ],
+    "theme": "crypto-security",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,10 +1,10 @@
-# Bank of Canada Official News
+# Bank of Canada News Coverage
 
 WorldWideView Rust data-source package for `earth.bank-of-canada-news`.
 
-Bank of Canada policy announcements, speeches, research, and market notices with transparent location inference.
+Bank of Canada policy announcements, speeches, research, and market notices via Google News indexing of bankofcanada.ca and financial-press coverage — the direct BoC RSS feeds 403 all non-Googlebot automated access, so coverage is sourced through the index rather than by spoofing.
 
-- Upstream: https://www.bankofcanada.ca
+- Upstream: https://news.google.com/
 - Runtime contract: `plugin.json`
 - Format adapter: `news-rss`
 - Poll interval: 900000 ms

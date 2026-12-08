@@ -2,6 +2,7 @@ use crate::aemo::{parse_aemo_dispatchis, parse_aemo_predispatch, parse_aemo_trad
 use crate::bitfinex::parse_bitfinex_spot_liquidity;
 use crate::bitget::parse_bitget_futures_positioning;
 use crate::bitstamp::parse_bitstamp_spot_liquidity;
+use crate::bls::parse_bls_series;
 use crate::caiso::{
     parse_caiso_fuel_mix, parse_caiso_lmp, parse_caiso_net_demand, parse_caiso_ra_capacity,
 };
@@ -16,6 +17,7 @@ use crate::dol_claims::parse_dol_weekly_claims;
 use crate::dwell::parse_dwell_series;
 use crate::ecb_sdw::parse_ecb_sdw_series;
 use crate::edgeornot::{parse_edge_crypto_liquidations, parse_edge_funding_arbitrage};
+use crate::eia_weekly::{parse_eia_weekly_gas_storage, parse_eia_weekly_petroleum};
 use crate::elexon::{
     parse_elexon_generation_mix, parse_elexon_market_index, parse_elexon_system_prices,
 };
@@ -1392,6 +1394,45 @@ fn parser_for_manifest(manifest: &PluginManifest) -> Result<BytesParser, String>
             })?;
         return Ok(Arc::new(move |bytes| {
             Ok(parse_dol_weekly_claims(bytes, &plugin_id, &context, limit))
+        }));
+    }
+
+    if format == "eia-weekly-petroleum" {
+        let context =
+            context_from_metadata(manifest.source_metadata.as_ref()).ok_or_else(|| {
+                "eia-weekly-petroleum sources require x-wwv-source anchorLatitude and anchorLongitude"
+                    .to_owned()
+            })?;
+        return Ok(Arc::new(move |bytes| {
+            Ok(parse_eia_weekly_petroleum(
+                bytes, &plugin_id, &context, limit,
+            ))
+        }));
+    }
+
+    if format == "eia-weekly-gas-storage" {
+        let context =
+            context_from_metadata(manifest.source_metadata.as_ref()).ok_or_else(|| {
+                "eia-weekly-gas-storage sources require x-wwv-source anchorLatitude and anchorLongitude"
+                    .to_owned()
+            })?;
+        return Ok(Arc::new(move |bytes| {
+            Ok(parse_eia_weekly_gas_storage(
+                bytes, &plugin_id, &context, limit,
+            ))
+        }));
+    }
+
+    if format == "bls-series" {
+        let context =
+            context_from_metadata(manifest.source_metadata.as_ref()).ok_or_else(|| {
+                "bls-series sources require x-wwv-source anchorLatitude and anchorLongitude"
+                    .to_owned()
+            })?;
+        return Ok(Arc::new(move |bytes| {
+            let payload: Value = serde_json::from_slice(bytes)
+                .map_err(|error| IngestError::Malformed(error.to_string()))?;
+            Ok(parse_bls_series(&payload, &plugin_id, &context))
         }));
     }
 

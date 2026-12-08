@@ -53,6 +53,8 @@ fn metric_groups() -> Vec<(&'static str, Vec<&'static str>)> {
             vec![
                 "LongTermDebt",
                 "LongTermDebtNoncurrent",
+                "LongTermDebtAndCapitalLeaseObligations",
+                "LongTermDebtAndCapitalLeaseObligationsNoncurrent",
                 "NoncurrentBorrowings",
                 "Borrowings",
             ],
@@ -151,17 +153,80 @@ fn duration_days(row: &Value) -> Option<i64> {
     Some((end - start).num_days())
 }
 
+/// Flow metrics (cash flow, income) arrive as cumulative durations — the same
+/// end date often carries both a year-to-date row and a standalone-quarter
+/// row (verified live: Constellation end 2026-06-30 has both the 181-day YTD
+/// 18.6B and the 91-day Q2 7.5B). Two rules keep the series honest:
+/// 1. Within each end date prefer the SHORTEST duration — the most granular
+///    measurement, so YTD figures never masquerade as quarterly ones.
+/// 2. Across end dates compare only the duration class of the latest end's
+///    chosen row, so series never mix quarters with cumulative totals.
 fn comparable_duration_rows(rows: Vec<Value>) -> Vec<Value> {
-    let has_quarterly = rows
-        .iter()
-        .filter_map(duration_days)
-        .any(|days| (70..=110).contains(&days));
-    if !has_quarterly {
-        return rows;
+    let mut by_end = BTreeMap::<String, Value>::new();
+    for row in rows {
+        let Some(end) = text(row.get("end")) else {
+            continue;
+        };
+        let replace = match by_end.get(&end) {
+            None => true,
+            Some(existing) => {
+                let new_days = duration_days(&row).unwrap_or(i64::MAX);
+                let old_days = duration_days(existing).unwrap_or(i64::MAX);
+                if (new_days - old_days).abs() <= 20 {
+                    // Same period restated or refiled with a one-day calendar
+                    // shift: the later filing wins, never the obsolete value.
+                    text(row.get("filed")) > text(existing.get("filed"))
+                } else {
+                    // Genuinely different periods sharing an end date (YTD
+                    // versus standalone quarter): the most granular wins.
+                    new_days < old_days
+                }
+            }
+        };
+        if replace {
+            by_end.insert(end, row);
+        }
     }
-    rows.into_iter()
-        .filter(|row| duration_days(row).is_some_and(|days| (70..=110).contains(&days)))
-        .collect()
+    // Same fiscal period refiled across years can also arrive with end dates
+    // shifted by a day or two. Collapse approximate duplicates — starts within
+    // ten days AND ends within ten days — keeping the latest-filed row so a
+    // restatement always supersedes the obsolete value.
+    let mut collapsed: Vec<Value> = Vec::new();
+    for row in by_end.into_values() {
+        let row_days = duration_days(&row);
+        let duplicate = collapsed.iter().position(|existing: &Value| {
+            let close = |key: &str| match (text(row.get(key)), text(existing.get(key))) {
+                (Some(a), Some(b)) => {
+                    let parse = |v: &str| NaiveDate::parse_from_str(v, "%Y-%m-%d").ok();
+                    match (parse(&a), parse(&b)) {
+                        (Some(a), Some(b)) => (a - b).num_days().abs() <= 10,
+                        _ => a == b,
+                    }
+                }
+                (None, None) => true,
+                _ => false,
+            };
+            close("start") && close("end")
+        });
+        match duplicate {
+            Some(index) => {
+                if text(row.get("filed")) > text(collapsed[index].get("filed")) {
+                    collapsed[index] = row;
+                }
+            }
+            None => collapsed.push(row),
+        }
+    }
+    let mut rows: Vec<Value> = collapsed;
+    let latest_days = rows
+        .iter()
+        .filter_map(|row| text(row.get("end")).map(|end| (end, row)))
+        .max_by(|(left, _), (right, _)| left.cmp(right))
+        .and_then(|(_, row)| duration_days(row));
+    if let Some(latest_days) = latest_days {
+        rows.retain(|row| duration_days(row).is_none_or(|days| (days - latest_days).abs() <= 20));
+    }
+    rows
 }
 
 fn dedupe_rows(rows: Vec<Value>) -> Vec<Value> {
@@ -199,10 +264,16 @@ pub fn parse_sec_company_facts(
     company_name: &str,
     limit: usize,
 ) -> Vec<GeoEntity> {
+    // SEC returns the CIK as a string for some issuers and a number for
+    // others (verified: CoreWeave string, Southern Company number).
     let cik = payload
         .get("cik")
-        .and_then(Value::as_u64)
-        .map(|value| value.to_string())
+        .and_then(|value| {
+            value
+                .as_u64()
+                .map(|number| number.to_string())
+                .or_else(|| value.as_str().map(str::to_owned))
+        })
         .unwrap_or_else(|| "unknown".into());
     let mut entities = Vec::new();
     for (metric_label, aliases) in metric_groups() {
@@ -363,6 +434,50 @@ pub fn parse_sec_company_facts(
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn restated_same_period_supersedes_regardless_of_one_day_shift() {
+        // SAP pattern: the same fiscal year restated in a later filing with a
+        // one-day duration shift — the later-filed (restated) value must win.
+        let rows = vec![
+            json!({"start":"2017-01-01","end":"2017-12-31","val":4056000000.0,"filed":"2018-02-22"}),
+            json!({"start":"2017-01-01","end":"2017-12-30","val":4046000000.0,"filed":"2019-02-21"}),
+        ];
+        let comparable = super::comparable_duration_rows(rows);
+        let december = comparable
+            .iter()
+            .filter(|row| {
+                row.get("end")
+                    .and_then(Value::as_str)
+                    .is_some_and(|e| e.starts_with("2017-12"))
+            })
+            .collect::<Vec<_>>();
+        assert_eq!(december.len(), 1);
+        assert_eq!(
+            crate::support::as_f64(december[0].get("val")),
+            Some(4046000000.0)
+        );
+    }
+
+    #[test]
+    fn ytd_rows_never_masquerade_as_quarters() {
+        // Live Constellation pattern: end 2026-06-30 carries both the 181-day
+        // YTD row and the 91-day standalone Q2 row; the series must use Q2.
+        let rows = vec![
+            json!({"start":"2026-01-01","end":"2026-06-30","val":18626000000.0,"filed":"2026-08-06"}),
+            json!({"start":"2026-04-01","end":"2026-06-30","val":7504000000.0,"filed":"2026-08-06"}),
+            json!({"start":"2026-01-01","end":"2026-03-31","val":11122000000.0,"filed":"2026-05-11"}),
+        ];
+        let comparable = super::comparable_duration_rows(rows);
+        // Q1 (itself a ~90-day row) and standalone Q2 both survive; the
+        // 181-day YTD row for the same end date is gone.
+        assert_eq!(comparable.len(), 2);
+        let june = comparable
+            .iter()
+            .find(|row| row.get("end").and_then(Value::as_str) == Some("2026-06-30"))
+            .expect("june row present");
+        assert_eq!(crate::support::as_f64(june.get("val")), Some(7504000000.0));
+    }
+
     use super::*;
     use crate::yahoo::SourceContext;
 

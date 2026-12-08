@@ -1653,7 +1653,10 @@ fn search_entity_sections(state: &FrontendState, query: &str) -> Vec<SearchSecti
                     }
                     sub_label = Some(snippet);
                 } else if text.len() > 60 {
-                    sub_label = Some(format!("{}...", &text[..60]));
+                    // char-boundary-safe truncation: decoded summaries carry
+                    // multi-byte UTF-8, and slicing at a fixed byte panics.
+                    let truncated: String = text.chars().take(60).collect();
+                    sub_label = Some(format!("{truncated}..."));
                 }
             }
             results.push(SearchResultItem {

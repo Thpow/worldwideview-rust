@@ -135,6 +135,9 @@ pub fn parse_sec_company_filings(
                     "ownership-disclosure"
                 }
                 _ if form.starts_with("NT ") => "late-filing-notification",
+                "SC 13D" | "SC 13G" => "ownership-disclosure",
+                "SC 13D" | "SC 13G" | "SC 13D/A" | "SC 13G/A" | "SCHEDULE 13D"
+                | "SCHEDULE 13G" | "SCHEDULE 13D/A" | "SCHEDULE 13G/A" => "ownership-disclosure",
                 _ => "corporate-disclosure",
             }));
             properties.insert(

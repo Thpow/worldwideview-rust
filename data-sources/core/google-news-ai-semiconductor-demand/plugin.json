@@ -1,0 +1,59 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://news.google.com/rss/search?q=AI+semiconductor+demand+Nvidia+memory+capex+data+center+chips&hl=en-US&gl=US&ceid=US:en"
+  },
+  "description": "AI semiconductor demand, Nvidia, memory capex, and data-center chip headlines correlated with the semiconductor complex.",
+  "format": "declarative",
+  "id": "earth.google-news-ai-semiconductor-demand",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "AI Semiconductor Demand Headlines",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "New York financial center",
+    "anchorLatitude": 40.706,
+    "anchorLongitude": -74.011,
+    "assetClass": "technology",
+    "correlationKeywords": [
+      "AI",
+      "semiconductor",
+      "Nvidia",
+      "memory",
+      "capex"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://news.google.com/",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.keylevels-micron",
+      "earth.keylevels-broadcom"
+    ],
+    "theme": "semiconductors",
+    "updateStrategy": "poll"
+  }
+}

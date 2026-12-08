@@ -1,0 +1,55 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "etf-holdings",
+  "dataSource": {
+    "format": "spdr-etf-holdings",
+    "method": "GET",
+    "pollInterval": 21600000,
+    "url": "https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-xar.xlsx"
+  },
+  "description": "Official State Street/SPDR daily holdings for SPDR S&P Aerospace & Defense (XAR): full constituent weights, concentration metrics, top-ten share, and sector-composition structure parsed directly from the published XLSX.",
+  "format": "declarative",
+  "id": "earth.spdr-xar-holdings",
+  "mcpCapabilities": [
+    "point-layer",
+    "etf-holdings",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "SPDR XAR Holdings",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 600
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "New York financial center",
+    "anchorLatitude": 40.706,
+    "anchorLongitude": -74.011,
+    "assetClass": "aerospace-defense",
+    "correlationKeywords": [
+      "XAR",
+      "holdings",
+      "concentration",
+      "sector-composition"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.ssga.com/library-content/products/fund-data/etfs",
+    "license": "State Street SPDR published fund holdings XLSX; public fund data",
+    "packageVersion": 1,
+    "relatedLayers": [],
+    "theme": "fund-holdings",
+    "updateStrategy": "poll"
+  }
+}

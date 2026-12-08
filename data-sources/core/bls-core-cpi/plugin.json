@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "bls-series",
+    "method": "GET",
+    "pollInterval": 43200000,
+    "url": "https://api.bls.gov/publicAPI/v1/timeseries/data/CUSR0000SA0L1E"
+  },
+  "description": "Official BLS seasonally adjusted core CPI excluding food and energy with monthly/yearly inflation changes and rates correlations.",
+  "format": "declarative",
+  "id": "earth.bls-core-cpi",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "BLS Core CPI",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 1
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Washington DC labor-statistics center",
+    "anchorLatitude": 38.897,
+    "anchorLongitude": -77.036,
+    "assetClass": "macro-rates",
+    "correlationKeywords": [
+      "core-CPI",
+      "inflation",
+      "consumer-prices",
+      "rates"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.bls.gov/developers/api_signature_v1.htm",
+    "license": "public/open data",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.bls-cpi-all-items",
+      "earth.keylevels-treasury-tlt"
+    ],
+    "theme": "labor-market",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://www.whitehouse.gov/fact-sheets/feed/"
+  },
+  "description": "Official White House fact sheets detailing policy implementations \u2014 infrastructure, energy, industrial policy, and legislation \u2014 providing specificity behind presidential actions.",
+  "format": "declarative",
+  "id": "earth.whitehouse-fact-sheets",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "White House Fact Sheets",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "The White House Washington DC",
+    "anchorLatitude": 38.8977,
+    "anchorLongitude": -77.0365,
+    "assetClass": "macro-political-risk",
+    "correlationKeywords": [
+      "fact-sheet",
+      "policy-detail",
+      "industrial-policy",
+      "infrastructure"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.whitehouse.gov/fact-sheets",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.whitehouse-presidential-actions",
+      "earth.whitehouse-briefings-statements",
+      "earth.keylevels-sp500"
+    ],
+    "theme": "white-house-policy",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://www.whitehouse.gov/news/feed/"
+  },
+  "description": "Official White House news feed covering announcements, nominations, events, and administration communications relevant to policy-direction trading correlation.",
+  "format": "declarative",
+  "id": "earth.whitehouse-news",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "White House News",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "The White House Washington DC",
+    "anchorLatitude": 38.8977,
+    "anchorLongitude": -77.0365,
+    "assetClass": "macro-political-risk",
+    "correlationKeywords": [
+      "white-house",
+      "news",
+      "administration",
+      "nominations"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.whitehouse.gov/news",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.whitehouse-briefings-statements",
+      "earth.whitehouse-presidential-actions",
+      "earth.sec-press-releases"
+    ],
+    "theme": "white-house-policy",
+    "updateStrategy": "poll"
+  }
+}

@@ -4,6 +4,7 @@ mod aemo;
 mod bitfinex;
 mod bitget;
 mod bitstamp;
+mod bls;
 mod caiso;
 pub mod cboe;
 mod cboe_volatility;

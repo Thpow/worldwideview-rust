@@ -344,6 +344,16 @@ fn item_identity(entity: &wwv_core::GeoEntity) -> String {
     if let Some(key) = entity.properties.get("newsItemKey").and_then(Value::as_str) {
         return key.to_owned();
     }
+    // Kalshi contracts in one series share a series-level link; the market
+    // ticker is the distinct contract identity, otherwise every rate
+    // threshold collapses into a single deduped entity.
+    if let Some(ticker) = entity
+        .properties
+        .get("marketTicker")
+        .and_then(Value::as_str)
+    {
+        return format!("market:{ticker}");
+    }
     entity
         .properties
         .get("link")

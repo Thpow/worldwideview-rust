@@ -8,9 +8,9 @@
     "format": "news-rss",
     "method": "GET",
     "pollInterval": 900000,
-    "url": "https://www.bankofcanada.ca/content_type/press/feed/"
+    "url": "https://news.google.com/rss/search?q=Bank+of+Canada+interest+rate+decision&hl=en-US&gl=US&ceid=US:en"
   },
-  "description": "Bank of Canada press releases covering monetary policy, balance-sheet operations, financial-system infrastructure, market facilities, governance, and Canadian rates correlation.",
+  "description": "Bank of Canada monetary policy, balance-sheet operations, and financial-system announcements via Google News \u2014 replaces the direct press feed that hard-blocks automated access.",
   "format": "declarative",
   "id": "earth.bank-of-canada-press",
   "mcpCapabilities": [
@@ -19,13 +19,13 @@
     "news",
     "trading-correlation"
   ],
-  "name": "Bank of Canada Press Releases",
+  "name": "Bank of Canada Policy and Markets Coverage",
   "rendering": {
     "clusterDistance": 48,
     "clusterEnabled": true,
-    "color": "#eab308",
+    "color": "#facc15",
     "entityType": "billboard",
-    "icon": "/icons/semantic/infrastructure.png",
+    "icon": "/icons/semantic/economic.png",
     "iconColor": "#ffffff",
     "iconScale": 0.72,
     "maxEntities": 100
@@ -46,7 +46,7 @@
       "financial-system"
     ],
     "generatedBy": "tools/generate_core_sources.py",
-    "homepage": "https://www.bankofcanada.ca/content_type/press",
+    "homepage": "https://news.google.com/",
     "license": "public RSS feed; article rights remain with publishers",
     "packageVersion": 1,
     "relatedLayers": [

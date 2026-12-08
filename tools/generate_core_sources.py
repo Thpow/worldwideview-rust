@@ -2100,6 +2100,45 @@ OPTIONS_SPECS = [
     ("earth.options-fuelcell", "FCEL FuelCell Energy Options Positioning", "FCEL", "single-stock", "Danbury fuel-cell center", 41.394, -73.454, ["FCEL", "FuelCell Energy", "hydrogen", "renewable-energy", "volatility"], ["earth.keylevels-fuelcell", "earth.options-energy-xle"], "#a3e635"),
 ]
 
+def bls_series_source(id_, name, series, description, keywords, related_layers, color='#f59e0b'):
+    source = manifest(
+        id_, name, description,
+        'economic', f'https://api.bls.gov/publicAPI/v1/timeseries/data/{series}',
+        'bls-series', 43200000, color, 1,
+        homepage='https://www.bls.gov/developers/api_signature_v1.htm',
+    )
+    return contextualize(
+        source, 'Washington DC labor-statistics center', 38.897, -77.036,
+        'labor-market', 'macro-rates', keywords, related_layers,
+    )
+
+NEWS_AND_TRADING_SOURCES.extend([
+    bls_series_source('earth.bls-total-nonfarm-payrolls', 'BLS Total Nonfarm Payrolls', 'CES0000000001',
+        'Official BLS total nonfarm payroll employment level and monthly payroll change in thousands, with preliminary flags, labor-market MSA, and rates correlations.',
+        ['payrolls', 'labor-market', 'employment', 'rates'], ['earth.nasdaq-economic-events-today', 'earth.keylevels-treasury-tlt'], '#f59e0b'),
+    bls_series_source('earth.bls-unemployment-rate', 'BLS Unemployment Rate', 'LNS14000000',
+        'Official BLS U-3 unemployment rate with monthly changes, labor-market MSA, and rates correlations.',
+        ['unemployment-rate', 'labor-market', 'rates'], ['earth.bls-total-nonfarm-payrolls', 'earth.keylevels-treasury-tlt'], '#f97316'),
+    bls_series_source('earth.bls-average-hourly-earnings', 'BLS Average Hourly Earnings', 'CES0500000003',
+        'Official BLS average hourly earnings for total private employment with monthly/yearly wage-inflation changes and rates correlations.',
+        ['wages', 'average-hourly-earnings', 'inflation', 'labor-market'], ['earth.bls-total-nonfarm-payrolls', 'earth.keylevels-treasury-tlt'], '#ef4444'),
+    bls_series_source('earth.bls-labor-force-participation', 'BLS Labor Force Participation', 'LNS11300000',
+        'Official BLS labor-force participation rate with monthly changes, labor-supply context, and rates correlations.',
+        ['labor-force-participation', 'labor-supply', 'labor-market'], ['earth.bls-unemployment-rate', 'earth.keylevels-treasury-tlt'], '#84cc16'),
+    bls_series_source('earth.bls-cpi-all-items', 'BLS CPI All Items', 'CUSR0000SA0',
+        'Official BLS seasonally adjusted CPI all-items index with monthly/yearly inflation changes, macro MSA, and rates correlations.',
+        ['CPI', 'inflation', 'consumer-prices', 'rates'], ['earth.keylevels-treasury-tlt', 'earth.nasdaq-economic-events-today'], '#dc2626'),
+    bls_series_source('earth.bls-core-cpi', 'BLS Core CPI', 'CUSR0000SA0L1E',
+        'Official BLS seasonally adjusted core CPI excluding food and energy with monthly/yearly inflation changes and rates correlations.',
+        ['core-CPI', 'inflation', 'consumer-prices', 'rates'], ['earth.bls-cpi-all-items', 'earth.keylevels-treasury-tlt'], '#b91c1c'),
+    bls_series_source('earth.bls-ppi-final-demand', 'BLS PPI Final Demand', 'WPSFD49207',
+        'Official BLS seasonally adjusted producer-price index for final demand with monthly/yearly pipeline-inflation changes and rates correlations.',
+        ['PPI', 'producer-prices', 'inflation', 'rates'], ['earth.bls-cpi-all-items', 'earth.keylevels-treasury-tlt'], '#f97316'),
+    bls_series_source('earth.bls-jolts-job-openings', 'BLS JOLTS Job Openings', 'JTS000000000000000JOL',
+        'Official BLS JOLTS total nonfarm job openings in thousands with monthly labor-demand changes and rates correlations.',
+        ['JOLTS', 'job-openings', 'labor-demand', 'labor-market'], ['earth.bls-total-nonfarm-payrolls', 'earth.keylevels-treasury-tlt'], '#eab308'),
+])
+
 NEWS_AND_TRADING_SOURCES.extend(YAHOO_NEWS_SOURCES)
 NEWS_AND_TRADING_SOURCES.extend(
     chart_levels_source(*spec) for spec in CHART_LEVEL_SPECS
@@ -2344,7 +2383,7 @@ OFFICIAL_AND_DIRECT_NEWS_SOURCES = [
 
 GLOBAL_MARKET_NEWS_SOURCES = [
     # Official central banks
-    rss_news_source("earth.bank-of-canada-news", "Bank of Canada Official News", "Bank of Canada policy announcements, speeches, research, and market notices with transparent location inference.", "https://www.bankofcanada.ca/feed/?utility=news&post_type%5B0%5D=post&post_type%5B1%5D=page", "economic", "Bank of Canada Ottawa", 45.421, -75.697, "central-banks", "rates", ["Bank-of-Canada", "Canada", "interest-rates", "inflation"], ["earth.google-news-central-banks-rates", "earth.keylevels-us-10y"], color="#facc15"),
+    google_news_source("earth.bank-of-canada-news", "Bank of Canada News Coverage", "Bank of Canada policy announcements, speeches, research, and market notices via Google News indexing of bankofcanada.ca and financial-press coverage — the direct BoC RSS feeds 403 all non-Googlebot automated access, so coverage is sourced through the index rather than by spoofing.", "economic", 'Bank of Canada', "Bank of Canada Ottawa", 45.421, -75.697, "central-banks", "rates", ["Bank-of-Canada", "Canada", "interest-rates", "inflation"], ["earth.google-news-central-banks-rates", "earth.keylevels-us-10y"], color="#facc15"),
     rss_news_source("earth.rba-media-releases", "Reserve Bank of Australia Media Releases", "Reserve Bank of Australia monetary-policy and operational media releases for Asia-Pacific rates and commodity-market correlation.", "https://www.rba.gov.au/rss/rss-cb-media-releases.xml", "economic", "Reserve Bank of Australia Sydney", -33.868, 151.209, "central-banks", "rates", ["RBA", "Australia", "interest-rates", "commodities"], ["earth.google-news-central-banks-rates", "earth.keylevels-copper", "earth.cftc-copper-positioning"], color="#facc15"),
     rss_news_source("earth.rba-speeches", "Reserve Bank of Australia Speeches", "Reserve Bank of Australia speeches and policy context for rates, currency, and commodity-market analysis.", "https://www.rba.gov.au/rss/rss-cb-speeches.xml", "economic", "Reserve Bank of Australia Sydney", -33.868, 151.209, "central-banks", "rates", ["RBA", "Australia", "interest-rates", "AUD"], ["earth.rba-media-releases", "earth.keylevels-us-10y"], color="#facc15"),
     rss_news_source("earth.bank-of-japan-news", "Bank of Japan Official Updates", "Bank of Japan policy materials, speeches, market operations, research, and payment-system updates for yen, Japan equity, and global rates correlation.", "https://www.boj.or.jp/en/rss/whatsnew.xml", "economic", "Bank of Japan Tokyo", 35.686, 139.765, "central-banks", "rates", ["Bank-of-Japan", "yen", "Japan", "interest-rates"], ["earth.keylevels-dollar-yen", "earth.cftc-yen-positioning", "earth.keylevels-japan-ewj"], color="#facc15"),
@@ -2394,7 +2433,7 @@ GLOBAL_MARKET_NEWS_SOURCES = [
     rss_news_source("earth.sec-public-announcements", "SEC Public Announcements", "US Securities and Exchange Commission structured public announcements covering meetings, deadlines, investor alerts, operational notices, and market-regulation updates.", "https://www.sec.gov/structureddata/article/announcement.rss", "economic", "US Securities and Exchange Commission Washington DC", 38.897, -77.029, "regulation", "equities", ["SEC", "regulation", "announcements", "investor-alerts", "market-structure"], ["earth.sec-press-releases", "earth.sec-edgar-latest-filings", "earth.finra-regulatory-notices"], color="#93c5fd", headers={"user-agent": "WorldWideView data integration contact@worldwideview.dev"}),
     rss_news_source("earth.bis-statistical-release-calendar", "BIS Statistical Release Calendar", "Bank for International Settlements statistical release calendar covering exchange rates, credit, banking, debt securities, derivatives, property, and international macro-financial datasets.", "https://data.bis.org/feed.xml", "economic", "Bank for International Settlements Basel", 47.559, 7.588, "central-bank-statistics", "rates", ["BIS", "statistics", "exchange-rates", "credit", "banking", "debt-securities"], ["earth.bis-fsi-publications", "earth.bis-media-releases", "earth.fed-h10-fx-rates"], color="#facc15"),
     rss_news_source("earth.bank-of-japan-japanese-news", "Bank of Japan Japanese Notices", "Bank of Japan Japanese notices covering monetary policy, market operations, statistics, payments, speeches, and financial-system developments.", "https://www.boj.or.jp/rss/whatsnew.xml", "economic", "Bank of Japan Tokyo", 35.686, 139.769, "central-banks", "japan-rates", ["Bank-of-Japan", "monetary-policy", "JGBs", "yen", "market-operations"], ["earth.bank-of-japan-news", "earth.japan-mof-news", "earth.keylevels-dollar-yen"], color="#ef4444"),
-    rss_news_source("earth.bank-of-canada-press", "Bank of Canada Press Releases", "Bank of Canada press releases covering monetary policy, balance-sheet operations, financial-system infrastructure, market facilities, governance, and Canadian rates correlation.", "https://www.bankofcanada.ca/content_type/press/feed/", "economic", "Bank of Canada Ottawa", 45.421, -75.697, "central-banks", "rates", ["Bank-of-Canada", "monetary-policy", "Canadian-rates", "market-operations", "financial-system"], ["earth.bank-of-canada-news", "earth.cftc-canadian-dollar-positioning", "earth.treasury-yield-curve"], color="#facc15"),
+    google_news_source("earth.bank-of-canada-press", "Bank of Canada Policy and Markets Coverage", "Bank of Canada monetary policy, balance-sheet operations, and financial-system announcements via Google News — replaces the direct press feed that hard-blocks automated access.", "economic", 'Bank of Canada interest rate decision', "Bank of Canada Ottawa", 45.421, -75.697, "central-banks", "rates", ["Bank-of-Canada", "monetary-policy", "Canadian-rates", "market-operations", "financial-system"], ["earth.bank-of-canada-news", "earth.cftc-canadian-dollar-positioning", "earth.treasury-yield-curve"], color="#facc15"),
     worldbank_news_source("earth.worldbank-press-releases", "World Bank Press Releases", "World Bank press releases covering development finance, growth, debt, poverty, infrastructure, climate, and country macro risk.", "Press Release", "World Bank Washington DC", 38.897, -77.036, ["World-Bank", "development-finance", "growth", "debt", "poverty", "infrastructure"], ["earth.un-news", "earth.reliefweb-humanitarian-updates", "earth.google-news-central-banks-rates"], color="#38bdf8"),
     worldbank_news_source("earth.worldbank-feature-stories", "World Bank Feature Stories", "World Bank feature stories covering country development, energy, infrastructure, food security, jobs, climate adaptation, and logistic disruption.", "Feature Story", "World Bank Washington DC", 38.897, -77.036, ["World-Bank", "development", "infrastructure", "energy", "food-security", "jobs"], ["earth.worldbank-press-releases", "earth.reliefweb-humanitarian-updates", "earth.gdacs-alerts"], color="#38bdf8"),
     worldbank_news_source("earth.worldbank-publications", "World Bank Publications", "World Bank publications covering country economic updates, development research, trade, poverty, debt, infrastructure, and macro-policy analysis.", "Publication", "World Bank Washington DC", 38.897, -77.036, ["World-Bank", "publications", "economic-updates", "trade", "debt", "macro-policy"], ["earth.worldbank-press-releases", "earth.bis-fsi-publications", "earth.google-news-central-banks-rates"], color="#38bdf8"),

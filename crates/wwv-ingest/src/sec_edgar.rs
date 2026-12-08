@@ -131,7 +131,8 @@ pub fn parse_sec_company_filings(
                 "10-Q" => "quarterly-results",
                 "10-K" => "annual-results",
                 "4" => "insider-transaction",
-                "SC 13D" | "SC 13G" => "ownership-disclosure",
+                "SC 13D" | "SC 13G" | "SC 13D/A" | "SC 13G/A" | "SCHEDULE 13D"
+                | "SCHEDULE 13G" | "SCHEDULE 13D/A" | "SCHEDULE 13G/A" => "ownership-disclosure",
                 _ => "corporate-disclosure",
             }));
             properties.insert(
@@ -248,7 +249,7 @@ fn extract_8k_items(summary: &str) -> Vec<String> {
 fn current_event_type(form: &str, items: &[String]) -> &'static str {
     if form == "4" {
         "insider-transaction"
-    } else if form.starts_with("SC 13") {
+    } else if form.starts_with("SC 13") || form.starts_with("SCHEDULE 13") {
         "ownership-disclosure"
     } else if form == "10-Q" {
         "quarterly-results"

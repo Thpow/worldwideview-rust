@@ -16,6 +16,7 @@ mod crypto_sentiment;
 mod dwell;
 mod ecb_sdw;
 mod edgeornot;
+mod eia_weekly;
 mod elexon;
 mod energy;
 mod ercot;

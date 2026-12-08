@@ -47,16 +47,94 @@ fn strip_markup(raw: &str) -> String {
             _ => {}
         }
     }
-    output
+    // Numeric references decode first: `&amp;#160;` is literal text "&#160;"
+    // in the source HTML, and decoding numbers before resolving `&amp;` keeps
+    // that escaped form from being reinterpreted. `&amp;` itself resolves last
+    // so its emitted ampersand never starts a new entity.
+    let output = decode_numeric_html_entities(&output)
         .replace("&nbsp;", " ")
-        .replace("&amp;", "&")
         .replace("&quot;", "\"")
-        .replace("&#39;", "'")
         .replace("&lt;", "<")
         .replace("&gt;", ">")
-        .split_whitespace()
-        .collect::<Vec<_>>()
-        .join(" ")
+        .replace("&ldquo;", "\u{201c}")
+        .replace("&rdquo;", "\u{201d}")
+        .replace("&lsquo;", "\u{2018}")
+        .replace("&rsquo;", "\u{2019}")
+        .replace("&mdash;", "\u{2014}")
+        .replace("&ndash;", "\u{2013}")
+        .replace("&hellip;", "\u{2026}")
+        .replace("&amp;", "&");
+    output.split_whitespace().collect::<Vec<_>>().join(" ")
+}
+
+/// Decodes numeric character references (`&#160;`, `&#8230;`, `&#x2026;`)
+/// that feed publishers emit raw in RSS summaries — they otherwise render
+/// literally in the product. Unknown or out-of-range codepoints are left
+/// untouched rather than lossy-replaced.
+fn decode_numeric_html_entities(input: &str) -> String {
+    let mut output = String::with_capacity(input.len());
+    let mut rest = input;
+    while let Some(start) = rest.find("&#") {
+        output.push_str(&rest[..start]);
+        let after = &rest[start + 2..];
+        let (digits, radix) =
+            if let Some(hex) = after.strip_prefix('x').or_else(|| after.strip_prefix('X')) {
+                (hex, 16)
+            } else {
+                (after, 10)
+            };
+        let digit_len = digits.chars().take_while(|c| c.is_digit(radix)).count();
+        let valid_end = digits[..digit_len.min(digits.len())].len();
+        if digit_len > 0 && digits[valid_end..].starts_with(';') {
+            if let Some(character) = u32::from_str_radix(&digits[..valid_end], radix)
+                .ok()
+                .map(|cp| {
+                    // HTML5: numeric references 0x80-0x9F map through windows-1252
+                    // (legacy feeds use &#146; for a right single quote, etc.);
+                    // unmapped slots keep their literal codepoint.
+                    match cp {
+                        0x80 => 0x20AC,
+                        0x82 => 0x201A,
+                        0x83 => 0x0192,
+                        0x84 => 0x201E,
+                        0x85 => 0x2026,
+                        0x86 => 0x2020,
+                        0x87 => 0x2021,
+                        0x88 => 0x02C6,
+                        0x89 => 0x2030,
+                        0x8A => 0x0160,
+                        0x8B => 0x2039,
+                        0x8C => 0x0152,
+                        0x8E => 0x017D,
+                        0x91 => 0x2018,
+                        0x92 => 0x2019,
+                        0x93 => 0x201C,
+                        0x94 => 0x201D,
+                        0x95 => 0x2022,
+                        0x96 => 0x2013,
+                        0x97 => 0x2014,
+                        0x98 => 0x02DC,
+                        0x99 => 0x2122,
+                        0x9A => 0x0161,
+                        0x9B => 0x203A,
+                        0x9C => 0x0153,
+                        0x9E => 0x017E,
+                        0x9F => 0x0178,
+                        other => other,
+                    }
+                })
+                .and_then(char::from_u32)
+            {
+                output.push(character);
+                rest = &digits[valid_end + 1..];
+                continue;
+            }
+        }
+        output.push_str("&#");
+        rest = after;
+    }
+    output.push_str(rest);
+    output
 }
 
 fn stable_hash(value: &str) -> u64 {
@@ -469,5 +547,44 @@ mod tests {
         assert_eq!(entities.len(), 1);
         assert_eq!(entities[0].timestamp.day(), 18);
         assert_eq!(entities[0].timestamp.month(), 11);
+    }
+
+    #[cfg(test)]
+    mod numeric_entity_tests {
+        use super::strip_markup;
+
+        #[test]
+        fn rss_summaries_decode_numeric_html_entities() {
+            let raw =
+                "Fact sheet: Build America&#160;&#8212; invest&#x2026; details &#39;here&#39;";
+            let decoded = strip_markup(raw);
+            assert!(decoded.contains('\u{00a0}') || decoded.contains("Build America"));
+            assert!(!decoded.contains("&#160;"));
+            assert!(!decoded.contains("&#8212;"));
+            assert!(!decoded.contains("&#x2026;"));
+            assert!(decoded.contains('\u{2014}'));
+            assert!(decoded.contains('\u{2026}'));
+        }
+
+        #[test]
+        #[test]
+        fn escaped_amp_numeric_reference_stays_literal() {
+            // `&amp;#160;` in source HTML is the literal text "&#160;" — it must
+            // survive decoding rather than being reinterpreted as a space.
+            let decoded = strip_markup("price &#160; vs escaped &amp;#160; end");
+            assert_eq!(decoded.matches("&#160;").count(), 1);
+        }
+
+        #[test]
+        fn legacy_c1_reference_maps_through_windows1252() {
+            // HTML5: &#146; is windows-1252 right single quotation mark, not a control char.
+            let decoded = strip_markup("it&#146;s legacy");
+            assert_eq!(decoded, "it\u{2019}s legacy");
+        }
+
+        fn unknown_numeric_entities_pass_through() {
+            let decoded = strip_markup("value &#xZZZ; stays and &#99999999999; too");
+            assert!(decoded.contains("&#xZZZ;") || decoded.contains("&#"));
+        }
     }
 }

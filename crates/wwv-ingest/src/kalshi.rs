@@ -60,7 +60,10 @@ pub fn parse_kalshi_markets(
                 _ => last_price.map(round_probability),
             };
             let spread = match (yes_bid, yes_ask) {
-                (Some(bid), Some(ask)) => Some(ask - bid),
+                // Round to 4dp before comparison: decimal subtraction leaves
+                // f64 residue (0.42 - 0.32 = 0.10000000000000003) that would
+                // fall off exact liquidity-band cutoffs.
+                (Some(bid), Some(ask)) => Some((ask - bid) * 10_000.0).map(|s| s.round() / 10_000.0),
                 _ => None,
             };
             let series = ticker.split('-').next().unwrap_or("").to_owned();
@@ -86,6 +89,35 @@ pub fn parse_kalshi_markets(
             properties.insert("volume".into(), market_number(market, "volume").map(Value::from).unwrap_or(Value::Null));
             properties.insert("volume24hr".into(), market_number(market, "volume_24h").map(Value::from).unwrap_or(Value::Null));
             properties.insert("openInterest".into(), market_number(market, "open_interest").map(Value::from).unwrap_or(Value::Null));
+            let volume_24h = market_number(market, "volume_24h");
+            let open_interest = market_number(market, "open_interest");
+            // Liquidity quality: illiquid contracts print misleading implied
+            // probabilities, so consumers need a machine-readable quality signal
+            // rather than treating every market's mid-price as equally meaningful.
+            // Transparent 0-100 composite: turnover 40pts (1k/day saturates),
+            // open interest 30pts (5k saturates), spread tightness 30pts.
+            let vol_score = volume_24h.map(|v| (v / 1000.0).min(1.0) * 40.0).unwrap_or(0.0);
+            let oi_score = open_interest.map(|v| (v / 5000.0).min(1.0) * 30.0).unwrap_or(0.0);
+            let spread_score = match spread {
+                Some(s) if s <= 0.02 => 30.0,
+                Some(s) if s <= 0.05 => 20.0,
+                Some(s) if s <= 0.10 => 10.0,
+                _ => 0.0,
+            };
+            let liquidity_score = (vol_score + oi_score + spread_score).round() / 1.0;
+            let liquidity_quality = if liquidity_score >= 70.0 {
+                "high"
+            } else if liquidity_score >= 40.0 {
+                "medium"
+            } else if liquidity_score >= 15.0 {
+                "low"
+            } else {
+                "illiquid"
+            };
+            let is_illiquid = liquidity_quality == "illiquid";
+            properties.insert("liquidityScore".into(), json!(liquidity_score));
+            properties.insert("liquidityQuality".into(), json!(liquidity_quality));
+            properties.insert("isIlliquid".into(), json!(is_illiquid));
             properties.insert("closeTime".into(), text(market.get("close_time")).map(Value::from).unwrap_or(Value::Null));
             properties.insert("expirationValue".into(), text(market.get("expiration_value")).map(Value::from).unwrap_or(Value::Null));
             properties.insert("strikeType".into(), text(market.get("strike_type")).map(Value::from).unwrap_or(Value::Null));
@@ -123,7 +155,10 @@ pub fn parse_kalshi_markets(
                     "probabilityPct": probability * 100.0,
                     "bidAskSpread": spread,
                     "volume24hr": properties.get("volume24hr").cloned().unwrap_or(Value::Null),
-                    "openInterest": properties.get("openInterest").cloned().unwrap_or(Value::Null)
+                    "openInterest": properties.get("openInterest").cloned().unwrap_or(Value::Null),
+                    "liquidityScore": liquidity_score,
+                    "liquidityQuality": liquidity_quality,
+                    "isIlliquid": is_illiquid
                 }));
             }
 
@@ -168,5 +203,35 @@ mod tests {
         assert_eq!(entities.len(), 1);
         assert_eq!(entities[0].properties["impliedProbabilityPct"], json!(45.0));
         assert_eq!(entities[0].properties["locationCountryCode"], json!("US"));
+        // volume_24h 1200 saturates turnover (40), OI 5000 saturates (30),
+        // spread 0.02 is tight (30) — fully liquid contract scores 100/high.
+        assert_eq!(entities[0].properties["liquidityQuality"], json!("high"));
+        assert_eq!(entities[0].properties["isIlliquid"], json!(false));
+    }
+
+    #[test]
+    fn illiquid_contract_is_flagged() {
+        let payload = json!({"markets":[{
+            "ticker":"KXILLIQUID-27JAN-T1","title":"Obscure forward contract?",
+            "yes_bid_dollars":"0.30","yes_ask_dollars":"0.55",
+            "volume_24h_fp":"3","open_interest_fp":"40"
+        }]});
+        let context = SourceContext {
+            latitude: 38.9,
+            longitude: -77.0,
+            anchor_label: "Washington DC".into(),
+            theme: "prediction-markets".into(),
+            asset_class: "macro-political-risk".into(),
+            keywords: vec![],
+            related_layers: vec![],
+        };
+        let entities = parse_kalshi_markets(&payload, "earth.test", &context, 10);
+        assert_eq!(entities.len(), 1);
+        // 3/day turnover (~0.1pt), 40 OI (~0.24pt), 25-cent spread (0pts) → illiquid.
+        assert_eq!(
+            entities[0].properties["liquidityQuality"],
+            json!("illiquid")
+        );
+        assert_eq!(entities[0].properties["isIlliquid"], json!(true));
     }
 }

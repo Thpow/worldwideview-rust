@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://news.google.com/rss/search?q=AI+infrastructure+financing+data+center+debt+Oracle+CoreWeave+OpenAI&hl=en-US&gl=US&ceid=US:en"
+  },
+  "description": "AI infrastructure financing, data-center debt, vendor financing, credit stress, and compute-commitment headlines.",
+  "format": "declarative",
+  "id": "earth.google-news-ai-infrastructure-financing",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "AI Infrastructure Financing Headlines",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "New York financial center",
+    "anchorLatitude": 40.706,
+    "anchorLongitude": -74.011,
+    "assetClass": "credit",
+    "correlationKeywords": [
+      "AI",
+      "infrastructure",
+      "financing",
+      "data-center",
+      "debt"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://news.google.com/",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.options-oracle"
+    ],
+    "theme": "ai-infrastructure",
+    "updateStrategy": "poll"
+  }
+}

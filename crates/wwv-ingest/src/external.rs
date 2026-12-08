@@ -2,6 +2,7 @@ use crate::aemo::{parse_aemo_dispatchis, parse_aemo_predispatch, parse_aemo_trad
 use crate::bitfinex::parse_bitfinex_spot_liquidity;
 use crate::bitget::parse_bitget_futures_positioning;
 use crate::bitstamp::parse_bitstamp_spot_liquidity;
+use crate::bls::parse_bls_series;
 use crate::caiso::{
     parse_caiso_fuel_mix, parse_caiso_lmp, parse_caiso_net_demand, parse_caiso_ra_capacity,
 };
@@ -12,9 +13,11 @@ use crate::clinicaltrials::parse_clinicaltrials;
 use crate::coinbase::parse_coinbase_spot_liquidity;
 use crate::coingecko::parse_coingecko_derivatives_positioning;
 use crate::crypto_sentiment::parse_crypto_sentiment_positioning;
+use crate::dol_claims::parse_dol_weekly_claims;
 use crate::dwell::parse_dwell_series;
 use crate::ecb_sdw::parse_ecb_sdw_series;
 use crate::edgeornot::{parse_edge_crypto_liquidations, parse_edge_funding_arbitrage};
+use crate::eia_weekly::{parse_eia_weekly_gas_storage, parse_eia_weekly_petroleum};
 use crate::elexon::{
     parse_elexon_generation_mix, parse_elexon_market_index, parse_elexon_system_prices,
 };
@@ -26,6 +29,7 @@ use crate::ercot::{
 use crate::faa::parse_faa_airport_events;
 use crate::federal_register::parse_federal_register;
 use crate::finra::parse_finra_short_volume;
+use crate::forexfactory::parse_forexfactory_calendar;
 use crate::fred::parse_fred_series;
 use crate::gateio::parse_gateio_futures_positioning;
 use crate::gdelt::parse_gdelt_events;
@@ -82,6 +86,7 @@ use crate::sec_company::parse_sec_company_facts;
 use crate::sec_edgar::{parse_sec_company_filings, parse_sec_current_filings_atom};
 use crate::sec_ftd::parse_sec_fails_to_deliver;
 use crate::space_weather::parse_space_weather;
+use crate::spdr_holdings::parse_spdr_etf_holdings;
 use crate::spp::parse_spp_realtime_prices;
 use crate::support::{
     parse_auto_csv, parse_csv_records, parse_json_bytes, BytesParser, CsvRecordMapping, HttpSource,
@@ -277,6 +282,37 @@ fn parser_for_manifest(manifest: &PluginManifest) -> Result<BytesParser, String>
                 .map_err(|error| IngestError::Malformed(error.to_string()))?;
             Ok(parse_tradingview_economic_calendar(
                 &payload, &plugin_id, &context, limit,
+            ))
+        }));
+    }
+    if format == "spdr-etf-holdings" {
+        let context =
+            context_from_metadata(manifest.source_metadata.as_ref()).ok_or_else(|| {
+                "spdr-etf-holdings sources require x-wwv-source anchorLatitude and anchorLongitude"
+                    .to_owned()
+            })?;
+        return Ok(Arc::new(move |bytes| {
+            let entities = parse_spdr_etf_holdings(bytes, &plugin_id, &context, limit);
+            if entities.is_empty() {
+                // An ETF always has holdings: empty means the workbook was
+                // unreadable or its layout changed. Erroring keeps the last
+                // valid snapshot instead of erasing it.
+                return Err(IngestError::Malformed(
+                    "spdr holdings workbook parsed to zero entities".to_owned(),
+                ));
+            }
+            Ok(entities)
+        }));
+    }
+    if format == "forexfactory-calendar" {
+        let context =
+            context_from_metadata(manifest.source_metadata.as_ref()).ok_or_else(|| {
+                "forexfactory-calendar sources require x-wwv-source anchorLatitude and anchorLongitude"
+                    .to_owned()
+            })?;
+        return Ok(Arc::new(move |bytes| {
+            Ok(parse_forexfactory_calendar(
+                bytes, &plugin_id, &context, limit,
             ))
         }));
     }
@@ -1395,6 +1431,56 @@ fn parser_for_manifest(manifest: &PluginManifest) -> Result<BytesParser, String>
             let payload: Value = serde_json::from_slice(bytes)
                 .map_err(|error| IngestError::Malformed(error.to_string()))?;
             Ok(parse_nasdaq_calendar(&payload, &plugin_id, &context, limit))
+        }));
+    }
+
+    if format == "dol-weekly-claims" {
+        let context =
+            context_from_metadata(manifest.source_metadata.as_ref()).ok_or_else(|| {
+                "dol-weekly-claims sources require x-wwv-source anchorLatitude and anchorLongitude"
+                    .to_owned()
+            })?;
+        return Ok(Arc::new(move |bytes| {
+            Ok(parse_dol_weekly_claims(bytes, &plugin_id, &context, limit))
+        }));
+    }
+
+    if format == "eia-weekly-petroleum" {
+        let context =
+            context_from_metadata(manifest.source_metadata.as_ref()).ok_or_else(|| {
+                "eia-weekly-petroleum sources require x-wwv-source anchorLatitude and anchorLongitude"
+                    .to_owned()
+            })?;
+        return Ok(Arc::new(move |bytes| {
+            Ok(parse_eia_weekly_petroleum(
+                bytes, &plugin_id, &context, limit,
+            ))
+        }));
+    }
+
+    if format == "eia-weekly-gas-storage" {
+        let context =
+            context_from_metadata(manifest.source_metadata.as_ref()).ok_or_else(|| {
+                "eia-weekly-gas-storage sources require x-wwv-source anchorLatitude and anchorLongitude"
+                    .to_owned()
+            })?;
+        return Ok(Arc::new(move |bytes| {
+            Ok(parse_eia_weekly_gas_storage(
+                bytes, &plugin_id, &context, limit,
+            ))
+        }));
+    }
+
+    if format == "bls-series" {
+        let context =
+            context_from_metadata(manifest.source_metadata.as_ref()).ok_or_else(|| {
+                "bls-series sources require x-wwv-source anchorLatitude and anchorLongitude"
+                    .to_owned()
+            })?;
+        return Ok(Arc::new(move |bytes| {
+            let payload: Value = serde_json::from_slice(bytes)
+                .map_err(|error| IngestError::Malformed(error.to_string()))?;
+            Ok(parse_bls_series(&payload, &plugin_id, &context))
         }));
     }
 

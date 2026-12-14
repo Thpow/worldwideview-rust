@@ -12,6 +12,7 @@ pub mod cross_service;
 pub mod dev_routes;
 pub mod execution_routes;
 pub mod feedback_routes;
+pub mod ingest_slo;
 pub mod instance_routes;
 pub mod marketplace_routes;
 pub mod mcp_routes;

@@ -7,6 +7,7 @@ use crate::camera_routes::camera_router;
 use crate::dev_routes::dev_router;
 use crate::execution_routes::execution_router;
 use crate::feedback_routes::feedback_router;
+use crate::ingest_slo::ingest_slo_snapshot;
 use crate::instance_routes::instance_router;
 use crate::marketplace_routes::marketplace_router;
 use crate::mcp_routes::mcp_router;
@@ -400,6 +401,7 @@ pub fn router(state: AppState) -> Router {
             Router::new()
                 .route("/api/health", get(health))
                 .route("/api/health/readiness", get(readiness))
+                .route("/api/health/ingest-slo", get(ingest_slo))
                 .route("/api/layers", get(layers))
                 .route("/api/plugins/manifests", get(layers))
                 .route("/api/data-sources/catalog", get(data_source_catalog))
@@ -866,6 +868,19 @@ async fn health(State(state): State<AppState>) -> (StatusCode, Json<Value>) {
             "seederHealth": state.seeder_health_snapshot(),
         })),
     )
+}
+
+async fn ingest_slo(State(state): State<AppState>) -> Json<Value> {
+    let excluded = catalog_ids(&state, "inactiveIds")
+        .into_iter()
+        .chain(catalog_ids(&state, "disabledIds"))
+        .collect();
+    Json(ingest_slo_snapshot(
+        &state.manifests,
+        &state.seeder_health_snapshot(),
+        &excluded,
+        Utc::now().timestamp_millis(),
+    ))
 }
 
 async fn readiness(State(state): State<AppState>) -> (StatusCode, Json<Value>) {

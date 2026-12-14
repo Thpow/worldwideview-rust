@@ -62,6 +62,7 @@ mod openfda_enforcement;
 mod openfda_regulatory;
 mod openmeteo;
 mod polymarket;
+pub mod quarantine;
 pub mod scheduler;
 mod sec_company;
 mod sec_edgar;
@@ -87,6 +88,7 @@ pub use external::{
     ExternalRegistrationReport, ExternalSource,
 };
 pub use iss::IssPositionSource;
+pub use quarantine::{quarantine_payload, RowQuarantine};
 pub use scheduler::{spawn_source_polling, IngestScheduler, SourceRegistration};
 pub use support::HttpSource;
 pub use synthetic::SyntheticLoadSource;

@@ -10,14 +10,18 @@ struct GroupCounts {
     stale: u64,
     never_run: u64,
     failure_count: u64,
+    fresh: u64,
 }
 
 impl GroupCounts {
-    fn add(&mut self, status: &str, stale: bool, failure_count: u64) {
+    fn add(&mut self, status: &str, stale: bool, failure_count: u64, fresh: bool) {
         self.total += 1;
         self.failure_count += failure_count;
         if stale {
             self.stale += 1;
+        }
+        if fresh {
+            self.fresh += 1;
         }
         match status {
             "ok" => self.ok += 1,
@@ -36,7 +40,7 @@ impl GroupCounts {
             "neverRun": self.never_run,
             "failureCount": self.failure_count,
             "availabilityPct": pct(self.total - self.error - self.never_run, self.total),
-            "freshnessPct": pct(self.ok, self.total),
+            "freshnessPct": pct(self.fresh, self.total),
         })
     }
 }
@@ -64,8 +68,37 @@ fn group_insert(
     status: &str,
     stale: bool,
     failures: u64,
+    fresh: bool,
 ) {
-    groups.entry(key).or_default().add(status, stale, failures);
+    groups
+        .entry(key)
+        .or_default()
+        .add(status, stale, failures, fresh);
+}
+
+fn snapshot_fresh(item: Option<&SeederHealth>, now_ms: i64) -> bool {
+    let Some(item) = item else {
+        return false;
+    };
+    let Some(last_run) = item.last_run else {
+        return false;
+    };
+    match item.expected_max_age_ms {
+        Some(expected_max_age_ms) => now_ms - last_run <= expected_max_age_ms as i64,
+        None => !item.stale,
+    }
+}
+
+fn snapshot_overdue(item: Option<&SeederHealth>, now_ms: i64) -> bool {
+    let Some(item) = item else {
+        return false;
+    };
+    match (item.last_run, item.expected_max_age_ms) {
+        (Some(last_run), Some(expected_max_age_ms)) => {
+            now_ms - last_run > expected_max_age_ms as i64
+        }
+        _ => false,
+    }
 }
 
 pub fn ingest_slo_snapshot(
@@ -85,7 +118,8 @@ pub fn ingest_slo_snapshot(
             continue;
         }
         let item = health.get(&manifest.id);
-        let stale = item.is_some_and(|entry| entry.stale);
+        let fresh = snapshot_fresh(item, now_ms);
+        let stale = item.is_some_and(|entry| entry.stale) || snapshot_overdue(item, now_ms);
         let failures = item.map_or(0, |entry| entry.failure_count);
         let status = if item.is_none() {
             "never-run"
@@ -96,13 +130,14 @@ pub fn ingest_slo_snapshot(
         } else {
             "ok"
         };
-        totals.add(status, stale, failures);
+        totals.add(status, stale, failures, fresh);
         group_insert(
             &mut by_category,
             manifest.category.as_str().to_owned(),
             status,
             stale,
             failures,
+            fresh,
         );
         group_insert(
             &mut by_family,
@@ -110,6 +145,7 @@ pub fn ingest_slo_snapshot(
             status,
             stale,
             failures,
+            fresh,
         );
         if let Some(kind) = item.and_then(|entry| entry.error_kind.as_deref()) {
             let entry = error_kinds.entry(kind.to_owned()).or_default();
@@ -174,7 +210,7 @@ pub fn ingest_slo_snapshot(
         "generatedAt": now_ms,
         "target": {
             "availability": "active source has no current error and has reported at least once",
-            "freshness": "last successful run is inside the scheduler expectedMaxAgeMs window"
+            "freshness": "last successful snapshot is inside the scheduler expectedMaxAgeMs window, independent of current poll status"
         },
         "totals": totals.finish(),
         "byCategory": group_rows(by_category, "category"),
@@ -214,27 +250,37 @@ mod tests {
             manifest("earth.alpha-one", "economic"),
             manifest("earth.alpha-two", "economic"),
             manifest("earth.beta-one", "maritime"),
+            manifest("earth.gamma-one", "maritime"),
         ];
         let mut health = HashMap::new();
         let mut ok = SeederHealth::new("earth.alpha-one");
         ok.last_run = Some(900);
+        ok.expected_max_age_ms = Some(2_000);
         health.insert("earth.alpha-one".into(), ok);
         let mut bad = SeederHealth::new("earth.alpha-two");
         bad.last_run = Some(800);
+        bad.expected_max_age_ms = Some(2_000);
         bad.last_error = Some("429".into());
         bad.error_kind = Some("rate-limited".into());
         bad.failure_count = 4;
         health.insert("earth.alpha-two".into(), bad);
+        let mut overdue = SeederHealth::new("earth.beta-one");
+        overdue.last_run = Some(0);
+        overdue.expected_max_age_ms = Some(500);
+        health.insert("earth.beta-one".into(), overdue);
 
         let snapshot = ingest_slo_snapshot(&manifests, &health, &BTreeSet::new(), 1_000);
-        assert_eq!(snapshot["totals"]["total"], 3);
+        assert_eq!(snapshot["totals"]["total"], 4);
         assert_eq!(snapshot["totals"]["ok"], 1);
         assert_eq!(snapshot["totals"]["error"], 1);
+        assert_eq!(snapshot["totals"]["stale"], 1);
         assert_eq!(snapshot["totals"]["neverRun"], 1);
-        assert_eq!(snapshot["totals"]["availabilityPct"], 33.3);
+        assert_eq!(snapshot["totals"]["availabilityPct"], 50.0);
+        assert_eq!(snapshot["totals"]["freshnessPct"], 50.0);
         assert_eq!(snapshot["byErrorKind"][0]["kind"], "rate-limited");
         assert_eq!(snapshot["byCategory"][0]["category"], "economic");
         assert_eq!(snapshot["sources"][0]["id"], "earth.alpha-two");
+        assert_eq!(snapshot["sources"][1]["id"], "earth.beta-one");
     }
 
     #[test]

@@ -73,6 +73,7 @@ fn append_jsonl(path: PathBuf, value: &Value) {
 
 pub struct RowQuarantine<'a> {
     plugin_id: &'a str,
+    malformed_rows: usize,
     written: usize,
 }
 
@@ -80,11 +81,13 @@ impl<'a> RowQuarantine<'a> {
     pub fn new(plugin_id: &'a str) -> Self {
         Self {
             plugin_id,
+            malformed_rows: 0,
             written: 0,
         }
     }
 
     pub fn note(&mut self, row_index: usize, reason: &str, row: &Value) {
+        self.malformed_rows += 1;
         if !enabled() || self.written >= MAX_ROWS_PER_PAYLOAD {
             return;
         }
@@ -110,6 +113,10 @@ impl<'a> RowQuarantine<'a> {
 
     pub fn note_error(&mut self, row_index: usize, reason: &str, error: impl std::fmt::Display) {
         self.note(row_index, reason, &json!({"parseError": error.to_string()}));
+    }
+
+    pub fn malformed_rows(&self) -> usize {
+        self.malformed_rows
     }
 }
 

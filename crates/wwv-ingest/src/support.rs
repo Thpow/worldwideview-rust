@@ -1297,7 +1297,7 @@ pub fn parse_json_records(
     payload: &Value,
     mapping: &JsonRecordMapping,
     plugin_id: &str,
-) -> Vec<GeoEntity> {
+) -> Result<Vec<GeoEntity>, IngestError> {
     let empty = Vec::new();
     let items = if payload.is_array() && mapping.array_path.is_none() {
         payload.as_array().unwrap()
@@ -1310,7 +1310,7 @@ pub fn parse_json_records(
     };
 
     let mut quarantine = RowQuarantine::new(plugin_id);
-    items
+    let entities = items
         .iter()
         .take(mapping.limit)
         .enumerate()
@@ -1378,7 +1378,13 @@ pub fn parse_json_records(
             };
             Some(entity)
         })
-        .collect()
+        .collect::<Vec<_>>();
+    if entities.is_empty() && quarantine.malformed_rows() > 0 {
+        return Err(IngestError::Malformed(
+            "all mapped JSON rows were malformed; preserving previous layer".into(),
+        ));
+    }
+    Ok(entities)
 }
 
 fn first_coordinate_pair(value: &Value) -> Option<(f64, f64, Option<f64>)> {
@@ -1631,6 +1637,11 @@ pub fn parse_csv_records(
             .and_then(|key| as_string(item.get(key.as_ref())));
         entity.properties = copy_properties(Some(&item));
         entities.push(entity);
+    }
+    if entities.is_empty() && quarantine.malformed_rows() > 0 {
+        return Err(IngestError::Malformed(
+            "all CSV rows were malformed; preserving previous layer".into(),
+        ));
     }
     Ok(entities)
 }
@@ -2020,6 +2031,11 @@ pub fn parse_auto_csv(
         entity.properties = properties;
         entities.push(entity);
     }
+    if entities.is_empty() && quarantine.malformed_rows() > 0 {
+        return Err(IngestError::Malformed(
+            "all CSV rows were malformed; preserving previous layer".into(),
+        ));
+    }
     Ok(entities)
 }
 
@@ -2037,6 +2053,7 @@ pub fn parse_json_bytes(
         "arcgis" | "arcgis-json" | "esri-json" => parse_arcgis_features(&payload, plugin_id, limit),
         "json-mapped" => mapping
             .map(|mapping| parse_json_records(&payload, mapping, plugin_id))
+            .transpose()?
             .unwrap_or_default(),
         _ => parse_auto_json(&payload, plugin_id, limit),
     };
@@ -2225,6 +2242,13 @@ mod url_template_tests {
         std::env::remove_var("WWV_INGEST_QUARANTINE_DIR");
         std::env::remove_var("WWV_INGEST_QUARANTINE_MODE");
         let _ = std::fs::remove_dir_all(dir);
+    }
+
+    #[test]
+    fn fully_malformed_auto_csv_fails_instead_of_replacing_layer_with_empty_success() {
+        let csv = b"latitude,longitude,name\nbad,8.0,poison\nworse,9.0,poison-two\n";
+        let error = parse_auto_csv(csv, "earth.fully-malformed-test", 10).unwrap_err();
+        assert!(error.to_string().contains("preserving previous layer"));
     }
 
     #[test]

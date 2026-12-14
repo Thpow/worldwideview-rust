@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>WWV ingest SLO</title>
+  <link rel="stylesheet" href="/ingest-slo.css">
+</head>
+<body>
+  <main class="shell">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">LIVE INGEST OPERATIONS</p>
+        <h1>Source reliability cockpit</h1>
+        <p class="subhead">Availability, freshness, error classes, and worst active feeds in one glance.</p>
+      </div>
+      <div class="pulse"><span></span><b id="updated">connecting</b></div>
+    </section>
+
+    <section class="metrics" id="metrics"></section>
+
+    <section class="grid">
+      <article class="panel wide">
+        <header><h2>Category gates</h2><span>category and source-family freshness</span></header>
+        <div id="categories" class="bars"></div>
+      </article>
+      <article class="panel">
+        <header><h2>Error classes</h2><span>machine-readable causes</span></header>
+        <div id="errors" class="errorlist"></div>
+      </article>
+    </section>
+
+    <section class="panel tablepanel">
+      <header><h2>Worst active sources</h2><span id="omitted"></span></header>
+      <table>
+        <thead><tr><th>status</th><th>source</th><th>category</th><th>age</th><th>failures</th><th>error</th></tr></thead>
+        <tbody id="sources"></tbody>
+      </table>
+    </section>
+  </main>
+  <script src="/ingest-slo.js" defer></script>
+</body>
+</html>

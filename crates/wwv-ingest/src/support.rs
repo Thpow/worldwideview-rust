@@ -1,4 +1,4 @@
-use crate::{EntitySource, IngestError};
+use crate::{EntitySource, IngestError, RowQuarantine};
 use async_trait::async_trait;
 use chrono::{DateTime, Datelike, NaiveDate, NaiveDateTime, TimeZone, Utc};
 use chrono_tz::America::New_York;
@@ -1160,7 +1160,16 @@ impl EntitySource for HttpSource {
                 bytes = self.fetch_bytes(&url).await?;
             }
         }
-        (self.parser)(&bytes)
+        let result = (self.parser)(&bytes);
+        if let Err(IngestError::Malformed(message)) = &result {
+            crate::quarantine::quarantine_payload(
+                &self.manifest.id,
+                message,
+                &bytes,
+                &self.secret_values,
+            );
+        }
+        result
     }
 }
 
@@ -1288,7 +1297,7 @@ pub fn parse_json_records(
     payload: &Value,
     mapping: &JsonRecordMapping,
     plugin_id: &str,
-) -> Vec<GeoEntity> {
+) -> Result<Vec<GeoEntity>, IngestError> {
     let empty = Vec::new();
     let items = if payload.is_array() && mapping.array_path.is_none() {
         payload.as_array().unwrap()
@@ -1300,14 +1309,22 @@ pub fn parse_json_records(
         &empty
     };
 
-    items
+    let mut quarantine = RowQuarantine::new(plugin_id);
+    let entities = items
         .iter()
         .take(mapping.limit)
         .enumerate()
         .filter_map(|(index, item)| {
-            let latitude = as_f64(get_nested_value(item, &mapping.latitude))?;
-            let longitude = as_f64(get_nested_value(item, &mapping.longitude))?;
+            let Some(latitude) = as_f64(get_nested_value(item, &mapping.latitude)) else {
+                quarantine.note(index, "missing-or-invalid-latitude", item);
+                return None;
+            };
+            let Some(longitude) = as_f64(get_nested_value(item, &mapping.longitude)) else {
+                quarantine.note(index, "missing-or-invalid-longitude", item);
+                return None;
+            };
             if !valid_coordinates(latitude, longitude) {
+                quarantine.note(index, "out-of-range-coordinates", item);
                 return None;
             }
             let raw_id = as_string(get_nested_value(item, &mapping.id))
@@ -1361,7 +1378,13 @@ pub fn parse_json_records(
             };
             Some(entity)
         })
-        .collect()
+        .collect::<Vec<_>>();
+    if entities.is_empty() && quarantine.malformed_rows() > 0 {
+        return Err(IngestError::Malformed(
+            "all mapped JSON rows were malformed; preserving previous layer".into(),
+        ));
+    }
+    Ok(entities)
 }
 
 fn first_coordinate_pair(value: &Value) -> Option<(f64, f64, Option<f64>)> {
@@ -1558,20 +1581,30 @@ pub fn parse_csv_records(
         .map_err(|err| IngestError::Malformed(err.to_string()))?
         .clone();
     let mut entities = Vec::new();
+    let mut quarantine = RowQuarantine::new(plugin_id);
     for (index, row) in reader.records().enumerate().take(mapping.limit) {
-        let row = row.map_err(|err| IngestError::Malformed(err.to_string()))?;
+        let row = match row {
+            Ok(row) => row,
+            Err(error) => {
+                quarantine.note_error(index, "csv-parse-error", error);
+                continue;
+            }
+        };
         let mut object = Map::new();
         for (header, value) in headers.iter().zip(row.iter()) {
             object.insert(header.to_owned(), csv_value(value));
         }
         let item = Value::Object(object);
         let Some(latitude) = as_f64(item.get(mapping.latitude.as_ref())) else {
+            quarantine.note(index, "missing-or-invalid-latitude", &item);
             continue;
         };
         let Some(longitude) = as_f64(item.get(mapping.longitude.as_ref())) else {
+            quarantine.note(index, "missing-or-invalid-longitude", &item);
             continue;
         };
         if !valid_coordinates(latitude, longitude) {
+            quarantine.note(index, "out-of-range-coordinates", &item);
             continue;
         }
         let raw_id = as_string(item.get(mapping.id.as_ref()))
@@ -1604,6 +1637,11 @@ pub fn parse_csv_records(
             .and_then(|key| as_string(item.get(key.as_ref())));
         entity.properties = copy_properties(Some(&item));
         entities.push(entity);
+    }
+    if entities.is_empty() && quarantine.malformed_rows() > 0 {
+        return Err(IngestError::Malformed(
+            "all CSV rows were malformed; preserving previous layer".into(),
+        ));
     }
     Ok(entities)
 }
@@ -1922,21 +1960,43 @@ pub fn parse_auto_csv(
         "updated_at",
     ]);
     let mut entities = Vec::new();
+    let mut quarantine = RowQuarantine::new(plugin_id);
     for (index, row) in reader.records().enumerate().take(limit) {
-        let row = row.map_err(|err| IngestError::Malformed(err.to_string()))?;
+        let row = match row {
+            Ok(row) => row,
+            Err(error) => {
+                quarantine.note_error(index, "csv-parse-error", error);
+                continue;
+            }
+        };
         let Some(latitude) = row
             .get(lat_index)
             .and_then(|value| value.trim().parse::<f64>().ok())
         else {
+            quarantine.note(
+                index,
+                "missing-or-invalid-latitude",
+                &json!({"row": row.iter().collect::<Vec<_>>()}),
+            );
             continue;
         };
         let Some(longitude) = row
             .get(lon_index)
             .and_then(|value| value.trim().parse::<f64>().ok())
         else {
+            quarantine.note(
+                index,
+                "missing-or-invalid-longitude",
+                &json!({"row": row.iter().collect::<Vec<_>>()}),
+            );
             continue;
         };
         if !valid_coordinates(latitude, longitude) {
+            quarantine.note(
+                index,
+                "out-of-range-coordinates",
+                &json!({"row": row.iter().collect::<Vec<_>>()}),
+            );
             continue;
         }
         let raw_id = id_index
@@ -1971,6 +2031,11 @@ pub fn parse_auto_csv(
         entity.properties = properties;
         entities.push(entity);
     }
+    if entities.is_empty() && quarantine.malformed_rows() > 0 {
+        return Err(IngestError::Malformed(
+            "all CSV rows were malformed; preserving previous layer".into(),
+        ));
+    }
     Ok(entities)
 }
 
@@ -1988,6 +2053,7 @@ pub fn parse_json_bytes(
         "arcgis" | "arcgis-json" | "esri-json" => parse_arcgis_features(&payload, plugin_id, limit),
         "json-mapped" => mapping
             .map(|mapping| parse_json_records(&payload, mapping, plugin_id))
+            .transpose()?
             .unwrap_or_default(),
         _ => parse_auto_json(&payload, plugin_id, limit),
     };
@@ -2146,6 +2212,43 @@ mod url_template_tests {
         assert!(!rendered.contains("{year}"));
         let unchanged = render_url_template("https://example.test/data");
         assert!(matches!(unchanged, Cow::Borrowed(_)));
+    }
+
+    #[test]
+    fn malformed_auto_csv_rows_are_quarantined_without_poisoning_valid_rows() {
+        let _guard = crate::quarantine::quarantine_test_lock().lock().unwrap();
+        let dir = std::env::temp_dir().join(format!(
+            "wwv-csv-quarantine-test-{}",
+            std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)
+                .unwrap()
+                .as_nanos()
+        ));
+        std::env::set_var("WWV_INGEST_QUARANTINE_DIR", &dir);
+        std::env::set_var("WWV_INGEST_QUARANTINE_MODE", "row");
+        let csv = b"latitude,longitude,name\nbad,8.0,poison\n50.0,8.0,valid\n";
+        let entities = parse_auto_csv(csv, "earth.quarantine-test", 10).unwrap();
+        assert_eq!(entities.len(), 1);
+        assert_eq!(entities[0].label.as_deref(), Some("valid"));
+        let file = std::fs::read_dir(dir.join("earth.quarantine-test"))
+            .unwrap()
+            .next()
+            .unwrap()
+            .unwrap()
+            .path();
+        let content = std::fs::read_to_string(file).unwrap();
+        assert!(content.contains("missing-or-invalid-latitude"));
+        assert!(content.contains("poison"));
+        std::env::remove_var("WWV_INGEST_QUARANTINE_DIR");
+        std::env::remove_var("WWV_INGEST_QUARANTINE_MODE");
+        let _ = std::fs::remove_dir_all(dir);
+    }
+
+    #[test]
+    fn fully_malformed_auto_csv_fails_instead_of_replacing_layer_with_empty_success() {
+        let csv = b"latitude,longitude,name\nbad,8.0,poison\nworse,9.0,poison-two\n";
+        let error = parse_auto_csv(csv, "earth.fully-malformed-test", 10).unwrap_err();
+        assert!(error.to_string().contains("preserving previous layer"));
     }
 
     #[test]

@@ -152,6 +152,13 @@ cargo test -p wwv-ingest
 
 When the Rust entity, manifest, validation, rendering, or streaming contract changes, update the generator templates and format adapters together, rerun `sync_data_sources.py`, and validate with `cargo test -p wwv-ingest`. Because generated packages are deterministic manifests rather than copied parser code, most platform upgrades can be propagated across all 1000+ packages by changing one generator or adapter and resynchronizing.
 
+
+## Ingest reliability operations
+
+`GET /api/health/ingest-slo` aggregates active-source health into availability/freshness percentages, category and source-family rollups, machine-readable error classes, and worst-first source rows. `/ingest-slo.html` renders the same data as a live operations dashboard and refreshes every ten seconds.
+
+Malformed-row quarantine is enabled by default. Generic CSV/JSON rows with missing or invalid coordinates are skipped instead of poisoning the valid remainder of a payload, with up to 100 rows per payload appended as structured JSONL under `runtime/ingest-quarantine/<plugin>/<yyyymmdd>.jsonl`; whole malformed payloads write a capped UTF-8 prefix. Set `WWV_INGEST_QUARANTINE_MODE=off` to disable writes or `WWV_INGEST_QUARANTINE_DIR` to relocate them. Quarantined rows are operational diagnostics, not redistribution-safe data copies.
+
 ## Credentials and compliance
 
 - No API keys or secrets are committed.

@@ -69,6 +69,9 @@ marked **[secret]** — never log or echo them (see
 | `WWV_AUTO_ENABLE_ACTIVE_SOURCES` / `WWV_AUTO_ENABLE_ACTIVE_SOURCE_LIMIT` | auto ≤200 | Browser startup auto-enable controls |
 | `WWV_ALLOW_UNAUTHENTICATED_LOCAL` | off | Literal-loopback-IP-only no-database local access escape hatch |
 | `WWV_SOURCE_HTTP_TIMEOUT_MS` | — | Per-request feed timeout |
+| `WWV_INGEST_HOST_MIN_INTERVAL_MS` | `500` | Minimum same-host request spacing; adaptive backoff raises it on 429s |
+| `WWV_INGEST_QUARANTINE_MODE` | `row` | `row` writes malformed source rows/payload prefixes to quarantine JSONL; `off` disables |
+| `WWV_INGEST_QUARANTINE_DIR` | `runtime/ingest-quarantine` | Quarantine output root, organized as `<plugin>/<yyyymmdd>.jsonl` |
 | `WWV_AI_NEWS_FEEDS` / `WWV_AI_REFRESH_SECONDS` / `WWV_DISABLE_AI_INTELLIGENCE` | — | AI news layer controls |
 | `WWV_TRADING_MODE` / `WWV_TRADING_AUTONOMY` | — | Execution layer gating |
 | Feed-manifest `${VAR}` interpolations | — | Per-source keys (e.g. `WWV_NASA_FIRMS_KEY`) **[secret]** |

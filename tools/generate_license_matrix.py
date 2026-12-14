@@ -119,7 +119,7 @@ def rows() -> list[dict[str, str]]:
 def main() -> int:
     selected = rows()
     with OUT.open("w", encoding="utf-8", newline="") as handle:
-        writer = csv.DictWriter(handle, fieldnames=["id", "license", "redistributable", "attribution", "notes"])
+        writer = csv.DictWriter(handle, fieldnames=["id", "license", "redistributable", "attribution", "notes"], lineterminator="\n")
         writer.writeheader()
         writer.writerows(selected)
     counts = {key: sum(row["redistributable"] == key for row in selected) for key in ("y", "n", "unknown")}

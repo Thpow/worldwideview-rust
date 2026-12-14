@@ -66,7 +66,17 @@ fn append_jsonl(path: PathBuf, value: &Value) {
         return;
     };
     let mut line = value.to_string();
-    truncate_utf8(&mut line, MAX_PAYLOAD_BYTES);
+    if line.len() > MAX_PAYLOAD_BYTES {
+        line = json!({
+            "ts": chrono::Utc::now().to_rfc3339(),
+            "pluginId": value.get("pluginId").cloned().unwrap_or(Value::Null),
+            "rowIndex": value.get("rowIndex").cloned().unwrap_or(Value::Null),
+            "reason": "quarantine-entry-oversized",
+            "originalReason": value.get("reason").cloned().unwrap_or(Value::Null),
+            "originalBytes": line.len(),
+        })
+        .to_string();
+    }
     let _ = file.write_all(line.as_bytes());
     let _ = file.write_all(b"\n");
 }
@@ -212,6 +222,35 @@ mod tests {
         let content = std::fs::read_to_string(file).unwrap();
         assert!(content.contains("[redacted]"));
         assert!(!content.contains("secret-value"));
+        std::env::remove_var("WWV_INGEST_QUARANTINE_DIR");
+        std::env::remove_var("WWV_INGEST_QUARANTINE_MODE");
+        let _ = std::fs::remove_dir_all(dir);
+    }
+    #[test]
+    fn oversized_entries_are_replaced_with_valid_jsonl_diagnostics() {
+        let _guard = quarantine_test_lock().lock().unwrap();
+        let dir = std::env::temp_dir().join(format!(
+            "wwv-oversized-quarantine-test-{}",
+            std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)
+                .unwrap()
+                .as_nanos()
+        ));
+        std::env::set_var("WWV_INGEST_QUARANTINE_DIR", &dir);
+        std::env::set_var("WWV_INGEST_QUARANTINE_MODE", "row");
+        let bytes = vec![b'"'; MAX_PAYLOAD_BYTES];
+        quarantine_payload("earth.oversized-test", "invalid JSON", &bytes, &[]);
+        let file = std::fs::read_dir(dir.join("earth.oversized-test"))
+            .unwrap()
+            .next()
+            .unwrap()
+            .unwrap()
+            .path();
+        let content = std::fs::read_to_string(file).unwrap();
+        let line = content.lines().next().unwrap();
+        let parsed: Value = serde_json::from_str(line).unwrap();
+        assert_eq!(parsed["reason"], "quarantine-entry-oversized");
+        assert!(parsed["originalBytes"].as_u64().unwrap() > MAX_PAYLOAD_BYTES as u64);
         std::env::remove_var("WWV_INGEST_QUARANTINE_DIR");
         std::env::remove_var("WWV_INGEST_QUARANTINE_MODE");
         let _ = std::fs::remove_dir_all(dir);

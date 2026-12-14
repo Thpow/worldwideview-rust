@@ -121,6 +121,18 @@ Recommended private naming convention:
 wwv-source-<slug>
 ```
 
+
+## Redistribution license matrix
+
+`tools/generate_license_matrix.py` writes the repository-root `sources-license-matrix.csv` with the exact columns `id, license, redistributable, attribution, notes`. It deterministically selects the 200 highest-frequency packages in the active `core` polling profile (poll interval, then package id) so the most-polled sources are reviewed first. Classification is conservative: affirmative open licenses are `y`, market/exchange content is `n` unless separate permission exists, and vague “public/open data” metadata remains `unknown` rather than being treated as redistribution permission. The family-level hand review supporting the initial matrix is recorded in `docs/research/source-license-review-2026-12-14.md`.
+
+Regenerate and validate after source synchronization:
+
+```bash
+python3 tools/generate_license_matrix.py
+python3 tools/test_generate_license_matrix.py
+```
+
 ## Updating sources as WorldWideView evolves
 
 The synchronization path is:

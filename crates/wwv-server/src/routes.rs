@@ -870,11 +870,21 @@ async fn health(State(state): State<AppState>) -> (StatusCode, Json<Value>) {
     )
 }
 
-async fn ingest_slo(State(state): State<AppState>) -> Json<Value> {
-    let excluded = catalog_ids(&state, "inactiveIds")
+fn ingest_slo_excluded_ids(state: &AppState) -> std::collections::BTreeSet<String> {
+    let activated = state
+        .activated_source_ids
+        .read()
+        .expect("activated sources poisoned")
+        .clone();
+    catalog_ids(state, "inactiveIds")
         .into_iter()
-        .chain(catalog_ids(&state, "disabledIds"))
-        .collect();
+        .chain(catalog_ids(state, "disabledIds"))
+        .filter(|id| !activated.contains(id))
+        .collect()
+}
+
+async fn ingest_slo(State(state): State<AppState>) -> Json<Value> {
+    let excluded = ingest_slo_excluded_ids(&state);
     Json(ingest_slo_snapshot(
         &state.manifests,
         &state.seeder_health_snapshot(),
@@ -1967,6 +1977,24 @@ mod tests {
         headers.insert(axum::http::header::HOST, "127.0.0.1:8080".parse().unwrap());
         headers.remove(axum::http::header::ORIGIN);
         assert!(!super::same_origin_browser_request(&headers));
+    }
+
+    #[test]
+    fn ingest_slo_exclusions_do_not_hide_on_demand_activated_sources() {
+        let mut state = crate::AppState::new(vec![]);
+        state.data_source_catalog = std::sync::Arc::new(serde_json::json!({
+            "inactiveIds": ["earth.activated", "earth.inactive"],
+            "disabledIds": ["earth.disabled"]
+        }));
+        state
+            .activated_source_ids
+            .write()
+            .expect("activated sources poisoned")
+            .insert("earth.activated".to_owned());
+        let excluded = super::ingest_slo_excluded_ids(&state);
+        assert!(!excluded.contains("earth.activated"));
+        assert!(excluded.contains("earth.inactive"));
+        assert!(excluded.contains("earth.disabled"));
     }
 
     #[test]

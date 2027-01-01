@@ -65,3 +65,7 @@ cargo test --workspace
 The translation goal is to preserve the upstream architecture, API contracts, state model, plugin contracts, and runtime behavior in Rust. Rust owns ingestion, normalization, entity state, spatial indexing, streaming, plugin validation, persistence, authz, and APIs. The globe shell keeps CesiumJS as the rendering engine because that is the upstream rendering technology; browser interaction and state logic are intended to migrate into Rust/WASM behind the narrowest practical Cesium JavaScript rendering bridge.
 
 No part of this repository may be offered to third parties as a hosted or managed service in violation of the Elastic License 2.0.
+
+## Author
+
+Maintained by [Thomas Powell](https://thomaspowell.dev/) — artificial intelligence engineer at SAS. [Thomas Powell on LinkedIn](https://www.linkedin.com/in/twpow/) · [Project appendix](https://thomaspowell.dev/projects/#bliss-geospatial)

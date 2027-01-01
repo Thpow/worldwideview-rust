@@ -1,6 +1,6 @@
 # WorldWideView Rust
 
-A direct Rust translation of the WorldWideView geospatial intelligence platform, developed privately and intended for publication only after feature-parity validation.
+A public foundation-stage Rust translation of the WorldWideView geospatial intelligence platform.
 
 This repository is a derivative work of [`silvertakana/worldwideview`](https://github.com/silvertakana/worldwideview), which is licensed under the Elastic License 2.0. The upstream license is preserved in [`LICENSE`](LICENSE); see [`NOTICE`](NOTICE) for modification attribution.
 
